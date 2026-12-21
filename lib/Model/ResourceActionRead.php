@@ -302,7 +302,7 @@ class ResourceActionRead implements ModelInterface, ArrayAccess, \JsonSerializab
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
@@ -431,7 +431,7 @@ class ResourceActionRead implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets description
      *
-     * @param string|null $description An optional longer description of what this action respresents in your system
+     * @param string|null $description An optional longer description of what this action represents in your system
      *
      * @return self
      */

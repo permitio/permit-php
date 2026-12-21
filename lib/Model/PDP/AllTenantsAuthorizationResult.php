@@ -61,7 +61,7 @@ class AllTenantsAuthorizationResult implements ModelInterface, ArrayAccess, \Jso
         'query' => 'object',
         'debug' => 'object',
         'result' => 'bool',
-        'tenant' => '\OpenAPI\Client\Model\TenantDetails'
+        'tenant' => '\OpenAPI\Client\Model\PDP\TenantDetails'
     ];
 
     /**
@@ -266,7 +266,7 @@ class AllTenantsAuthorizationResult implements ModelInterface, ArrayAccess, \Jso
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->setIfExists('allow', $data ?? [], false);
         $this->setIfExists('query', $data ?? [], null);
@@ -431,7 +431,7 @@ class AllTenantsAuthorizationResult implements ModelInterface, ArrayAccess, \Jso
     /**
      * Gets tenant
      *
-     * @return \OpenAPI\Client\Model\TenantDetails
+     * @return \OpenAPI\Client\Model\PDP\TenantDetails
      */
     public function getTenant()
     {
@@ -441,7 +441,7 @@ class AllTenantsAuthorizationResult implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets tenant
      *
-     * @param \OpenAPI\Client\Model\TenantDetails $tenant tenant
+     * @param \OpenAPI\Client\Model\PDP\TenantDetails $tenant tenant
      *
      * @return self
      */

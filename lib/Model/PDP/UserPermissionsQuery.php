@@ -57,7 +57,7 @@ class UserPermissionsQuery implements ModelInterface, ArrayAccess, \JsonSerializ
       * @var string[]
       */
     protected static $openAPITypes = [
-        'user' => '\OpenAPI\Client\Model\User',
+        'user' => '\OpenAPI\Client\Model\PDP\User',
         'tenants' => 'string[]',
         'resources' => 'string[]',
         'resource_types' => 'string[]',
@@ -266,7 +266,7 @@ class UserPermissionsQuery implements ModelInterface, ArrayAccess, \JsonSerializ
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->setIfExists('user', $data ?? [], null);
         $this->setIfExists('tenants', $data ?? [], null);
@@ -323,7 +323,7 @@ class UserPermissionsQuery implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets user
      *
-     * @return \OpenAPI\Client\Model\User
+     * @return \OpenAPI\Client\Model\PDP\User
      */
     public function getUser()
     {
@@ -333,7 +333,7 @@ class UserPermissionsQuery implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets user
      *
-     * @param \OpenAPI\Client\Model\User $user user
+     * @param \OpenAPI\Client\Model\PDP\User $user user
      *
      * @return self
      */

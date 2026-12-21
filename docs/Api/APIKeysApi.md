@@ -1,20 +1,21 @@
-# OpenAPI\Client\APIKeysApi
+# `OpenAPI\Client\Api\APIKeysApi`
 
-All URIs are relative to http://localhost, except if the operation defines another base path.
+Use the [management client setup](../README.md#configure-the-client) for these calls.
+Supply the arguments listed under each method. See its authorization requirements before use.
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**createApiKey()**](APIKeysApi.md#createApiKey) | **POST** /v2/api-key | Create Api Key |
-| [**deleteApiKey()**](APIKeysApi.md#deleteApiKey) | **DELETE** /v2/api-key/{api_key_id} | Delete Api Key |
-| [**getApiKey()**](APIKeysApi.md#getApiKey) | **GET** /v2/api-key/{api_key_id} | Get Api Key |
-| [**getApiKeyScope()**](APIKeysApi.md#getApiKeyScope) | **GET** /v2/api-key/scope | Get Api Key Scope |
-| [**getEnvironmentApiKey()**](APIKeysApi.md#getEnvironmentApiKey) | **GET** /v2/api-key/{proj_id}/{env_id} | Get Environment Api Key |
-| [**listApiKeys()**](APIKeysApi.md#listApiKeys) | **GET** /v2/api-key | List Api Keys |
+| [**createApiKey()**](#createapikey) | **POST** /v2/api-key | Create Api Key |
+| [**deleteApiKey()**](#deleteapikey) | **DELETE** /v2/api-key/{api_key_id} | Delete Api Key |
+| [**getApiKey()**](#getapikey) | **GET** /v2/api-key/{api_key_id} | Get Api Key |
+| [**getApiKeyScope()**](#getapikeyscope) | **GET** /v2/api-key/scope | Get Api Key Scope |
+| [**getEnvironmentApiKey()**](#getenvironmentapikey) | **GET** /v2/api-key/{proj_id}/{env_id} | Get Environment Api Key |
+| [**listApiKeys()**](#listapikeys) | **GET** /v2/api-key | List Api Keys |
 
 
 ## `createApiKey()`
 
-```php
+```text
 createApiKey($api_key_create): \OpenAPI\Client\Model\APIKeyRead
 ```
 
@@ -25,28 +26,8 @@ Creates a new api_key under the active organization.
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\APIKeysApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$api_key_create = new \OpenAPI\Client\Model\APIKeyCreate(); // \OpenAPI\Client\Model\APIKeyCreate
-
-try {
-    $result = $apiInstance->createApiKey($api_key_create);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling APIKeysApi->createApiKey: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\APIKeysApi($http, $config);
+$result = $apiInstance->createApiKey($api_key_create);
 ```
 
 ### Parameters
@@ -61,20 +42,20 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapiapikeysapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `deleteApiKey()`
 
-```php
+```text
 deleteApiKey($api_key_id)
 ```
 
@@ -85,27 +66,8 @@ Deletes the api_key and all its related data.
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\APIKeysApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$api_key_id = 'api_key_id_example'; // string | The unique id of the API key
-
-try {
-    $apiInstance->deleteApiKey($api_key_id);
-} catch (Exception $e) {
-    echo 'Exception when calling APIKeysApi->deleteApiKey: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\APIKeysApi($http, $config);
+$apiInstance->deleteApiKey($api_key_id);
 ```
 
 ### Parameters
@@ -120,20 +82,20 @@ void (empty response body)
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapiapikeysapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `getApiKey()`
 
-```php
+```text
 getApiKey($api_key_id): \OpenAPI\Client\Model\APIKeyRead
 ```
 
@@ -144,28 +106,8 @@ Gets a single api_key matching the given api_key_id, if such api_key exists.
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\APIKeysApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$api_key_id = 'api_key_id_example'; // string | The unique id of the API key
-
-try {
-    $result = $apiInstance->getApiKey($api_key_id);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling APIKeysApi->getApiKey: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\APIKeysApi($http, $config);
+$result = $apiInstance->getApiKey($api_key_id);
 ```
 
 ### Parameters
@@ -180,20 +122,20 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapiapikeysapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `getApiKeyScope()`
 
-```php
+```text
 getApiKeyScope(): \OpenAPI\Client\Model\APIKeyScopeRead
 ```
 
@@ -202,27 +144,8 @@ Get Api Key Scope
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\APIKeysApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-
-try {
-    $result = $apiInstance->getApiKeyScope();
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling APIKeysApi->getApiKeyScope: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\APIKeysApi($http, $config);
+$result = $apiInstance->getApiKeyScope();
 ```
 
 ### Parameters
@@ -235,20 +158,20 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapiapikeysapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `getEnvironmentApiKey()`
 
-```php
+```text
 getEnvironmentApiKey($proj_id, $env_id): \OpenAPI\Client\Model\APIKeyRead
 ```
 
@@ -257,29 +180,8 @@ Get Environment Api Key
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\APIKeysApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$proj_id = 'proj_id_example'; // string | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-$env_id = 'env_id_example'; // string | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-
-try {
-    $result = $apiInstance->getEnvironmentApiKey($proj_id, $env_id);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling APIKeysApi->getEnvironmentApiKey: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\APIKeysApi($http, $config);
+$result = $apiInstance->getEnvironmentApiKey($proj_id, $env_id);
 ```
 
 ### Parameters
@@ -295,20 +197,20 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapiapikeysapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `listApiKeys()`
 
-```php
+```text
 listApiKeys($page, $per_page): \OpenAPI\Client\Model\PaginatedResultAPIKeyRead
 ```
 
@@ -319,29 +221,8 @@ Lists all the api_keys under the active organization.
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\APIKeysApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$page = 1; // int | Page number of the results to fetch, starting at 1.
-$per_page = 30; // int | The number of results per page (max 100).
-
-try {
-    $result = $apiInstance->listApiKeys($page, $per_page);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling APIKeysApi->listApiKeys: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\APIKeysApi($http, $config);
+$result = $apiInstance->listApiKeys($page, $per_page);
 ```
 
 ### Parameters
@@ -357,13 +238,13 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapiapikeysapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)

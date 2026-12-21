@@ -27,7 +27,9 @@
 
 namespace OpenAPI\Client;
 
-use \Exception;
+use Exception;
+use GuzzleHttp\Exception\RequestException;
+use Throwable;
 
 /**
  * ApiException Class Doc Comment
@@ -73,6 +75,25 @@ class ApiException extends Exception
         parent::__construct($message, $code);
         $this->responseHeaders = $responseHeaders;
         $this->responseBody = $responseBody;
+    }
+
+    /**
+     * Translate an async HTTP failure without dereferencing a missing response.
+     */
+    public static function rejectRequest(Throwable $exception): never
+    {
+        if (!$exception instanceof RequestException || $exception->getResponse() === null) {
+            throw $exception;
+        }
+
+        $response = $exception->getResponse();
+        $status = $response->getStatusCode();
+        throw new self(
+            "The API returned HTTP {$status}.",
+            $status,
+            $response->getHeaders(),
+            (string) $response->getBody()
+        );
     }
 
     /**

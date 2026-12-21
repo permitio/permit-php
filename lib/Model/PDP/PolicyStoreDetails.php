@@ -58,10 +58,10 @@ class PolicyStoreDetails implements ModelInterface, ArrayAccess, \JsonSerializab
       * @var string[]
       */
     protected static $openAPITypes = [
-        'type' => '\OpenAPI\Client\Model\PolicyStoreTypes',
+        'type' => '\OpenAPI\Client\Model\PDP\PolicyStoreTypes',
         'url' => 'string',
         'token' => 'string',
-        'auth_type' => '\OpenAPI\Client\Model\PolicyStoreAuth',
+        'auth_type' => '\OpenAPI\Client\Model\PDP\PolicyStoreAuth',
         'oauth_client_id' => 'string',
         'oauth_client_secret' => 'string',
         'oauth_server' => 'string'
@@ -279,7 +279,7 @@ class PolicyStoreDetails implements ModelInterface, ArrayAccess, \JsonSerializab
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->setIfExists('type', $data ?? [], null);
         $this->setIfExists('url', $data ?? [], null);
@@ -338,7 +338,7 @@ class PolicyStoreDetails implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets type
      *
-     * @return \OpenAPI\Client\Model\PolicyStoreTypes|null
+     * @return \OpenAPI\Client\Model\PDP\PolicyStoreTypes|null
      */
     public function getType()
     {
@@ -348,7 +348,7 @@ class PolicyStoreDetails implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets type
      *
-     * @param \OpenAPI\Client\Model\PolicyStoreTypes|null $type the type of policy store, currently only OPA is officially supported
+     * @param \OpenAPI\Client\Model\PDP\PolicyStoreTypes|null $type the type of policy store, currently only OPA is officially supported
      *
      * @return self
      */
@@ -419,7 +419,7 @@ class PolicyStoreDetails implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets auth_type
      *
-     * @return \OpenAPI\Client\Model\PolicyStoreAuth|null
+     * @return \OpenAPI\Client\Model\PDP\PolicyStoreAuth|null
      */
     public function getAuthType()
     {
@@ -429,7 +429,7 @@ class PolicyStoreDetails implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets auth_type
      *
-     * @param \OpenAPI\Client\Model\PolicyStoreAuth|null $auth_type the type of authentication is supported for the policy store.
+     * @param \OpenAPI\Client\Model\PDP\PolicyStoreAuth|null $auth_type the type of authentication is supported for the policy store.
      *
      * @return self
      */

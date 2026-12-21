@@ -35,7 +35,7 @@ use \OpenAPI\Client\ObjectSerializer;
  * DataSourceEntry Class Doc Comment
  *
  * @category Class
- * @description Data source configuration - where client&#39;s should retrive data from and how they should store it
+ * @description Data source configuration - where client&#39;s should retrieve data from and how they should store it
  * @package  OpenAPI\Client
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
@@ -267,7 +267,7 @@ class DataSourceEntry implements ModelInterface, ArrayAccess, \JsonSerializable
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->setIfExists('url', $data ?? [], null);
         $this->setIfExists('config', $data ?? [], null);

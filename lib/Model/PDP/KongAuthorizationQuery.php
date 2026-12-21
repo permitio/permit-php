@@ -58,7 +58,7 @@ class KongAuthorizationQuery implements ModelInterface, ArrayAccess, \JsonSerial
       * @var string[]
       */
     protected static $openAPITypes = [
-        'input' => '\OpenAPI\Client\Model\KongAuthorizationInput'
+        'input' => '\OpenAPI\Client\Model\PDP\KongAuthorizationInput'
     ];
 
     /**
@@ -243,7 +243,7 @@ class KongAuthorizationQuery implements ModelInterface, ArrayAccess, \JsonSerial
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->setIfExists('input', $data ?? [], null);
     }
@@ -296,7 +296,7 @@ class KongAuthorizationQuery implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets input
      *
-     * @return \OpenAPI\Client\Model\KongAuthorizationInput
+     * @return \OpenAPI\Client\Model\PDP\KongAuthorizationInput
      */
     public function getInput()
     {
@@ -306,7 +306,7 @@ class KongAuthorizationQuery implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets input
      *
-     * @param \OpenAPI\Client\Model\KongAuthorizationInput $input input
+     * @param \OpenAPI\Client\Model\PDP\KongAuthorizationInput $input input
      *
      * @return self
      */

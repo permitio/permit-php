@@ -1,0 +1,10 @@
+{
+  "advisories": {
+    "example/client": [
+      { "advisoryId": "PKSA-example", "packageName": "example/client", "severity": "high" }
+    ]
+  },
+  "abandoned": [],
+  "filter": [],
+  "cooldown": []
+}

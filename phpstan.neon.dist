@@ -1,0 +1,9 @@
+parameters:
+    level: max
+    paths:
+        - .php-cs-fixer.dist.php
+        - .github/scripts/check-coverage.php
+        - lib/Permit.php
+        - quickstart
+        - test
+        - tools

@@ -1,16 +1,31 @@
-# ref: https://github.com/github/gitignore/blob/master/Composer.gitignore
-
+# Composer and developer tools
+vendor/
 composer.phar
-/vendor/
-
-# Commit your application's lock file https://getcomposer.org/doc/01-basic-usage.md#commit-your-composer-lock-file-to-version-control
-# You may choose to ignore a library lock file http://getcomposer.org/doc/02-libraries.md#lock-file
-# composer.lock
-
-# php-cs-fixer cache
+auth.json
 .php_cs.cache
 .php-cs-fixer.cache
-
-# PHPUnit cache
 .phpunit.result.cache
-/.idea/
+.phpunit.cache/
+.phpstan/
+coverage/
+.cache/
+node_modules/
+slack-previews/
+
+# Machine-specific settings and credentials
+.env
+.env.*
+!.env.example
+.envrc
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.tfstate*
+credentials*.json
+*.log
+.idea/
+.vscode/
+.DS_Store
+*.swp

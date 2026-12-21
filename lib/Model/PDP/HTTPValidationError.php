@@ -57,7 +57,7 @@ class HTTPValidationError implements ModelInterface, ArrayAccess, \JsonSerializa
       * @var string[]
       */
     protected static $openAPITypes = [
-        'detail' => '\OpenAPI\Client\Model\ValidationError[]'
+        'detail' => '\OpenAPI\Client\Model\PDP\ValidationError[]'
     ];
 
     /**
@@ -242,7 +242,7 @@ class HTTPValidationError implements ModelInterface, ArrayAccess, \JsonSerializa
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->setIfExists('detail', $data ?? [], null);
     }
@@ -292,7 +292,7 @@ class HTTPValidationError implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Gets detail
      *
-     * @return \OpenAPI\Client\Model\ValidationError[]|null
+     * @return \OpenAPI\Client\Model\PDP\ValidationError[]|null
      */
     public function getDetail()
     {
@@ -302,7 +302,7 @@ class HTTPValidationError implements ModelInterface, ArrayAccess, \JsonSerializa
     /**
      * Sets detail
      *
-     * @param \OpenAPI\Client\Model\ValidationError[]|null $detail detail
+     * @param \OpenAPI\Client\Model\PDP\ValidationError[]|null $detail detail
      *
      * @return self
      */

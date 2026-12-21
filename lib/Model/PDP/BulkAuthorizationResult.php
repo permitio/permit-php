@@ -242,7 +242,7 @@ class BulkAuthorizationResult implements ModelInterface, ArrayAccess, \JsonSeria
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->setIfExists('allow', $data ?? [], null);
     }
@@ -292,7 +292,7 @@ class BulkAuthorizationResult implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Gets allow
      *
-     * @return \OpenAPI\Client\Model\AuthorizationResult[]|null
+     * @return \OpenAPI\Client\Model\PDP\AuthorizationResult[]|null
      */
     public function getAllow()
     {
@@ -302,7 +302,7 @@ class BulkAuthorizationResult implements ModelInterface, ArrayAccess, \JsonSeria
     /**
      * Sets allow
      *
-     * @param \OpenAPI\Client\Model\AuthorizationResult[]|null $allow allow
+     * @param \OpenAPI\Client\Model\PDP\AuthorizationResult[]|null $allow allow
      *
      * @return self
      */

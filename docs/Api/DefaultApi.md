@@ -1,19 +1,20 @@
-# OpenAPI\Client\DefaultApi
+# `OpenAPI\Client\Api\DefaultApi`
 
-All URIs are relative to http://localhost, except if the operation defines another base path.
+Use the [management client setup](../README.md#configure-the-client) for these calls.
+Supply the arguments listed under each method. See its authorization requirements before use.
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**dummy()**](DefaultApi.md#dummy) | **GET** /v2/stress/dummy | Dummy |
-| [**dummyDb()**](DefaultApi.md#dummyDb) | **GET** /v2/stress/db/dummy | Dummy Db |
-| [**getOrganizationV2StressDbOrganizationGet()**](DefaultApi.md#getOrganizationV2StressDbOrganizationGet) | **GET** /v2/stress/db/organization | Get Organization |
-| [**getOrganizationWithAuthn()**](DefaultApi.md#getOrganizationWithAuthn) | **GET** /v2/stress/db/organization_auth | Get Organization With Authn |
-| [**getOrganizationWithAuthz()**](DefaultApi.md#getOrganizationWithAuthz) | **GET** /v2/stress/db/organization_authz | Get Organization With Authz |
+| [**dummy()**](#dummy) | **GET** /v2/stress/dummy | Dummy |
+| [**dummyDb()**](#dummydb) | **GET** /v2/stress/db/dummy | Dummy Db |
+| [**getOrganizationV2StressDbOrganizationGet()**](#getorganizationv2stressdborganizationget) | **GET** /v2/stress/db/organization | Get Organization |
+| [**getOrganizationWithAuthn()**](#getorganizationwithauthn) | **GET** /v2/stress/db/organization_auth | Get Organization With Authn |
+| [**getOrganizationWithAuthz()**](#getorganizationwithauthz) | **GET** /v2/stress/db/organization_authz | Get Organization With Authz |
 
 
 ## `dummy()`
 
-```php
+```text
 dummy(): mixed
 ```
 
@@ -22,23 +23,8 @@ Dummy
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-
-$apiInstance = new OpenAPI\Client\Api\DefaultApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
-);
-
-try {
-    $result = $apiInstance->dummy();
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling DefaultApi->dummy: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\DefaultApi($http, $publicConfig);
+$result = $apiInstance->dummy();
 ```
 
 ### Parameters
@@ -58,13 +44,13 @@ No authorization required
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapidefaultapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `dummyDb()`
 
-```php
+```text
 dummyDb(): mixed
 ```
 
@@ -73,23 +59,8 @@ Dummy Db
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-
-$apiInstance = new OpenAPI\Client\Api\DefaultApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
-);
-
-try {
-    $result = $apiInstance->dummyDb();
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling DefaultApi->dummyDb: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\DefaultApi($http, $publicConfig);
+$result = $apiInstance->dummyDb();
 ```
 
 ### Parameters
@@ -109,13 +80,13 @@ No authorization required
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapidefaultapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `getOrganizationV2StressDbOrganizationGet()`
 
-```php
+```text
 getOrganizationV2StressDbOrganizationGet(): \OpenAPI\Client\Model\OrganizationRead
 ```
 
@@ -124,23 +95,8 @@ Get Organization
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-
-$apiInstance = new OpenAPI\Client\Api\DefaultApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
-);
-
-try {
-    $result = $apiInstance->getOrganizationV2StressDbOrganizationGet();
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling DefaultApi->getOrganizationV2StressDbOrganizationGet: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\DefaultApi($http, $publicConfig);
+$result = $apiInstance->getOrganizationV2StressDbOrganizationGet();
 ```
 
 ### Parameters
@@ -160,13 +116,13 @@ No authorization required
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapidefaultapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `getOrganizationWithAuthn()`
 
-```php
+```text
 getOrganizationWithAuthn(): \OpenAPI\Client\Model\OrganizationRead
 ```
 
@@ -175,27 +131,8 @@ Get Organization With Authn
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\DefaultApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-
-try {
-    $result = $apiInstance->getOrganizationWithAuthn();
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling DefaultApi->getOrganizationWithAuthn: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\DefaultApi($http, $config);
+$result = $apiInstance->getOrganizationWithAuthn();
 ```
 
 ### Parameters
@@ -208,20 +145,20 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapidefaultapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `getOrganizationWithAuthz()`
 
-```php
+```text
 getOrganizationWithAuthz(): \OpenAPI\Client\Model\OrganizationRead
 ```
 
@@ -230,27 +167,8 @@ Get Organization With Authz
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\DefaultApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-
-try {
-    $result = $apiInstance->getOrganizationWithAuthz();
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling DefaultApi->getOrganizationWithAuthz: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\DefaultApi($http, $config);
+$result = $apiInstance->getOrganizationWithAuthz();
 ```
 
 ### Parameters
@@ -263,13 +181,13 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapidefaultapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)

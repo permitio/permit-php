@@ -1,0 +1,25 @@
+{
+  "SchemaVersion": 2,
+  "Results": [
+    {
+      "Target": "composer.lock",
+      "Type": "composer",
+      "Packages": [{ "Name": "guzzlehttp/guzzle" }]
+    },
+    {
+      "Target": ".github/scripts/pnpm-lock.yaml",
+      "Type": "pnpm",
+      "Packages": [{ "Name": "typescript" }]
+    },
+    {
+      "Target": "lowest/composer.lock",
+      "Type": "composer",
+      "Packages": [{ "Name": "guzzlehttp/guzzle" }]
+    },
+    {
+      "Target": "highest/composer.lock",
+      "Type": "composer",
+      "Packages": [{ "Name": "guzzlehttp/guzzle" }]
+    }
+  ]
+}

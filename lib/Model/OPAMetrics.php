@@ -278,7 +278,7 @@ class OPAMetrics implements ModelInterface, ArrayAccess, \JsonSerializable
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->setIfExists('timer_rego_input_parse_ns', $data ?? [], null);
         $this->setIfExists('timer_rego_query_parse_ns', $data ?? [], null);

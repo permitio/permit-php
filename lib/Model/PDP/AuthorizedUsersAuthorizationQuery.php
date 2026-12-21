@@ -59,7 +59,7 @@ class AuthorizedUsersAuthorizationQuery implements ModelInterface, ArrayAccess, 
       */
     protected static $openAPITypes = [
         'action' => 'string',
-        'resource' => '\OpenAPI\Client\Model\Resource',
+        'resource' => '\OpenAPI\Client\Model\PDP\Resource',
         'context' => 'object',
         'sdk' => 'string'
     ];
@@ -261,7 +261,7 @@ class AuthorizedUsersAuthorizationQuery implements ModelInterface, ArrayAccess, 
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->setIfExists('action', $data ?? [], null);
         $this->setIfExists('resource', $data ?? [], null);
@@ -347,7 +347,7 @@ class AuthorizedUsersAuthorizationQuery implements ModelInterface, ArrayAccess, 
     /**
      * Gets resource
      *
-     * @return \OpenAPI\Client\Model\Resource
+     * @return \OpenAPI\Client\Model\PDP\Resource
      */
     public function getResource()
     {
@@ -357,7 +357,7 @@ class AuthorizedUsersAuthorizationQuery implements ModelInterface, ArrayAccess, 
     /**
      * Sets resource
      *
-     * @param \OpenAPI\Client\Model\Resource $resource resource
+     * @param \OpenAPI\Client\Model\PDP\Resource $resource resource
      *
      * @return self
      */

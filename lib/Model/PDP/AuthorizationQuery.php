@@ -58,9 +58,9 @@ class AuthorizationQuery implements ModelInterface, ArrayAccess, \JsonSerializab
       * @var string[]
       */
     protected static $openAPITypes = [
-        'user' => '\OpenAPI\Client\Model\User',
+        'user' => '\OpenAPI\Client\Model\PDP\User',
         'action' => 'string',
-        'resource' => '\OpenAPI\Client\Model\Resource',
+        'resource' => '\OpenAPI\Client\Model\PDP\Resource',
         'context' => 'object',
         'sdk' => 'string'
     ];
@@ -267,7 +267,7 @@ class AuthorizationQuery implements ModelInterface, ArrayAccess, \JsonSerializab
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->setIfExists('user', $data ?? [], null);
         $this->setIfExists('action', $data ?? [], null);
@@ -330,7 +330,7 @@ class AuthorizationQuery implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets user
      *
-     * @return \OpenAPI\Client\Model\User
+     * @return \OpenAPI\Client\Model\PDP\User
      */
     public function getUser()
     {
@@ -340,7 +340,7 @@ class AuthorizationQuery implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets user
      *
-     * @param \OpenAPI\Client\Model\User $user user
+     * @param \OpenAPI\Client\Model\PDP\User $user user
      *
      * @return self
      */
@@ -384,7 +384,7 @@ class AuthorizationQuery implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Gets resource
      *
-     * @return \OpenAPI\Client\Model\Resource
+     * @return \OpenAPI\Client\Model\PDP\Resource
      */
     public function getResource()
     {
@@ -394,7 +394,7 @@ class AuthorizationQuery implements ModelInterface, ArrayAccess, \JsonSerializab
     /**
      * Sets resource
      *
-     * @param \OpenAPI\Client\Model\Resource $resource resource
+     * @param \OpenAPI\Client\Model\PDP\Resource $resource resource
      *
      * @return self
      */

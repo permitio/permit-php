@@ -254,7 +254,7 @@ class PdpValues implements ModelInterface, ArrayAccess, \JsonSerializable
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->setIfExists('backend_service_url', $data ?? [], null);
         $this->setIfExists('opa_decision_log_ingress_route', $data ?? [], null);

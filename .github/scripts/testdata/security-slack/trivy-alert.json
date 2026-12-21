@@ -1,0 +1,28 @@
+{
+  "SchemaVersion": 2,
+  "Results": [
+    {
+      "Target": "composer.lock",
+      "Type": "composer",
+      "Packages": [{ "Name": "guzzlehttp/guzzle" }],
+      "Vulnerabilities": [
+        { "PkgName": "example-client", "VulnerabilityID": "CVE-2026-1111", "Severity": "HIGH" }
+      ]
+    },
+    {
+      "Target": ".github/scripts/pnpm-lock.yaml",
+      "Type": "pnpm",
+      "Packages": [{ "Name": "typescript" }]
+    },
+    {
+      "Target": "lowest/composer.lock",
+      "Type": "composer",
+      "Packages": [{ "Name": "guzzlehttp/guzzle" }]
+    },
+    {
+      "Target": "highest/composer.lock",
+      "Type": "composer",
+      "Packages": [{ "Name": "guzzlehttp/guzzle" }]
+    }
+  ]
+}

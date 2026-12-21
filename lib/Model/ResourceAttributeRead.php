@@ -302,7 +302,7 @@ class ResourceAttributeRead implements ModelInterface, ArrayAccess, \JsonSeriali
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->setIfExists('type', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
@@ -431,7 +431,7 @@ class ResourceAttributeRead implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets description
      *
-     * @param string|null $description An optional longer description of what this attribute respresents in your system
+     * @param string|null $description An optional longer description of what this attribute represents in your system
      *
      * @return self
      */

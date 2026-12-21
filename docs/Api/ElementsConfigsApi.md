@@ -1,22 +1,23 @@
-# OpenAPI\Client\ElementsConfigsApi
+# `OpenAPI\Client\Api\ElementsConfigsApi`
 
-All URIs are relative to http://localhost, except if the operation defines another base path.
+Use the [management client setup](../README.md#configure-the-client) for these calls.
+Supply the arguments listed under each method. See its authorization requirements before use.
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**createElementsConfig()**](ElementsConfigsApi.md#createElementsConfig) | **POST** /v2/elements/{proj_id}/{env_id}/config | Create Elements Config |
-| [**deleteElementsConfig()**](ElementsConfigsApi.md#deleteElementsConfig) | **DELETE** /v2/elements/{proj_id}/{env_id}/{elements_config_id} | Delete Elements Config |
-| [**getElementsConfig()**](ElementsConfigsApi.md#getElementsConfig) | **GET** /v2/elements/{proj_id}/{env_id}/config/{elements_config_id} | Get Elements Config |
-| [**getElementsConfigRuntime()**](ElementsConfigsApi.md#getElementsConfigRuntime) | **GET** /v2/elements/{proj_id}/{env_id}/config/{elements_config_id}/runtime | Get Elements Config Runtime |
-| [**getElementsTypeConfig()**](ElementsConfigsApi.md#getElementsTypeConfig) | **GET** /v2/elements/{proj_id}/{env_id}/{element_type} | Get Elements Type Config |
-| [**listElementsConfigs()**](ElementsConfigsApi.md#listElementsConfigs) | **GET** /v2/elements/{proj_id}/{env_id}/config | List Elements Configs |
-| [**updateElementsConfig()**](ElementsConfigsApi.md#updateElementsConfig) | **PATCH** /v2/elements/{proj_id}/{env_id}/config/{elements_config_id} | Update Elements Config |
-| [**updateElementsTypePermissions()**](ElementsConfigsApi.md#updateElementsTypePermissions) | **PATCH** /v2/elements/{proj_id}/{env_id}/{element_type} | Update Elements Type Permissions |
+| [**createElementsConfig()**](#createelementsconfig) | **POST** /v2/elements/{proj_id}/{env_id}/config | Create Elements Config |
+| [**deleteElementsConfig()**](#deleteelementsconfig) | **DELETE** /v2/elements/{proj_id}/{env_id}/{elements_config_id} | Delete Elements Config |
+| [**getElementsConfig()**](#getelementsconfig) | **GET** /v2/elements/{proj_id}/{env_id}/config/{elements_config_id} | Get Elements Config |
+| [**getElementsConfigRuntime()**](#getelementsconfigruntime) | **GET** /v2/elements/{proj_id}/{env_id}/config/{elements_config_id}/runtime | Get Elements Config Runtime |
+| [**getElementsTypeConfig()**](#getelementstypeconfig) | **GET** /v2/elements/{proj_id}/{env_id}/{element_type} | Get Elements Type Config |
+| [**listElementsConfigs()**](#listelementsconfigs) | **GET** /v2/elements/{proj_id}/{env_id}/config | List Elements Configs |
+| [**updateElementsConfig()**](#updateelementsconfig) | **PATCH** /v2/elements/{proj_id}/{env_id}/config/{elements_config_id} | Update Elements Config |
+| [**updateElementsTypePermissions()**](#updateelementstypepermissions) | **PATCH** /v2/elements/{proj_id}/{env_id}/{element_type} | Update Elements Type Permissions |
 
 
 ## `createElementsConfig()`
 
-```php
+```text
 createElementsConfig($proj_id, $env_id, $elements_config_create): \OpenAPI\Client\Model\ElementsConfigRead
 ```
 
@@ -27,30 +28,8 @@ Creates a new elements_config under the active organization.
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\ElementsConfigsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$proj_id = 'proj_id_example'; // string | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-$env_id = 'env_id_example'; // string | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-$elements_config_create = new \OpenAPI\Client\Model\ElementsConfigCreate(); // \OpenAPI\Client\Model\ElementsConfigCreate
-
-try {
-    $result = $apiInstance->createElementsConfig($proj_id, $env_id, $elements_config_create);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling ElementsConfigsApi->createElementsConfig: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\ElementsConfigsApi($http, $config);
+$result = $apiInstance->createElementsConfig($proj_id, $env_id, $elements_config_create);
 ```
 
 ### Parameters
@@ -67,20 +46,20 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapielementsconfigsapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `deleteElementsConfig()`
 
-```php
+```text
 deleteElementsConfig($elements_config_id, $proj_id, $env_id)
 ```
 
@@ -91,29 +70,8 @@ Deletes the elements_config and all its related data.
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\ElementsConfigsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$elements_config_id = 'elements_config_id_example'; // string | Either the unique id of the elements_config, or the URL-friendly key of the elements_config (i.e: the \"slug\").
-$proj_id = 'proj_id_example'; // string | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-$env_id = 'env_id_example'; // string | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-
-try {
-    $apiInstance->deleteElementsConfig($elements_config_id, $proj_id, $env_id);
-} catch (Exception $e) {
-    echo 'Exception when calling ElementsConfigsApi->deleteElementsConfig: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\ElementsConfigsApi($http, $config);
+$apiInstance->deleteElementsConfig($elements_config_id, $proj_id, $env_id);
 ```
 
 ### Parameters
@@ -130,20 +88,20 @@ void (empty response body)
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapielementsconfigsapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `getElementsConfig()`
 
-```php
+```text
 getElementsConfig($proj_id, $env_id, $elements_config_id): \OpenAPI\Client\Model\ElementsConfigRead
 ```
 
@@ -154,30 +112,8 @@ Gets a single elements_config matching the given elements_config_id, if such ele
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\ElementsConfigsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$proj_id = 'proj_id_example'; // string | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-$env_id = 'env_id_example'; // string | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-$elements_config_id = 'elements_config_id_example'; // string | Either the unique id of the elements_config, or the URL-friendly key of the elements_config (i.e: the \"slug\").
-
-try {
-    $result = $apiInstance->getElementsConfig($proj_id, $env_id, $elements_config_id);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling ElementsConfigsApi->getElementsConfig: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\ElementsConfigsApi($http, $config);
+$result = $apiInstance->getElementsConfig($proj_id, $env_id, $elements_config_id);
 ```
 
 ### Parameters
@@ -194,20 +130,20 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapielementsconfigsapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `getElementsConfigRuntime()`
 
-```php
+```text
 getElementsConfigRuntime($proj_id, $env_id, $elements_config_id): \OpenAPI\Client\Model\ElementsConfigRuntimeRead
 ```
 
@@ -218,30 +154,8 @@ Gets a single elements_config matching the given elements_config_id, if such ele
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\ElementsConfigsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$proj_id = 'proj_id_example'; // string | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-$env_id = 'env_id_example'; // string | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-$elements_config_id = 'elements_config_id_example'; // string | Either the unique id of the elements_config, or the URL-friendly key of the elements_config (i.e: the \"slug\").
-
-try {
-    $result = $apiInstance->getElementsConfigRuntime($proj_id, $env_id, $elements_config_id);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling ElementsConfigsApi->getElementsConfigRuntime: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\ElementsConfigsApi($http, $config);
+$result = $apiInstance->getElementsConfigRuntime($proj_id, $env_id, $elements_config_id);
 ```
 
 ### Parameters
@@ -258,20 +172,20 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapielementsconfigsapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `getElementsTypeConfig()`
 
-```php
+```text
 getElementsTypeConfig($proj_id, $env_id, $element_type): \OpenAPI\Client\Model\ElementsEnvTypeRead
 ```
 
@@ -280,30 +194,8 @@ Get Elements Type Config
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\ElementsConfigsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$proj_id = 'proj_id_example'; // string | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-$env_id = 'env_id_example'; // string | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-$element_type = new \OpenAPI\Client\Model\ElementsType(); // ElementsType | Either the unique id of the elements_type, or the URL-friendly key of the elements_type (i.e: the \"slug\").
-
-try {
-    $result = $apiInstance->getElementsTypeConfig($proj_id, $env_id, $element_type);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling ElementsConfigsApi->getElementsTypeConfig: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\ElementsConfigsApi($http, $config);
+$result = $apiInstance->getElementsTypeConfig($proj_id, $env_id, $element_type);
 ```
 
 ### Parameters
@@ -312,7 +204,7 @@ try {
 | ------------- | ------------- | ------------- | ------------- |
 | **proj_id** | **string**| Either the unique id of the project, or the URL-friendly key of the project (i.e: the \&quot;slug\&quot;). | |
 | **env_id** | **string**| Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \&quot;slug\&quot;). | |
-| **element_type** | [**ElementsType**](../Model/.md)| Either the unique id of the elements_type, or the URL-friendly key of the elements_type (i.e: the \&quot;slug\&quot;). | |
+| **element_type** | [**ElementsType**](../Model/ElementsType.md)| Either the unique id of the elements_type, or the URL-friendly key of the elements_type (i.e: the \&quot;slug\&quot;). | |
 
 ### Return type
 
@@ -320,20 +212,20 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapielementsconfigsapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `listElementsConfigs()`
 
-```php
+```text
 listElementsConfigs($proj_id, $env_id, $page, $per_page): \OpenAPI\Client\Model\PaginatedResultElementsConfigRead
 ```
 
@@ -344,31 +236,8 @@ Lists all the elements_configs under the active organization.
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\ElementsConfigsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$proj_id = 'proj_id_example'; // string | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-$env_id = 'env_id_example'; // string | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-$page = 1; // int | Page number of the results to fetch, starting at 1.
-$per_page = 30; // int | The number of results per page (max 100).
-
-try {
-    $result = $apiInstance->listElementsConfigs($proj_id, $env_id, $page, $per_page);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling ElementsConfigsApi->listElementsConfigs: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\ElementsConfigsApi($http, $config);
+$result = $apiInstance->listElementsConfigs($proj_id, $env_id, $page, $per_page);
 ```
 
 ### Parameters
@@ -386,20 +255,20 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapielementsconfigsapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `updateElementsConfig()`
 
-```php
+```text
 updateElementsConfig($elements_config_id, $proj_id, $env_id, $elements_config_update): \OpenAPI\Client\Model\ElementsConfigRead
 ```
 
@@ -410,31 +279,13 @@ Updates the elements_config.
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\ElementsConfigsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
+$apiInstance = new OpenAPI\Client\Api\ElementsConfigsApi($http, $config);
+$result = $apiInstance->updateElementsConfig(
+    $elements_config_id,
+    $proj_id,
+    $env_id,
+    $elements_config_update,
 );
-$elements_config_id = 'elements_config_id_example'; // string | Either the unique id of the elements_config, or the URL-friendly key of the elements_config (i.e: the \"slug\").
-$proj_id = 'proj_id_example'; // string | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-$env_id = 'env_id_example'; // string | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-$elements_config_update = new \OpenAPI\Client\Model\ElementsConfigUpdate(); // \OpenAPI\Client\Model\ElementsConfigUpdate
-
-try {
-    $result = $apiInstance->updateElementsConfig($elements_config_id, $proj_id, $env_id, $elements_config_update);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling ElementsConfigsApi->updateElementsConfig: ', $e->getMessage(), PHP_EOL;
-}
 ```
 
 ### Parameters
@@ -452,20 +303,20 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapielementsconfigsapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `updateElementsTypePermissions()`
 
-```php
+```text
 updateElementsTypePermissions($element_type, $proj_id, $env_id, $elements_env_type_update): \OpenAPI\Client\Model\ElementsEnvTypeRead
 ```
 
@@ -474,38 +325,20 @@ Update Elements Type Permissions
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\ElementsConfigsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
+$apiInstance = new OpenAPI\Client\Api\ElementsConfigsApi($http, $config);
+$result = $apiInstance->updateElementsTypePermissions(
+    $element_type,
+    $proj_id,
+    $env_id,
+    $elements_env_type_update,
 );
-$element_type = new \OpenAPI\Client\Model\ElementsType(); // ElementsType | Either the unique id of the elements_type, or the URL-friendly key of the elements_type (i.e: the \"slug\").
-$proj_id = 'proj_id_example'; // string | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-$env_id = 'env_id_example'; // string | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-$elements_env_type_update = new \OpenAPI\Client\Model\ElementsEnvTypeUpdate(); // \OpenAPI\Client\Model\ElementsEnvTypeUpdate
-
-try {
-    $result = $apiInstance->updateElementsTypePermissions($element_type, $proj_id, $env_id, $elements_env_type_update);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling ElementsConfigsApi->updateElementsTypePermissions: ', $e->getMessage(), PHP_EOL;
-}
 ```
 
 ### Parameters
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **element_type** | [**ElementsType**](../Model/.md)| Either the unique id of the elements_type, or the URL-friendly key of the elements_type (i.e: the \&quot;slug\&quot;). | |
+| **element_type** | [**ElementsType**](../Model/ElementsType.md)| Either the unique id of the elements_type, or the URL-friendly key of the elements_type (i.e: the \&quot;slug\&quot;). | |
 | **proj_id** | **string**| Either the unique id of the project, or the URL-friendly key of the project (i.e: the \&quot;slug\&quot;). | |
 | **env_id** | **string**| Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \&quot;slug\&quot;). | |
 | **elements_env_type_update** | [**\OpenAPI\Client\Model\ElementsEnvTypeUpdate**](../Model/ElementsEnvTypeUpdate.md)|  | |
@@ -516,13 +349,13 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapielementsconfigsapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
