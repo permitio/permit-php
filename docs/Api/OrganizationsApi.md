@@ -1,23 +1,24 @@
-# OpenAPI\Client\OrganizationsApi
+# `OpenAPI\Client\Api\OrganizationsApi`
 
-All URIs are relative to http://localhost, except if the operation defines another base path.
+Use the [management client setup](../README.md#configure-the-client) for these calls.
+Supply the arguments listed under each method. See its authorization requirements before use.
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**cancelInvite()**](OrganizationsApi.md#cancelInvite) | **DELETE** /v2/orgs/{org_id}/invites/{invite_id} | Cancel Invite |
-| [**createOrganization()**](OrganizationsApi.md#createOrganization) | **POST** /v2/orgs | Create Organization |
-| [**deleteOrganization()**](OrganizationsApi.md#deleteOrganization) | **DELETE** /v2/orgs/{org_id} | Delete Organization |
-| [**getActiveOrganization()**](OrganizationsApi.md#getActiveOrganization) | **GET** /v2/orgs/active/org | Get Active Organization |
-| [**getOrganization()**](OrganizationsApi.md#getOrganization) | **GET** /v2/orgs/{org_id} | Get Organization |
-| [**inviteMembersToOrganization()**](OrganizationsApi.md#inviteMembersToOrganization) | **POST** /v2/orgs/{org_id}/invites | Invite Members To Organization |
-| [**listOrganizationInvites()**](OrganizationsApi.md#listOrganizationInvites) | **GET** /v2/orgs/{org_id}/invites | List Organization Invites |
-| [**listOrganizations()**](OrganizationsApi.md#listOrganizations) | **GET** /v2/orgs | List Organizations |
-| [**updateOrganization()**](OrganizationsApi.md#updateOrganization) | **PATCH** /v2/orgs/{org_id} | Update Organization |
+| [**cancelInvite()**](#cancelinvite) | **DELETE** /v2/orgs/{org_id}/invites/{invite_id} | Cancel Invite |
+| [**createOrganization()**](#createorganization) | **POST** /v2/orgs | Create Organization |
+| [**deleteOrganization()**](#deleteorganization) | **DELETE** /v2/orgs/{org_id} | Delete Organization |
+| [**getActiveOrganization()**](#getactiveorganization) | **GET** /v2/orgs/active/org | Get Active Organization |
+| [**getOrganization()**](#getorganization) | **GET** /v2/orgs/{org_id} | Get Organization |
+| [**inviteMembersToOrganization()**](#invitememberstoorganization) | **POST** /v2/orgs/{org_id}/invites | Invite Members To Organization |
+| [**listOrganizationInvites()**](#listorganizationinvites) | **GET** /v2/orgs/{org_id}/invites | List Organization Invites |
+| [**listOrganizations()**](#listorganizations) | **GET** /v2/orgs | List Organizations |
+| [**updateOrganization()**](#updateorganization) | **PATCH** /v2/orgs/{org_id} | Update Organization |
 
 
 ## `cancelInvite()`
 
-```php
+```text
 cancelInvite($org_id, $invite_id)
 ```
 
@@ -28,28 +29,8 @@ Cancels an invite that was sent to a new member.
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\OrganizationsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$org_id = 'org_id_example'; // string | Either the unique id of the organization, or the URL-friendly key of the organization (i.e: the \"slug\").
-$invite_id = 'invite_id_example'; // string | Id of the invite to cancel
-
-try {
-    $apiInstance->cancelInvite($org_id, $invite_id);
-} catch (Exception $e) {
-    echo 'Exception when calling OrganizationsApi->cancelInvite: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\OrganizationsApi($http, $config);
+$apiInstance->cancelInvite($org_id, $invite_id);
 ```
 
 ### Parameters
@@ -65,20 +46,20 @@ void (empty response body)
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapiorganizationsapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `createOrganization()`
 
-```php
+```text
 createOrganization($organization_create): \OpenAPI\Client\Model\OrganizationReadWithAPIKey
 ```
 
@@ -89,28 +70,8 @@ Creates a new organization that will be owned by the authenticated actor (i.e: h
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\OrganizationsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$organization_create = new \OpenAPI\Client\Model\OrganizationCreate(); // \OpenAPI\Client\Model\OrganizationCreate
-
-try {
-    $result = $apiInstance->createOrganization($organization_create);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling OrganizationsApi->createOrganization: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\OrganizationsApi($http, $config);
+$result = $apiInstance->createOrganization($organization_create);
 ```
 
 ### Parameters
@@ -125,20 +86,20 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapiorganizationsapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `deleteOrganization()`
 
-```php
+```text
 deleteOrganization($org_id)
 ```
 
@@ -149,27 +110,8 @@ Deletes an organization (Permit.io account) and all its related data.
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\OrganizationsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$org_id = 'org_id_example'; // string | Either the unique id of the organization, or the URL-friendly key of the organization (i.e: the \"slug\").
-
-try {
-    $apiInstance->deleteOrganization($org_id);
-} catch (Exception $e) {
-    echo 'Exception when calling OrganizationsApi->deleteOrganization: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\OrganizationsApi($http, $config);
+$apiInstance->deleteOrganization($org_id);
 ```
 
 ### Parameters
@@ -184,20 +126,20 @@ void (empty response body)
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapiorganizationsapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `getActiveOrganization()`
 
-```php
+```text
 getActiveOrganization(): \OpenAPI\Client\Model\OrganizationRead
 ```
 
@@ -208,27 +150,8 @@ Gets a single organization (Permit.io account) matching the given org_id, if suc
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\OrganizationsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-
-try {
-    $result = $apiInstance->getActiveOrganization();
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling OrganizationsApi->getActiveOrganization: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\OrganizationsApi($http, $config);
+$result = $apiInstance->getActiveOrganization();
 ```
 
 ### Parameters
@@ -241,20 +164,20 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapiorganizationsapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `getOrganization()`
 
-```php
+```text
 getOrganization($org_id): \OpenAPI\Client\Model\OrganizationRead
 ```
 
@@ -265,28 +188,8 @@ Gets a single organization (Permit.io account) matching the given org_id, if suc
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\OrganizationsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$org_id = 'org_id_example'; // string | Either the unique id of the organization, or the URL-friendly key of the organization (i.e: the \"slug\").
-
-try {
-    $result = $apiInstance->getOrganization($org_id);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling OrganizationsApi->getOrganization: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\OrganizationsApi($http, $config);
+$result = $apiInstance->getOrganization($org_id);
 ```
 
 ### Parameters
@@ -301,20 +204,20 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapiorganizationsapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `inviteMembersToOrganization()`
 
-```php
+```text
 inviteMembersToOrganization($org_id, $invite_create, $inviter_name, $inviter_email): \OpenAPI\Client\Model\MultiInviteResult
 ```
 
@@ -325,31 +228,13 @@ Invite new members into the organization.
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\OrganizationsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
+$apiInstance = new OpenAPI\Client\Api\OrganizationsApi($http, $config);
+$result = $apiInstance->inviteMembersToOrganization(
+    $org_id,
+    $invite_create,
+    $inviter_name,
+    $inviter_email,
 );
-$org_id = 'org_id_example'; // string | Either the unique id of the organization, or the URL-friendly key of the organization (i.e: the \"slug\").
-$invite_create = array(new \OpenAPI\Client\Model\InviteCreate()); // \OpenAPI\Client\Model\InviteCreate[]
-$inviter_name = 'inviter_name_example'; // string
-$inviter_email = 'inviter_email_example'; // string
-
-try {
-    $result = $apiInstance->inviteMembersToOrganization($org_id, $invite_create, $inviter_name, $inviter_email);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling OrganizationsApi->inviteMembersToOrganization: ', $e->getMessage(), PHP_EOL;
-}
 ```
 
 ### Parameters
@@ -367,20 +252,20 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapiorganizationsapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `listOrganizationInvites()`
 
-```php
+```text
 listOrganizationInvites($org_id, $page, $per_page): \OpenAPI\Client\Model\InviteRead[]
 ```
 
@@ -391,30 +276,8 @@ Lists pending organization invites
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\OrganizationsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$org_id = 'org_id_example'; // string | Either the unique id of the organization, or the URL-friendly key of the organization (i.e: the \"slug\").
-$page = 1; // int | Page number of the results to fetch, starting at 1.
-$per_page = 30; // int | The number of results per page (max 100).
-
-try {
-    $result = $apiInstance->listOrganizationInvites($org_id, $page, $per_page);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling OrganizationsApi->listOrganizationInvites: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\OrganizationsApi($http, $config);
+$result = $apiInstance->listOrganizationInvites($org_id, $page, $per_page);
 ```
 
 ### Parameters
@@ -431,20 +294,20 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapiorganizationsapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `listOrganizations()`
 
-```php
+```text
 listOrganizations($page, $per_page): \OpenAPI\Client\Model\OrganizationRead[]
 ```
 
@@ -455,29 +318,8 @@ Lists all the organizations that can be accessed by the authenticated actor (i.e
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\OrganizationsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$page = 1; // int | Page number of the results to fetch, starting at 1.
-$per_page = 30; // int | The number of results per page (max 100).
-
-try {
-    $result = $apiInstance->listOrganizations($page, $per_page);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling OrganizationsApi->listOrganizations: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\OrganizationsApi($http, $config);
+$result = $apiInstance->listOrganizations($page, $per_page);
 ```
 
 ### Parameters
@@ -493,20 +335,20 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapiorganizationsapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `updateOrganization()`
 
-```php
+```text
 updateOrganization($org_id, $organization_update): \OpenAPI\Client\Model\OrganizationRead
 ```
 
@@ -517,29 +359,8 @@ Updates the organization's profile.
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\OrganizationsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$org_id = 'org_id_example'; // string | Either the unique id of the organization, or the URL-friendly key of the organization (i.e: the \"slug\").
-$organization_update = new \OpenAPI\Client\Model\OrganizationUpdate(); // \OpenAPI\Client\Model\OrganizationUpdate
-
-try {
-    $result = $apiInstance->updateOrganization($org_id, $organization_update);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling OrganizationsApi->updateOrganization: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\OrganizationsApi($http, $config);
+$result = $apiInstance->updateOrganization($org_id, $organization_update);
 ```
 
 ### Parameters
@@ -555,13 +376,13 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapiorganizationsapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)

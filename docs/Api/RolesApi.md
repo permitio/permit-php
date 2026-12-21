@@ -1,23 +1,24 @@
-# OpenAPI\Client\RolesApi
+# `OpenAPI\Client\Api\RolesApi`
 
-All URIs are relative to http://localhost, except if the operation defines another base path.
+Use the [management client setup](../README.md#configure-the-client) for these calls.
+Supply the arguments listed under each method. See its authorization requirements before use.
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**addParentRole()**](RolesApi.md#addParentRole) | **PUT** /v2/schema/{proj_id}/{env_id}/roles/{role_id}/parents/{parent_role_id} | Add Parent Role |
-| [**assignPermissionsToRole()**](RolesApi.md#assignPermissionsToRole) | **POST** /v2/schema/{proj_id}/{env_id}/roles/{role_id}/permissions | Assign Permissions To Role |
-| [**createRole()**](RolesApi.md#createRole) | **POST** /v2/schema/{proj_id}/{env_id}/roles | Create Role |
-| [**deleteRole()**](RolesApi.md#deleteRole) | **DELETE** /v2/schema/{proj_id}/{env_id}/roles/{role_id} | Delete Role |
-| [**getRole()**](RolesApi.md#getRole) | **GET** /v2/schema/{proj_id}/{env_id}/roles/{role_id} | Get Role |
-| [**listRoles()**](RolesApi.md#listRoles) | **GET** /v2/schema/{proj_id}/{env_id}/roles | List Roles |
-| [**removeParentRole()**](RolesApi.md#removeParentRole) | **DELETE** /v2/schema/{proj_id}/{env_id}/roles/{role_id}/parents/{parent_role_id} | Remove Parent Role |
-| [**removePermissionsFromRole()**](RolesApi.md#removePermissionsFromRole) | **DELETE** /v2/schema/{proj_id}/{env_id}/roles/{role_id}/permissions | Remove Permissions From Role |
-| [**updateRole()**](RolesApi.md#updateRole) | **PATCH** /v2/schema/{proj_id}/{env_id}/roles/{role_id} | Update Role |
+| [**addParentRole()**](#addparentrole) | **PUT** /v2/schema/{proj_id}/{env_id}/roles/{role_id}/parents/{parent_role_id} | Add Parent Role |
+| [**assignPermissionsToRole()**](#assignpermissionstorole) | **POST** /v2/schema/{proj_id}/{env_id}/roles/{role_id}/permissions | Assign Permissions To Role |
+| [**createRole()**](#createrole) | **POST** /v2/schema/{proj_id}/{env_id}/roles | Create Role |
+| [**deleteRole()**](#deleterole) | **DELETE** /v2/schema/{proj_id}/{env_id}/roles/{role_id} | Delete Role |
+| [**getRole()**](#getrole) | **GET** /v2/schema/{proj_id}/{env_id}/roles/{role_id} | Get Role |
+| [**listRoles()**](#listroles) | **GET** /v2/schema/{proj_id}/{env_id}/roles | List Roles |
+| [**removeParentRole()**](#removeparentrole) | **DELETE** /v2/schema/{proj_id}/{env_id}/roles/{role_id}/parents/{parent_role_id} | Remove Parent Role |
+| [**removePermissionsFromRole()**](#removepermissionsfromrole) | **DELETE** /v2/schema/{proj_id}/{env_id}/roles/{role_id}/permissions | Remove Permissions From Role |
+| [**updateRole()**](#updaterole) | **PATCH** /v2/schema/{proj_id}/{env_id}/roles/{role_id} | Update Role |
 
 
 ## `addParentRole()`
 
-```php
+```text
 addParentRole($proj_id, $env_id, $role_id, $parent_role_id): \OpenAPI\Client\Model\RoleRead
 ```
 
@@ -28,31 +29,8 @@ This endpoint is part of the role hierarchy feature.  Makes role with id `role_i
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\RolesApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$proj_id = 'proj_id_example'; // string | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-$env_id = 'env_id_example'; // string | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-$role_id = 'role_id_example'; // string | Either the unique id of the role, or the URL-friendly key of the role (i.e: the \"slug\").
-$parent_role_id = 'parent_role_id_example'; // string | Either the unique id of the parent role, or the URL-friendly key of the parent role (i.e: the \"slug\").
-
-try {
-    $result = $apiInstance->addParentRole($proj_id, $env_id, $role_id, $parent_role_id);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling RolesApi->addParentRole: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\RolesApi($http, $config);
+$result = $apiInstance->addParentRole($proj_id, $env_id, $role_id, $parent_role_id);
 ```
 
 ### Parameters
@@ -70,20 +48,20 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapirolesapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `assignPermissionsToRole()`
 
-```php
+```text
 assignPermissionsToRole($proj_id, $env_id, $role_id, $add_role_permissions): \OpenAPI\Client\Model\RoleRead
 ```
 
@@ -94,31 +72,8 @@ Assign permissions to role.  If some of the permissions specified are already un
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\RolesApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$proj_id = 'proj_id_example'; // string | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-$env_id = 'env_id_example'; // string | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-$role_id = 'role_id_example'; // string | Either the unique id of the role, or the URL-friendly key of the role (i.e: the \"slug\").
-$add_role_permissions = new \OpenAPI\Client\Model\AddRolePermissions(); // \OpenAPI\Client\Model\AddRolePermissions
-
-try {
-    $result = $apiInstance->assignPermissionsToRole($proj_id, $env_id, $role_id, $add_role_permissions);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling RolesApi->assignPermissionsToRole: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\RolesApi($http, $config);
+$result = $apiInstance->assignPermissionsToRole($proj_id, $env_id, $role_id, $add_role_permissions);
 ```
 
 ### Parameters
@@ -136,20 +91,20 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapirolesapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `createRole()`
 
-```php
+```text
 createRole($proj_id, $env_id, $role_create): \OpenAPI\Client\Model\RoleRead
 ```
 
@@ -160,30 +115,8 @@ Creates a new tenant role.
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\RolesApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$proj_id = 'proj_id_example'; // string | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-$env_id = 'env_id_example'; // string | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-$role_create = new \OpenAPI\Client\Model\RoleCreate(); // \OpenAPI\Client\Model\RoleCreate
-
-try {
-    $result = $apiInstance->createRole($proj_id, $env_id, $role_create);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling RolesApi->createRole: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\RolesApi($http, $config);
+$result = $apiInstance->createRole($proj_id, $env_id, $role_create);
 ```
 
 ### Parameters
@@ -200,20 +133,20 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapirolesapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `deleteRole()`
 
-```php
+```text
 deleteRole($proj_id, $env_id, $role_id)
 ```
 
@@ -224,29 +157,8 @@ Deletes a tenant role and all its related data. This includes any permissions gr
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\RolesApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$proj_id = 'proj_id_example'; // string | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-$env_id = 'env_id_example'; // string | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-$role_id = 'role_id_example'; // string | Either the unique id of the role, or the URL-friendly key of the role (i.e: the \"slug\").
-
-try {
-    $apiInstance->deleteRole($proj_id, $env_id, $role_id);
-} catch (Exception $e) {
-    echo 'Exception when calling RolesApi->deleteRole: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\RolesApi($http, $config);
+$apiInstance->deleteRole($proj_id, $env_id, $role_id);
 ```
 
 ### Parameters
@@ -263,20 +175,20 @@ void (empty response body)
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapirolesapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `getRole()`
 
-```php
+```text
 getRole($proj_id, $env_id, $role_id): \OpenAPI\Client\Model\RoleRead
 ```
 
@@ -287,30 +199,8 @@ Gets a single tenant role, if such role exists.
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\RolesApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$proj_id = 'proj_id_example'; // string | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-$env_id = 'env_id_example'; // string | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-$role_id = 'role_id_example'; // string | Either the unique id of the role, or the URL-friendly key of the role (i.e: the \"slug\").
-
-try {
-    $result = $apiInstance->getRole($proj_id, $env_id, $role_id);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling RolesApi->getRole: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\RolesApi($http, $config);
+$result = $apiInstance->getRole($proj_id, $env_id, $role_id);
 ```
 
 ### Parameters
@@ -327,20 +217,20 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapirolesapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `listRoles()`
 
-```php
+```text
 listRoles($proj_id, $env_id, $page, $per_page): \OpenAPI\Client\Model\RoleRead[]
 ```
 
@@ -351,31 +241,8 @@ Lists all tenant roles.
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\RolesApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$proj_id = 'proj_id_example'; // string | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-$env_id = 'env_id_example'; // string | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-$page = 1; // int | Page number of the results to fetch, starting at 1.
-$per_page = 30; // int | The number of results per page (max 100).
-
-try {
-    $result = $apiInstance->listRoles($proj_id, $env_id, $page, $per_page);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling RolesApi->listRoles: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\RolesApi($http, $config);
+$result = $apiInstance->listRoles($proj_id, $env_id, $page, $per_page);
 ```
 
 ### Parameters
@@ -393,20 +260,20 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapirolesapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `removeParentRole()`
 
-```php
+```text
 removeParentRole($proj_id, $env_id, $role_id, $parent_role_id): \OpenAPI\Client\Model\RoleRead
 ```
 
@@ -417,31 +284,8 @@ This endpoint is part of the role hierarchy feature.  Removes `parent_role_id` f
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\RolesApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$proj_id = 'proj_id_example'; // string | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-$env_id = 'env_id_example'; // string | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-$role_id = 'role_id_example'; // string | Either the unique id of the role, or the URL-friendly key of the role (i.e: the \"slug\").
-$parent_role_id = 'parent_role_id_example'; // string | Either the unique id of the parent role, or the URL-friendly key of the parent role (i.e: the \"slug\").
-
-try {
-    $result = $apiInstance->removeParentRole($proj_id, $env_id, $role_id, $parent_role_id);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling RolesApi->removeParentRole: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\RolesApi($http, $config);
+$result = $apiInstance->removeParentRole($proj_id, $env_id, $role_id, $parent_role_id);
 ```
 
 ### Parameters
@@ -459,20 +303,20 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapirolesapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `removePermissionsFromRole()`
 
-```php
+```text
 removePermissionsFromRole($proj_id, $env_id, $role_id, $remove_role_permissions): \OpenAPI\Client\Model\RoleRead
 ```
 
@@ -483,31 +327,13 @@ Remove permissions from role.  If some of the permissions specified are already 
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\RolesApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
+$apiInstance = new OpenAPI\Client\Api\RolesApi($http, $config);
+$result = $apiInstance->removePermissionsFromRole(
+    $proj_id,
+    $env_id,
+    $role_id,
+    $remove_role_permissions,
 );
-$proj_id = 'proj_id_example'; // string | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-$env_id = 'env_id_example'; // string | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-$role_id = 'role_id_example'; // string | Either the unique id of the role, or the URL-friendly key of the role (i.e: the \"slug\").
-$remove_role_permissions = new \OpenAPI\Client\Model\RemoveRolePermissions(); // \OpenAPI\Client\Model\RemoveRolePermissions
-
-try {
-    $result = $apiInstance->removePermissionsFromRole($proj_id, $env_id, $role_id, $remove_role_permissions);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling RolesApi->removePermissionsFromRole: ', $e->getMessage(), PHP_EOL;
-}
 ```
 
 ### Parameters
@@ -525,20 +351,20 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapirolesapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `updateRole()`
 
-```php
+```text
 updateRole($proj_id, $env_id, $role_id, $role_update): \OpenAPI\Client\Model\RoleRead
 ```
 
@@ -549,31 +375,8 @@ Partially updates a tenant role. Fields that will be provided will be completely
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\RolesApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$proj_id = 'proj_id_example'; // string | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-$env_id = 'env_id_example'; // string | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-$role_id = 'role_id_example'; // string | Either the unique id of the role, or the URL-friendly key of the role (i.e: the \"slug\").
-$role_update = new \OpenAPI\Client\Model\RoleUpdate(); // \OpenAPI\Client\Model\RoleUpdate
-
-try {
-    $result = $apiInstance->updateRole($proj_id, $env_id, $role_id, $role_update);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling RolesApi->updateRole: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\RolesApi($http, $config);
+$result = $apiInstance->updateRole($proj_id, $env_id, $role_id, $role_update);
 ```
 
 ### Parameters
@@ -591,13 +394,13 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapirolesapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)

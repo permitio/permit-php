@@ -57,7 +57,7 @@ class UserTenantsQuery implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        'user' => '\OpenAPI\Client\Model\User',
+        'user' => '\OpenAPI\Client\Model\PDP\User',
         'context' => 'object'
     ];
 
@@ -248,7 +248,7 @@ class UserTenantsQuery implements ModelInterface, ArrayAccess, \JsonSerializable
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->setIfExists('user', $data ?? [], null);
         $this->setIfExists('context', $data ?? [], null);
@@ -302,7 +302,7 @@ class UserTenantsQuery implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets user
      *
-     * @return \OpenAPI\Client\Model\User
+     * @return \OpenAPI\Client\Model\PDP\User
      */
     public function getUser()
     {
@@ -312,7 +312,7 @@ class UserTenantsQuery implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets user
      *
-     * @param \OpenAPI\Client\Model\User $user user
+     * @param \OpenAPI\Client\Model\PDP\User $user user
      *
      * @return self
      */

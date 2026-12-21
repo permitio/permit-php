@@ -58,7 +58,7 @@ class UrlAuthorizationQuery implements ModelInterface, ArrayAccess, \JsonSeriali
       * @var string[]
       */
     protected static $openAPITypes = [
-        'user' => '\OpenAPI\Client\Model\User',
+        'user' => '\OpenAPI\Client\Model\PDP\User',
         'http_method' => 'string',
         'url' => 'string',
         'tenant' => 'string',
@@ -273,7 +273,7 @@ class UrlAuthorizationQuery implements ModelInterface, ArrayAccess, \JsonSeriali
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->setIfExists('user', $data ?? [], null);
         $this->setIfExists('http_method', $data ?? [], null);
@@ -348,7 +348,7 @@ class UrlAuthorizationQuery implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Gets user
      *
-     * @return \OpenAPI\Client\Model\User
+     * @return \OpenAPI\Client\Model\PDP\User
      */
     public function getUser()
     {
@@ -358,7 +358,7 @@ class UrlAuthorizationQuery implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets user
      *
-     * @param \OpenAPI\Client\Model\User $user user
+     * @param \OpenAPI\Client\Model\PDP\User $user user
      *
      * @return self
      */

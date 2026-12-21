@@ -1,22 +1,23 @@
-# OpenAPI\Client\AuthenticationApi
+# `OpenAPI\Client\Api\AuthenticationApi`
 
-All URIs are relative to http://localhost, except if the operation defines another base path.
+Use the [management client setup](../README.md#configure-the-client) for these calls.
+Supply the arguments listed under each method. See its authorization requirements before use.
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**devLogin()**](AuthenticationApi.md#devLogin) | **POST** /v2/auth/devlogin | (DEV MODE) Login |
-| [**elementsLoginAs()**](AuthenticationApi.md#elementsLoginAs) | **POST** /v2/auth/elements_login_as | Elements Login As |
-| [**login()**](AuthenticationApi.md#login) | **POST** /v2/auth/login | Login |
-| [**loginElements()**](AuthenticationApi.md#loginElements) | **GET** /v2/auth/login_elements | Login Elements |
-| [**logoutGet()**](AuthenticationApi.md#logoutGet) | **GET** /v2/auth/logout | Logout Get |
-| [**logoutPost()**](AuthenticationApi.md#logoutPost) | **POST** /v2/auth/logout | Logout Post |
-| [**me()**](AuthenticationApi.md#me) | **GET** /v2/auth/me | Me |
-| [**switchOrganization()**](AuthenticationApi.md#switchOrganization) | **POST** /v2/auth/switch_org/{org_id} | Switch Organization |
+| [**devLogin()**](#devlogin) | **POST** /v2/auth/devlogin | (DEV MODE) Login |
+| [**elementsLoginAs()**](#elementsloginas) | **POST** /v2/auth/elements_login_as | Elements Login As |
+| [**login()**](#login) | **POST** /v2/auth/login | Login |
+| [**loginElements()**](#loginelements) | **GET** /v2/auth/login_elements | Login Elements |
+| [**logoutGet()**](#logoutget) | **GET** /v2/auth/logout | Logout Get |
+| [**logoutPost()**](#logoutpost) | **POST** /v2/auth/logout | Logout Post |
+| [**me()**](#me) | **GET** /v2/auth/me | Me |
+| [**switchOrganization()**](#switchorganization) | **POST** /v2/auth/switch_org/{org_id} | Switch Organization |
 
 
 ## `devLogin()`
 
-```php
+```text
 devLogin($dev_login)
 ```
 
@@ -27,23 +28,8 @@ The dev-login endpoints allows a developer inside permit.io to log in with an em
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-
-$apiInstance = new OpenAPI\Client\Api\AuthenticationApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
-);
-$dev_login = new \OpenAPI\Client\Model\DevLogin(); // \OpenAPI\Client\Model\DevLogin
-
-try {
-    $apiInstance->devLogin($dev_login);
-} catch (Exception $e) {
-    echo 'Exception when calling AuthenticationApi->devLogin: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\AuthenticationApi($http, $publicConfig);
+$apiInstance->devLogin($dev_login);
 ```
 
 ### Parameters
@@ -65,13 +51,13 @@ No authorization required
 - **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapiauthenticationapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `elementsLoginAs()`
 
-```php
+```text
 elementsLoginAs($user_login_request_input): \OpenAPI\Client\Model\EmbeddedLoginRequestOutput
 ```
 
@@ -80,28 +66,8 @@ Elements Login As
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\AuthenticationApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$user_login_request_input = new \OpenAPI\Client\Model\UserLoginRequestInput(); // \OpenAPI\Client\Model\UserLoginRequestInput
-
-try {
-    $result = $apiInstance->elementsLoginAs($user_login_request_input);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling AuthenticationApi->elementsLoginAs: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\AuthenticationApi($http, $config);
+$result = $apiInstance->elementsLoginAs($user_login_request_input);
 ```
 
 ### Parameters
@@ -116,20 +82,20 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapiauthenticationapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `login()`
 
-```php
+```text
 login($invite_code): \OpenAPI\Client\Model\LoginResult
 ```
 
@@ -140,28 +106,8 @@ The login endpoint allows the frontend app to exchange a user JWT with a user se
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\AuthenticationApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$invite_code = 'invite_code_example'; // string | An optional invite code to an existing organization. If the invite code is provided and is valid, the member will gain access to that organization.
-
-try {
-    $result = $apiInstance->login($invite_code);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling AuthenticationApi->login: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\AuthenticationApi($http, $config);
+$result = $apiInstance->login($invite_code);
 ```
 
 ### Parameters
@@ -176,20 +122,20 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapiauthenticationapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `loginElements()`
 
-```php
+```text
 loginElements($token): \OpenAPI\Client\Model\LoginResult
 ```
 
@@ -200,24 +146,8 @@ The login endpoint allows the frontend app to exchange a user JWT with a user se
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-
-$apiInstance = new OpenAPI\Client\Api\AuthenticationApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
-);
-$token = 'token_example'; // string
-
-try {
-    $result = $apiInstance->loginElements($token);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling AuthenticationApi->loginElements: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\AuthenticationApi($http, $publicConfig);
+$result = $apiInstance->loginElements($token);
 ```
 
 ### Parameters
@@ -239,13 +169,13 @@ No authorization required
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapiauthenticationapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `logoutGet()`
 
-```php
+```text
 logoutGet()
 ```
 
@@ -256,22 +186,8 @@ The logout endpoint deletes the session cookie of a logged in user and invalidat
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-
-$apiInstance = new OpenAPI\Client\Api\AuthenticationApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
-);
-
-try {
-    $apiInstance->logoutGet();
-} catch (Exception $e) {
-    echo 'Exception when calling AuthenticationApi->logoutGet: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\AuthenticationApi($http, $publicConfig);
+$apiInstance->logoutGet();
 ```
 
 ### Parameters
@@ -291,13 +207,13 @@ No authorization required
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapiauthenticationapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `logoutPost()`
 
-```php
+```text
 logoutPost()
 ```
 
@@ -308,22 +224,8 @@ The logout endpoint deletes the session cookie of a logged in user and invalidat
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-
-$apiInstance = new OpenAPI\Client\Api\AuthenticationApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
-);
-
-try {
-    $apiInstance->logoutPost();
-} catch (Exception $e) {
-    echo 'Exception when calling AuthenticationApi->logoutPost: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\AuthenticationApi($http, $publicConfig);
+$apiInstance->logoutPost();
 ```
 
 ### Parameters
@@ -343,13 +245,13 @@ No authorization required
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapiauthenticationapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `me()`
 
-```php
+```text
 me(): \OpenAPI\Client\Model\AuthnMeRead
 ```
 
@@ -358,27 +260,8 @@ Me
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\AuthenticationApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-
-try {
-    $result = $apiInstance->me();
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling AuthenticationApi->me: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\AuthenticationApi($http, $config);
+$result = $apiInstance->me();
 ```
 
 ### Parameters
@@ -391,20 +274,20 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapiauthenticationapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `switchOrganization()`
 
-```php
+```text
 switchOrganization($org_id): \OpenAPI\Client\Model\LoginResult
 ```
 
@@ -415,24 +298,8 @@ Allows the user to switch his active organization (manipulates the user's login 
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-
-$apiInstance = new OpenAPI\Client\Api\AuthenticationApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
-);
-$org_id = 'org_id_example'; // string | the organization id the user wishes to switch to as the active org on the session
-
-try {
-    $result = $apiInstance->switchOrganization($org_id);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling AuthenticationApi->switchOrganization: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\AuthenticationApi($http, $publicConfig);
+$result = $apiInstance->switchOrganization($org_id);
 ```
 
 ### Parameters
@@ -454,6 +321,6 @@ No authorization required
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapiauthenticationapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)

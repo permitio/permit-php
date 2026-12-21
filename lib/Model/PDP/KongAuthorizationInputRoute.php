@@ -70,7 +70,7 @@ class KongAuthorizationInputRoute implements ModelInterface, ArrayAccess, \JsonS
         'response_buffering' => 'bool',
         'https_redirect_status_code' => 'int',
         'path_handling' => 'string',
-        'service' => '\OpenAPI\Client\Model\KongAuthorizationInputRouteService'
+        'service' => '\OpenAPI\Client\Model\PDP\KongAuthorizationInputRouteService'
     ];
 
     /**
@@ -320,7 +320,7 @@ class KongAuthorizationInputRoute implements ModelInterface, ArrayAccess, \JsonS
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('paths', $data ?? [], null);
@@ -776,7 +776,7 @@ class KongAuthorizationInputRoute implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Gets service
      *
-     * @return \OpenAPI\Client\Model\KongAuthorizationInputRouteService
+     * @return \OpenAPI\Client\Model\PDP\KongAuthorizationInputRouteService
      */
     public function getService()
     {
@@ -786,7 +786,7 @@ class KongAuthorizationInputRoute implements ModelInterface, ArrayAccess, \JsonS
     /**
      * Sets service
      *
-     * @param \OpenAPI\Client\Model\KongAuthorizationInputRouteService $service service
+     * @param \OpenAPI\Client\Model\PDP\KongAuthorizationInputRouteService $service service
      *
      * @return self
      */

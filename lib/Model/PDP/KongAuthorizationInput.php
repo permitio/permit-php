@@ -57,11 +57,11 @@ class KongAuthorizationInput implements ModelInterface, ArrayAccess, \JsonSerial
       * @var string[]
       */
     protected static $openAPITypes = [
-        'request' => '\OpenAPI\Client\Model\KongAuthorizationInputRequest',
+        'request' => '\OpenAPI\Client\Model\PDP\KongAuthorizationInputRequest',
         'client_ip' => 'string',
-        'service' => '\OpenAPI\Client\Model\KongAuthorizationInputService',
-        'route' => '\OpenAPI\Client\Model\KongAuthorizationInputRoute',
-        'consumer' => '\OpenAPI\Client\Model\KongAuthorizationInputConsumer'
+        'service' => '\OpenAPI\Client\Model\PDP\KongAuthorizationInputService',
+        'route' => '\OpenAPI\Client\Model\PDP\KongAuthorizationInputRoute',
+        'consumer' => '\OpenAPI\Client\Model\PDP\KongAuthorizationInputConsumer'
     ];
 
     /**
@@ -266,7 +266,7 @@ class KongAuthorizationInput implements ModelInterface, ArrayAccess, \JsonSerial
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->setIfExists('request', $data ?? [], null);
         $this->setIfExists('client_ip', $data ?? [], null);
@@ -323,7 +323,7 @@ class KongAuthorizationInput implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets request
      *
-     * @return \OpenAPI\Client\Model\KongAuthorizationInputRequest
+     * @return \OpenAPI\Client\Model\PDP\KongAuthorizationInputRequest
      */
     public function getRequest()
     {
@@ -333,7 +333,7 @@ class KongAuthorizationInput implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets request
      *
-     * @param \OpenAPI\Client\Model\KongAuthorizationInputRequest $request request
+     * @param \OpenAPI\Client\Model\PDP\KongAuthorizationInputRequest $request request
      *
      * @return self
      */
@@ -377,7 +377,7 @@ class KongAuthorizationInput implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets service
      *
-     * @return \OpenAPI\Client\Model\KongAuthorizationInputService|null
+     * @return \OpenAPI\Client\Model\PDP\KongAuthorizationInputService|null
      */
     public function getService()
     {
@@ -387,7 +387,7 @@ class KongAuthorizationInput implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets service
      *
-     * @param \OpenAPI\Client\Model\KongAuthorizationInputService|null $service service
+     * @param \OpenAPI\Client\Model\PDP\KongAuthorizationInputService|null $service service
      *
      * @return self
      */
@@ -404,7 +404,7 @@ class KongAuthorizationInput implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets route
      *
-     * @return \OpenAPI\Client\Model\KongAuthorizationInputRoute|null
+     * @return \OpenAPI\Client\Model\PDP\KongAuthorizationInputRoute|null
      */
     public function getRoute()
     {
@@ -414,7 +414,7 @@ class KongAuthorizationInput implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets route
      *
-     * @param \OpenAPI\Client\Model\KongAuthorizationInputRoute|null $route route
+     * @param \OpenAPI\Client\Model\PDP\KongAuthorizationInputRoute|null $route route
      *
      * @return self
      */
@@ -431,7 +431,7 @@ class KongAuthorizationInput implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Gets consumer
      *
-     * @return \OpenAPI\Client\Model\KongAuthorizationInputConsumer|null
+     * @return \OpenAPI\Client\Model\PDP\KongAuthorizationInputConsumer|null
      */
     public function getConsumer()
     {
@@ -441,7 +441,7 @@ class KongAuthorizationInput implements ModelInterface, ArrayAccess, \JsonSerial
     /**
      * Sets consumer
      *
-     * @param \OpenAPI\Client\Model\KongAuthorizationInputConsumer|null $consumer consumer
+     * @param \OpenAPI\Client\Model\PDP\KongAuthorizationInputConsumer|null $consumer consumer
      *
      * @return self
      */

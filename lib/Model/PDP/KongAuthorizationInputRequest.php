@@ -57,7 +57,7 @@ class KongAuthorizationInputRequest implements ModelInterface, ArrayAccess, \Jso
       * @var string[]
       */
     protected static $openAPITypes = [
-        'http' => '\OpenAPI\Client\Model\KongAuthorizationInputRequestHttp'
+        'http' => '\OpenAPI\Client\Model\PDP\KongAuthorizationInputRequestHttp'
     ];
 
     /**
@@ -242,7 +242,7 @@ class KongAuthorizationInputRequest implements ModelInterface, ArrayAccess, \Jso
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->setIfExists('http', $data ?? [], null);
     }
@@ -295,7 +295,7 @@ class KongAuthorizationInputRequest implements ModelInterface, ArrayAccess, \Jso
     /**
      * Gets http
      *
-     * @return \OpenAPI\Client\Model\KongAuthorizationInputRequestHttp
+     * @return \OpenAPI\Client\Model\PDP\KongAuthorizationInputRequestHttp
      */
     public function getHttp()
     {
@@ -305,7 +305,7 @@ class KongAuthorizationInputRequest implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets http
      *
-     * @param \OpenAPI\Client\Model\KongAuthorizationInputRequestHttp $http http
+     * @param \OpenAPI\Client\Model\PDP\KongAuthorizationInputRequestHttp $http http
      *
      * @return self
      */

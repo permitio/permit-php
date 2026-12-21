@@ -15,6 +15,6 @@ Name | Type | Description | Notes
 **updated_at** | **\DateTime** | Date and time when the resource instance was last updated/modified (ISO_8601 format). |
 **resource_id** | **string** | the id of the resource (type) of this resource instance. |
 **tenant_id** | **string** | the id of the tenant of this resource instance. | [optional]
-**attributes** | **object** | Arbitraty resource attributes that will be used to enforce attribute-based access control policies. | [optional]
+**attributes** | **object** | Arbitrary resource attributes that will be used to enforce attribute-based access control policies. | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

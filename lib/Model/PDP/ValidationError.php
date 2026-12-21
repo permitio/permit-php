@@ -57,7 +57,7 @@ class ValidationError implements ModelInterface, ArrayAccess, \JsonSerializable
       * @var string[]
       */
     protected static $openAPITypes = [
-        'loc' => '\OpenAPI\Client\Model\ValidationErrorLocInner[]',
+        'loc' => '\OpenAPI\Client\Model\PDP\ValidationErrorLocInner[]',
         'msg' => 'string',
         'type' => 'string'
     ];
@@ -254,7 +254,7 @@ class ValidationError implements ModelInterface, ArrayAccess, \JsonSerializable
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->setIfExists('loc', $data ?? [], null);
         $this->setIfExists('msg', $data ?? [], null);
@@ -315,7 +315,7 @@ class ValidationError implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets loc
      *
-     * @return \OpenAPI\Client\Model\ValidationErrorLocInner[]
+     * @return \OpenAPI\Client\Model\PDP\ValidationErrorLocInner[]
      */
     public function getLoc()
     {
@@ -325,7 +325,7 @@ class ValidationError implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets loc
      *
-     * @param \OpenAPI\Client\Model\ValidationErrorLocInner[] $loc loc
+     * @param \OpenAPI\Client\Model\PDP\ValidationErrorLocInner[] $loc loc
      *
      * @return self
      */

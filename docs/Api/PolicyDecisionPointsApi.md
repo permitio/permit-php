@@ -1,19 +1,20 @@
-# OpenAPI\Client\PolicyDecisionPointsApi
+# `OpenAPI\Client\Api\PolicyDecisionPointsApi`
 
-All URIs are relative to http://localhost, except if the operation defines another base path.
+Use the [management client setup](../README.md#configure-the-client) for these calls.
+Supply the arguments listed under each method. See its authorization requirements before use.
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**getAuthenticatingPdpConfigValues()**](PolicyDecisionPointsApi.md#getAuthenticatingPdpConfigValues) | **POST** /v2/pdps/me/config | Get connected PDP configuration and push state |
-| [**getAuthenticatingPdpConfigValuesLegacy()**](PolicyDecisionPointsApi.md#getAuthenticatingPdpConfigValuesLegacy) | **GET** /v2/pdps/me/config | Get connected PDP configuration |
-| [**getPdpConfigValues()**](PolicyDecisionPointsApi.md#getPdpConfigValues) | **GET** /v2/pdps/{proj_id}/{env_id}/configs/{pdp_id}/values | Get PDP configuration |
-| [**listPdpConfigs()**](PolicyDecisionPointsApi.md#listPdpConfigs) | **GET** /v2/pdps/{proj_id}/{env_id}/configs | List PDP configurations |
-| [**rotatePdpApiKey()**](PolicyDecisionPointsApi.md#rotatePdpApiKey) | **POST** /v2/pdps/{proj_id}/{env_id}/configs/{pdp_id}/rotate-api-key | Rotate PDP API Key |
+| [**getAuthenticatingPdpConfigValues()**](#getauthenticatingpdpconfigvalues) | **POST** /v2/pdps/me/config | Get connected PDP configuration and push state |
+| [**getAuthenticatingPdpConfigValuesLegacy()**](#getauthenticatingpdpconfigvalueslegacy) | **GET** /v2/pdps/me/config | Get connected PDP configuration |
+| [**getPdpConfigValues()**](#getpdpconfigvalues) | **GET** /v2/pdps/{proj_id}/{env_id}/configs/{pdp_id}/values | Get PDP configuration |
+| [**listPdpConfigs()**](#listpdpconfigs) | **GET** /v2/pdps/{proj_id}/{env_id}/configs | List PDP configurations |
+| [**rotatePdpApiKey()**](#rotatepdpapikey) | **POST** /v2/pdps/{proj_id}/{env_id}/configs/{pdp_id}/rotate-api-key | Rotate PDP API Key |
 
 
 ## `getAuthenticatingPdpConfigValues()`
 
-```php
+```text
 getAuthenticatingPdpConfigValues($pdp_state_update): \OpenAPI\Client\Model\RemoteConfig
 ```
 
@@ -24,28 +25,8 @@ Gets the configuration values for the currently authenticated PDP container.  Th
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\PolicyDecisionPointsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$pdp_state_update = new \OpenAPI\Client\Model\PDPStateUpdate(); // \OpenAPI\Client\Model\PDPStateUpdate
-
-try {
-    $result = $apiInstance->getAuthenticatingPdpConfigValues($pdp_state_update);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling PolicyDecisionPointsApi->getAuthenticatingPdpConfigValues: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\PolicyDecisionPointsApi($http, $config);
+$result = $apiInstance->getAuthenticatingPdpConfigValues($pdp_state_update);
 ```
 
 ### Parameters
@@ -60,20 +41,20 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapipolicydecisionpointsapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `getAuthenticatingPdpConfigValuesLegacy()`
 
-```php
+```text
 getAuthenticatingPdpConfigValuesLegacy(): \OpenAPI\Client\Model\RemoteConfig
 ```
 
@@ -84,27 +65,8 @@ Gets the configuration values for the currently authenticated PDP container.  Th
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\PolicyDecisionPointsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-
-try {
-    $result = $apiInstance->getAuthenticatingPdpConfigValuesLegacy();
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling PolicyDecisionPointsApi->getAuthenticatingPdpConfigValuesLegacy: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\PolicyDecisionPointsApi($http, $config);
+$result = $apiInstance->getAuthenticatingPdpConfigValuesLegacy();
 ```
 
 ### Parameters
@@ -117,20 +79,20 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapipolicydecisionpointsapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `getPdpConfigValues()`
 
-```php
+```text
 getPdpConfigValues($proj_id, $env_id, $pdp_id): \OpenAPI\Client\Model\RemoteConfig
 ```
 
@@ -141,30 +103,8 @@ Gets the configuration values for the PDP container with id `pdp_id`.  The confi
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\PolicyDecisionPointsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$proj_id = 'proj_id_example'; // string | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-$env_id = 'env_id_example'; // string | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-$pdp_id = 'pdp_id_example'; // string | The unique id of the pdp
-
-try {
-    $result = $apiInstance->getPdpConfigValues($proj_id, $env_id, $pdp_id);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling PolicyDecisionPointsApi->getPdpConfigValues: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\PolicyDecisionPointsApi($http, $config);
+$result = $apiInstance->getPdpConfigValues($proj_id, $env_id, $pdp_id);
 ```
 
 ### Parameters
@@ -181,20 +121,20 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapipolicydecisionpointsapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `listPdpConfigs()`
 
-```php
+```text
 listPdpConfigs($proj_id, $env_id, $page, $per_page): \OpenAPI\Client\Model\PDPConfigRead[]
 ```
 
@@ -203,31 +143,8 @@ List PDP configurations
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\PolicyDecisionPointsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$proj_id = 'proj_id_example'; // string | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-$env_id = 'env_id_example'; // string | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-$page = 1; // int | Page number of the results to fetch, starting at 1.
-$per_page = 30; // int | The number of results per page (max 100).
-
-try {
-    $result = $apiInstance->listPdpConfigs($proj_id, $env_id, $page, $per_page);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling PolicyDecisionPointsApi->listPdpConfigs: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\PolicyDecisionPointsApi($http, $config);
+$result = $apiInstance->listPdpConfigs($proj_id, $env_id, $page, $per_page);
 ```
 
 ### Parameters
@@ -245,20 +162,20 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapipolicydecisionpointsapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `rotatePdpApiKey()`
 
-```php
+```text
 rotatePdpApiKey($proj_id, $env_id, $pdp_id): \OpenAPI\Client\Model\PDPConfigRead
 ```
 
@@ -269,30 +186,8 @@ Rotates the API key of the PDP container with id `pdp_id`.  The rotation of the 
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\PolicyDecisionPointsApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$proj_id = 'proj_id_example'; // string | Either the unique id of the project, or the URL-friendly key of the project (i.e: the \"slug\").
-$env_id = 'env_id_example'; // string | Either the unique id of the environment, or the URL-friendly key of the environment (i.e: the \"slug\").
-$pdp_id = 'pdp_id_example'; // string | The unique id of the pdp
-
-try {
-    $result = $apiInstance->rotatePdpApiKey($proj_id, $env_id, $pdp_id);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling PolicyDecisionPointsApi->rotatePdpApiKey: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\PolicyDecisionPointsApi($http, $config);
+$result = $apiInstance->rotatePdpApiKey($proj_id, $env_id, $pdp_id);
 ```
 
 ### Parameters
@@ -309,13 +204,13 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapipolicydecisionpointsapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)

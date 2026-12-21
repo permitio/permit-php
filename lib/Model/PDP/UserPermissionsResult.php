@@ -57,8 +57,8 @@ class UserPermissionsResult implements ModelInterface, ArrayAccess, \JsonSeriali
       * @var string[]
       */
     protected static $openAPITypes = [
-        'tenant' => '\OpenAPI\Client\Model\TenantDetails',
-        'resource' => '\OpenAPI\Client\Model\ResourceDetails',
+        'tenant' => '\OpenAPI\Client\Model\PDP\TenantDetails',
+        'resource' => '\OpenAPI\Client\Model\PDP\ResourceDetails',
         'permissions' => 'string[]',
         'roles' => 'string[]'
     ];
@@ -260,7 +260,7 @@ class UserPermissionsResult implements ModelInterface, ArrayAccess, \JsonSeriali
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->setIfExists('tenant', $data ?? [], null);
         $this->setIfExists('resource', $data ?? [], null);
@@ -316,7 +316,7 @@ class UserPermissionsResult implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Gets tenant
      *
-     * @return \OpenAPI\Client\Model\TenantDetails|null
+     * @return \OpenAPI\Client\Model\PDP\TenantDetails|null
      */
     public function getTenant()
     {
@@ -326,7 +326,7 @@ class UserPermissionsResult implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets tenant
      *
-     * @param \OpenAPI\Client\Model\TenantDetails|null $tenant tenant
+     * @param \OpenAPI\Client\Model\PDP\TenantDetails|null $tenant tenant
      *
      * @return self
      */
@@ -343,7 +343,7 @@ class UserPermissionsResult implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Gets resource
      *
-     * @return \OpenAPI\Client\Model\ResourceDetails|null
+     * @return \OpenAPI\Client\Model\PDP\ResourceDetails|null
      */
     public function getResource()
     {
@@ -353,7 +353,7 @@ class UserPermissionsResult implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets resource
      *
-     * @param \OpenAPI\Client\Model\ResourceDetails|null $resource resource
+     * @param \OpenAPI\Client\Model\PDP\ResourceDetails|null $resource resource
      *
      * @return self
      */

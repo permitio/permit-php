@@ -62,7 +62,7 @@ class HttpFetcherConfig implements ModelInterface, ArrayAccess, \JsonSerializabl
         'headers' => 'object',
         'is_json' => 'bool',
         'process_data' => 'bool',
-        'method' => '\OpenAPI\Client\Model\HttpMethods',
+        'method' => '\OpenAPI\Client\Model\PDP\HttpMethods',
         'data' => 'mixed'
     ];
 
@@ -273,7 +273,7 @@ class HttpFetcherConfig implements ModelInterface, ArrayAccess, \JsonSerializabl
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->setIfExists('fetcher', $data ?? [], null);
         $this->setIfExists('headers', $data ?? [], null);
@@ -436,7 +436,7 @@ class HttpFetcherConfig implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Gets method
      *
-     * @return \OpenAPI\Client\Model\HttpMethods|null
+     * @return \OpenAPI\Client\Model\PDP\HttpMethods|null
      */
     public function getMethod()
     {
@@ -446,7 +446,7 @@ class HttpFetcherConfig implements ModelInterface, ArrayAccess, \JsonSerializabl
     /**
      * Sets method
      *
-     * @param \OpenAPI\Client\Model\HttpMethods|null $method method
+     * @param \OpenAPI\Client\Model\PDP\HttpMethods|null $method method
      *
      * @return self
      */

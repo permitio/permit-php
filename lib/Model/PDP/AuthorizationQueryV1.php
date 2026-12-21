@@ -60,7 +60,7 @@ class AuthorizationQueryV1 implements ModelInterface, ArrayAccess, \JsonSerializ
     protected static $openAPITypes = [
         'user' => 'string',
         'action' => 'string',
-        'resource' => '\OpenAPI\Client\Model\ResourceV1',
+        'resource' => '\OpenAPI\Client\Model\PDP\ResourceV1',
         'context' => 'object'
     ];
 
@@ -261,7 +261,7 @@ class AuthorizationQueryV1 implements ModelInterface, ArrayAccess, \JsonSerializ
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->setIfExists('user', $data ?? [], null);
         $this->setIfExists('action', $data ?? [], null);
@@ -377,7 +377,7 @@ class AuthorizationQueryV1 implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Gets resource
      *
-     * @return \OpenAPI\Client\Model\ResourceV1
+     * @return \OpenAPI\Client\Model\PDP\ResourceV1
      * @deprecated
      */
     public function getResource()
@@ -388,7 +388,7 @@ class AuthorizationQueryV1 implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets resource
      *
-     * @param \OpenAPI\Client\Model\ResourceV1 $resource resource
+     * @param \OpenAPI\Client\Model\PDP\ResourceV1 $resource resource
      *
      * @return self
      * @deprecated

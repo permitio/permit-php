@@ -59,7 +59,7 @@ class AuthorizedUsersResult implements ModelInterface, ArrayAccess, \JsonSeriali
     protected static $openAPITypes = [
         'resource' => 'string',
         'tenant' => 'string',
-        'users' => 'array<string,\OpenAPI\Client\Model\AuthorizedUserAssignment[]>'
+        'users' => 'array<string,\OpenAPI\Client\Model\PDP\AuthorizedUserAssignment[]>'
     ];
 
     /**
@@ -254,7 +254,7 @@ class AuthorizedUsersResult implements ModelInterface, ArrayAccess, \JsonSeriali
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->setIfExists('resource', $data ?? [], null);
         $this->setIfExists('tenant', $data ?? [], null);
@@ -369,7 +369,7 @@ class AuthorizedUsersResult implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Gets users
      *
-     * @return array<string,\OpenAPI\Client\Model\AuthorizedUserAssignment[]>
+     * @return array<string,\OpenAPI\Client\Model\PDP\AuthorizedUserAssignment[]>
      */
     public function getUsers()
     {
@@ -379,7 +379,7 @@ class AuthorizedUsersResult implements ModelInterface, ArrayAccess, \JsonSeriali
     /**
      * Sets users
      *
-     * @param array<string,\OpenAPI\Client\Model\AuthorizedUserAssignment[]> $users A key value mapping of the users that are authorized for the resource.The key is the user key and the value is a list of assignments allowing the user to performthe requested action
+     * @param array<string,\OpenAPI\Client\Model\PDP\AuthorizedUserAssignment[]> $users A key value mapping of the users that are authorized for the resource.The key is the user key and the value is a list of assignments allowing the user to performthe requested action
      *
      * @return self
      */

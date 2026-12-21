@@ -528,6 +528,14 @@ class ObjectSerializer
                 }
             }
 
+            // PHP casts nonempty strings like "false" to true. Accept JSON booleans only.
+            if (
+                ltrim($class, '\\') === \OpenAPI\Client\Model\PDP\AuthorizationResult::class
+                && !is_bool($data->allow ?? null)
+            ) {
+                throw new \UnexpectedValueException('The PDP response must include a boolean allow.');
+            }
+
             /** @var ModelInterface $instance */
             $instance = new $class();
             foreach ($instance::openAPITypes() as $property => $type) {

@@ -14,6 +14,6 @@ Name | Type | Description | Notes
 **last_action_at** | **\DateTime** | Date and time when the tenant was last active (ISO_8601 format). In other words, this is the last time a permission check was done on a resource belonging to this tenant. |
 **name** | **string** | A descriptive name for the tenant |
 **description** | **string** | an optional longer description of the tenant | [optional]
-**attributes** | **object** | Arbitraty tenant attributes that will be used to enforce attribute-based access control policies. | [optional]
+**attributes** | **object** | Arbitrary tenant attributes that will be used to enforce attribute-based access control policies. | [optional]
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

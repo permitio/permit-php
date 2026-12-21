@@ -260,7 +260,7 @@ class TenantCreate implements ModelInterface, ArrayAccess, \JsonSerializable
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->setIfExists('key', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
@@ -425,7 +425,7 @@ class TenantCreate implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets attributes
      *
-     * @param object|null $attributes Arbitraty tenant attributes that will be used to enforce attribute-based access control policies.
+     * @param object|null $attributes Arbitrary tenant attributes that will be used to enforce attribute-based access control policies.
      *
      * @return self
      */

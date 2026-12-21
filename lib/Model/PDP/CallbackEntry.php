@@ -60,7 +60,7 @@ class CallbackEntry implements ModelInterface, ArrayAccess, \JsonSerializable
     protected static $openAPITypes = [
         'key' => 'string',
         'url' => 'string',
-        'config' => '\OpenAPI\Client\Model\HttpFetcherConfig'
+        'config' => '\OpenAPI\Client\Model\PDP\HttpFetcherConfig'
     ];
 
     /**
@@ -255,7 +255,7 @@ class CallbackEntry implements ModelInterface, ArrayAccess, \JsonSerializable
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->setIfExists('key', $data ?? [], null);
         $this->setIfExists('url', $data ?? [], null);
@@ -364,7 +364,7 @@ class CallbackEntry implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Gets config
      *
-     * @return \OpenAPI\Client\Model\HttpFetcherConfig|null
+     * @return \OpenAPI\Client\Model\PDP\HttpFetcherConfig|null
      */
     public function getConfig()
     {
@@ -374,7 +374,7 @@ class CallbackEntry implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets config
      *
-     * @param \OpenAPI\Client\Model\HttpFetcherConfig|null $config optional http config for the target url (i.e: http method, headers, etc)
+     * @param \OpenAPI\Client\Model\PDP\HttpFetcherConfig|null $config optional http config for the target url (i.e: http method, headers, etc)
      *
      * @return self
      */

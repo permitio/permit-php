@@ -1,19 +1,20 @@
-# OpenAPI\Client\MembersApi
+# `OpenAPI\Client\Api\MembersApi`
 
-All URIs are relative to http://localhost, except if the operation defines another base path.
+Use the [management client setup](../README.md#configure-the-client) for these calls.
+Supply the arguments listed under each method. See its authorization requirements before use.
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**deleteOrganizationMember()**](MembersApi.md#deleteOrganizationMember) | **DELETE** /v2/members/{member_id} | Delete Organization Member |
-| [**getAuthenticatedMember()**](MembersApi.md#getAuthenticatedMember) | **GET** /v2/members/me | Get the authenticated account member |
-| [**getOrganizationMember()**](MembersApi.md#getOrganizationMember) | **GET** /v2/members/{member_id} | Get Organization Member |
-| [**listOrganizationMembers()**](MembersApi.md#listOrganizationMembers) | **GET** /v2/members | List Organization Members |
-| [**updateOrganizationMember()**](MembersApi.md#updateOrganizationMember) | **PATCH** /v2/members/{member_id} | Update Organization Member |
+| [**deleteOrganizationMember()**](#deleteorganizationmember) | **DELETE** /v2/members/{member_id} | Delete Organization Member |
+| [**getAuthenticatedMember()**](#getauthenticatedmember) | **GET** /v2/members/me | Get the authenticated account member |
+| [**getOrganizationMember()**](#getorganizationmember) | **GET** /v2/members/{member_id} | Get Organization Member |
+| [**listOrganizationMembers()**](#listorganizationmembers) | **GET** /v2/members | List Organization Members |
+| [**updateOrganizationMember()**](#updateorganizationmember) | **PATCH** /v2/members/{member_id} | Update Organization Member |
 
 
 ## `deleteOrganizationMember()`
 
-```php
+```text
 deleteOrganizationMember($member_id)
 ```
 
@@ -24,27 +25,8 @@ Deletes an account member matching the given id or email address. The member wil
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\MembersApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$member_id = 'member_id_example'; // string | Either the unique id (UUID) of the account member, or the email address of the account member.
-
-try {
-    $apiInstance->deleteOrganizationMember($member_id);
-} catch (Exception $e) {
-    echo 'Exception when calling MembersApi->deleteOrganizationMember: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\MembersApi($http, $config);
+$apiInstance->deleteOrganizationMember($member_id);
 ```
 
 ### Parameters
@@ -59,20 +41,20 @@ void (empty response body)
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapimembersapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `getAuthenticatedMember()`
 
-```php
+```text
 getAuthenticatedMember(): \OpenAPI\Client\Model\OrgMemberRead
 ```
 
@@ -83,27 +65,8 @@ Gets the authenticated account member's details.
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\MembersApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-
-try {
-    $result = $apiInstance->getAuthenticatedMember();
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling MembersApi->getAuthenticatedMember: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\MembersApi($http, $config);
+$result = $apiInstance->getAuthenticatedMember();
 ```
 
 ### Parameters
@@ -116,20 +79,20 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapimembersapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `getOrganizationMember()`
 
-```php
+```text
 getOrganizationMember($member_id): \OpenAPI\Client\Model\OrgMemberRead
 ```
 
@@ -140,28 +103,8 @@ Gets a single account member by its id or email address. matching the given memb
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\MembersApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$member_id = 'member_id_example'; // string | Either the unique id (UUID) of the account member, or the email address of the account member.
-
-try {
-    $result = $apiInstance->getOrganizationMember($member_id);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling MembersApi->getOrganizationMember: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\MembersApi($http, $config);
+$result = $apiInstance->getOrganizationMember($member_id);
 ```
 
 ### Parameters
@@ -176,20 +119,20 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapimembersapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `listOrganizationMembers()`
 
-```php
+```text
 listOrganizationMembers($page, $per_page): \OpenAPI\Client\Model\OrgMemberRead[]
 ```
 
@@ -200,29 +143,8 @@ Lists all the account members that have access to the current active account. Th
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\MembersApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$page = 1; // int | Page number of the results to fetch, starting at 1.
-$per_page = 30; // int | The number of results per page (max 100).
-
-try {
-    $result = $apiInstance->listOrganizationMembers($page, $per_page);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling MembersApi->listOrganizationMembers: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\MembersApi($http, $config);
+$result = $apiInstance->listOrganizationMembers($page, $per_page);
 ```
 
 ### Parameters
@@ -238,20 +160,20 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapimembersapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `updateOrganizationMember()`
 
-```php
+```text
 updateOrganizationMember($member_id, $org_member_update): \OpenAPI\Client\Model\OrgMemberRead
 ```
 
@@ -262,29 +184,8 @@ Updates an account member's settings.
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-// Configure Bearer (JWT) authorization: HTTPBearer
-$config = OpenAPI\Client\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
-
-
-$apiInstance = new OpenAPI\Client\Api\MembersApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client(),
-    $config
-);
-$member_id = 'member_id_example'; // string | Either the unique id (UUID) of the account member, or the email address of the account member.
-$org_member_update = new \OpenAPI\Client\Model\OrgMemberUpdate(); // \OpenAPI\Client\Model\OrgMemberUpdate
-
-try {
-    $result = $apiInstance->updateOrganizationMember($member_id, $org_member_update);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling MembersApi->updateOrganizationMember: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\MembersApi($http, $config);
+$result = $apiInstance->updateOrganizationMember($member_id, $org_member_update);
 ```
 
 ### Parameters
@@ -300,13 +201,13 @@ try {
 
 ### Authorization
 
-[HTTPBearer](../../README.md#HTTPBearer)
+[HTTPBearer](../README.md#httpbearer)
 
 ### HTTP request headers
 
 - **Content-Type**: `application/json`
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapimembersapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)

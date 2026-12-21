@@ -1,39 +1,71 @@
 {
     "name": "permitio/permit-php",
-    "description": "Authorization as a service",
+    "description": "Check permissions and manage Permit.io resources from PHP",
+    "type": "library",
     "keywords": [
-        "openapitools",
-        "openapi-generator",
-        "openapi",
-        "php",
-        "sdk",
-        "rest",
-        "api"
+        "permitio",
+        "authorization",
+        "access-control",
+        "sdk"
     ],
-    "homepage": "https://openapi-generator.tech",
-    "license": "unlicense",
+    "homepage": "https://github.com/permitio/permit-php",
+    "license": "Apache-2.0",
     "authors": [
         {
-            "name": "OpenAPI-Generator contributors",
-            "homepage": "https://openapi-generator.tech"
+            "name": "Permit.io",
+            "email": "support@permit.io"
         }
     ],
     "require": {
-        "php": "^7.4 || ^8.0",
+        "php": "^8.3",
         "ext-curl": "*",
         "ext-json": "*",
         "ext-mbstring": "*",
-        "guzzlehttp/guzzle": "^7.3",
-        "guzzlehttp/psr7": "^1.7 || ^2.0"
+        "guzzlehttp/guzzle": "^8.8.1",
+        "guzzlehttp/psr7": "^3.7.0"
     },
     "require-dev": {
-        "phpunit/phpunit": "^8.0 || ^9.0",
-        "friendsofphp/php-cs-fixer": "^3.5"
+        "friendsofphp/php-cs-fixer": "3.95.33",
+        "phpstan/phpstan": "2.4.0",
+        "phpunit/phpunit": "12.5.48"
     },
     "autoload": {
-        "psr-4": { "OpenAPI\\Client\\" : "lib/" }
+        "psr-4": {
+            "OpenAPI\\Client\\": "lib/"
+        }
     },
     "autoload-dev": {
-        "psr-4": { "OpenAPI\\Client\\Test\\" : "test/" }
+        "psr-4": {
+            "OpenAPI\\Client\\Test\\": "test/"
+        }
+    },
+    "config": {
+        "allow-plugins": false,
+        "platform": {
+            "php": "8.3.0"
+        },
+        "policy": {
+            "cooldown": {
+                "period": "7 days",
+                "ignore": {
+                    "guzzlehttp/guzzle": {
+                        "constraint": "8.8.1",
+                        "reason": "First Guzzle 8 release patched for PKSA-m2sm-vwsc-j9wy."
+                    },
+                    "guzzlehttp/psr7": {
+                        "constraint": "3.7.0",
+                        "reason": "Guzzle 8.8.1 requires PSR-7 >=3.6.2, newer than the cooldown."
+                    }
+                }
+            }
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "lint": "@php tools/lint.php",
+        "format": "php-cs-fixer fix --no-interaction --using-cache=no",
+        "format:check": "@format --dry-run --diff",
+        "typecheck": "phpstan analyse --no-progress --memory-limit=512M",
+        "test": "phpunit"
     }
 }

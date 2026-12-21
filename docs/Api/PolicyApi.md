@@ -1,16 +1,17 @@
-# OpenAPI\Client\PolicyApi
+# `OpenAPI\Client\Api\PolicyApi`
 
-All URIs are relative to http://localhost, except if the operation defines another base path.
+Use the [management client setup](../README.md#configure-the-client) for these calls.
+Supply the arguments listed under each method. See its authorization requirements before use.
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**getOpalDataSources()**](PolicyApi.md#getOpalDataSources) | **GET** /v2/opal/data/config | Get Opal Data Sources |
-| [**getOpalDataSourcesOpalDataConfigGet()**](PolicyApi.md#getOpalDataSourcesOpalDataConfigGet) | **GET** /opal/data/config | Get Opal Data Sources |
+| [**getOpalDataSources()**](#getopaldatasources) | **GET** /v2/opal/data/config | Get Opal Data Sources |
+| [**getOpalDataSourcesOpalDataConfigGet()**](#getopaldatasourcesopaldataconfigget) | **GET** /opal/data/config | Get Opal Data Sources |
 
 
 ## `getOpalDataSources()`
 
-```php
+```text
 getOpalDataSources($token): \OpenAPI\Client\Model\DataSourceConfig
 ```
 
@@ -19,24 +20,8 @@ Get Opal Data Sources
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-
-$apiInstance = new OpenAPI\Client\Api\PolicyApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
-);
-$token = 'token_example'; // string
-
-try {
-    $result = $apiInstance->getOpalDataSources($token);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling PolicyApi->getOpalDataSources: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\PolicyApi($http, $publicConfig);
+$result = $apiInstance->getOpalDataSources($token);
 ```
 
 ### Parameters
@@ -58,13 +43,13 @@ No authorization required
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapipolicyapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)
 
 ## `getOpalDataSourcesOpalDataConfigGet()`
 
-```php
+```text
 getOpalDataSourcesOpalDataConfigGet($token): \OpenAPI\Client\Model\DataSourceConfig
 ```
 
@@ -73,24 +58,8 @@ Get Opal Data Sources
 ### Example
 
 ```php
-<?php
-require_once(__DIR__ . '/vendor/autoload.php');
-
-
-
-$apiInstance = new OpenAPI\Client\Api\PolicyApi(
-    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
-    // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
-);
-$token = 'token_example'; // string
-
-try {
-    $result = $apiInstance->getOpalDataSourcesOpalDataConfigGet($token);
-    print_r($result);
-} catch (Exception $e) {
-    echo 'Exception when calling PolicyApi->getOpalDataSourcesOpalDataConfigGet: ', $e->getMessage(), PHP_EOL;
-}
+$apiInstance = new OpenAPI\Client\Api\PolicyApi($http, $publicConfig);
+$result = $apiInstance->getOpalDataSourcesOpalDataConfigGet($token);
 ```
 
 ### Parameters
@@ -112,6 +81,6 @@ No authorization required
 - **Content-Type**: Not defined
 - **Accept**: `application/json`
 
-[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
-[[Back to Model list]](../../README.md#models)
-[[Back to README]](../../README.md)
+[Top](#openapiclientapipolicyapi) [API list](../README.md#endpoints)
+[Model list](../README.md#models)
+[README](../../README.md)

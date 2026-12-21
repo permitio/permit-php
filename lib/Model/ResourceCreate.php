@@ -272,7 +272,7 @@ class ResourceCreate implements ModelInterface, ArrayAccess, \JsonSerializable
      * @param mixed[] $data Associated array of property values
      *                      initializing the model
      */
-    public function __construct(array $data = null)
+    public function __construct(?array $data = null)
     {
         $this->setIfExists('key', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
@@ -442,7 +442,7 @@ class ResourceCreate implements ModelInterface, ArrayAccess, \JsonSerializable
     /**
      * Sets description
      *
-     * @param string|null $description An optional longer description of what this resource respresents in your system
+     * @param string|null $description An optional longer description of what this resource represents in your system
      *
      * @return self
      */
