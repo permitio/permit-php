@@ -5,9 +5,7 @@ set -euo pipefail
 trap 'echo "Trivy could not finish the dependency scan." >&2; exit 2' ERR
 report="${1:?Pass the path for the Trivy JSON report}"
 scan=$(mktemp -d "$RUNNER_TEMP/locks.XXXXXXXX")
-mkdir -p "$scan/.github/scripts"
-cp composer.lock composer.json "$scan/"
-cp .github/scripts/{pnpm-lock.yaml,package.json} "$scan/.github/scripts/"
+cp composer.lock composer.json pnpm-lock.yaml package.json "$scan/"
 
 # Consumers inherit the published ranges, without this project's dev tools or cooldown.
 for resolution in lowest highest; do
@@ -28,7 +26,7 @@ if ! jq -e '
     .Name == "guzzlehttp/guzzle")) | .Target] | sort ==
     ["composer.lock", "highest/composer.lock", "lowest/composer.lock"]) and
   any(.Results[]; .Target == "composer.lock" and any(.Packages[]; .Name == "phpunit/phpunit")) and
-  any(.Results[]; .Type == "pnpm" and .Target == ".github/scripts/pnpm-lock.yaml" and
+  any(.Results[]; .Type == "pnpm" and .Target == "pnpm-lock.yaml" and
     any(.Packages[]; .Name == "typescript")) and
   all(.Results[]; .Vulnerabilities == null or (.Vulnerabilities | type == "array"))
 ' "$report" >/dev/null; then

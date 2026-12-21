@@ -37,6 +37,27 @@ function workflow(name: string): Workflow {
 
 const ci = workflow('ci');
 
+test('Dependabot updates the private workflow package from the repository root', () => {
+  const manifest = JSON.parse(readFileSync('package.json', 'utf8')) as {
+    private: boolean;
+    engines: { node: string };
+    devDependencies: { '@types/node': string };
+  };
+  const config = parse(readFileSync('.github/dependabot.yml', 'utf8')) as {
+    updates: { 'package-ecosystem': string; directory: string }[];
+  };
+  const npm = config.updates.filter((entry) => entry['package-ecosystem'] === 'npm');
+  assert.deepEqual(
+    npm.map((entry) => entry.directory),
+    ['/'],
+  );
+  assert.equal(manifest.private, true);
+  assert.equal(
+    manifest.devDependencies['@types/node'].split('.')[0],
+    manifest.engines.node.split('.')[0],
+  );
+});
+
 test('CI runs on all PRs and checks every job that can run on them', () => {
   assert.equal(ci.on.pull_request, null);
   assert.deepEqual(ci.on.push.branches, ['main']);
@@ -159,7 +180,7 @@ test('Trivy distinguishes findings and incomplete scans from clean runs', (conte
       Target: 'composer.lock',
       Packages: [{ Name: 'phpunit/phpunit' }, { Name: 'guzzlehttp/guzzle' }],
     },
-    { Type: 'pnpm', Target: '.github/scripts/pnpm-lock.yaml', Packages: [{ Name: 'typescript' }] },
+    { Type: 'pnpm', Target: 'pnpm-lock.yaml', Packages: [{ Name: 'typescript' }] },
     ...['highest', 'lowest'].map((name) => ({
       Type: 'composer',
       Target: `${name}/composer.lock`,

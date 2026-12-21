@@ -13,7 +13,7 @@ const consumers = ['highest', 'lowest'].map((resolution) => ({
   Target: `${resolution}/composer.lock`,
 }));
 const tools = {
-  Target: '.github/scripts/pnpm-lock.yaml',
+  Target: 'pnpm-lock.yaml',
   Type: 'pnpm',
   Packages: [{ Name: 'typescript' }],
 };

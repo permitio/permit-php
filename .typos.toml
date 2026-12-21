@@ -1,5 +1,5 @@
 [files]
-extend-exclude = ["composer.lock", ".github/scripts/pnpm-lock.yaml"]
+extend-exclude = ["composer.lock", "pnpm-lock.yaml"]
 
 # The PDP wire schema and the generated PHP methods both use this spelling.
 [type.kong-service]

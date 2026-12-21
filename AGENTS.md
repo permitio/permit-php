@@ -22,7 +22,7 @@ composer format:check
 composer typecheck
 composer test
 composer audit --locked --abandoned=fail
-pnpm --dir .github/scripts run check
-pnpm --dir .github/scripts run test
-.github/scripts/node_modules/.bin/prek run --all-files
+pnpm run check
+pnpm run test
+pnpm exec prek run --all-files
 ```

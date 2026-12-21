@@ -41,7 +41,7 @@ export function parseTrivy(value: unknown): DependencyFinding[] {
     ['composer.lock', 'composer'],
     ['highest/composer.lock', 'composer'],
     ['lowest/composer.lock', 'composer'],
-    ['.github/scripts/pnpm-lock.yaml', 'pnpm'],
+    ['pnpm-lock.yaml', 'pnpm'],
   ]);
   const findings: DependencyFinding[] = [];
   for (const item of results) {

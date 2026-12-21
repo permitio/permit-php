@@ -8,8 +8,9 @@ and report vulnerabilities [privately](SECURITY.md).
 
 Use PHP 8.3–8.5 with cURL, mbstring, JSON, DOM, XML and tokenizer, plus Composer 2.11.4.
 This matches CI and honors the seven-day cooldown in [composer.json](composer.json).
-The [workflow tools](.github/scripts/package.json) pin Node.js, pnpm and prek. You also
-need Git, Bash, jq and OpenSSL for the workflow tests.
+The [private Node package](package.json) pins Node.js, pnpm and prek for
+[workflow scripts](.github/scripts/). Run pnpm at the repository root. The workflow
+tests also use Git, Bash, jq and OpenSSL.
 
 Run these commands from the repository root.
 
@@ -17,9 +18,9 @@ Run these commands from the repository root.
 composer validate --strict
 composer audit --locked --abandoned=fail --no-plugins --no-scripts
 composer install --prefer-dist --no-plugins --no-scripts
-pnpm --dir .github/scripts audit --audit-level=moderate
-pnpm --dir .github/scripts install --frozen-lockfile --ignore-scripts
-.github/scripts/node_modules/.bin/prek install
+pnpm audit --audit-level=moderate
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm exec prek install
 ```
 
 ## Validate a change
@@ -29,9 +30,9 @@ composer lint
 composer format:check
 composer typecheck
 composer test
-pnpm --dir .github/scripts run check
-pnpm --dir .github/scripts run test
-.github/scripts/node_modules/.bin/prek run --all-files
+pnpm run check
+pnpm run test
+pnpm exec prek run --all-files
 ```
 
 Run `composer format` to apply PHP formatting. Composer loads the library from `lib/`

@@ -17,11 +17,15 @@ updates:
         applies-to: security-updates
         patterns: ['*']
   - package-ecosystem: npm
-    directory: /.github/scripts
+    directory: /
     schedule: { interval: weekly, day: monday }
     cooldown: { default-days: 7, semver-major-days: 14 }
     open-pull-requests-limit: 5
     commit-message: { prefix: deps, prefix-development: deps-dev }
+    ignore:
+      # Upgrade Node types alongside the runtime pinned in package.json.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     groups:
       tooling:
         dependency-type: development

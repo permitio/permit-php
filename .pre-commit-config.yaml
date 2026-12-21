@@ -30,10 +30,10 @@ repos:
         files: (\.php$|^composer\.(json|lock)$|^phpstan\.neon)
       - id: workflow-scripts
         name: Check workflow scripts
-        entry: pnpm --dir .github/scripts run check
+        entry: pnpm run check
         language: system
         pass_filenames: false
-        files: ^\.github/scripts/
+        files: ^(\.github/scripts/|package\.json$|pnpm-(lock|workspace)\.yaml$)
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
     rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8  # frozen: v1.33.1
     hooks:
