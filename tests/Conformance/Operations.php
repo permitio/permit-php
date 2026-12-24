@@ -90,8 +90,8 @@ final class Operations
                 $row['method'],
                 $row['arguments'],
                 array_values(array_diff($filters, ['include_total_count'])),
-                isList: $row['paging'] !== null,
-                counts: \in_array('include_total_count', $filters, true),
+                hasPages: \in_array('page', array_column($row['query'], 'name'), true),
+                hasTotal: \in_array('include_total_count', $filters, true),
                 iterator: $row['paging']['iterator']['name'] ?? null,
             );
         }

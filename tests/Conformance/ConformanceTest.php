@@ -9,7 +9,6 @@ use Permit\LogEvent;
 use Permit\Permit;
 use Permit\Tests\Support\Unsupported;
 use PHPUnit\Framework\Attributes\AfterClass;
-use PHPUnit\Framework\Attributes\BeforeClass;
 use PHPUnit\Framework\Attributes\DataProviderExternal;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -20,22 +19,15 @@ use PHPUnit\Framework\TestCase;
  */
 final class ConformanceTest extends TestCase
 {
-    /** @var array<string, int> How many cases passed, and how many were skipped, by reason */
-    private static array $counts = ['passed' => 0];
+    /** @var array<string, int> How many cases passed and failed, and were skipped, by reason */
+    private static array $counts = ['passed' => 0, 'failed' => 0];
 
     /** @var array<int, string> What the logger of the client got */
     private array $logged = [];
 
-    #[BeforeClass]
-    public static function keepTheArgumentsOfATrace(): void
-    {
-        ini_set('zend.exception_ignore_args', '0');
-    }
-
     #[AfterClass]
     public static function printTheCounts(): void
     {
-        ini_restore('zend.exception_ignore_args');
         $counts = [];
         foreach (self::$counts as $what => $count) {
             $counts[] = "{$count} {$what}";
@@ -51,13 +43,18 @@ final class ConformanceTest extends TestCase
 
         $result = $this->play(new WireCase($stub->load($id)), $stub);
 
-        self::assertSame([], $stub->verdict($result));
+        $problems = $stub->verdict($result);
         $reason = $result['unsupported'] ?? null;
-        $what = \is_string($reason) ? "skipped as {$reason}" : 'passed';
+        $what = match (true) {
+            $problems !== [] => 'failed',
+            \is_string($reason) => "skipped as {$reason}",
+            default => 'passed',
+        };
         self::$counts[$what] = (self::$counts[$what] ?? 0) + 1;
+        self::assertSame([], $problems);
     }
 
-    /** @return array<string, mixed> The result, the error or the reason for which PHP cannot call */
+    /** @return array<string, mixed> The result, the error, or why PHP cannot make the call */
     private function play(WireCase $case, Stub $stub): array
     {
         $this->logged = [];

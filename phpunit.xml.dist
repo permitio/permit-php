@@ -9,6 +9,10 @@
          displayDetailsOnIncompleteTests="true"
          displayDetailsOnSkippedTests="true"
          failOnAllIssues="true">
+  <php>
+    <!-- Tests look for secrets in a trace. The php.ini for production leaves arguments out. -->
+    <ini name="zend.exception_ignore_args" value="0"/>
+  </php>
   <testsuites>
     <testsuite name="SDK">
       <directory>tests</directory>

@@ -17,8 +17,8 @@ final readonly class Operation
     /**
      * @param list<Argument> $arguments
      * @param list<string> $filters The names of the query that a filter class holds
-     * @param bool $isList Whether the method returns one page of a list
-     * @param bool $counts Whether the method can ask for the total count
+     * @param bool $hasPages Whether the caller names a page and its size
+     * @param bool $hasTotal Whether the caller can ask for the total count
      * @param string|null $iterator The method that returns all items of a list
      */
     public function __construct(
@@ -26,8 +26,8 @@ final readonly class Operation
         public string $method,
         public array $arguments,
         public array $filters,
-        public bool $isList,
-        public bool $counts,
+        public bool $hasPages,
+        public bool $hasTotal,
         public ?string $iterator,
     ) {}
 
@@ -40,6 +40,20 @@ final readonly class Operation
         return $method !== null && method_exists($class, $method)
             ? new \ReflectionMethod($class, $method)
             : null;
+    }
+
+    /** @return list<string> The names of the parameters that the method has to have */
+    public function parameters(bool $iterator = false): array
+    {
+        return [
+            ...array_map(
+                static fn(array $argument): string => self::phpName($argument['name']),
+                $this->arguments,
+            ),
+            ...($this->filters === [] ? [] : ['filter']),
+            ...($this->hasPages ? ['page', 'perPage'] : []),
+            ...($this->hasTotal && !$iterator ? ['includeTotalCount'] : []),
+        ];
     }
 
     /** @return class-string The class with the methods of a service */

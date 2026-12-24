@@ -78,6 +78,26 @@ final class Arguments
             : throw new BadCase('The method does not take ' . json_encode($args) . '.');
     }
 
+    /**
+     * Returns the parameter of a filter class for a name of the query.
+     *
+     * @param class-string $class
+     */
+    public static function nameInFilter(string $class, string $key): string
+    {
+        $parameters = self::parameters(new \ReflectionMethod($class, '__construct'));
+        $names = str_starts_with($key, 'attr_')
+            ? ['attributes']
+            : [Operation::phpName($key), self::FILTERS[$key] ?? ''];
+        foreach ($names as $name) {
+            if (isset($parameters[$name])) {
+                return $name;
+            }
+        }
+
+        throw new BadCase("{$class} has no parameter for {$key}.");
+    }
+
     /** Returns whether a value is an object with nothing but such objects in it. */
     private static function hasNoValue(mixed $value): bool
     {
@@ -224,15 +244,12 @@ final class Arguments
                 $attributes[substr($key, 5)] = $value;
                 continue;
             }
-            $name = Operation::phpName($key);
-            if (!isset($parameters[$name])) {
-                $name = self::FILTERS[$key] ?? $name;
-            }
-            $type = $parameters[$name] ?? throw new BadCase("{$class} has no {$name}.");
-            $isTime = str_contains($type, \DateTimeInterface::class) && \is_string($value);
-            $arguments[$name] = $isTime ? new \DateTimeImmutable($value) : $value;
+            $name = self::nameInFilter($class, $key);
+            $isTime = str_contains($parameters[$name], \DateTimeInterface::class);
+            $arguments[$name] = $isTime && \is_string($value)
+                ? new \DateTimeImmutable($value)
+                : $value;
         }
-
         if ($attributes !== []) {
             $arguments['attributes'] = $attributes;
         }
