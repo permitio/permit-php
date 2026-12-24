@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Permit\Tests\Unit\Http;
 
 use Permit\Internal\Http\Query;
+use Permit\Model\SearchOperator;
+use Permit\NotSet;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -39,6 +41,18 @@ final class QueryTest extends TestCase
     {
         self::assertSame('', Query::of([])->text());
         self::assertSame('', Query::of(['a' => null])->text());
+    }
+
+    #[Test]
+    public function takesTheValuesOfAFilter(): void
+    {
+        $query = Query::of([
+            'search' => NotSet::Value,
+            'search_operator' => SearchOperator::Startswith,
+            'roles' => NotSet::Value,
+        ]);
+
+        self::assertSame('search_operator=startswith', $query->text());
     }
 
     #[Test]

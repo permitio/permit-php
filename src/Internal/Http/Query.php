@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Permit\Internal\Http;
 
+use Permit\NotSet;
+
 /** @internal The query of one request. */
 final readonly class Query
 {
@@ -11,10 +13,11 @@ final readonly class Query
     private function __construct(private array $pairs) {}
 
     /**
-     * Null is left out, true and false are sent as texts, a list repeats the name, and an empty
-     * text is sent. An empty list is refused: without the parameter the API would return more.
+     * NotSet and null are left out, true and false are sent as texts, a list repeats the name, and
+     * an empty text is sent. An empty list is refused: without the parameter the API would return
+     * more.
      *
-     * @param array<array-key, string|int|float|bool|list<string>|null> $values
+     * @param array<array-key, string|int|float|bool|\BackedEnum|list<string>|NotSet|null> $values
      * @throws \InvalidArgumentException If a value can't be sent
      */
     public static function of(#[\SensitiveParameter] array $values): self
@@ -31,7 +34,7 @@ final readonly class Query
                 throw new \InvalidArgumentException("The query {$name} is an empty list.");
             }
             foreach (\is_array($value) ? $value : [$value] as $item) {
-                if ($item !== null) {
+                if ($item !== null && $item !== NotSet::Value) {
                     $pairs[] = rawurlencode($name) . '=' . rawurlencode(self::item($name, $item));
                 }
             }
@@ -85,8 +88,10 @@ final readonly class Query
             . ($fraction === '' ? '' : ".{$fraction}");
     }
 
-    private static function item(string $name, string|int|float|bool $item): string
+    private static function item(string $name, string|int|float|bool|\BackedEnum $item): string
     {
+        $item = $item instanceof \BackedEnum ? $item->value : $item;
+
         return match (true) {
             \is_bool($item) => $item ? 'true' : 'false',
             \is_string($item) => preg_match('//u', $item) === 1
