@@ -20,6 +20,7 @@ final class DeadlineTest extends TestCase
         self::assertLessThanOrEqual(0.02, $first);
         usleep(25_000);
         self::assertSame(0.0, $deadline->left());
+        self::assertSame(0.02, $deadline->seconds);
     }
 
     #[Test]
