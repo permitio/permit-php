@@ -26,7 +26,7 @@ final class Values
             'debug_zval_dump' => self::printed(static function () use ($value): void {
                 debug_zval_dump($value);
             }),
-            'json_encode' => json_encode($value, JSON_THROW_ON_ERROR),
+            'json_encode' => (string) json_encode($value, JSON_PARTIAL_OUTPUT_ON_ERROR),
             'serialize' => self::serialized($value),
             'casts' => implode("\n", self::leaves($value, [])),
         ];

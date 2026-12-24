@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "66b52e7b928052966a118b49ffc17aeb",
+    "content-hash": "8b6b4261f272ec9b21cc9bf02a4a2916",
     "packages": [],
     "packages-dev": [
         {
@@ -4713,6 +4713,7 @@
         "ext-json": "*"
     },
     "platform-dev": {
+        "ext-openssl": "*",
         "ext-pcntl": "*"
     },
     "platform-overrides": {

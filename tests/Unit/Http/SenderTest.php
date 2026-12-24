@@ -1,0 +1,362 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Permit\Tests\Unit\Http;
+
+use Permit\Internal\Http\CurlTransport;
+use Permit\Internal\Http\Deadline;
+use Permit\Internal\Http\NoReply;
+use Permit\Internal\Http\Reply;
+use Permit\Internal\Http\Request;
+use Permit\Internal\Http\Resend;
+use Permit\Internal\Http\Route;
+use Permit\Internal\Http\Sender;
+use Permit\Internal\Log;
+use Permit\LogEvent;
+use Permit\RetryPolicy;
+use Permit\Tests\Support\StubServer;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
+
+/** @phpstan-import-type Step from StubServer */
+final class SenderTest extends TestCase
+{
+    private StubServer $server;
+
+    /** @var list<float> The waits that were asked for. None of them takes time. */
+    private array $waits = [];
+
+    /** @var list<LogEvent> */
+    private array $events = [];
+
+    protected function setUp(): void
+    {
+        $this->server = new StubServer();
+    }
+
+    /**
+     * For each first reply and each rule: whether there is a second request, and the status of the
+     * result, or null without a reply.
+     *
+     * @return iterable<string, array{Resend, Step, bool, int|null}>
+     */
+    public static function results(): iterable
+    {
+        $failed = [Resend::IfFailed, Resend::IfFailedOrConflict];
+        $rules = [
+            ['a lost connection', StubServer::drop(), null, $failed],
+            ['a cut body', StubServer::cut(), null, $failed],
+        ];
+        foreach ([429, 500, 502, 503, 504, 409, 200, 302, 400, 404, 408, 501, 505] as $status) {
+            $rules[] = ["status {$status}", StubServer::reply($status), $status, match ($status) {
+                429 => [...$failed, Resend::IfRefused],
+                500, 502, 503, 504 => $failed,
+                409 => [Resend::IfFailedOrConflict],
+                default => [],
+            }];
+        }
+        foreach ($rules as [$name, $step, $status, $again]) {
+            foreach (Resend::cases() as $resend) {
+                $repeats = \in_array($resend, $again, true);
+                yield "{$name} with {$resend->name}"
+                    => [$resend, $step, $repeats, $repeats ? 201 : $status];
+            }
+        }
+    }
+
+    /** @param Step $first */
+    #[Test]
+    #[DataProvider('results')]
+    public function sendsAgainOnlyWhatTheRuleAllows(
+        Resend $resend,
+        array $first,
+        bool $repeats,
+        ?int $status,
+    ): void {
+        $this->server->then($first, StubServer::reply(201));
+
+        $result = $this->send($resend);
+
+        self::assertSame($status, $result instanceof Reply ? $result->status : null);
+        self::assertCount($repeats ? 2 : 1, $this->server->requests());
+        self::assertCount($repeats ? 1 : 0, $this->waits);
+    }
+
+    /** @return iterable<string, array{Resend, Step, int}> */
+    public static function conflicts(): iterable
+    {
+        $steps = [
+            'a 503' => [StubServer::reply(503), true],
+            'a lost connection' => [StubServer::drop(), true],
+            'a 429' => [StubServer::reply(429), false],
+        ];
+        foreach ($steps as $name => [$step, $unclear]) {
+            yield "after {$name}" => [Resend::IfFailed, $step, $unclear ? 201 : 409];
+            yield "after {$name}, always" => [Resend::IfFailedOrConflict, $step, 201];
+        }
+        yield 'after a 429 of a create' => [Resend::IfRefused, StubServer::reply(429), 409];
+    }
+
+    /** @param Step $first */
+    #[Test]
+    #[DataProvider('conflicts')]
+    public function sendsAgainAfterAConflictThatTheCallCanHaveMade(
+        Resend $resend,
+        array $first,
+        int $status,
+    ): void {
+        $this->server->then($first, StubServer::reply(409), StubServer::reply(201));
+
+        $reply = $this->send($resend);
+
+        self::assertInstanceOf(Reply::class, $reply);
+        self::assertSame($status, $reply->status);
+    }
+
+    /** @return iterable<string, array{list<Step>, bool}> */
+    public static function earlierAttempts(): iterable
+    {
+        yield 'none' => [[], false];
+        yield 'a 429' => [[StubServer::reply(429), StubServer::reply(429)], false];
+        yield 'a 500' => [[StubServer::reply(500)], true];
+        yield 'a lost connection' => [[StubServer::drop()], true];
+        yield 'a cut body' => [[StubServer::cut()], true];
+        yield 'a 503 before a 429' => [[StubServer::reply(503), StubServer::reply(429)], true];
+    }
+
+    /** @param list<Step> $earlier */
+    #[Test]
+    #[DataProvider('earlierAttempts')]
+    public function saysWhetherAnEarlierAttemptWasUnclear(array $earlier, bool $unclear): void
+    {
+        $this->server->then(...$earlier, ...[StubServer::reply(404, '{}', ['X-One' => 'a'])]);
+
+        $reply = $this->send(Resend::IfFailed);
+
+        self::assertInstanceOf(Reply::class, $reply);
+        self::assertSame(404, $reply->status);
+        self::assertSame('{}', $reply->body);
+        self::assertSame('a', $reply->headers['x-one'] ?? null);
+        self::assertSame($unclear, $reply->afterUnclear);
+    }
+
+    #[Test]
+    public function isNotUnclearWhenNothingWasSent(): void
+    {
+        $server = $this->server;
+        $url = $server->url;
+        $server->stop();
+        $route = Route::delete('delete_x', '/x');
+
+        $sender = new Sender(
+            new CurlTransport(),
+            new RetryPolicy(2),
+            new Log(null),
+            function (float $seconds): void {
+                $this->waits[] = $seconds;
+            },
+        );
+        try {
+            $sender->send(new Request('DELETE', $url, direct: true), $route, Deadline::after(5.0));
+            self::fail('There was a reply.');
+        } catch (NoReply $e) {
+            self::assertFalse($e->maybeSent);
+        }
+        self::assertCount(2, $this->waits);
+    }
+
+    #[Test]
+    public function decidesByTheStatusOfAReplyThatIsTooLong(): void
+    {
+        $long = StubServer::reply(503, '', ['Content-Length' => (string) (65 << 20)]);
+        $this->server->then([...$long, ['fill', 65 << 20]], StubServer::reply(201));
+
+        $reply = $this->send(Resend::IfFailed, seconds: 30.0);
+
+        self::assertInstanceOf(Reply::class, $reply);
+        self::assertSame(201, $reply->status);
+    }
+
+    #[Test]
+    public function stopsAfterTheLastRepeat(): void
+    {
+        $this->server->then(...array_fill(0, 9, StubServer::reply(503)));
+
+        $reply = $this->send(Resend::IfFailed, new RetryPolicy());
+
+        self::assertInstanceOf(Reply::class, $reply);
+        self::assertSame(503, $reply->status);
+        self::assertTrue($reply->afterUnclear);
+        self::assertCount(4, $this->server->requests());
+
+        $this->send(Resend::IfFailed, RetryPolicy::none());
+        self::assertCount(5, $this->server->requests());
+    }
+
+    #[Test]
+    public function doesNotSendAgainWhenTheTimeIsOver(): void
+    {
+        $this->server->then(StubServer::stall(), StubServer::reply(200));
+
+        $result = $this->send(Resend::IfFailedOrConflict, seconds: 0.3);
+
+        self::assertInstanceOf(NoReply::class, $result);
+        self::assertTrue($result->timedOut);
+        self::assertCount(1, $this->server->requests());
+    }
+
+    #[Test]
+    public function hasOneTimeLimitForAllAttempts(): void
+    {
+        $slow = StubServer::delayed(0.2, StubServer::reply(503));
+        $this->server->then(...array_fill(0, 9, $slow));
+        $start = hrtime(true);
+
+        $this->send(Resend::IfFailed, new RetryPolicy(9, 0.0), 0.5);
+
+        self::assertLessThan(1.0, (hrtime(true) - $start) / 1e9);
+        self::assertCount(3, $this->server->requests());
+    }
+
+    #[Test]
+    public function waitsALongerRandomTimeAfterEachAttempt(): void
+    {
+        for ($round = 0; $round < 20; ++$round) {
+            $this->server->then(...array_fill(0, 7, StubServer::reply(500)));
+            $this->send(Resend::IfFailed, new RetryPolicy(6, 5.0), 60.0);
+        }
+
+        self::assertCount(120, $this->waits);
+        foreach ([0.2, 0.4, 0.8, 1.6, 3.2, 5.0] as $index => $longest) {
+            $waits = array_column(array_chunk($this->waits, 6), $index);
+            self::assertGreaterThanOrEqual(0.0, min($waits));
+            self::assertLessThanOrEqual($longest, max($waits));
+            // With 20 random times, the chance that all are in the lower half is one in a million.
+            self::assertGreaterThan($longest / 2, max($waits));
+        }
+    }
+
+    #[Test]
+    public function waitsNoTimeIfThePolicySaysSo(): void
+    {
+        $this->server->then(StubServer::reply(500), StubServer::reply(200));
+
+        $this->send(Resend::IfFailed, new RetryPolicy(1, 0.0));
+
+        self::assertSame([0.0], $this->waits);
+    }
+
+    /** @return iterable<string, array{string, float|null}> The header, and the wait or no repeat */
+    public static function retryAfters(): iterable
+    {
+        yield 'at once' => ['0', 0.0];
+        yield 'seconds' => ['7', 7.0];
+        yield 'a minute' => ['60', 60.0];
+        yield 'more than a minute' => ['61', null];
+        yield 'a date in the past' => ['Thu, 01 Jan 2026 00:00:00 GMT', 0.0];
+        yield 'a date far away' => ['Fri, 01 Jan 2100 00:00:00 GMT', null];
+    }
+
+    #[Test]
+    #[DataProvider('retryAfters')]
+    public function waitsAsLongAsTheServerAsks(string $header, ?float $wait): void
+    {
+        $refused = StubServer::reply(429, '', ['Retry-After' => $header]);
+        $this->server->then($refused, StubServer::reply(200));
+
+        $reply = $this->send(Resend::IfRefused, seconds: 100.0);
+
+        self::assertInstanceOf(Reply::class, $reply);
+        self::assertSame($wait === null ? 429 : 200, $reply->status);
+        self::assertSame($wait === null ? [] : [$wait], $this->waits);
+    }
+
+    #[Test]
+    public function takesARandomTimeForAnyOtherText(): void
+    {
+        $refused = StubServer::reply(429, '', ['Retry-After' => 'soon']);
+        $this->server->then($refused, StubServer::reply(200));
+
+        $this->send(Resend::IfRefused);
+
+        self::assertCount(1, $this->waits);
+        self::assertLessThanOrEqual(0.2, $this->waits[0]);
+    }
+
+    #[Test]
+    public function endsAtOnceIfTheWaitIsTooLong(): void
+    {
+        $refused = StubServer::reply(429, '', ['Retry-After' => '5']);
+        $this->server->then($refused, StubServer::reply(200));
+
+        $reply = $this->send(Resend::IfRefused, seconds: 5.0);
+
+        self::assertInstanceOf(Reply::class, $reply);
+        self::assertSame(429, $reply->status);
+        self::assertSame([], $this->waits);
+    }
+
+    #[Test]
+    public function sleepsBetweenTheAttempts(): void
+    {
+        $refused = StubServer::reply(429, '', ['Retry-After' => '1']);
+        $this->server->then($refused, StubServer::reply(200));
+        $sender = new Sender(new CurlTransport(), new RetryPolicy(), new Log(null));
+        $request = new Request('GET', $this->server->url, direct: true);
+        $start = hrtime(true);
+
+        $reply = $sender->send($request, Route::get('get_x', '/x'), Deadline::after(5.0));
+
+        self::assertSame(200, $reply->status);
+        self::assertGreaterThanOrEqual(1.0, (hrtime(true) - $start) / 1e9);
+    }
+
+    #[Test]
+    public function tellsTheLoggerAboutEachAttempt(): void
+    {
+        $this->server->then(StubServer::drop(), StubServer::reply(503), StubServer::reply(200));
+
+        $this->send(Resend::IfFailed);
+
+        self::assertSame(
+            [[null, 1], [503, 2], [200, 3]],
+            array_map(
+                static fn(LogEvent $event): array => [
+                    $event->context['status'],
+                    $event->context['attempt'],
+                ],
+                $this->events,
+            ),
+        );
+    }
+
+    /** Sends a call to the server, without the time of the waits. */
+    private function send(
+        Resend $resend,
+        RetryPolicy $retry = new RetryPolicy(3, 0.2),
+        float $seconds = 5.0,
+    ): Reply|NoReply {
+        $sender = new Sender(
+            new CurlTransport(),
+            $retry,
+            new Log(function (LogEvent $event): void {
+                $this->events[] = $event;
+            }),
+            function (float $wait): void {
+                $this->waits[] = $wait;
+            },
+        );
+        $request = new Request('POST', $this->server->url, body: '{}', newConnection: true);
+        try {
+            return $sender->send(
+                $request,
+                Route::post('send_x', '/x', $resend),
+                Deadline::after($seconds),
+            );
+        } catch (NoReply $e) {
+            return $e;
+        }
+    }
+}

@@ -23,6 +23,7 @@
         "ext-json": "*"
     },
     "require-dev": {
+        "ext-openssl": "*",
         "ext-pcntl": "*",
         "friendsofphp/php-cs-fixer": "3.95.33",
         "phpstan/phpstan": "2.4.0",
