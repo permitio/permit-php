@@ -245,17 +245,17 @@ final class ConfigTest extends TestCase
     /** @return iterable<string, array{ClientOptions, string}> */
     public static function refusedOptions(): iterable
     {
-        foreach ([0.0, -1.0, INF, NAN] as $seconds) {
-            $limit = 'is not a finite number above 0.';
-            yield "timeout {$seconds}" => [
+        $limit = 'is not a finite number above 0.';
+        foreach (['0' => 0.0, '-1' => -1.0, 'INF' => INF, 'NAN' => NAN] as $name => $seconds) {
+            yield "timeout {$name}" => [
                 new ClientOptions(timeout: $seconds),
                 "timeout {$limit}",
             ];
-            yield "apiTimeout {$seconds}" => [
+            yield "apiTimeout {$name}" => [
                 new ClientOptions(apiTimeout: $seconds),
                 "apiTimeout {$limit}",
             ];
-            yield "pdpTimeout {$seconds}" => [
+            yield "pdpTimeout {$name}" => [
                 new ClientOptions(pdpTimeout: $seconds),
                 "pdpTimeout {$limit}",
             ];

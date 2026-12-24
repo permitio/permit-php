@@ -326,12 +326,12 @@ final class PermitTest extends TestCase
         $permit = new Permit(
             Values::SECRET,
             'http://pdp:7766/' . Values::SECRET,
-            'https://api.example.com/v',
+            'https://api.example.com/' . Values::SECRET,
             new ClientOptions(timeout: 5.0, pdpTimeout: 1.0, context: ['private' => 'data']),
         );
 
         self::assertSame([
-            'apiUrl' => 'https://api.example.com/v',
+            'apiUrl' => 'https://api.example.com/[REDACTED]',
             'pdpUrl' => 'http://pdp:7766/[REDACTED]',
             'apiTimeout' => 5.0,
             'pdpTimeout' => 1.0,

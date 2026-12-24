@@ -136,7 +136,7 @@ final class CallerTest extends TestCase
             '{"error_code":"OTHER","message":"No such user found under tenant acme"}',
             false,
         ];
-        yield 'another message' => [$delete, $drop, '{"message":"no such page"}', false];
+        yield 'another message' => [$delete, $drop, '{"message":"No such page found"}', false];
         yield 'no body' => [$delete, $drop, '', false];
         yield 'a delete with a body' => [
             $delete->withBody('body', ['user' => 'ann']),
@@ -286,6 +286,21 @@ final class CallerTest extends TestCase
         $this->expectExceptionMessage('within 300 ms.');
 
         $caller->run(self::get());
+    }
+
+    #[Test]
+    public function looksUpTheScopeBeforeTheEndOfTheCalls(): void
+    {
+        $this->server->then(StubServer::stall());
+        $caller = $this->caller(new ClientOptions(timeout: 2.0))->until(Deadline::after(0.1));
+
+        $this->expectException(TimeoutException::class);
+        $this->expectExceptionMessage(
+            "get_api_key_scope: no complete reply from the Permit API at {$this->server->url}"
+                . ' within 100 ms.',
+        );
+
+        $caller->run(Call::inScope(Route::get('list_users', '/v2/facts/{proj_id}/{env_id}/users')));
     }
 
     #[Test]

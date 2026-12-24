@@ -49,17 +49,13 @@ abstract class ServiceTestCase extends TestCase
      *
      * @param RetryPolicy|null $retry Use a maxWait of 0, so that a test does not wait
      */
-    final protected function client(
-        bool $factsViaPdp = false,
-        ?RetryPolicy $retry = null,
-        ?\Closure $logger = null,
-    ): Permit {
+    final protected function client(bool $factsViaPdp = false, ?RetryPolicy $retry = null): Permit
+    {
         return new Permit(Values::SECRET, $this->server->url, $this->server->url, new ClientOptions(
             timeout: 5.0,
             retry: $retry ?? RetryPolicy::none(),
             scope: new Scope('p', 'e'),
             factsViaPdp: $factsViaPdp,
-            logger: $logger,
         ));
     }
 
