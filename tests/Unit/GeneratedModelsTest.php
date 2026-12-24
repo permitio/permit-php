@@ -212,6 +212,17 @@ final class GeneratedModelsTest extends TestCase
     }
 
     #[Test]
+    public function showsNoCredentialOfABrokenReplyInATrace(): void
+    {
+        $reply = Decode::body('{"key":7,"secret":"' . Values::SECRET . '"}');
+
+        $trace = Values::trace(static fn(): mixed => ProxyConfigRead::read($reply, 'reply'));
+
+        self::assertStringContainsString('reply.', $trace);
+        self::assertStringNotContainsString(Values::SECRET, $trace);
+    }
+
+    #[Test]
     public function buildsTheRequestModelsOfTheWireCases(): void
     {
         $json = '{"attributes":{"a":[1.0]},"email":null}';

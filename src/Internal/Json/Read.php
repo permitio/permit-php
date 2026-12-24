@@ -58,7 +58,7 @@ final class Read
      * Returns any JSON value, with objects as arrays. An object that an array can't tell from a
      * list stays an object: one without names, or with the names 0, 1, 2.
      */
-    public static function any(mixed $value, string $path): mixed
+    public static function any(#[\SensitiveParameter] mixed $value, string $path): mixed
     {
         if (\is_array($value)) {
             return self::listOf(self::any(...))($value, $path);
@@ -76,7 +76,7 @@ final class Read
      *
      * @return array<array-key, mixed>
      */
-    public static function object(mixed $value, string $path): array
+    public static function object(#[\SensitiveParameter] mixed $value, string $path): array
     {
         return self::mapOf(self::any(...))($value, $path);
     }
@@ -88,7 +88,11 @@ final class Read
      */
     public static function listOf(callable $item): \Closure
     {
-        return static function (mixed $value, string $path) use ($item): array {
+        return static function (
+            #[\SensitiveParameter]
+            mixed $value,
+            string $path,
+        ) use ($item): array {
             if (!\is_array($value)) {
                 throw self::isNot('a list', $path);
             }
@@ -108,7 +112,11 @@ final class Read
      */
     public static function mapOf(callable $item): \Closure
     {
-        return static function (mixed $value, string $path) use ($item): array {
+        return static function (
+            #[\SensitiveParameter]
+            mixed $value,
+            string $path,
+        ) use ($item): array {
             $items = [];
             foreach (self::fields($value, $path)->all() as $name => $one) {
                 $items[$name] = $item($one, "{$path}.*");
@@ -142,7 +150,11 @@ final class Read
      */
     public static function page(callable $item): \Closure
     {
-        return static function (mixed $value, string $path) use ($item): array {
+        return static function (
+            #[\SensitiveParameter]
+            mixed $value,
+            string $path,
+        ) use ($item): array {
             if (\is_array($value)) {
                 $items = self::listOf($item)($value, $path);
 
@@ -172,10 +184,14 @@ final class Read
     {
         $page = self::page($item);
 
-        return static fn(mixed $value, string $path): array => $page($value, $path)['items'];
+        return static fn(
+            #[\SensitiveParameter]
+            mixed $value,
+            string $path,
+        ): array => $page($value, $path)['items'];
     }
 
-    public static function fields(mixed $value, string $path): Fields
+    public static function fields(#[\SensitiveParameter] mixed $value, string $path): Fields
     {
         return $value instanceof \stdClass
             ? new Fields($value, $path)

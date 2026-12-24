@@ -18,7 +18,7 @@ final readonly class BulkRoleAssignmentReport extends Model
     ) {}
 
     /** @internal */
-    public static function read(mixed $value, string $path): self
+    public static function read(#[\SensitiveParameter] mixed $value, string $path): self
     {
         $in = Read::fields($value, $path);
 

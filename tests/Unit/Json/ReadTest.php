@@ -267,8 +267,14 @@ final class ReadTest extends TestCase
     #[Test]
     public function keepsASecretOutOfTheTrace(): void
     {
-        $shown = Values::trace(static fn(): mixed => Read::secret([Values::SECRET], 'reply'));
+        $reply = Decode::body('{"data":[{"a":{"secret":"' . Values::SECRET . '"},"b":1}]}');
+        $broken = Read::items(Read::mapOf(Read::mapOf(Read::string(...))));
+        $traces = [
+            Values::trace(static fn(): mixed => Read::secret([Values::SECRET], 'reply')),
+            Values::trace(static fn(): mixed => Read::object([Values::SECRET], 'reply')),
+            Values::trace(static fn(): mixed => $broken($reply, 'reply')),
+        ];
 
-        self::assertStringNotContainsString(Values::SECRET, $shown);
+        self::assertStringNotContainsString(Values::SECRET, implode('', $traces));
     }
 }
