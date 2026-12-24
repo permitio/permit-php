@@ -269,7 +269,8 @@ class Emitter:
         not_set = any(field.default == _NOT_SET for field in fields)
         says = _NOT_SET_IN_A_REPLY if model["direction"] == "both" and not_set else ""
         code = "\n".join(body)
-        used = [path for name, path in _USED.items() if re.search(rf"\b{name}\b", code)]
+        plain = re.sub(r"/\*\*.*?\*/", "", code, flags=re.DOTALL)
+        used = [path for name, path in _USED.items() if re.search(rf"\b{name}\b", plain)]
         return "\n".join(
             [
                 _HEAD.format("Permit\\Model"),
@@ -305,6 +306,8 @@ class Emitter:
     # Comments
 
     def _comment_of(self, model: Json, says: str) -> list[str]:
+        if not model["doc"]:
+            raise ValueError(f"{model['name']} has no text.")
         paragraphs = [self._text(model["doc"], says)]
         if model["stage"] == "early-access":
             this = "enum" if model["kind"] == "enum" else "class"

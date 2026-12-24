@@ -45,6 +45,10 @@ class TextTest(unittest.TestCase):
     def test_a_text_without_letters_says_nothing(self) -> None:
         self.assertNotIn("...", _documented("...").replace("(...)", ""))
 
+    def test_stops_at_a_class_without_a_text(self) -> None:
+        with self.assertRaisesRegex(ValueError, "PetRead has no text"):
+            code(model("PetRead", "reply", needed("a"), doc=""))
+
     def test_a_text_cannot_end_the_comment_or_start_a_tag(self) -> None:
         text = _documented("Matches a/*/b. " + "@tag " * 60)
         self.assertIn("a/*\\/b", text)

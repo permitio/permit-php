@@ -218,6 +218,12 @@ class RequestTest(unittest.TestCase):
             "        public ProxyConfigSecret|NotSet|null $secret = NotSet::Value,",
         )
 
+    def test_a_word_in_a_comment_is_no_import(self) -> None:
+        doc = "Read and Write this Secret. A ProxyConfigSecret is NotSet."
+        text = _created(needed("key", doc=doc))
+        self.assertIn(doc, text)
+        self.assertEqual(text.count("\nuse "), 1)
+
     def test_a_long_line_is_broken(self) -> None:
         names = [f"a_field_with_a_long_name_{n}" for n in range(4)]
         text = _created(*(field(name, map_of("any"), redacted=True) for name in names))
