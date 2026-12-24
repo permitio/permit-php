@@ -8,7 +8,7 @@ The Composer package is `permitio/permit-php`. The public PHP namespace is
 - Keep the wire format and generated namespaces compatible. Update related reference
   pages when a public method or model changes.
 - Use synthetic identities in tests. Never log a bearer token, raw request, response
-  body or unfiltered exception. Do not send Slack previews or call a real PDP.
+  body or unfiltered exception. Do not post to Slack or call a real PDP.
 - Keep Composer and workflow dependency changes in their respective lockfiles.
   Publishing and credential changes are separate maintainer operations.
 

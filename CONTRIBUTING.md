@@ -45,9 +45,12 @@ fixtures in tests and keep credentials and raw API responses out of diagnostics.
 
 Commit lockfiles with dependency changes. CI checks the locked packages and resolves
 the highest and lowest compatible runtime dependencies. A weekly scan checks both
-lockfiles, the runtime dependency ranges and the Git history. To preview weekly
-notifications locally, run `node .github/scripts/slack-previews.ts`. This command uses
-a fake transport and writes ignored JSON files.
+lockfiles, the runtime dependency ranges and the Git history.
+
+The workflows post to Slack with the shared action `slack-notify` of
+[permitio/actions](https://github.com/permitio/actions). The `config` of the step says what
+the message reports. With `dry-run: true` the action posts nothing and has the message in
+its output `payload`. Do not print the message of the security scan in a public log.
 
 ## Distribution
 
