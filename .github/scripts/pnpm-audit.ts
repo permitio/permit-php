@@ -1,10 +1,13 @@
-import type { DependencyFinding } from '#ci/dependency-finding.ts';
 import { readFile } from 'node:fs/promises';
-import { InputError } from '#ci/slack.ts';
+import { InputError } from '#ci/input-error.ts';
 
 const severityOrder = ['critical', 'high', 'moderate', 'low', 'info'] as const;
 
-type Finding = DependencyFinding & { readonly severity: (typeof severityOrder)[number] };
+interface Finding {
+  readonly severity: (typeof severityOrder)[number];
+  readonly name: string;
+  readonly id: string;
+}
 
 function object(value: unknown): Record<string, unknown> {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) {

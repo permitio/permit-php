@@ -10,7 +10,6 @@ auth.json
 coverage/
 .cache/
 node_modules/
-slack-previews/
 
 # Machine-specific settings and credentials
 .env
