@@ -12,6 +12,7 @@ use Permit\Internal\Http\Reply;
 use Permit\Internal\Http\Request;
 use Permit\Permit;
 use Permit\Scope;
+use Permit\Tests\Support\Certificate;
 use Permit\Tests\Support\StubServer;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -26,7 +27,7 @@ final class TlsTest extends TestCase
 
     protected function setUp(): void
     {
-        [$this->file, $this->path] = self::file(self::certificate());
+        [$this->file, $this->path] = self::file(Certificate::create());
         $this->server = new StubServer($this->path);
     }
 
@@ -103,34 +104,6 @@ final class TlsTest extends TestCase
         } catch (NoReply $e) {
             return $e;
         }
-    }
-
-    /** Returns a certificate that signs itself, and its key. */
-    private static function certificate(): string
-    {
-        [$config, $path] = self::file("[req]\ndistinguished_name = name\n[name]\n[extensions]\n"
-            . "subjectAltName = IP:127.0.0.1\n");
-        $options = [
-            'config' => $path,
-            'private_key_type' => OPENSSL_KEYTYPE_EC,
-            'curve_name' => 'prime256v1',
-            'digest_alg' => 'sha256',
-            'x509_extensions' => 'extensions',
-        ];
-        $key = openssl_pkey_new($options);
-        self::assertNotFalse($key);
-        $request = openssl_csr_new(['commonName' => 'stub'], $key, $options);
-        self::assertInstanceOf(\OpenSSLCertificateSigningRequest::class, $request);
-        self::assertInstanceOf(\OpenSSLAsymmetricKey::class, $key);
-        $certificate = openssl_csr_sign($request, null, $key, 1, $options);
-        self::assertNotFalse($certificate);
-        openssl_x509_export($certificate, $certificateText);
-        openssl_pkey_export($key, $keyText, null, $options);
-        self::assertIsString($certificateText);
-        self::assertIsString($keyText);
-        fclose($config);
-
-        return $certificateText . $keyText;
     }
 
     /** @return array{resource, string} A temporary file with this text, and its path */
