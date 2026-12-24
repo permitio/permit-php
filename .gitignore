@@ -2,12 +2,13 @@
 vendor/
 composer.phar
 auth.json
-.php_cs.cache
 .php-cs-fixer.cache
 .phpunit.result.cache
 .phpunit.cache/
 .phpstan/
 coverage/
+.phpdoc/
+__pycache__/
 .cache/
 node_modules/
 
