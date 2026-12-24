@@ -148,6 +148,16 @@ final readonly class Caller
     }
 
     /**
+     * Checks the client for a call that has nothing to send.
+     *
+     * @throws \LogicException If the client is closed
+     */
+    public function requireOpen(): void
+    {
+        $this->shared->requireOpen();
+    }
+
+    /**
      * Returns the last reply, with any status.
      *
      * @throws PermitException If there is none

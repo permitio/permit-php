@@ -4,8 +4,16 @@ declare(strict_types=1);
 
 namespace Permit;
 
+use Permit\Decision\AuthorizedUsers;
+use Permit\Decision\LocalRoleAssignment;
+use Permit\Decision\ObjectPermissions;
+use Permit\Decision\TenantDetails;
 use Permit\Exception\PermitException;
+use Permit\Exception\UnexpectedResponseException;
+use Permit\Filter\LocalRoleAssignmentFilter;
 use Permit\Internal\Config;
+use Permit\Internal\Context;
+use Permit\Internal\Decisions;
 use Permit\Internal\Shared;
 use Permit\Internal\Version;
 use Permit\Service\AccessRequestsService;
@@ -118,6 +126,288 @@ final class Permit
     }
 
     /**
+     * Returns whether a user may do an action on a resource.
+     *
+     *     $report = new CheckResource('document', 'report-7', tenant: 'acme');
+     *     if ($permit->check('ann', 'read', $report)) { ... }
+     *
+     * False always means that the PDP denied the action. Every failure throws. To deny when the PDP
+     * cannot answer, catch {@see PermitException}. The cloud PDP does not evaluate attribute-based
+     * rules, and does not say so.
+     *
+     * @param CheckUser|string $user The user, or its key
+     * @param string $action The key of the action, such as `read`
+     * @param CheckResource|string $resource The resource, or a text such as `document` or
+     *     `document:budget`
+     * @param array<string, mixed> $context What the policy can read. It is merged with the context
+     *     of the client, and wins.
+     * @return bool True if the PDP allows it, and false if it denies it
+     * @throws \InvalidArgumentException If a text is blank, JSON has no form for a value, or
+     *     neither the resource nor the client has a tenant
+     * @throws UnexpectedResponseException If the reply is not a decision
+     * @throws PermitException If the call fails for another reason
+     */
+    public function check(
+        CheckUser|string $user,
+        string $action,
+        CheckResource|string $resource,
+        #[\SensitiveParameter]
+        array $context = [],
+    ): bool {
+        return $this->decisions()->check(new CheckRequest($user, $action, $resource, $context));
+    }
+
+    /**
+     * Makes several checks with one request.
+     *
+     * The PDP limits the size of a request and the time for it. If a list is too long, the call
+     * throws and returns no decision, so split a long list into several calls.
+     *
+     * @param list<CheckRequest> $checks Without any, the call sends nothing
+     * @return list<bool> One decision for each check, in the same order
+     * @throws \InvalidArgumentException If the list is not one of checks, JSON has no form for a
+     *     value, or neither the resource of a check nor the client has a tenant. Then no check is
+     *     made.
+     * @throws UnexpectedResponseException If the reply does not have one decision for each check
+     * @throws PermitException If the call fails for another reason
+     */
+    public function bulkCheck(array $checks): array
+    {
+        return $this->decisions()->bulkCheck($checks);
+    }
+
+    /**
+     * Returns the objects that a user may do an action on. It makes one bulk check.
+     *
+     *     $visible = $permit->filterObjects('ann', 'read', $reports, fn(Report $report) =>
+     *         new CheckResource('document', $report->id, tenant: $report->tenant));
+     *
+     * The PDP limits the size of a request and the time for it. If there are too many objects, the
+     * call throws and returns none, so split them into several calls.
+     *
+     * @template T
+     * @param CheckUser|string $user The user, or its key
+     * @param string $action The key of the action, such as `read`
+     * @param array<array-key, T> $objects Without any, the call sends nothing
+     * @param callable(T): (CheckResource|string) $resourceOf Returns the resource of an object
+     * @param array<string, mixed> $context What the policy can read. It is merged with the context
+     *     of the client, and wins.
+     * @return list<T> The allowed objects, in the same order and without their array keys
+     * @throws \InvalidArgumentException If a text is blank, JSON has no form for a value, or
+     *     neither a resource nor the client has a tenant. Then no check is made.
+     * @throws UnexpectedResponseException If the reply does not have one decision for each object
+     * @throws PermitException If the call fails for another reason
+     */
+    public function filterObjects(
+        CheckUser|string $user,
+        string $action,
+        #[\SensitiveParameter]
+        array $objects,
+        callable $resourceOf,
+        #[\SensitiveParameter]
+        array $context = [],
+    ): array {
+        return $this->decisions()->filterObjects($user, $action, $objects, $resourceOf, $context);
+    }
+
+    /**
+     * Returns the tenants in which a user may do an action on a resource. The PDP decides for each
+     * tenant, so the tenant of the resource does not matter. The list can have a tenant that the
+     * object is not in, because the PDP does not compare it with that of the stored object.
+     *
+     * Only the PDP container serves this call. {@see Permit::getUserPermissions()} works with the
+     * cloud PDP too.
+     *
+     * @param CheckUser|string $user The user, or its key
+     * @param string $action The key of the action, such as `read`
+     * @param CheckResource|string $resource The resource, or a text such as `document` or
+     *     `document:budget`
+     * @param array<string, mixed> $context What the policy can read. It is merged with the context
+     *     of the client, and wins.
+     * @return list<TenantDetails> The tenants that allow it
+     * @throws \InvalidArgumentException If a text is blank, or JSON has no form for a value
+     * @throws UnexpectedResponseException If the reply is not a list of decisions
+     * @throws PermitException If the call fails for another reason
+     */
+    public function checkInAllTenants(
+        CheckUser|string $user,
+        string $action,
+        CheckResource|string $resource,
+        #[\SensitiveParameter]
+        array $context = [],
+    ): array {
+        $check = new CheckRequest($user, $action, $resource, $context);
+
+        return $this->decisions()->checkInAllTenants($check);
+    }
+
+    /**
+     * Returns whether a user may send an HTTP request to a URL. The URL mapping rules of the
+     * environment decide which action and resource that is. The PDP denies a URL without a rule.
+     *
+     * Only the PDP container serves this call.
+     *
+     * @param CheckUser|string $user The user, or its key
+     * @param string $httpMethod The HTTP method, such as `GET`
+     * @param string $url The URL, such as `https://app.example.com/documents/budget`
+     * @param string $tenant The key of the tenant to decide in
+     * @param array<string, mixed> $context What the policy can read. It is merged with the context
+     *     of the client, and wins.
+     * @return bool True if the PDP allows it, and false if it denies it
+     * @throws \InvalidArgumentException If a text is blank, or JSON has no form for a value
+     * @throws UnexpectedResponseException If the reply is not a decision
+     * @throws PermitException If the call fails for another reason
+     */
+    public function checkUrl(
+        CheckUser|string $user,
+        string $httpMethod,
+        #[\SensitiveParameter]
+        string $url,
+        string $tenant,
+        #[\SensitiveParameter]
+        array $context = [],
+    ): bool {
+        return $this->decisions()->checkUrl($user, $httpMethod, $url, $tenant, $context);
+    }
+
+    /**
+     * Returns the tenants in which a user has a role. The PDP leaves out a tenant in which the user
+     * is a member without a role, and does not count roles on single objects.
+     *
+     * @param CheckUser|string $user The user, or its key
+     * @param array<string, mixed> $context What the policy can read. It is merged with the context
+     *     of the client, and wins.
+     * @return list<TenantDetails>
+     * @throws \InvalidArgumentException If the key is blank, or JSON has no form for a value
+     * @throws UnexpectedResponseException If the reply is not a list of tenants
+     * @throws PermitException If the call fails for another reason
+     */
+    public function getUserTenants(
+        CheckUser|string $user,
+        #[\SensitiveParameter]
+        array $context = [],
+    ): array {
+        return $this->decisions()->getUserTenants($user, $context);
+    }
+
+    /**
+     * Returns the permissions and roles of a user, in each tenant and on each object. Without a
+     * filter, it returns all of them.
+     *
+     * The PDP container includes what attribute-based rules allow only if the context has
+     * `enable_abac_user_permissions` set to true, and only for the types in $resourceTypes. Name
+     * `__tenant` there too, to keep what the roles in tenants allow. The cloud PDP never includes
+     * what attribute-based rules allow.
+     *
+     * Your own policy code cannot read the context here. If it makes an attribute from the context,
+     * a rule on that attribute can decide otherwise than in {@see Permit::check()}.
+     *
+     * @param CheckUser|string $user The user, or its key
+     * @param list<string>|NotSet $tenants Only what the user has in the tenants with these keys.
+     *     This narrows the result, and is not a permission check. Before you use an entry for one
+     *     tenant, compare the key of its tenant.
+     * @param list<string>|NotSet $resources Only what the user has on these objects, each with its
+     *     type, such as `document:budget`. A tenant is an object of the type `__tenant`, such as
+     *     `__tenant:acme`. What a role in a tenant allows is listed under the tenant, and not under
+     *     each object.
+     * @param list<string>|NotSet $resourceTypes Only what the user has on objects of the types with
+     *     these keys. Without `__tenant`, the result leaves out what the roles in tenants allow,
+     *     also for objects of the other types.
+     * @param array<string, mixed> $context What the PDP can read. It is merged with the context of
+     *     the client, and wins.
+     * @return array<array-key, ObjectPermissions> By object, such as `__tenant:acme` for a tenant
+     *     and `document:budget` for an object
+     * @throws \InvalidArgumentException If a filter is an empty list, a text is blank, or JSON has
+     *     no form for a value
+     * @throws UnexpectedResponseException If the reply is not a map of permissions
+     * @throws PermitException If the call fails for another reason
+     */
+    public function getUserPermissions(
+        CheckUser|string $user,
+        array|NotSet $tenants = NotSet::Value,
+        array|NotSet $resources = NotSet::Value,
+        array|NotSet $resourceTypes = NotSet::Value,
+        #[\SensitiveParameter]
+        array $context = [],
+    ): array {
+        return $this->decisions()->getUserPermissions(
+            $user,
+            $tenants,
+            $resources,
+            $resourceTypes,
+            $context,
+        );
+    }
+
+    /**
+     * Returns the users who may do an action on a resource.
+     *
+     * The PDP container includes a user whom only an attribute-based rule allows if the context has
+     * `enable_abac_authorized_users` set to true. The cloud PDP never includes such a user.
+     *
+     * Your own policy code cannot read the context here. If it makes an attribute from the context,
+     * a rule on that attribute can decide otherwise than in {@see Permit::check()}.
+     *
+     * @param string $action The key of the action, such as `read`
+     * @param CheckResource|string $resource The resource, or a text such as `document` or
+     *     `document:budget`
+     * @param array<string, mixed> $context What the PDP can read. It is merged with the context of
+     *     the client, and wins.
+     * @return AuthorizedUsers The users, and what allows each of them
+     * @throws \InvalidArgumentException If a text is blank, JSON has no form for a value, or
+     *     neither the resource nor the client has a tenant
+     * @throws UnexpectedResponseException If the reply is not a map of users
+     * @throws PermitException If the call fails for another reason
+     */
+    public function getAuthorizedUsers(
+        string $action,
+        CheckResource|string $resource,
+        #[\SensitiveParameter]
+        array $context = [],
+    ): AuthorizedUsers {
+        return $this->decisions()->getAuthorizedUsers($action, $resource, $context);
+    }
+
+    /**
+     * Reads one page of the role assignments that the PDP container holds. They are not a decision:
+     * use {@see Permit::check()} to allow something.
+     *
+     * Only the PDP container serves this call.
+     *
+     * @param int $page The number of the page, from 1
+     * @param int|null $perPage How many role assignments a page has, up to 100. Null leaves it to
+     *     the container, which then gives 30.
+     * @return Page<LocalRoleAssignment> Without counts, because the container does not send them
+     * @throws \InvalidArgumentException If a text of the filter is blank, or a number is below 1
+     * @throws PermitException If the call fails
+     */
+    public function getLocalRoleAssignments(
+        ?LocalRoleAssignmentFilter $filter = null,
+        int $page = 1,
+        ?int $perPage = null,
+    ): Page {
+        return $this->decisions()->getLocalRoleAssignments($filter, $page, $perPage);
+    }
+
+    /**
+     * Returns all role assignments that the PDP container holds and that match. Only reading them
+     * sends requests, one for each page. Only the PDP container serves this call.
+     *
+     * @param int $page The page to start at, from 1
+     * @param int|null $perPage How many role assignments a request reads. Null and any number above
+     *     100 mean 100.
+     * @return Paged<LocalRoleAssignment> A loop over it throws a PermitException if a request fails
+     * @throws \InvalidArgumentException If a text of the filter is blank, or a number is below 1
+     */
+    public function getAllLocalRoleAssignments(
+        ?LocalRoleAssignmentFilter $filter = null,
+        int $page = 1,
+        ?int $perPage = null,
+    ): Paged {
+        return $this->decisions()->getAllLocalRoleAssignments($filter, $page, $perPage);
+    }
+
+    /**
      * Returns the requests of users for access.
      *
      * Early access: the API can change, and this service with it, also in a minor release.
@@ -142,7 +432,7 @@ final class Permit
     /** Returns the AuthZEN Authorization API of the PDP. */
     public function authZen(): AuthZenService
     {
-        return new AuthZenService($this->shared->pdp());
+        return new AuthZenService($this->shared->pdp(), $this->context());
     }
 
     /** Returns the service for the rules that give user sets permissions on resource sets. */
@@ -336,6 +626,20 @@ final class Permit
     public function __unserialize(array $data): never
     {
         throw new \LogicException('A Permit client cannot be unserialized.');
+    }
+
+    private function decisions(): Decisions
+    {
+        return new Decisions(
+            $this->shared->pdp(),
+            $this->context(),
+            $this->shared->config->options->defaultTenant,
+        );
+    }
+
+    private function context(): Context
+    {
+        return new Context($this->shared->config->options->context);
     }
 
     private function with(Shared $shared): self

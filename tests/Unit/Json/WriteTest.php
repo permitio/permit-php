@@ -262,6 +262,13 @@ final class WriteTest extends TestCase
     }
 
     #[Test]
+    public function leavesOutAnEmptyMap(): void
+    {
+        self::assertSame(NotSet::Value, Write::unlessEmpty([]));
+        self::assertSame('{"0":null}', json_encode(Write::unlessEmpty([null])));
+    }
+
+    #[Test]
     public function returnsAList(): void
     {
         self::assertSame(['a', 'b'], Write::list('users', ['a', 'b']));

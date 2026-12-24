@@ -77,6 +77,17 @@ final class Write
     }
 
     /**
+     * Returns a map of a request as an object, or NotSet without a value. The PDP takes a map that
+     * is empty for one that is left out.
+     *
+     * @param array<array-key, mixed> $map One that map() took, or that a reply had
+     */
+    public static function unlessEmpty(#[\SensitiveParameter] array $map): \stdClass|NotSet
+    {
+        return $map === [] ? NotSet::Value : (object) $map;
+    }
+
+    /**
      * Returns a list as it is.
      *
      * @param array<array-key, mixed>|NotSet|null $list
