@@ -19,6 +19,7 @@ final readonly class ProxyConfigSecret implements \JsonSerializable, \Stringable
 
     /** @param Secret|array<array-key, Secret> $value */
     private function __construct(
+        #[\SensitiveParameter]
         private Secret|array $value,
         private ?AuthMechanism $mechanism,
     ) {}

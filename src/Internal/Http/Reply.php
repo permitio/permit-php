@@ -14,6 +14,7 @@ final readonly class Reply
      */
     public function __construct(
         public int $status,
+        #[\SensitiveParameter]
         public array $headers,
         #[\SensitiveParameter]
         public string $body,
