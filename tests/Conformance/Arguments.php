@@ -98,21 +98,6 @@ final class Arguments
         throw new BadCase("{$class} has no parameter for {$key}.");
     }
 
-    /** Returns whether a value is an object with nothing but such objects in it. */
-    private static function hasNoValue(mixed $value): bool
-    {
-        if (!$value instanceof \stdClass) {
-            return false;
-        }
-        foreach ((array) $value as $item) {
-            if (!self::hasNoValue($item)) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
     /** Returns the resource of a check. The form of the value decides what the caller gives. */
     public static function resource(mixed $value): mixed
     {
@@ -140,6 +125,21 @@ final class Arguments
         unset($from->{$name});
 
         return $found;
+    }
+
+    /** Returns whether a value is an object with nothing but such objects in it. */
+    private static function hasNoValue(mixed $value): bool
+    {
+        if (!$value instanceof \stdClass) {
+            return false;
+        }
+        foreach ((array) $value as $item) {
+            if (!self::hasNoValue($item)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /** @param Kind $type */

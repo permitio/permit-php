@@ -21,8 +21,8 @@ final class Operations
     private const string FILE = __DIR__ . '/../../api-specs/ir.json';
 
     /**
-     * Two methods that ir.json has no operation for, and one that has its only argument in parts
-     * here.
+     * Two methods that are no operation in ir.json, and one that takes the fields of its only
+     * argument there.
      */
     private const string OWN = <<<'JSON'
         {"operations": [

@@ -71,14 +71,17 @@ final class Stub
             [0 => ['pipe', 'r'], 1 => ['pipe', 'w']],
             $pipes,
         );
-        if ($process === false) {
-            throw new \RuntimeException('The stub server did not start. It needs Python 3.11.');
-        }
-        $read = [$pipes[1]];
+        $read = $process === false ? [] : [$pipes[1]];
         $none = null;
-        $line = stream_select($read, $none, $none, self::LIMIT) === 1 ? fgets($pipes[1]) : false;
+        $isReady = $read !== [] && stream_select($read, $none, $none, self::LIMIT) === 1;
+        $line = $isReady ? fgets($pipes[1]) : false;
+        if ($process === false || $line === false) {
+            throw new \RuntimeException(
+                'The stub server did not start. It needs Python 3.11 or later as python3.',
+            );
+        }
         /** @var array{api: string, pdp: string, control: non-empty-string} $urls */
-        $urls = json_decode((string) $line, true, 512, JSON_THROW_ON_ERROR);
+        $urls = json_decode($line, true, 512, JSON_THROW_ON_ERROR);
 
         return new self($urls['api'], $urls['pdp'], $urls['control'], $process);
     }
