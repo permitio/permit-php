@@ -4,7 +4,7 @@ from typing import Any
 
 from permit_cases.calls import ALL, REFUSED, REQUIRED, SCOPE, Calls, vary
 from permit_cases.marks import encoded, wire
-from permit_cases.targets import encode
+from permit_cases.targets import encode, target
 from permit_specs.jsontext import Json
 
 _INVALID = {"$bytes": "Zmlu7aCA"}
@@ -161,7 +161,14 @@ def _without(maker: Calls, holder: tuple[str, list[str]], model: str, field: str
 
 def encoding(maker: Calls) -> list[Json]:
     """Returns the cases of the file encoding.json."""
-    return [*_keys(maker), *_scopes(maker), *_queries(maker), *_bodies(maker), *_filters(maker)]
+    return [
+        *_keys(maker),
+        *_scopes(maker),
+        *_queries(maker),
+        *_bodies(maker),
+        *_filters(maker),
+        *_moments(maker),
+    ]
 
 
 def _keys(maker: Calls) -> list[Json]:
@@ -272,9 +279,42 @@ def _filters(maker: Calls) -> list[Json]:
     return found
 
 
+def _moments(maker: Calls) -> list[Json]:
+    """The API takes whole seconds from 1 on, so a time in a second becomes its start or its end."""
+    listed = maker.case("auditLogs.list", REQUIRED)
+    names = ("timestamp_from", "timestamp_to")
+    table: dict[str, tuple[list[str], list[int]]] = {
+        "within-a-second": (
+            ["2026-01-01T02:00:00.900+02:00", "2026-01-01T00:01:00.100Z"],
+            [1767225600, 1767225661],
+        ),
+        "of-the-year-1970": (["1970-01-01T00:00:00Z", "1970-01-01T00:00:00Z"], [1, 1]),
+    }
+    found = []
+    for name, (moments, seconds) in table.items():
+        pairs = [(key, str(second)) for key, second in zip(names, seconds, strict=True)]
+        path = maker.operations["auditLogs.list"]["path"]
+        ids = {"proj_id": SCOPE["project"], "env_id": SCOPE["environment"]}
+        request = {**listed["request"], "target": target(path, ids, [*pairs, ("page", "1")])}
+        args = {"query": dict(zip(names, moments, strict=True))}
+        # An SDK can take whole seconds.
+        skip = {"may_skip": ["typed"]} if name == "within-a-second" else {}
+        found.append(vary(listed, f"times-{name}", args=args, request=request, **skip))
+    late = {"timestamp_from": "2026-01-01T00:01:00Z", "timestamp_to": "2026-01-01T00:00:00Z"}
+    found.append(vary(listed, "refuses-an-end-before-the-start", args={"query": late}, **REFUSED))
+    return found
+
+
 def replies(maker: Calls) -> list[Json]:
     """Returns the cases of the file replies.json."""
-    return [*_broken(maker), *_texts_of_replies(maker), *_fields(maker), *_kept(maker)]
+    return [
+        *_broken(maker),
+        *_texts_of_replies(maker),
+        *_fields(maker),
+        *_nulls_in_replies(maker),
+        *_other_success(maker),
+        *_kept(maker),
+    ]
 
 
 def _broken(maker: Calls) -> list[Json]:
@@ -332,6 +372,37 @@ def _fields(maker: Calls) -> list[Json]:
         for what, body in bodies.items():
             found.append(vary(case, what, reply={"status": 200, "body": body}, fail=fails))
     return found
+
+
+def _nulls_in_replies(maker: Calls) -> list[Json]:
+    """A field that can be missing can also be null, whatever the spec says."""
+    found, seen = [], set()
+    for name, op in maker.operations.items():
+        kind = op["reply"]["type"]
+        if kind is None or op["reply"]["field"]:
+            continue
+        item = kind["items"] if kind["kind"] in ("list", "page") else kind
+        for model in maker.models:
+            fields = [f["name"] for f in model.get("fields", []) if not f["required"]]
+            way = maker.examples.way_to(item, model["name"])
+            if not fields or way is None or model["name"] in seen:
+                continue
+            seen.add(model["name"])
+            inner = maker.examples.model(model["name"], full=False) | dict.fromkeys(fields)
+            found.append(
+                maker.answered(name, maker.examples.along(item, way, inner), model["name"])
+            )
+    return found
+
+
+def _other_success(maker: Calls) -> list[Json]:
+    """Every status from 200 to 299 is a success, also one that the spec does not list."""
+    create, delete = maker.case("users.create", REQUIRED), maker.case("users.delete", REQUIRED)
+    accepted = {"status": 202, "text": "accepted"}
+    return [
+        vary(create, "status-201", reply={**create["reply"], "status": 201}, ok=create["ok"]),
+        vary(delete, "status-202-with-a-text", reply=accepted, ok=None),
+    ]
 
 
 def _kept(maker: Calls) -> list[Json]:

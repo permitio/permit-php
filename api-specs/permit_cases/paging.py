@@ -184,4 +184,5 @@ def _assigned(maker: Calls) -> list[Json]:
         found.append(
             {**vary(case, f"refuses-{name}", args={"query": query}, **REFUSED), "take": None}
         )
-    return found
+    null = {"args": {"query": {"user": "ann", "tenant": None}}, "take": None}
+    return [*found, vary(case, "refuses-null-tenant", **null, **REFUSED, may_skip=["typed"])]

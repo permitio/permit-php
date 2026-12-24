@@ -71,15 +71,68 @@ def cases(maker: Decisions) -> list[Json]:
             sent = {"evaluations": [{**one.sent, "context": region}]}
         changed = Decision(row.do, row.path, row.body, sent, row.answer, row.ok)
         found.append(maker.case(changed, "context-of-the-client", client={"context": region}))
-    return found + _refused(maker)
+    return [*found, *_contexts(maker), *_nulls(maker), *_refused(maker)]
+
+
+def _contexts(maker: Decisions) -> list[Json]:
+    """The context of the client and that of the call, and objects without an entry."""
+    shared, own = {"region": "eu", "o": {"x": 1}}, {"o": {"y": 2}}
+    both = {"context": {"region": "eu", "o": {"x": 1, "y": 2}}}
+    found = []
+    for name, row in _CALLS.items():
+        empty: Json = {"properties": {}}
+        body, sent = {**row.body, "context": own}, {**row.sent, **both}
+        bare = {**row.body, "context": {}, "subject": {**row.body.get("subject", {}), **empty}}
+        bare["resource"] = {**row.body.get("resource", {}), **empty}
+        if name == "searchSubjects":
+            bare["subject"] = row.body["subject"]
+        if name == "evaluations":
+            one = row.body["evaluations"][0]
+            body, sent = (
+                {"evaluations": [{**one, "context": own}, one]},
+                {"evaluations": [{**one, **both}, {**one, "context": shared}]},
+            )
+            answer = {"evaluations": [{"decision": True}] * 2}
+            merged = Decision(row.do, row.path, body, sent, answer, answer["evaluations"])
+        else:
+            merged = Decision(row.do, row.path, body, sent, row.answer, row.ok)
+            found.append(maker.case(row, "empty-properties-and-context", args={"body": bare}))
+        found.append(maker.case(merged, "merged-contexts", client={"context": shared}))
+    return found
+
+
+def _nulls(maker: Decisions) -> list[Json]:
+    """What can be missing in a reply can be null. A tenant that is no text is none."""
+    subject, document = _FOUND["searchSubjects"][0], _FOUND["searchResources"][0]
+    odd = {**document, "properties": {"tenant": {"key": "acme"}, "Tenant": "b", "size": 1}}
+    table = {
+        "evaluation": ("null-context", {"decision": True, "context": None}, {"decision": True}),
+        "searchSubjects": (
+            "null-properties-and-page",
+            {"results": [{**subject, "properties": None}], "page": None},
+            [subject],
+        ),
+        "searchResources": (
+            "tenant-that-is-no-text",
+            {"results": [odd]},
+            [{**document, "properties": {"Tenant": "b", "size": 1}}],
+        ),
+    }
+    return [
+        maker.case(_CALLS[name], what, reply={"status": 200, "body": body}, ok=ok)
+        for name, (what, body, ok) in table.items()
+    ]
 
 
 def _pages(maker: Decisions, name: str) -> list[Json]:
     row = _CALLS[name]
     entry, result = _FOUND[name]
-    first = {"results": [entry], "page": {"next_token": "t 1/é"}}
-    again = {**row.sent, "page": {"next_token": "t 1/é"}}
+    first, other = (
+        {"results": [entry], "page": {"next_token": token}} for token in ("t 1/é", "t 2")
+    )
+    again, then = ({**row.sent, "page": page["page"]} for page in (first, other))
     requests = [row.request(), row.request(again)]
+    endless = {"kind": "unexpected_response", "status": 200}
     replies = [
         {"status": 200, "body": first},
         {"status": 200, "body": {"results": [entry], "page": {"next_token": None}}},
@@ -92,7 +145,16 @@ def _pages(maker: Decisions, name: str) -> list[Json]:
             {
                 "request": requests,
                 "reply": [{"status": 200, "body": first}] * 2,
-                "fail": {"kind": "unexpected_response"},
+                "fail": endless,
+            },
+        ),
+        maker.fails(
+            row,
+            "token-of-an-earlier-page",
+            {
+                "request": [*requests, row.request(then)],
+                "reply": [{"status": 200, "body": page} for page in (first, other, first)],
+                "fail": endless,
             },
         ),
         maker.fails(

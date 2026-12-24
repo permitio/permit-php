@@ -145,6 +145,7 @@ for both.
 - `throughContainer`: the services whose calls can go through the PDP container
 - `filters`: the filters of the lists, by a name that the call names in `filters`. `value` is the
   text of the value, `refuses` is what the SDK refuses, and `calls` limits a filter to some calls.
+  The check fails for a filter that takes a list and does not refuse `empty`.
 - `omitted`: the parameters of the specs that the SDKs do not offer, each with its `reason`. The
   check fails for a parameter that is neither offered nor omitted.
 - `helpers`: the methods without an operation of their own
@@ -388,11 +389,11 @@ A **query parameter** has:
 | --- | --- |
 | `name`, `type`, `required`, `doc` | `value_doc` is the text of the value, or null. `attr_*` stands for any name that starts with `attr_`, followed by the name of an attribute. Its value is a text, a number or a boolean, and each name can be given once. |
 | `source` | `filter`: an option of the list. `paging`: `page` or `per_page`. `argument`: an argument has the same `key`. |
-| `repeated` | True if it takes several values, sent as `name=a&name=b`. `type` is then the type of one value. Leave it out for an empty list. |
+| `repeated` | True if it takes several values, sent as `name=a&name=b`. `type` is then the type of one value. An empty list is refused, see [Rules](#rules-that-are-not-in-irjson). |
 | `default` | What the server takes without it |
 | `send` | `always`; `if_set`: if the caller gave it; `if_true`: only the value true; `if_not_zero`: only another value than 0 |
 | `constraints` | See [Constraints](#constraints) |
-| `refuses` | See `refuses` of a field |
+| `refuses` | See `refuses` of a field. A filter also refuses null, which is not listed here. |
 
 The parameter `wait` takes 0 to 60 seconds, written as a decimal number without zeros at the end.
 Its time is added to the timeout of the call.
@@ -418,12 +419,14 @@ internal model.
 | `form` | `none`: the method returns nothing. `one`: one object. `list`: a plain list. `page`: a page. |
 | `type` | The type of the body, or null |
 | `shapes` | What the body can be: `no_body`, `empty_object`, `object`, `list`, `page` |
-| `statuses` | The successful statuses of the spec |
+| `statuses` | The successful statuses that the spec names. For information: every status from 200 to 299 is a success. |
 | `field` | The only field of the body that the method reads, or null for all. Do not read the others, also not as a fallback. |
 | `result` | The type that the method returns, or null. For an internal model, `note` says what the method returns in its place. |
 | `note` | What else to know to read it, or null |
 
-- A method with the form `none` accepts every successful status and ignores the body.
+- Every status from 200 to 299 is a success, whatever `statuses` says. A redirect is an unexpected
+  response, and the client does not follow it.
+- A method with the form `none` ignores the body.
 - If `shapes` has `list` and `page`, read both forms.
 - For the other forms, a body that is empty, is no JSON, has another type or has not every required
   field is an unexpected response.
@@ -470,8 +473,17 @@ failures:
 An exception has a `field`, a `value` and a `rule`: if the field of the body has this value, the
 other rule applies.
 
-After a failure that does not say whether the server did the work (a lost connection or a 5xx), an
-earlier attempt can be the reason for the next answer:
+The waits between the requests of one call:
+
+- The first wait is at most 200 ms, and each later one at most twice as long, up to 5 seconds. The
+  client takes a random time from 0 to that limit. By default it sends a request again 3 times.
+- `Retry-After` in a reply, in seconds or as a date, replaces this wait. If it is over a minute, the
+  client does not send the request again.
+- If the wait would not end before the timeout of the call, the call ends at once with the failure
+  that it has.
+
+After a failure that does not say whether the server did the work (a connection that was lost after it
+was made, or a 5xx), an earlier attempt can be the reason for the next answer:
 
 - `if_failed` then also sends the request again after 409.
 - A `DELETE` without a body that then gets 404 has done its work, and succeeds. This needs the
@@ -522,7 +534,7 @@ A **field** has:
 | `type` | See [Types](#types) |
 | `required` | In a request, the caller has to give it. In a reply, it has to be there. |
 | `nullable` | The spec allows null |
-| `default` | The default of the spec, or null if it has none. In a reply, it is what a missing value means. In a request, it is only for the documentation: an update can keep the old value of a field that is left out. |
+| `default` | The default of the spec, or null if it has none. In a reply, it is what a missing value means, and it is null where a missing value can say something of its own: for a `nullable` field and for a model. In a request, it is only for the documentation: an update can keep the old value of a field that is left out. |
 | `clears` | Only in a request: null removes the value on the server |
 | `secret` | A credential |
 | `redacted` | It can hold a credential or personal data |
@@ -536,11 +548,13 @@ How to write a model of a request:
   and the SDK offers no way to send null, also if `nullable` is true.
 - Do not send a field that the caller did not set, and do not send its `default` for it. There are three
   exceptions, because the API needs a value:
-  - A field with `required` and `nullable`, but not `clears`, is sent as null if the caller did not set it,
-    such as `first_name` of `UserInviteCreate`. It is not in `required_arguments` of the model.
-  - A field with `required`, `nullable` and `clears` has no value that is safe to assume, such as
-    `first_name` of `UserInviteUpdate`: null would remove what is stored. The SDK refuses a model for
-    which the caller gave neither a value nor null.
+  - A field with `required` and `nullable`, but not `clears`, is sent as null if the caller did not set it.
+    It is not in `required_arguments` of the model. These are `first_name`, `key`, `last_name` and
+    `resource_instance_id` of `UserInviteCreate`, and `attributes` of `UserInviteApprove`.
+  - A field with `required`, `nullable` and `clears` has no value that is safe to assume, because null
+    says that there is to be no value, and removes a stored one. The SDK refuses a model for which the
+    caller gave neither a value nor null. These are `first_name`, `key`, `last_name` and
+    `resource_instance_id` of `UserInviteUpdate`, and `secret` of `ProxyConfigCreate`.
   - `no_direct_roles_on_object` of `RoleDerivationSettings` is the only field of its model, and Java sends
     false for it.
 - In a body for the PDP, leave out an empty `attributes`, `context` or `properties`.
@@ -555,6 +569,60 @@ How to read a model of a reply:
 
 A text form of a model, such as the one for a debugger, never shows a `secret` or a `redacted`
 value. It can say that there is one.
+
+### Rules that are not in `ir.json`
+
+They are the same for every call, and there are [wire cases](conformance/README.md) for them.
+
+**Numbers.** In a value of the type `any` that the API stores, a whole number can be from -2^63 to
+2^64 - 1. The SDK refuses a larger one, which has to be sent as a text. In `attributes`, `context` and
+`properties` of a call to the PDP, and in the filter `attr_*`, a number can have any size. NaN and the
+infinities are refused everywhere, because JSON does not have them.
+
+**Empty filters.** The SDK refuses null and an empty list as the value of a filter, and sends nothing. Such
+a value often comes from a lookup that found nothing, and without the filter the call would return
+everything.
+
+- This holds for each query parameter with the `source` `filter`, for `tenants`, `resources` and
+  `resource_types` of `permit.getUserPermissions`, and for the tenant of `users.getAssignedRoles`.
+- A filter counts as not given only if the caller did not name it. An object that holds all filters, and the
+  size of a page, can be null, which is the same as not given.
+- Some languages cannot tell an empty value from one that was not given, such as C++ with an empty
+  `std::optional`. It means "no filter" there, and the documentation of the SDK says so. An empty list is
+  refused there too.
+
+**The filter `attr_*`.** The API compares texts, so the SDK writes the value as the API writes it:
+
+- A text stays as it is. A boolean is `true` or `false`, and a whole number has all its digits.
+- A decimal is rounded to a 64-bit floating-point number, and has the fewest digits that give this
+  number again. It never has an exponent. If it is whole and below 1e16, it ends with `.0`, as in
+  `10.0`. From 1e16 on it does not.
+- A blank name, null, a list and an object are refused.
+
+**Pages and times.** `page` and `per_page` below 1 are refused. For the times of `auditLogs.list`, the
+SDK moves the start back to the start of its second, and the end on to the end of it. It sends 1 in place
+of 0, which the API takes as not set.
+
+**Scope.** If the scope of the client has no project or no environment, a call that needs one is refused.
+The scope of an API key is known only after the lookup, so this call can have sent the lookup.
+
+**Permission checks.** The context of the client and the context of the call are merged. The call wins,
+and two objects under one name are merged in the same way. A resource without a tenant gets the default
+tenant of the client, which is `default`. For `authZen` the SDK adds no tenant.
+
+**Errors.** The SDK reads these fields of an error reply, if the body is a JSON object:
+
+- `error_code` and `additional_info`
+- the ID of the request: `id`, or the header `X-Request-ID` of the reply if there is no `id`
+- the message: `message`. Without it, `detail` if that is a text, or the text `error` in the object
+  `detail`. The fields that the server refused follow it. Without all of these, it is `title`.
+- the fields that the server refused: the entries of `detail`, or of `errors`, `error` or `reports` in the
+  object `detail` or `additional_info`. The entries are a list, or an object with the names `error-0`,
+  `error-1` and so on. An entry has its place in `loc`, `location` or `reference`, and its text in `msg` or
+  `message`.
+
+It never shows `input` of an entry or `token` of `detail`, because these repeat what the caller sent. A field
+of another type counts as missing, and so does the whole body if it is no JSON object.
 
 ### Constraints
 

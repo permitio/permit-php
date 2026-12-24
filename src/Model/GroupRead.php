@@ -26,13 +26,14 @@ final readonly class GroupRead extends Model
      * @param string $id In the results of {@see \Permit\Service\GroupsService::listChildren()} and
      *     {@see \Permit\Service\GroupsService::listParents()}, this is the ID of the relationship
      *     between the two groups, not of the group. Use the key of the group there.
-     * @param string $groupResourceTypeKey The key of the resource type that the group belongs to.
+     * @param string|null $groupResourceTypeKey The key of the resource type that the group belongs
+     *     to.
      */
     public function __construct(
         public string $groupInstanceKey,
         public string $groupTenant,
         public string $id,
-        public string $groupResourceTypeKey,
+        public ?string $groupResourceTypeKey,
     ) {}
 
     /** @internal */
@@ -44,10 +45,7 @@ final readonly class GroupRead extends Model
             groupInstanceKey: $in->required('group_instance_key', Read::string(...)),
             groupTenant: $in->required('group_tenant', Read::string(...)),
             id: $in->required('id', Read::string(...)),
-            groupResourceTypeKey: $in->optional(
-                'group_resource_type_key',
-                Read::string(...),
-            ) ?? 'group',
+            groupResourceTypeKey: $in->optional('group_resource_type_key', Read::string(...)),
         );
     }
 

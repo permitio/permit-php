@@ -34,6 +34,7 @@ _REPORT = {
     "reference": "subject.agee",
     "surface": None,
 }
+_SENT = "sent-by-the-caller"
 # Bodies that hold no error of the API. The SDK must not show them.
 _UNKNOWN = {
     "html": "<html>private-text</html>",
@@ -56,13 +57,12 @@ def cases(maker: Calls) -> list[Json]:
         for status, kind in _KINDS.items()
     ]
     found += [
-        _fails(
-            get, f"redirect-{status}", _redirect(status), {"kind": "unexpected_response"}
-        )
+        _fails(get, f"redirect-{status}", _redirect(status), {"kind": "unexpected_response"})
         for status in (301, 302, 303, 307, 308)
     ]
     found += [_fails(get, f"body-{name}", *row) for name, row in _bodies().items()]
     found += [_unknown(get, name, text) for name, text in _UNKNOWN.items()]
+    found += [{**_fails(get, f"body-{name}", *row), "hides": [_SENT]} for name, row in _echoes()]
     closed = {**get, "client": {**get["client"], "api_url": "http://127.0.0.1:1"}}
     found.append(
         vary(
@@ -95,6 +95,36 @@ def _unknown(case: Json, name: str, text: str) -> Json:
     }
 
 
+def _echoes() -> list[tuple[str, tuple[Json, Json]]]:
+    """Returns error replies that repeat what the caller sent, which the SDK does not show."""
+    entry = {"loc": ["body", "email"], "msg": "not valid", "type": "value_error", "input": _SENT}
+    named = {"error-0": {"message": "too long", "location": ["conditions"], "input": _SENT}}
+    detail = {"error": "It is built in", "token": _SENT}
+    return [
+        (
+            "input-of-a-field",
+            (
+                {"status": 422, "body": {"detail": [entry]}},
+                {"kind": "validation", "says": ["body.email", "not valid"]},
+            ),
+        ),
+        (
+            "input-of-a-named-field",
+            (
+                {"status": 400, "body": {"detail": {"errors": named}}},
+                {"kind": "api", "says": ["conditions", "too long"]},
+            ),
+        ),
+        (
+            "token-in-detail",
+            (
+                {"status": 403, "body": {"detail": detail}},
+                {"kind": "forbidden", "says": ["It is built in"]},
+            ),
+        ),
+    ]
+
+
 def _bodies() -> dict[str, tuple[Json, Json]]:
     complete = {
         "id": "request-1",
@@ -105,7 +135,8 @@ def _bodies() -> dict[str, tuple[Json, Json]]:
         "additional_info": {"reports": [_REPORT], "n": {"$int": "9007199254740993"}},
     }
     known = {"kind": "validation", "code": "INVALID_INPUT", "request_id": "request-1"}
-    information = {"details": complete["additional_info"], "says": ["What is wrong"]}
+    says = ["What is wrong", _REPORT["reference"], _REPORT["message"]]
+    information = {"details": complete["additional_info"], "says": says}
     fields = [
         {"loc": ["body", 0, "email"], "msg": "not valid", "type": "value_error"},
         {"loc": ["body", "key"], "msg": "too long", "type": "value_error"},

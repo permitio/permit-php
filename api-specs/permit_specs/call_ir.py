@@ -177,7 +177,11 @@ class CallDescriber:
                     f"{name}: calls.json does not offer the query parameter {key}, or say why not."
                 )
                 continue
-            found.append(self._query_parameter(key, parameter, send, texts))
+            described = self._query_parameter(key, parameter, send, texts)
+            is_list = described["repeated"] and described["source"] == "filter"
+            if is_list and "empty" not in described["refuses"]:
+                self.problems.append(f"{name}: calls.json must say that {key} refuses `empty`.")
+            found.append(described)
         if ATTRIBUTES in filters:
             found.append(_attribute_filter(filters.pop(ATTRIBUTES)))
         for key in filters:

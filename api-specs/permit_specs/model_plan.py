@@ -5,6 +5,7 @@ It follows only the fields that the models show, from the operations that the SD
 
 import re
 from collections.abc import Iterable
+from typing import Any
 
 from permit_specs import contract, model_rules, schemas
 from permit_specs.jsontext import Json
@@ -214,15 +215,16 @@ class ModelPlan:
         # Any other row of the field itself has decided about its content.
         if kind in (None, model_rules.OBJECT) and has_any_content(value):
             redacted |= rules.redacts_any_content(path, name)
-        required = name in self._view.schemas[schema].get("required", [])
+        listed = name in self._view.schemas[schema].get("required", [])
+        required = listed or kind == model_rules.REQUIRED
         return {
             "name": name,
             "sdk_name": rules.sdk_name(path, name),
             "doc": self._field_doc(path, definition),
             "type": value,
-            "required": required or kind == model_rules.REQUIRED,
+            "required": required,
             "nullable": schemas.is_nullable(definition),
-            "default": None if kind == model_rules.REQUIRED else default(definition),
+            "default": None if required else _default(definition, value, use),
             "clears": use.request and path in self._part.cleared,
             "secret": kind == model_rules.SECRET,
             "redacted": redacted,
@@ -263,6 +265,19 @@ class ModelPlan:
             "doc": f"A value of `{first.rpartition('.')[2]}`.",
             "values": enum.values,
         }
+
+
+def _default(definition: Json, value: Json, use: Use) -> Any:
+    """Returns the default of the spec, or None if it has none that an SDK can use.
+
+    Null in a reply can say something of its own, such as a proxy config without a credential, and
+    an object with a model has no empty form. Lists and maps have one.
+    """
+    has_empty_form = value["kind"] in ("list", "map")
+    says_something = value["kind"] == "model" or schemas.is_nullable(definition)
+    if use.reply and says_something and not has_empty_form:
+        return None
+    return default(definition)
 
 
 def _has_fixed_fields(definition: Json) -> bool:

@@ -14,8 +14,8 @@ use Permit\NotSet;
  * A part of {@see ResourceRoleCreate}, {@see ResourceRoleUpdate}, {@see RoleBlockEditable} and 3
  * more. For a role that exists, the API keeps the part that this leaves out. `users_with_role`
  * replaces the list of rules. To change the settings of a rule that the role already has, remove
- * the rule with one call, and add it with the new settings in the next. The `when` of this block
- * counts for all rules of the role.
+ * the rule with one call, and add it with the new settings in the next. The
+ * {@see DerivedRoleBlockEdit::$settings} of this block counts for all rules of the role.
  */
 final readonly class DerivedRoleBlockEdit extends Model
 {

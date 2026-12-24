@@ -3,7 +3,7 @@
   "about": "The kind of each error, and what is read from its body.",
   "secrets": {"api_key": "conformance-key-0123456789", "elements": "elements-token-0123456789"},
   "reasons": {},
-  "defaults": {"access_level": ["admin"], "action_groups": [{}], "actions": [[], {}], "allow": [[]], "allowed_tenants": [[]], "assigned_roles": [[]], "assignments_created": [0], "assignments_removed": [0], "associated_tenants": [[]], "attributes": [{}, []], "auth_mechanism": ["Bearer"], "conditions": [{}], "context": [{}], "created": [[]], "debug_audit_logs": [true], "email_notifications": [false], "environment_object": [{}], "evaluations": [[]], "extends": [[]], "granted_to": [{}], "group_resource_type_key": ["group"], "headers": [{}], "jwks_unpinned": [[]], "keys": [[]], "mapping_rules": [[]], "message": [""], "no_direct_roles_on_object": [false], "object_type": ["env"], "objects": [{}], "organization_object": [{}], "pdp_config_object": [{}], "pdp_configs": [[]], "pdp_ids": [[]], "permissions": [[]], "policy_guard_scope_details": [[]], "project_object": [{}], "properties": [{}], "raw_data": [{}], "relations": [{}], "relationships": [[]], "resource_instance_roles": [[]], "results": [[]], "roles": [[], {}], "roles_to_levels": [{}], "settings": [{}], "ttl": [600], "type": ["access_request", "userset", "operation_approval"], "type_attributes": [{}], "updated": [[]], "users": [{}, []], "users_with_role": [[]]},
+  "defaults": {"access_level": ["admin"], "action_groups": [{}], "actions": [[], {}], "allow": [[]], "allowed_tenants": [[]], "assigned_roles": [[]], "assignments_created": [0], "assignments_removed": [0], "associated_tenants": [[]], "attributes": [{}, []], "conditions": [{}], "context": [{}], "created": [[]], "debug_audit_logs": [true], "email_notifications": [false], "environment_object": [{}], "evaluations": [[]], "extends": [[]], "headers": [{}], "jwks_unpinned": [[]], "keys": [[]], "mapping_rules": [[]], "message": [""], "no_direct_roles_on_object": [false], "object_type": ["env"], "organization_object": [{}], "pdp_config_object": [{}], "pdp_configs": [[]], "pdp_ids": [[]], "permissions": [[]], "policy_guard_scope_details": [[]], "project_object": [{}], "properties": [{}], "raw_data": [{}], "relations": [{}], "relationships": [[]], "resource_instance_roles": [[]], "results": [[]], "roles": [[], {}], "roles_to_levels": [{}], "settings": [{}], "type": ["access_request", "userset", "operation_approval"], "type_attributes": [{}], "updated": [[]], "users": [{}, []], "users_with_role": [[]]},
   "cases": [
     {
       "id": "users.get/status-400",
@@ -263,7 +263,7 @@
       "args": {"path": {"user_id": "ann"}},
       "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
       "reply": {"status": 422, "body": {"id": "request-1", "title": "The title", "error_code": "INVALID_INPUT", "message": "What is wrong", "support_link": "https://example.com/support", "additional_info": {"reports": [{"code": "UNDECLARED_REFERENCE", "message": "no such attribute", "reference": "subject.agee", "surface": null}], "n": {"$int": "9007199254740993"}}}},
-      "fail": {"status": 422, "kind": "validation", "code": "INVALID_INPUT", "request_id": "request-1", "details": {"reports": [{"code": "UNDECLARED_REFERENCE", "message": "no such attribute", "reference": "subject.agee", "surface": null}], "n": {"$int": "9007199254740993"}}, "says": ["get_user", "What is wrong"]}
+      "fail": {"status": 422, "kind": "validation", "code": "INVALID_INPUT", "request_id": "request-1", "details": {"reports": [{"code": "UNDECLARED_REFERENCE", "message": "no such attribute", "reference": "subject.agee", "surface": null}], "n": {"$int": "9007199254740993"}}, "says": ["get_user", "What is wrong", "subject.agee", "no such attribute"]}
     },
     {
       "id": "users.get/body-without-information",
@@ -443,6 +443,39 @@
       "reply": {"status": 400, "text": "{\"detail\":[null,1,\"private-text\",{\"loc\":\"private-text\"}]}"},
       "fail": {"status": 400, "kind": "api", "code": null, "says": ["get_user"]},
       "hides": ["private-text"]
+    },
+    {
+      "id": "users.get/body-input-of-a-field",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 422, "body": {"detail": [{"loc": ["body", "email"], "msg": "not valid", "type": "value_error", "input": "sent-by-the-caller"}]}},
+      "fail": {"status": 422, "kind": "validation", "says": ["get_user", "body.email", "not valid"]},
+      "hides": ["sent-by-the-caller"]
+    },
+    {
+      "id": "users.get/body-input-of-a-named-field",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "body": {"detail": {"errors": {"error-0": {"message": "too long", "location": ["conditions"], "input": "sent-by-the-caller"}}}}},
+      "fail": {"status": 400, "kind": "api", "says": ["get_user", "conditions", "too long"]},
+      "hides": ["sent-by-the-caller"]
+    },
+    {
+      "id": "users.get/body-token-in-detail",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 403, "body": {"detail": {"error": "It is built in", "token": "sent-by-the-caller"}}},
+      "fail": {"status": 403, "kind": "forbidden", "says": ["get_user", "It is built in"]},
+      "hides": ["sent-by-the-caller"]
     },
     {
       "id": "users.get/no-server",

@@ -167,6 +167,9 @@ def cases(maker: Decisions) -> list[Json]:
         *_refused(maker, calls),
         *_default_tenant(maker, calls),
         *_contexts(maker, calls),
+        *_empty_objects(maker, calls),
+        *_nulls(maker, calls),
+        *_only_the_container(maker, calls),
         *_headers(maker, calls),
     ]
 
@@ -319,10 +322,12 @@ def _refused(maker: Decisions, calls: dict[str, Decision]) -> list[Json]:
 
 def _empty_filters(maker: Decisions, calls: dict[str, Decision]) -> list[Json]:
     row = calls["getUserPermissions"]
-    return [
+    found = [
         maker.refuses(row, f"empty-{field}", {"user": "john", field: []})
         for field in ("tenants", "resources", "resource_types")
     ]
+    null = {"user": "john", "tenants": None}
+    return [*found, maker.refuses(row, "null-tenants", null, may_skip=["typed"])]
 
 
 def _invalid_text(maker: Decisions, calls: dict[str, Decision]) -> list[Json]:
@@ -410,6 +415,8 @@ def _contexts(maker: Decisions, calls: dict[str, Decision]) -> list[Json]:
         )
         merged = _with(row, row.body, with_region, row.tenant)
         found.append(maker.case(merged, "context-of-the-client", **region))
+        if row.do != "permit.check":
+            found.append(_merged(maker, row))
     check = calls["check"]
     shared = {"a": 1, "b": 1, "n": 1, "o": {"x": 1, "y": 1}, "p": {}}
     own = {"b": 2, "n": None, "o": {"y": 2, "z": 2}, "p": 2}
@@ -437,6 +444,73 @@ def _contexts(maker: Decisions, calls: dict[str, Decision]) -> list[Json]:
     body, sent = {**check.body, "resource": zone}, {**everywhere.sent, "resource": zone}
     found.append(maker.case(_with(everywhere, body, sent), "no-tenant-in-resource-context"))
     return found
+
+
+def _merged(maker: Decisions, row: Decision) -> Json:
+    """The first check of a list has its own context, and the second one only the shared one."""
+    shared, own = {"region": "eu", "o": {"x": 1}}, {"o": {"y": 2}}
+    both = {"region": "eu", "o": {"x": 1, "y": 2}}
+    if row.do == "permit.bulkCheck":
+        body = [{**row.body[0], "context": own}, row.body[0]]
+        sent = [{**row.sent[0], "context": both}, {**row.sent[0], "context": shared}]
+        answer, ok = {"allow": [{"allow": True}, {"allow": False}]}, [True, False]
+        changed = Decision(row.do, row.path, body, sent, answer, ok)
+    else:
+        sent = (
+            [{**one, "context": both} for one in row.sent]
+            if isinstance(row.sent, list)
+            else {**row.sent, "context": both}
+        )
+        changed = _with(row, {**row.body, "context": own}, sent, row.tenant)
+    return maker.case(changed, "merged-contexts", client={"context": shared})
+
+
+def _empty_objects(maker: Decisions, calls: dict[str, Decision]) -> list[Json]:
+    """Attributes and a context without an entry are left out, everywhere in a body."""
+    user = {"key": "john", "attributes": {}}
+    document = {"type": "document", "key": "budget", "attributes": {}, "context": {}}
+    found = []
+    for name in ("check", "checkInAllTenants", "getAuthorizedUsers", "getUserTenants"):
+        row = calls[name]
+        given = {"user": user, "resource": document, "context": {}}
+        body = {**row.body, **{n: v for n, v in given.items() if n in {*row.body, "context"}}}
+        found.append(maker.case(row, "empty-objects", args={"body": body}))
+    return found
+
+
+def _nulls(maker: Decisions, calls: dict[str, Decision]) -> list[Json]:
+    """What can be missing in a reply can be null."""
+    key = {"key": "acme", "attributes": None}
+    resource = {"type": "document", **key}
+    permissions = {
+        "a": {"permissions": ["document:read"], "roles": None, "tenant": None, "resource": None},
+        "b": {"permissions": [], "tenant": key, "resource": resource},
+    }
+    return [
+        maker.case(calls[name], "nulls-in-the-reply", reply={"status": 200, "body": body}, ok=body)
+        for name, body in {"getUserTenants": [key], "getUserPermissions": permissions}.items()
+    ]
+
+
+def _only_the_container(maker: Decisions, calls: dict[str, Decision]) -> list[Json]:
+    """The cloud PDP does not have these routes, and the error says so."""
+    replies: dict[str, tuple[Json, str]] = {
+        "404": ({"status": 404, "text": ""}, "not_found"),
+        "405": ({"status": 405, "body": {}}, "api"),
+        "501": ({"status": 501, "body": {}}, "server"),
+    }
+    return [
+        maker.fails(
+            calls[name],
+            f"only-the-container-has-it-{status}",
+            {
+                "reply": reply,
+                "fail": {"kind": kind, "status": reply["status"], "says": ["container"]},
+            },
+        )
+        for name in ("checkUrl", "checkInAllTenants")
+        for status, (reply, kind) in replies.items()
+    ]
 
 
 def _headers(maker: Decisions, calls: dict[str, Decision]) -> list[Json]:

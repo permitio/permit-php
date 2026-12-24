@@ -18,6 +18,7 @@ FACTS = {"facts_via_pdp": True}
 _REFUSED_FIELDS = {"accessRequests.approve": "role", "elements.approveAccessRequest": "role"}
 _RESULT_KEYS = {"ok", "fail"}
 REFUSED: Json = {"request": [], "reply": [], "fail": {"kind": "invalid_argument"}}
+_ONE = {"total_count": 1, "page_count": 1}
 _TIMES = {"timestamp_from": "2026-01-01T00:00:00Z", "timestamp_to": "2026-01-01T00:01:00Z"}
 
 
@@ -71,6 +72,19 @@ class Calls:
             "client": FACTS,
             "request": self.request(name, case["args"], through_pdp=True),
         }
+
+    def answered(self, name: str, item: Any, model: str) -> Json:
+        """Returns the case of a method whose reply has null in the optional fields of a model."""
+        op, case = self.operations[name], self.case(name, REQUIRED)
+        what = f"null-fields-of-{model}"
+        if op["reply"]["form"] == "one":
+            reply = {**case["reply"], "body": item}
+            result = _RESULTS.get(op["name"], _same)(item, reply["status"])
+            return vary(case, what, reply=reply, ok=result)
+        body = [item] if op["reply"]["shapes"][0] == "list" else {"data": [item], **_ONE}
+        counts = {} if isinstance(body, list) else _ONE
+        result = {"items": [item], **counts} if op["reply"]["form"] == "page" else [item]
+        return vary(case, what, reply={**case["reply"], "body": body}, ok=result)
 
     def failure(self, name: str) -> Json:
         """Returns the case of a method that the server answers with an error."""

@@ -1,11 +1,12 @@
 """Checks every wire case against the IR: its call, its requests, its replies and its result."""
 
-from datetime import datetime
 from typing import Any
 
-from permit_cases import files, marks, targets
+from permit_cases import files, marks, sends, targets
 from permit_cases.catalogue import reply_defaults
+from permit_cases.examples import Examples
 from permit_cases.kinds import Kinds
+from permit_cases.outcomes import LOOKUP, Failure, Outcome, Step, WrongSteps
 from permit_specs.jsontext import Json
 
 CLIENT_KEYS = {
@@ -24,45 +25,25 @@ CLIENT_KEYS = {
     "wait_for_sync",
 }
 DERIVE_KEYS = {"scope", "timeout_ms", "wait_for_sync"}
-STATUS_KINDS = {
-    401: "unauthorized",
-    403: "forbidden",
-    404: "not_found",
-    409: "conflict",
-    422: "validation",
-    429: "rate_limited",
-}
-KINDS = {
-    *STATUS_KINDS.values(),
-    "api",
-    "connection",
-    "invalid_argument",
-    "invalid_config",
-    "server",
-    "timeout",
-    "unexpected_response",
-}
 FAIL_KEYS = {"code", "details", "kind", "request_id", "says", "status"}
-LOOKUP = {"server": "api", "method": "GET", "target": "/v2/api-key/scope"}
 # Fields that no model has. An SDK has to skip them.
 _LATER = {"a_later_field", "added"}
 _NOT_READ = {*_LATER, "debug", "query", "result"}
-# The spec has seconds here, and a case has a moment, as an SDK takes one.
-_MOMENTS = {"timestamp_from", "timestamp_to"}
-# The reply has one text, and the result a list with it.
-_CHANGED_BY_THE_SDK = {"environments.get/one-audience"}
+# A reply has one text or several, and the result always a list.
+_ONE_OR_SEVERAL = {"audience", "issuer"}
 _HELPERS = {
     "permit.filterObjects": "permit.bulkCheck",
     "users.getAssignedRoles": "roleAssignments.list",
 }
-_WAIT_HEADERS = {"X-Wait-Timeout", "X-Timeout-Policy"}
+# A port that nothing listens on.
+_CLOSED = "http://127.0.0.1:1"
 
 
 class Validator:
     """Knows the operations of the IR, and finds each case that does not fit them."""
 
     def __init__(self, ir: Json) -> None:
-        self._kinds = Kinds(ir["models"])
+        self._kinds, self._examples = Kinds(ir["models"]), Examples(ir["models"])
         self._defaults = reply_defaults(ir)
         self._routes = {row["operation"]: row["id"] for row in ir["container_routes"]}
         self.operations = {f"{op['service']}.{op['method']}": op for op in ir["operations"]}
@@ -87,15 +68,29 @@ class Validator:
         op = self.operation(case)
         if found or op is None:
             return [*found, *([] if op else [f"there is no method {case.get('do')}."])]
-        requests = files.one_or_many(case["request"])
-        sent = [request for request in requests if request != LOOKUP]
-        for number, request in enumerate(sent, start=1):
-            problems = self._request(case, op, request)
+        found = self._names(case, op)
+        if "take" in case and not (op["paging"] and op["paging"]["iterator"]):
+            return [*found, "the method has no iterator."]
+        refused = sends.refused_filters(case, op, self._kinds.models)
+        if refused:
+            return found + _refusal(case, refused)
+        if case["request"] == []:
+            return found + _silent(case)
+        arguments = self._arguments(op, case)
+        if arguments:
+            return found + arguments
+        try:
+            outcome = Outcome(case, op, lambda body: not self._reply(op, body))
+        except WrongSteps as error:
+            return [*found, str(error)]
+        for number, step in enumerate(outcome.steps, start=1):
+            problems = self._request(case, op, step)
             found += [f"request {number}: {problem}" for problem in problems]
-        found += self._names(case, op)
-        if sent:
-            found += self._arguments(op, case)
-        return found + (self._result(case, op) if "ok" in case else _failure(case))
+        if outcome.left:
+            found.append(f"nobody sends the last {outcome.left} requests.")
+        if "fail" in case:
+            return found + _failure(case, op, outcome.failure)
+        return found + self._result(case, op, outcome)
 
     def operation(self, case: Json) -> Json | None:
         """Returns the operation of a case. A helper uses the one of another method."""
@@ -143,18 +138,15 @@ class Validator:
         return found
 
     def _names(self, case: Json, op: Json) -> list[str]:
-        """Checks the ID of the operation, and that the method can read all pages."""
-        found = []
-        if "take" in case and not (op["paging"] and op["paging"]["iterator"]):
-            found.append("the method has no iterator.")
-        through = _through_pdp(case, op)
+        """Checks the ID of the operation."""
+        through = sends.through_pdp(case, op)
         route = self._routes.get(case["do"], self._routes[None]) if through else op["id"]
-        if case["operation"] != route:
-            found.append(f"the operation is {route}, and not {case['operation']}.")
-        return found
+        if case["operation"] == route:
+            return []
+        return [f"the operation is {route}, and not {case['operation']}."]
 
-    def _request(self, case: Json, op: Json, request: Json) -> list[str]:
-        through = _through_pdp(case, op)
+    def _request(self, case: Json, op: Json, step: Step) -> list[str]:
+        through, request = sends.through_pdp(case, op), step.request
         server = "pdp" if through else op["server"]
         found = []
         if (request["server"], request["method"]) != (server, op["http_method"]):
@@ -168,50 +160,28 @@ class Validator:
             for name, key in _keys(case, op).items()
             if keys.get(name, key) != key
         ]
-        found += self._query(case, op, pairs)
-        found += _headers(case, op, request, through=through)
-        return found + self._body(case, op, request)
+        found += _encoding(path, pairs) + _query(op, pairs, sends.query(case, op, step.page))
+        if bool(op["body"]) != ("body" in request):
+            return [*found, "the body is missing, or there should be none."]
+        waits = through and op["waits_for_sync"]
+        headers = sends.headers(case, op, request.get("body"), waits=waits)
+        if request.get("headers", {}) != headers:
+            found.append(f"the headers are {headers}.")
+        return found + (self._body(case, op, step) if op["body"] else [])
 
-    def _query(self, case: Json, op: Json, pairs: list[tuple[str, str]]) -> list[str]:
-        rows = {row["name"]: row for row in op["query"]}
-        sent: dict[str, list[str]] = {}
-        for name, value in pairs:
-            sent.setdefault(targets.decode(name), []).append(targets.decode(value))
-        found = []
-        for name, values in sent.items():
-            row = rows.get("attr_*" if name.startswith("attr_") else name)
-            if row is None:
-                found.append(f"the operation has no parameter {name}.")
-            elif len(values) > 1 and not row["repeated"]:
-                found.append(f"the parameter {name} comes more than once.")
-        found += [
-            f"the parameter {name} is missing."
-            for name, row in rows.items()
-            if row["send"] == "always" and name not in sent
-        ]
-        ignored = ("page", "per_page") if "take" in case else ()
-        for name, value in case["args"].get("query", {}).items():
-            row = rows.get("attr_*" if name.startswith("attr_") else name)
-            if row and name not in ignored:
-                wanted = _texts(row, value)
-                if wanted is not None and sent.get(name, []) != wanted:
-                    found.append(f"the parameter {name} is {sent.get(name)}, and not {wanted}.")
-        return found
-
-    def _body(self, case: Json, op: Json, request: Json) -> list[str]:
-        if not op["body"]:
-            return ["the operation has no body."] if "body" in request else []
-        if "body" not in request:
-            return ["the body is missing."]
-        body, kind = request["body"], op["body"]["type"]
+    def _body(self, case: Json, op: Json, step: Step) -> list[str]:
+        body, kind = step.request["body"], op["body"]["type"]
         if op["body"]["form"] == "wrapped_list":
             if not isinstance(body, dict) or [*body] != [op["body"]["field"]]:
                 return [f"the body has more or less than {op['body']['field']}."]
             body = body[op["body"]["field"]]
         found = self._kinds.problems(kind, body, "the body")
-        if op["server"] == "api" and not _holds(body, case["args"].get("body")):
-            found.append("the body is not what the caller gives.")
-        return found
+        if op["server"] == "api":
+            expected = marks.resolve(self._examples.sent(kind, case["args"]["body"]))
+        else:
+            expected = sends.question(case, step.token)
+        same = marks.same(marks.resolve(body), expected)
+        return found if same else [*found, "the body is not what the caller gives."]
 
     def _arguments(self, op: Json, case: Json) -> list[str]:
         """Checks the arguments of a call that sends something. Others can be wrong on purpose."""
@@ -224,6 +194,12 @@ class Validator:
         wanted = {row["key"] for row in op["arguments"] if row["in"] == "path"}
         if args.get("path", {}).keys() != wanted:
             found.append(f"the keys of the path are {sorted(wanted)}.")
+        in_body = [row["field"] for row in op["path_parameters"] if row["source"] == "body"]
+        found += [
+            f"the body has no {name}, which the path needs."
+            for name in in_body
+            if not isinstance(args.get("body"), dict) or name not in args["body"]
+        ]
         rows = {row["name"]: row for row in op["query"]}
         for name, value in args.get("query", {}).items():
             row = rows.get("attr_*" if name.startswith("attr_") else name)
@@ -231,7 +207,7 @@ class Validator:
                 found.append(f"there is no filter {name}.")
                 continue
             for one in value if row["repeated"] and isinstance(value, list) else [value]:
-                kind = {"kind": "date-time"} if name in _MOMENTS else row["type"]
+                kind = {"kind": "date-time"} if name in sends.MOMENTS else row["type"]
                 if row["name"] != "attr_*":
                     found += self._kinds.problems(kind, one, f"the filter {name}", given=True)
         if ("token" in args) != any(row["in"] == "header" for row in op["arguments"]):
@@ -244,58 +220,44 @@ class Validator:
             found += self._kinds.problems(op["body"]["type"], args["body"], "args.body", given=True)
         return found
 
-    def _result(self, case: Json, op: Json) -> list[str]:
-        """Checks the last reply and the result of a call that succeeds."""
-        replies = [reply for reply in files.one_or_many(case["reply"]) if isinstance(reply, dict)]
-        if not replies:
-            return []
-        if op["http_method"] == "DELETE" and replies[-1].get("status") == 404:
-            return [] if case["ok"] is None else ["a delete has no result."]
-        body = replies[-1].get("body")
-        found = self._reply(op, replies[-1], body)
-        return found or self._ok(case, op, body)
+    def _result(self, case: Json, op: Json, outcome: Outcome) -> list[str]:
+        """Checks the result of a call that succeeds."""
+        if outcome.failure:
+            reply = files.one_or_many(case["reply"])[-1]
+            read = "body" in reply and op["reply"]["type"]
+            reasons = self._reply(op, reply["body"]) if read else []
+            return [f"the call fails: {outcome.failure}.", *reasons]
+        ok, value = (
+            self._without_defaults(marks.resolve(one)) for one in (case["ok"], outcome.value)
+        )
+        return [] if marks.same_result(ok, value, {}) else ["ok is not what the reply says."]
 
-    def _reply(self, op: Json, reply: Json, body: Any) -> list[str]:
+    def _without_defaults(self, value: Any) -> Any:
+        """Leaves out each field that is null or has its default, which mean the same."""
+        if isinstance(value, list):
+            return [self._without_defaults(one) for one in value]
+        if not isinstance(value, dict):
+            return value
+        listed = {
+            name: [one] if name in _ONE_OR_SEVERAL and isinstance(one, str) else one
+            for name, one in value.items()
+        }
+        return {
+            name: self._without_defaults(one)
+            for name, one in listed.items()
+            if one is not None
+            and name not in _LATER
+            and not any(marks.same(one, default) for default in self._defaults.get(name, []))
+        }
+
+    def _reply(self, op: Json, body: Any) -> list[str]:
         shape = op["reply"]
-        found = []
-        if reply.get("status") not in shape["statuses"]:
-            found.append(f"the status is one of {shape['statuses']}.")
-        if shape["form"] == "none":
-            return found
         plain = "list" if isinstance(body, list) else "object"
         allowed = {"page": "object"}.get(shape["shapes"][0], shape["shapes"][0])
         if len(shape["shapes"]) == 1 and plain != allowed:
-            found.append(f"the reply is no {allowed}.")
+            return [f"the reply is no {allowed}."]
         known = _known(body, _LATER if op["server"] == "api" else _NOT_READ)
-        return found + self._kinds.problems(shape["type"], known, "the reply")
-
-    def _ok(self, case: Json, op: Json, body: Any) -> list[str]:
-        ok, shape = case["ok"], op["reply"]
-        if "take" in case:
-            return self._kinds.problems({**shape["result"], "kind": "list"}, ok, "ok")
-        match case["do"]:
-            case "permit.filterObjects":
-                objects = case["args"]["body"]["objects"]
-                return [] if all(one in objects for one in ok) else ["ok has another object."]
-            case "permit.getScope":
-                return [] if ok.keys() == {"project", "environment"} else ["ok is no scope."]
-            case "users.sync":
-                ok = ok["user"]
-        if shape["form"] == "none":
-            return [] if ok is None else ["the method has no result."]
-        if shape["form"] == "page":
-            data = body["data"] if isinstance(body, dict) else body
-            counts = {name: ok.get(name) for name in ("total_count", "page_count")}
-            sent = {name: body.get(name) if isinstance(body, dict) else None for name in counts}
-            return (
-                [] if counts == sent and len(data) == len(ok["items"]) else ["ok is another page."]
-            )
-        found = self._kinds.problems(shape["result"], ok, "ok")
-        whole = op["server"] == "api" and shape["form"] == "one" and not shape["field"]
-        same = marks.same_result(ok, _known(body, _LATER), self._defaults)
-        if whole and not same and case["id"] not in _CHANGED_BY_THE_SDK:
-            found.append("ok is not what the reply says.")
-        return found
+        return self._kinds.problems(shape["type"], known, "the reply")
 
 
 def _has_large_number(value: Any) -> bool:
@@ -317,30 +279,59 @@ def _is_reply(reply: Any) -> bool:
     return known and not {"body", "text"} <= reply.keys()
 
 
-def _failure(case: Json) -> list[str]:
-    failure = case["fail"]
-    kinds = files.one_or_many(failure.get("kind"))
-    found = [f"there is no failure {kind}." for kind in kinds if kind not in KINDS]
-    found += [f"a failure has no {name}." for name in failure if name not in FAIL_KEYS]
-    replies = files.one_or_many(case["reply"])
-    if {"invalid_argument", "invalid_config"} & {*kinds}:
-        sent = [r for r in files.one_or_many(case["request"]) if r != LOOKUP]
-        return [*found, *(["it sends something."] if sent else [])]
-    if "status" not in failure:
-        return found
-    last = replies[-1]
-    status = last.get("status") if isinstance(last, dict) else None
-    if status != failure["status"]:
-        found.append(f"the last reply has the status {status}, and not {failure['status']}.")
-    if "unexpected_response" in kinds:
-        return found
-    kind = STATUS_KINDS.get(failure["status"], "server" if failure["status"] >= 500 else "api")
-    return found if kind in kinds else [*found, f"{failure['status']} means {kind}."]
+def _refusal(case: Json, filters: list[str]) -> list[str]:
+    """Checks a call with a filter that is null or empty: it fails, and sends nothing."""
+    if case["request"] == [] and case.get("fail") == {"kind": "invalid_argument"}:
+        return []
+    return [f"the filter {name} is null or empty, so the call is refused." for name in filters]
 
 
-def _through_pdp(case: Json, op: Json) -> bool:
-    through = case.get("client", {}).get("facts_via_pdp", False)
-    return through and op["container_path"] is not None and case["do"] not in _HELPERS
+def _silent(case: Json) -> list[str]:
+    """Checks a case that sends nothing: a refusal, nothing to ask, or no server."""
+    if "ok" in case:
+        known: Any = []
+        if case["do"] == "permit.getScope":
+            known = {**case.get("client", {}), **case.get("derive", {})}.get("scope")
+        return [] if case["ok"] == known else [f"it sends nothing, so the result is {known}."]
+    kinds = {"invalid_argument", "invalid_config"}
+    if _CLOSED in case.get("client", {}).values():
+        kinds = {"connection"}
+    fits = case["fail"].get("kind") in kinds
+    return [] if fits else [f"it sends nothing, so the failure is one of {sorted(kinds)}."]
+
+
+def _failure(case: Json, op: Json, failure: Failure | None) -> list[str]:
+    """Checks how a call fails, and what the error says about it."""
+    expected = case["fail"]
+    found = [f"a failure has no {name}." for name in expected if name not in FAIL_KEYS]
+    if failure is None:
+        return [*found, "the call succeeds."]
+    if (expected.get("kind"), expected.get("status")) != (failure.kind, failure.status):
+        found.append(f"the failure is {failure}.")
+    reply = files.one_or_many(case["reply"])[-1]
+    if not isinstance(reply, dict) or "status" not in reply:
+        return found
+    body = reply["body"] if isinstance(reply.get("body"), dict) else {}
+    known = {
+        "code": body.get("error_code"),
+        "details": body.get("additional_info"),
+        "request_id": body.get("id", reply.get("headers", {}).get("X-Request-ID")),
+    }
+    found += [
+        f"the {name} is {value!r}."
+        for name, value in known.items()
+        if name in expected and not marks.same(expected[name], value)
+    ]
+    texts = f"{op['name']} {body}"
+    if LOOKUP in files.one_or_many(case["request"]):
+        texts += " get_api_key_scope"
+    if sends.through_pdp(case, op) or op["container_only"]:
+        texts += " container"
+    return found + [
+        f"nothing says {text!r}."
+        for text in expected.get("says", [])
+        if not all(part in texts for part in text.split("."))
+    ]
 
 
 def _keys(case: Json, op: Json) -> dict[str, str]:
@@ -356,48 +347,28 @@ def _keys(case: Json, op: Json) -> dict[str, str]:
     return keys
 
 
-def _headers(case: Json, op: Json, request: Json, *, through: bool) -> list[str]:
-    allowed = {row["name"] for row in op["headers"]}
-    if through and op["waits_for_sync"]:
-        allowed |= _WAIT_HEADERS
-    headers = request.get("headers", {}).keys()
-    found = [f"the operation has no header {name}." for name in headers if name not in allowed]
-    waits = "wait_for_sync" in {**case.get("client", {}), **case.get("derive", {})}
-    if through and op["waits_for_sync"] and waits != ("X-Wait-Timeout" in headers):
-        found.append("the header X-Wait-Timeout does not fit the settings.")
-    return found
+def _encoding(path: str, pairs: list[tuple[str, str]]) -> list[str]:
+    """Checks that each part of a target is written in the only form that all servers read."""
+    parts = [*path.split("/"), *(part for pair in pairs for part in pair)]
+    wrong = [part for part in parts if targets.encode(targets.decode(part)) != part]
+    return [f"{part!r} is not written as the README says." for part in wrong]
 
 
-def _texts(row: Json, value: Any) -> list[str] | None:
-    """Returns what a filter sends, or None if only the case says it."""
-    if row["send"] == "if_true" and value is False:
-        return []
-    if row["send"] == "if_not_zero" and value == 0:
-        return []
-    values = value if row["repeated"] and isinstance(value, list) else [value]
-    if any(isinstance(one, dict) for one in values):
-        return None
-    return [_text(row, one) for one in values]
-
-
-def _text(row: Json, value: Any) -> str:
-    if isinstance(value, bool):
-        return "true" if value else "false"
-    if row["name"] in _MOMENTS:
-        return str(int(datetime.fromisoformat(value).timestamp()))
-    return str(value)
-
-
-def _holds(sent: Any, given: Any) -> bool:
-    """True if the body has all that the caller gives, and more only as null."""
-    if isinstance(given, list) and isinstance(sent, list):
-        return len(sent) == len(given) and all(map(_holds, sent, given))
-    if isinstance(given, dict) and isinstance(sent, dict):
-        extra = [sent[name] for name in sent if name not in given]
-        return all(value is None for value in extra) and all(
-            name in sent and _holds(sent[name], value) for name, value in given.items()
-        )
-    return marks.same(marks.resolve(sent), marks.resolve(given))
+def _query(op: Json, pairs: list[tuple[str, str]], expected: dict[str, list[str]]) -> list[str]:
+    known = {row["name"] for row in op["query"]}
+    sent: dict[str, list[str]] = {}
+    for name, value in pairs:
+        sent.setdefault(targets.decode(name), []).append(targets.decode(value))
+    found = [
+        f"the operation has no parameter {name}."
+        for name in sent
+        if ("attr_*" if name.startswith("attr_") else name) not in known
+    ]
+    return found + [
+        f"the parameter {name} is {sent.get(name, [])}, and not {expected.get(name, [])}."
+        for name in sorted(sent.keys() | expected.keys())
+        if sent.get(name) != expected.get(name)
+    ]
 
 
 def _known(value: Any, ignored: set[str]) -> Any:

@@ -26,14 +26,15 @@ final readonly class GroupWithMembers extends Model
      *     type, put the type in front, such as `team:support`.
      * @param string $groupTenant The tenant key or id that the group belongs to.
      * @param list<string>|null $assignedRoles List of roles that are assigned to this group.
-     * @param string $groupResourceTypeKey The key of the resource type that the group belongs to.
+     * @param string|null $groupResourceTypeKey The key of the resource type that the group belongs
+     *     to.
      * @param list<string>|null $users List of user ids that are assigned to this group.
      */
     public function __construct(
         public string $groupInstanceKey,
         public string $groupTenant,
         public ?array $assignedRoles,
-        public string $groupResourceTypeKey,
+        public ?string $groupResourceTypeKey,
         public ?array $users,
     ) {}
 
@@ -46,10 +47,7 @@ final readonly class GroupWithMembers extends Model
             groupInstanceKey: $in->required('group_instance_key', Read::string(...)),
             groupTenant: $in->required('group_tenant', Read::string(...)),
             assignedRoles: $in->optional('assigned_roles', Read::listOf(Read::string(...))),
-            groupResourceTypeKey: $in->optional(
-                'group_resource_type_key',
-                Read::string(...),
-            ) ?? 'group',
+            groupResourceTypeKey: $in->optional('group_resource_type_key', Read::string(...)),
             users: $in->optional('users', Read::listOf(Read::string(...))),
         );
     }

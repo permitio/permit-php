@@ -44,7 +44,8 @@ final readonly class JwksConfig extends Model
      *     'https://session.firebase.google.com/<project-id>') and `audience` '<project-id>'. A
      *     value left unset is taken from the token itself, so it checks nothing. An update whose
      *     `jwks` omits it keeps the stored value; send null to clear it.
-     * @param int|NotSet|null $ttl JWKS cache TTL (in seconds). Null clears it.
+     * @param int|NotSet|null $ttl If you leave it out, it is 600, also in an update. JWKS cache TTL
+     *     (in seconds). Null clears it.
      * @param string|NotSet|null $userKeyClaim The claim of an Elements user JWT whose value is the
      *     Permit user key; unset means 'sub'. Elements login and invite approval read the user key
      *     from this claim only: a request's own `user_key_claim` is accepted only when omitted,

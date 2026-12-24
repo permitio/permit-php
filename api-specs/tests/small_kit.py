@@ -236,7 +236,12 @@ def _calls() -> Json:
         "services": {"permit": "Checks.", "pets": "The pets."},
         "filters": {
             "pet": [
-                {"name": "kind", "doc": "Lists some kinds.", "value": "The kinds."},
+                {
+                    "name": "kind",
+                    "doc": "Lists some kinds.",
+                    "value": "The kinds.",
+                    "refuses": ["empty"],
+                },
                 {"name": "attr_*", "doc": "By attribute.", "value": "A text."},
             ]
         },

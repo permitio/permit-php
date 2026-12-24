@@ -45,7 +45,7 @@ _CASES = [
         "text",
         _GET,
         {"status": 500, "headers": {"X-A": "1"}, "text": {"$bytes": "/w=="}},
-        fail={"kind": ["server", "api"], "status": 500, "says": ["get_a"]},
+        fail={"kind": "server", "status": 500, "says": ["get_a"]},
     ),
     _case("nothing", [], [], fail={"kind": "invalid_argument"}, may_skip=["typed"]),
     _case("tenant", {**_GET, "headers": {"X-Tenant-ID": "t"}}, _GOOD, ok={}),
@@ -171,7 +171,7 @@ class StubTest(unittest.TestCase):
     def test_sends_headers_and_bytes(self) -> None:
         self._load("text")
         self.assertEqual(self._send(_GET), (500, b"\xff"))
-        failure = {"kind": "api", "status": 500, "message": "get_a: status 500"}
+        failure = {"kind": "server", "status": 500, "message": "get_a: status 500"}
         self.assertEqual(self._verdict(fail=failure), [])
 
     def test_compares_the_failure(self) -> None:

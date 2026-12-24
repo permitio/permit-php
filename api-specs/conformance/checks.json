@@ -2,8 +2,8 @@
   "format": 1,
   "about": "The rules of every permission check: replies that are no decision, refused arguments, tenants, contexts and headers.",
   "secrets": {"api_key": "conformance-key-0123456789", "elements": "elements-token-0123456789"},
-  "reasons": {"wide_integers": "The language has no whole number above 2^63 - 1 that keeps every digit.", "valid_text": "The language has no text that is not valid Unicode."},
-  "defaults": {"access_level": ["admin"], "action_groups": [{}], "actions": [[], {}], "allow": [[]], "allowed_tenants": [[]], "assigned_roles": [[]], "assignments_created": [0], "assignments_removed": [0], "associated_tenants": [[]], "attributes": [{}, []], "auth_mechanism": ["Bearer"], "conditions": [{}], "context": [{}], "created": [[]], "debug_audit_logs": [true], "email_notifications": [false], "environment_object": [{}], "evaluations": [[]], "extends": [[]], "granted_to": [{}], "group_resource_type_key": ["group"], "headers": [{}], "jwks_unpinned": [[]], "keys": [[]], "mapping_rules": [[]], "message": [""], "no_direct_roles_on_object": [false], "object_type": ["env"], "objects": [{}], "organization_object": [{}], "pdp_config_object": [{}], "pdp_configs": [[]], "pdp_ids": [[]], "permissions": [[]], "policy_guard_scope_details": [[]], "project_object": [{}], "properties": [{}], "raw_data": [{}], "relations": [{}], "relationships": [[]], "resource_instance_roles": [[]], "results": [[]], "roles": [[], {}], "roles_to_levels": [{}], "settings": [{}], "ttl": [600], "type": ["access_request", "userset", "operation_approval"], "type_attributes": [{}], "updated": [[]], "users": [{}, []], "users_with_role": [[]]},
+  "reasons": {"typed": "The types of the language do not let a caller write this call.", "wide_integers": "The language has no whole number above 2^63 - 1 that keeps every digit.", "valid_text": "The language has no text that is not valid Unicode."},
+  "defaults": {"access_level": ["admin"], "action_groups": [{}], "actions": [[], {}], "allow": [[]], "allowed_tenants": [[]], "assigned_roles": [[]], "assignments_created": [0], "assignments_removed": [0], "associated_tenants": [[]], "attributes": [{}, []], "conditions": [{}], "context": [{}], "created": [[]], "debug_audit_logs": [true], "email_notifications": [false], "environment_object": [{}], "evaluations": [[]], "extends": [[]], "headers": [{}], "jwks_unpinned": [[]], "keys": [[]], "mapping_rules": [[]], "message": [""], "no_direct_roles_on_object": [false], "object_type": ["env"], "organization_object": [{}], "pdp_config_object": [{}], "pdp_configs": [[]], "pdp_ids": [[]], "permissions": [[]], "policy_guard_scope_details": [[]], "project_object": [{}], "properties": [{}], "raw_data": [{}], "relations": [{}], "relationships": [[]], "resource_instance_roles": [[]], "results": [[]], "roles": [[], {}], "roles_to_levels": [{}], "settings": [{}], "type": ["access_request", "userset", "operation_approval"], "type_attributes": [{}], "updated": [[]], "users": [{}, []], "users_with_role": [[]]},
   "cases": [
     {
       "id": "permit.check/whole-empty",
@@ -5246,6 +5246,16 @@
       "fail": {"kind": "invalid_argument"}
     },
     {
+      "id": "permit.getUserPermissions/null-tenants",
+      "operation": "Get_User_Permissions_user_permissions_post",
+      "do": "permit.getUserPermissions",
+      "args": {"body": {"user": "john", "tenants": null}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"},
+      "may_skip": ["typed"]
+    },
+    {
       "id": "permit.check/no-tenant",
       "operation": "is_allowed_allowed_post",
       "do": "permit.check",
@@ -5406,6 +5416,16 @@
       "ok": true
     },
     {
+      "id": "permit.checkUrl/merged-contexts",
+      "operation": "is_allowed_url_allowed_url_post",
+      "do": "permit.checkUrl",
+      "client": {"context": {"region": "eu", "o": {"x": 1}}},
+      "args": {"body": {"user": "john", "http_method": "GET", "url": "https://app.example.com/a?b=c", "tenant": "acme", "context": {"o": {"y": 2}}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed_url", "headers": {"X-Tenant-ID": "acme"}, "body": {"user": {"key": "john"}, "http_method": "GET", "url": "https://app.example.com/a?b=c", "tenant": "acme", "context": {"region": "eu", "o": {"x": 1, "y": 2}}}},
+      "reply": {"status": 200, "body": {"allow": true}},
+      "ok": true
+    },
+    {
       "id": "permit.bulkCheck/context-of-the-client",
       "operation": "is_allowed_bulk_allowed_bulk_post",
       "do": "permit.bulkCheck",
@@ -5416,12 +5436,32 @@
       "ok": [true]
     },
     {
+      "id": "permit.bulkCheck/merged-contexts",
+      "operation": "is_allowed_bulk_allowed_bulk_post",
+      "do": "permit.bulkCheck",
+      "client": {"context": {"region": "eu", "o": {"x": 1}}},
+      "args": {"body": [{"user": "john", "action": "read", "resource": "document:budget", "context": {"o": {"y": 2}}}, {"user": "john", "action": "read", "resource": "document:budget"}]},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed/bulk", "body": [{"user": {"key": "john"}, "action": "read", "resource": {"type": "document", "key": "budget", "tenant": "default", "context": {"tenant": "default"}}, "context": {"region": "eu", "o": {"x": 1, "y": 2}}}, {"user": {"key": "john"}, "action": "read", "resource": {"type": "document", "key": "budget", "tenant": "default", "context": {"tenant": "default"}}, "context": {"region": "eu", "o": {"x": 1}}}]},
+      "reply": {"status": 200, "body": {"allow": [{"allow": true}, {"allow": false}]}},
+      "ok": [true, false]
+    },
+    {
       "id": "permit.filterObjects/context-of-the-client",
       "operation": "is_allowed_bulk_allowed_bulk_post",
       "do": "permit.filterObjects",
       "client": {"context": {"region": "eu"}},
       "args": {"body": {"user": "john", "action": "read", "objects": ["document:budget"]}},
       "request": {"server": "pdp", "method": "POST", "target": "/allowed/bulk", "body": [{"user": {"key": "john"}, "action": "read", "resource": {"type": "document", "key": "budget", "tenant": "default", "context": {"tenant": "default"}}, "context": {"region": "eu"}}]},
+      "reply": {"status": 200, "body": {"allow": [{"allow": true}]}},
+      "ok": ["document:budget"]
+    },
+    {
+      "id": "permit.filterObjects/merged-contexts",
+      "operation": "is_allowed_bulk_allowed_bulk_post",
+      "do": "permit.filterObjects",
+      "client": {"context": {"region": "eu", "o": {"x": 1}}},
+      "args": {"body": {"user": "john", "action": "read", "objects": ["document:budget"], "context": {"o": {"y": 2}}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed/bulk", "body": [{"user": {"key": "john"}, "action": "read", "resource": {"type": "document", "key": "budget", "tenant": "default", "context": {"tenant": "default"}}, "context": {"region": "eu", "o": {"x": 1, "y": 2}}}]},
       "reply": {"status": 200, "body": {"allow": [{"allow": true}]}},
       "ok": ["document:budget"]
     },
@@ -5436,12 +5476,32 @@
       "ok": []
     },
     {
+      "id": "permit.checkInAllTenants/merged-contexts",
+      "operation": "is_allowed_all_tenants_allowed_all_tenants_post",
+      "do": "permit.checkInAllTenants",
+      "client": {"context": {"region": "eu", "o": {"x": 1}}},
+      "args": {"body": {"user": "john", "action": "read", "resource": "document:budget", "context": {"o": {"y": 2}}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed/all-tenants", "body": {"user": {"key": "john"}, "action": "read", "resource": {"type": "document", "key": "budget", "tenant": "default"}, "context": {"region": "eu", "o": {"x": 1, "y": 2}}}},
+      "reply": {"status": 200, "body": {"allowed_tenants": []}},
+      "ok": []
+    },
+    {
       "id": "permit.getUserTenants/context-of-the-client",
       "operation": "Get_User_Tenants_user_tenants_post",
       "do": "permit.getUserTenants",
       "client": {"context": {"region": "eu"}},
       "args": {"body": {"user": "john"}},
       "request": {"server": "pdp", "method": "POST", "target": "/user-tenants", "body": {"user": {"key": "john"}, "context": {"region": "eu"}}},
+      "reply": {"status": 200, "body": []},
+      "ok": []
+    },
+    {
+      "id": "permit.getUserTenants/merged-contexts",
+      "operation": "Get_User_Tenants_user_tenants_post",
+      "do": "permit.getUserTenants",
+      "client": {"context": {"region": "eu", "o": {"x": 1}}},
+      "args": {"body": {"user": "john", "context": {"o": {"y": 2}}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/user-tenants", "body": {"user": {"key": "john"}, "context": {"region": "eu", "o": {"x": 1, "y": 2}}}},
       "reply": {"status": 200, "body": []},
       "ok": []
     },
@@ -5456,12 +5516,32 @@
       "ok": {}
     },
     {
+      "id": "permit.getUserPermissions/merged-contexts",
+      "operation": "Get_User_Permissions_user_permissions_post",
+      "do": "permit.getUserPermissions",
+      "client": {"context": {"region": "eu", "o": {"x": 1}}},
+      "args": {"body": {"user": "john", "context": {"o": {"y": 2}}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/user-permissions", "body": {"user": {"key": "john"}, "context": {"region": "eu", "o": {"x": 1, "y": 2}}}},
+      "reply": {"status": 200, "body": {}},
+      "ok": {}
+    },
+    {
       "id": "permit.getAuthorizedUsers/context-of-the-client",
       "operation": "authorized_users_authorized_users_post",
       "do": "permit.getAuthorizedUsers",
       "client": {"context": {"region": "eu"}},
       "args": {"body": {"action": "read", "resource": "document:budget"}},
       "request": {"server": "pdp", "method": "POST", "target": "/authorized_users", "body": {"action": "read", "resource": {"type": "document", "key": "budget", "tenant": "default", "context": {"tenant": "default"}}, "context": {"region": "eu"}}},
+      "reply": {"status": 200, "body": {"resource": "document:budget", "tenant": "default", "users": {}}},
+      "ok": {"resource": "document:budget", "tenant": "default", "users": {}}
+    },
+    {
+      "id": "permit.getAuthorizedUsers/merged-contexts",
+      "operation": "authorized_users_authorized_users_post",
+      "do": "permit.getAuthorizedUsers",
+      "client": {"context": {"region": "eu", "o": {"x": 1}}},
+      "args": {"body": {"action": "read", "resource": "document:budget", "context": {"o": {"y": 2}}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/authorized_users", "body": {"action": "read", "resource": {"type": "document", "key": "budget", "tenant": "default", "context": {"tenant": "default"}}, "context": {"region": "eu", "o": {"x": 1, "y": 2}}}},
       "reply": {"status": 200, "body": {"resource": "document:budget", "tenant": "default", "users": {}}},
       "ok": {"resource": "document:budget", "tenant": "default", "users": {}}
     },
@@ -5520,6 +5600,114 @@
       "request": {"server": "pdp", "method": "POST", "target": "/allowed/all-tenants", "body": {"user": {"key": "john"}, "action": "read", "resource": {"type": "document", "key": "budget", "tenant": "acme", "context": {"zone": "eu"}}}},
       "reply": {"status": 200, "body": {"allowed_tenants": []}},
       "ok": []
+    },
+    {
+      "id": "permit.check/empty-objects",
+      "operation": "is_allowed_allowed_post",
+      "do": "permit.check",
+      "args": {"body": {"user": {"key": "john", "attributes": {}}, "action": "read", "resource": {"type": "document", "key": "budget", "attributes": {}, "context": {}}, "context": {}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed", "headers": {"X-Tenant-ID": "default"}, "body": {"user": {"key": "john"}, "action": "read", "resource": {"type": "document", "key": "budget", "tenant": "default", "context": {"tenant": "default"}}}},
+      "reply": {"status": 200, "body": {"allow": true}},
+      "ok": true
+    },
+    {
+      "id": "permit.checkInAllTenants/empty-objects",
+      "operation": "is_allowed_all_tenants_allowed_all_tenants_post",
+      "do": "permit.checkInAllTenants",
+      "args": {"body": {"user": {"key": "john", "attributes": {}}, "action": "read", "resource": {"type": "document", "key": "budget", "attributes": {}, "context": {}}, "context": {}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed/all-tenants", "body": {"user": {"key": "john"}, "action": "read", "resource": {"type": "document", "key": "budget", "tenant": "default"}}},
+      "reply": {"status": 200, "body": {"allowed_tenants": []}},
+      "ok": []
+    },
+    {
+      "id": "permit.getAuthorizedUsers/empty-objects",
+      "operation": "authorized_users_authorized_users_post",
+      "do": "permit.getAuthorizedUsers",
+      "args": {"body": {"action": "read", "resource": {"type": "document", "key": "budget", "attributes": {}, "context": {}}, "context": {}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/authorized_users", "body": {"action": "read", "resource": {"type": "document", "key": "budget", "tenant": "default", "context": {"tenant": "default"}}}},
+      "reply": {"status": 200, "body": {"resource": "document:budget", "tenant": "default", "users": {}}},
+      "ok": {"resource": "document:budget", "tenant": "default", "users": {}}
+    },
+    {
+      "id": "permit.getUserTenants/empty-objects",
+      "operation": "Get_User_Tenants_user_tenants_post",
+      "do": "permit.getUserTenants",
+      "args": {"body": {"user": {"key": "john", "attributes": {}}, "context": {}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/user-tenants", "body": {"user": {"key": "john"}}},
+      "reply": {"status": 200, "body": []},
+      "ok": []
+    },
+    {
+      "id": "permit.getUserTenants/nulls-in-the-reply",
+      "operation": "Get_User_Tenants_user_tenants_post",
+      "do": "permit.getUserTenants",
+      "args": {"body": {"user": "john"}},
+      "request": {"server": "pdp", "method": "POST", "target": "/user-tenants", "body": {"user": {"key": "john"}}},
+      "reply": {"status": 200, "body": [{"key": "acme", "attributes": null}]},
+      "ok": [{"key": "acme", "attributes": null}]
+    },
+    {
+      "id": "permit.getUserPermissions/nulls-in-the-reply",
+      "operation": "Get_User_Permissions_user_permissions_post",
+      "do": "permit.getUserPermissions",
+      "args": {"body": {"user": "john"}},
+      "request": {"server": "pdp", "method": "POST", "target": "/user-permissions", "body": {"user": {"key": "john"}}},
+      "reply": {"status": 200, "body": {"a": {"permissions": ["document:read"], "roles": null, "tenant": null, "resource": null}, "b": {"permissions": [], "tenant": {"key": "acme", "attributes": null}, "resource": {"type": "document", "key": "acme", "attributes": null}}}},
+      "ok": {"a": {"permissions": ["document:read"], "roles": null, "tenant": null, "resource": null}, "b": {"permissions": [], "tenant": {"key": "acme", "attributes": null}, "resource": {"type": "document", "key": "acme", "attributes": null}}}
+    },
+    {
+      "id": "permit.checkUrl/only-the-container-has-it-404",
+      "operation": "is_allowed_url_allowed_url_post",
+      "do": "permit.checkUrl",
+      "args": {"body": {"user": "john", "http_method": "GET", "url": "https://app.example.com/a?b=c", "tenant": "acme"}},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed_url", "headers": {"X-Tenant-ID": "acme"}, "body": {"user": {"key": "john"}, "http_method": "GET", "url": "https://app.example.com/a?b=c", "tenant": "acme"}},
+      "reply": {"status": 404, "text": ""},
+      "fail": {"kind": "not_found", "status": 404, "says": ["container"]}
+    },
+    {
+      "id": "permit.checkUrl/only-the-container-has-it-405",
+      "operation": "is_allowed_url_allowed_url_post",
+      "do": "permit.checkUrl",
+      "args": {"body": {"user": "john", "http_method": "GET", "url": "https://app.example.com/a?b=c", "tenant": "acme"}},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed_url", "headers": {"X-Tenant-ID": "acme"}, "body": {"user": {"key": "john"}, "http_method": "GET", "url": "https://app.example.com/a?b=c", "tenant": "acme"}},
+      "reply": {"status": 405, "body": {}},
+      "fail": {"kind": "api", "status": 405, "says": ["container"]}
+    },
+    {
+      "id": "permit.checkUrl/only-the-container-has-it-501",
+      "operation": "is_allowed_url_allowed_url_post",
+      "do": "permit.checkUrl",
+      "args": {"body": {"user": "john", "http_method": "GET", "url": "https://app.example.com/a?b=c", "tenant": "acme"}},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed_url", "headers": {"X-Tenant-ID": "acme"}, "body": {"user": {"key": "john"}, "http_method": "GET", "url": "https://app.example.com/a?b=c", "tenant": "acme"}},
+      "reply": {"status": 501, "body": {}},
+      "fail": {"kind": "server", "status": 501, "says": ["container"]}
+    },
+    {
+      "id": "permit.checkInAllTenants/only-the-container-has-it-404",
+      "operation": "is_allowed_all_tenants_allowed_all_tenants_post",
+      "do": "permit.checkInAllTenants",
+      "args": {"body": {"user": "john", "action": "read", "resource": "document:budget"}},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed/all-tenants", "body": {"user": {"key": "john"}, "action": "read", "resource": {"type": "document", "key": "budget", "tenant": "default"}}},
+      "reply": {"status": 404, "text": ""},
+      "fail": {"kind": "not_found", "status": 404, "says": ["container"]}
+    },
+    {
+      "id": "permit.checkInAllTenants/only-the-container-has-it-405",
+      "operation": "is_allowed_all_tenants_allowed_all_tenants_post",
+      "do": "permit.checkInAllTenants",
+      "args": {"body": {"user": "john", "action": "read", "resource": "document:budget"}},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed/all-tenants", "body": {"user": {"key": "john"}, "action": "read", "resource": {"type": "document", "key": "budget", "tenant": "default"}}},
+      "reply": {"status": 405, "body": {}},
+      "fail": {"kind": "api", "status": 405, "says": ["container"]}
+    },
+    {
+      "id": "permit.checkInAllTenants/only-the-container-has-it-501",
+      "operation": "is_allowed_all_tenants_allowed_all_tenants_post",
+      "do": "permit.checkInAllTenants",
+      "args": {"body": {"user": "john", "action": "read", "resource": "document:budget"}},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed/all-tenants", "body": {"user": {"key": "john"}, "action": "read", "resource": {"type": "document", "key": "budget", "tenant": "default"}}},
+      "reply": {"status": 501, "body": {}},
+      "fail": {"kind": "server", "status": 501, "says": ["container"]}
     },
     {
       "id": "permit.check/no-header-for-space",

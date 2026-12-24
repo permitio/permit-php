@@ -34,6 +34,10 @@ def refusals(maker: Calls) -> list[Json]:
         for row in op["query"]:
             if "blank" in row["refuses"]:
                 found += _blank_filter(case, row)
+            if "empty" in row["refuses"]:
+                args = {**case["args"], "query": {row["name"]: []}}
+                what = f"refuses-empty-list-in-{row['name']}"
+                found.append(vary(case, what, args=args, **REFUSED))
             if row["name"] == "wait":
                 found += _waits(maker, name)
         if any(row["in"] == "header" for row in op["arguments"]):
@@ -43,7 +47,7 @@ def refusals(maker: Calls) -> list[Json]:
                 path = {**case["args"]["path"], argument["key"]: " "}
                 what = f"refuses-blank-{argument['key']}"
                 found.append(vary(case, what, args={**case["args"], "path": path}, **REFUSED))
-    return [*found, *_reviews(maker), *_credentials(maker)]
+    return [*found, *_null_filters(maker), *_reviews(maker), *_credentials(maker)]
 
 
 def _blank_filter(case: Json, row: Json) -> list[Json]:
@@ -53,6 +57,26 @@ def _blank_filter(case: Json, row: Json) -> list[Json]:
         args = {**case["args"], "query": {row["name"]: value}}
         found.append(vary(case, f"refuses-{name}-{row['name']}", args=args, **REFUSED))
     return found
+
+
+def _null_filters(maker: Calls) -> list[Json]:
+    """Returns one case for each service with filters: null for one that narrows its list."""
+    found: dict[str, Json] = {}
+    for name, op in maker.operations.items():
+        filters = [row for row in op["query"] if row["source"] == "filter"]
+        if op["service"] in found or not filters:
+            continue
+        option = min(filters, key=_order_for_null)["name"].replace("*", "tier")
+        case = maker.case(name, REQUIRED)
+        args = {**case["args"], "query": {option: None}}
+        what = f"refuses-null-in-{option}"
+        found[op["service"]] = vary(case, what, args=args, **REFUSED, may_skip=["typed"])
+    return list(found.values())
+
+
+def _order_for_null(row: Json) -> tuple[bool, bool, bool]:
+    """A filter with several keys comes first, then one with a key or a text, then attributes."""
+    return not row["repeated"], row["type"]["kind"] != "string", row["name"] == "attr_*"
 
 
 def _waits(maker: Calls, name: str) -> list[Json]:
@@ -229,6 +253,8 @@ def _other_scope(maker: Calls) -> list[Json]:
     get, create = maker.case("users.get", REQUIRED), maker.container_case("users.create", REQUIRED)
     other = {"project": "other project", "environment": "staging"}
     request = maker.request("users.get", get["args"], other)
+    known = {"request": [], "reply": []}
+    scope = maker.case("permit.getScope", REQUIRED)
     project = {"project": "p"}
     return [
         vary(get, "another-scope", derive={"scope": other}, request=request),
@@ -240,6 +266,8 @@ def _other_scope(maker: Calls) -> list[Json]:
             request=request,
         ),
         vary(get, "needs-the-environment", client={"scope": project}, **REFUSED),
+        vary(scope, "of-the-settings", client={"scope": SCOPE}, **known, ok=SCOPE),
+        vary(scope, "of-another-scope", derive={"scope": other}, **known, ok=other),
         vary(get, "longer-timeout", derive={"timeout_ms": 60_000}),
         vary(create, "pdp-needs-no-scope"),
     ]

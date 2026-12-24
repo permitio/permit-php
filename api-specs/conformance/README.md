@@ -189,7 +189,7 @@ If a setting has another unit in the SDK, such as seconds, the runner converts i
 | Part | Contents |
 | --- | --- |
 | `path` | The keys of the path, such as `{"user_id": "ann"}` |
-| `query` | The filters, `page`, `per_page`, and arguments such as `wait`. A parameter that takes several values is a list. `attr_tier` is the filter for the attribute `tier`. |
+| `query` | The filters, `page`, `per_page`, and arguments such as `wait`. A parameter that takes several values is a list. `attr_tier` is the filter for the attribute `tier`. A filter that is `null` or `[]` was given by the caller, so the runner passes it on, and the SDK refuses it. |
 | `body` | The body. For an argument with a `key` it has the value under that name, and a point in the key leads into an object: `action.name` is `{"action": {"name": …}}`. For a body with the form `wrapped_list` it is the list that the caller gives. |
 | `token` | The credential of a call that does not use the API key |
 
@@ -198,6 +198,8 @@ If a setting has another unit in the SDK, such as seconds, the runner converts i
 - If an SDK takes a key or an object, the form of the value decides: `"ann"` is the short form, and
   `{"key": "ann"}` the object.
 - `wait` is a number of seconds.
+- `tenant` in the `properties` of a resource of `authZen` is its tenant. Give it in the way in which the SDK
+  takes the tenant.
 - `permit.filterObjects` has `user`, `action`, `objects` and `context` in `body`. Each entry of `objects`
   is a resource, and the result has the allowed entries.
 - `users.getAssignedRoles` has `user` and `tenant` in `query`.
@@ -300,7 +302,8 @@ The runner turns the result into JSON with the names of the API, whatever the SD
 It is equal to `ok` by the rules for a body, with three exceptions:
 
 - A field that is absent or null in `ok` can be absent or null in the result. It can also have a value that
-  `defaults` lists for its name: the default of the spec, or an empty list or object.
+  `defaults` lists for its name: the default of the spec, or an empty list or object. A field that can say
+  something of its own by being null has no other value there.
 - A field that is in the result and not in `ok` fails the case otherwise. So the field `a_later_field`,
   which some replies have, may not be in a model.
 - Two times are equal if they are the same moment. A time without a zone is in UTC.
@@ -311,7 +314,7 @@ It is equal to `ok` by the rules for a body, with three exceptions:
 
 | Key | Compared with |
 | --- | --- |
-| `kind` | The kind of the error. If it is a list, one of its kinds. |
+| `kind` | The kind of the error |
 | `status` | The HTTP status that the error has |
 | `code` | The error code of the API. `null`: the error has none. |
 | `details` | `additional_info` of the reply, as JSON |
@@ -333,7 +336,7 @@ The kind comes from the public type of the error, and never from the text of its
 | `connection` | No complete reply: refused, closed or cut |
 | `timeout` | The timeout of the client ended the call |
 | `unexpected_response` | A reply that is not what the method returns: no JSON, another type, a missing field, or a redirect |
-| `invalid_argument` | The SDK refused the call before it sent anything |
+| `invalid_argument` | The SDK refused the call before it sent the request. It can have asked for the scope of the API key. |
 | `invalid_config` | The SDK refused the settings of the client |
 
 A redirect is an `unexpected_response`. No SDK follows it, so the API key never reaches another host.
@@ -364,6 +367,9 @@ place of a text. A runner may skip a case only if `may_skip` of the case has the
 - The runner reports the case as skipped with that reason. For any other reason the case fails.
 - `reasons` of the file says the same, so a runner can print it.
 - A method, a setting or an iterator that the SDK does not have is no reason. The case fails.
+- `typed` is also the reason for `null` as a filter if the language cannot tell it from a filter that was not
+  given, such as C++ with an empty `std::optional`. If the language can, the SDK refuses it, and the runner
+  plays the case. No case with an empty list as a filter can be skipped.
 
 ## The reference stub server
 
@@ -413,9 +419,10 @@ python3 api-specs/kit.py cases
 python3 api-specs/kit.py cases --check
 ```
 
-`cases` writes the files. Both commands then check every case against `ir.json`: the route, the parameters,
-the fields and types of the body and of the reply, the result, and the error. They print how many of the
-216 operations have all their cases, and fail if one is missing.
+`cases` writes the files. Both commands then work out from `ir.json`, and not from the modules that make the
+cases, what each call has to send and to give, and compare: the number of requests, their route, parameters,
+headers and body, the replies, the result, and the error. They print how many of the 216 operations have all
+their cases, and fail if one is missing.
 
 | Module | Makes |
 | --- | --- |
@@ -427,6 +434,7 @@ the fields and types of the body and of the reply, the result, and the error. Th
 | `settings.py` | `refusals.json`, `secrets.json`, `settings.json` |
 | `catalogue.py` | Puts the files together |
 | `validate.py`, `kinds.py`, `coverage.py` | The checks |
+| `sends.py`, `outcomes.py` | What the checks expect: what a call sends, and how it ends after its replies |
 | `compare.py`, `stub.py` | The reference stub server |
 
 After a change of `ir.json`, run `cases` and read the difference. Change the cases in every SDK in the same
@@ -434,8 +442,8 @@ way.
 
 ## Known differences of the Java SDK
 
-The expected values are what the Java SDK 3.0 does. Every case was played with it: it skips 121 for the
-reasons `typed` and `valid_text`, and differs in four:
+The expected values are what the Java SDK 3.0 does, apart from the newer cases below. Every other case was
+played with it: it skips 121 for the reasons `typed` and `valid_text`, and differs in four:
 
 - `users.get/refuses-key-newline`, `users.get/refuses-key-null-character` and
   `users.get/refuses-key-control-character`: Java refuses a control character in a key only on the way
@@ -444,3 +452,8 @@ reasons `typed` and `valid_text`, and differs in four:
   connection, so five requests arrive in place of four.
 
 It also does not return `page_count` of a page, so that number was not compared.
+
+These cases are newer, and were not played with it: `refuses-empty-list-in-<filter>`,
+`refuses-null-in-<filter>`, `users.getAssignedRoles/refuses-null-tenant` and
+`permit.getUserPermissions/null-tenants`. In the Java SDK 3.0, an empty list does not filter a list call, so
+it differs in the ten cases with an empty list.

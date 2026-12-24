@@ -3,7 +3,7 @@
   "about": "Every method of authZen, what is no decision, and the pages of a search.",
   "secrets": {"api_key": "conformance-key-0123456789", "elements": "elements-token-0123456789"},
   "reasons": {"valid_text": "The language has no text that is not valid Unicode."},
-  "defaults": {"access_level": ["admin"], "action_groups": [{}], "actions": [[], {}], "allow": [[]], "allowed_tenants": [[]], "assigned_roles": [[]], "assignments_created": [0], "assignments_removed": [0], "associated_tenants": [[]], "attributes": [{}, []], "auth_mechanism": ["Bearer"], "conditions": [{}], "context": [{}], "created": [[]], "debug_audit_logs": [true], "email_notifications": [false], "environment_object": [{}], "evaluations": [[]], "extends": [[]], "granted_to": [{}], "group_resource_type_key": ["group"], "headers": [{}], "jwks_unpinned": [[]], "keys": [[]], "mapping_rules": [[]], "message": [""], "no_direct_roles_on_object": [false], "object_type": ["env"], "objects": [{}], "organization_object": [{}], "pdp_config_object": [{}], "pdp_configs": [[]], "pdp_ids": [[]], "permissions": [[]], "policy_guard_scope_details": [[]], "project_object": [{}], "properties": [{}], "raw_data": [{}], "relations": [{}], "relationships": [[]], "resource_instance_roles": [[]], "results": [[]], "roles": [[], {}], "roles_to_levels": [{}], "settings": [{}], "ttl": [600], "type": ["access_request", "userset", "operation_approval"], "type_attributes": [{}], "updated": [[]], "users": [{}, []], "users_with_role": [[]]},
+  "defaults": {"access_level": ["admin"], "action_groups": [{}], "actions": [[], {}], "allow": [[]], "allowed_tenants": [[]], "assigned_roles": [[]], "assignments_created": [0], "assignments_removed": [0], "associated_tenants": [[]], "attributes": [{}, []], "conditions": [{}], "context": [{}], "created": [[]], "debug_audit_logs": [true], "email_notifications": [false], "environment_object": [{}], "evaluations": [[]], "extends": [[]], "headers": [{}], "jwks_unpinned": [[]], "keys": [[]], "mapping_rules": [[]], "message": [""], "no_direct_roles_on_object": [false], "object_type": ["env"], "organization_object": [{}], "pdp_config_object": [{}], "pdp_configs": [[]], "pdp_ids": [[]], "permissions": [[]], "policy_guard_scope_details": [[]], "project_object": [{}], "properties": [{}], "raw_data": [{}], "relations": [{}], "relationships": [[]], "resource_instance_roles": [[]], "results": [[]], "roles": [[], {}], "roles_to_levels": [{}], "settings": [{}], "type": ["access_request", "userset", "operation_approval"], "type_attributes": [{}], "updated": [[]], "users": [{}, []], "users_with_role": [[]]},
   "cases": [
     {
       "id": "authZen.evaluation/all",
@@ -2154,7 +2154,16 @@
       "args": {"body": {"subject": {"type": "user"}, "action": {"name": "read"}, "resource": {"type": "document"}}},
       "request": [{"server": "pdp", "method": "POST", "target": "/access/v1/search/subject", "body": {"subject": {"type": "user"}, "action": {"name": "read"}, "resource": {"type": "document"}}}, {"server": "pdp", "method": "POST", "target": "/access/v1/search/subject", "body": {"subject": {"type": "user"}, "action": {"name": "read"}, "resource": {"type": "document"}, "page": {"next_token": "t 1/é"}}}],
       "reply": [{"status": 200, "body": {"results": [{"type": "user", "id": "ann"}], "page": {"next_token": "t 1/é"}}}, {"status": 200, "body": {"results": [{"type": "user", "id": "ann"}], "page": {"next_token": "t 1/é"}}}],
-      "fail": {"kind": "unexpected_response"}
+      "fail": {"kind": "unexpected_response", "status": 200}
+    },
+    {
+      "id": "authZen.searchSubjects/token-of-an-earlier-page",
+      "operation": "search_subject_handler",
+      "do": "authZen.searchSubjects",
+      "args": {"body": {"subject": {"type": "user"}, "action": {"name": "read"}, "resource": {"type": "document"}}},
+      "request": [{"server": "pdp", "method": "POST", "target": "/access/v1/search/subject", "body": {"subject": {"type": "user"}, "action": {"name": "read"}, "resource": {"type": "document"}}}, {"server": "pdp", "method": "POST", "target": "/access/v1/search/subject", "body": {"subject": {"type": "user"}, "action": {"name": "read"}, "resource": {"type": "document"}, "page": {"next_token": "t 1/é"}}}, {"server": "pdp", "method": "POST", "target": "/access/v1/search/subject", "body": {"subject": {"type": "user"}, "action": {"name": "read"}, "resource": {"type": "document"}, "page": {"next_token": "t 2"}}}],
+      "reply": [{"status": 200, "body": {"results": [{"type": "user", "id": "ann"}], "page": {"next_token": "t 1/é"}}}, {"status": 200, "body": {"results": [{"type": "user", "id": "ann"}], "page": {"next_token": "t 2"}}}, {"status": 200, "body": {"results": [{"type": "user", "id": "ann"}], "page": {"next_token": "t 1/é"}}}],
+      "fail": {"kind": "unexpected_response", "status": 200}
     },
     {
       "id": "authZen.searchSubjects/error-on-the-second-page",
@@ -2280,7 +2289,16 @@
       "args": {"body": {"subject": {"type": "user", "id": "john"}, "action": {"name": "read"}, "resource": {"type": "document"}}},
       "request": [{"server": "pdp", "method": "POST", "target": "/access/v1/search/resource", "body": {"subject": {"type": "user", "id": "john"}, "action": {"name": "read"}, "resource": {"type": "document"}}}, {"server": "pdp", "method": "POST", "target": "/access/v1/search/resource", "body": {"subject": {"type": "user", "id": "john"}, "action": {"name": "read"}, "resource": {"type": "document"}, "page": {"next_token": "t 1/é"}}}],
       "reply": [{"status": 200, "body": {"results": [{"type": "document", "id": "a"}], "page": {"next_token": "t 1/é"}}}, {"status": 200, "body": {"results": [{"type": "document", "id": "a"}], "page": {"next_token": "t 1/é"}}}],
-      "fail": {"kind": "unexpected_response"}
+      "fail": {"kind": "unexpected_response", "status": 200}
+    },
+    {
+      "id": "authZen.searchResources/token-of-an-earlier-page",
+      "operation": "search_resource_handler",
+      "do": "authZen.searchResources",
+      "args": {"body": {"subject": {"type": "user", "id": "john"}, "action": {"name": "read"}, "resource": {"type": "document"}}},
+      "request": [{"server": "pdp", "method": "POST", "target": "/access/v1/search/resource", "body": {"subject": {"type": "user", "id": "john"}, "action": {"name": "read"}, "resource": {"type": "document"}}}, {"server": "pdp", "method": "POST", "target": "/access/v1/search/resource", "body": {"subject": {"type": "user", "id": "john"}, "action": {"name": "read"}, "resource": {"type": "document"}, "page": {"next_token": "t 1/é"}}}, {"server": "pdp", "method": "POST", "target": "/access/v1/search/resource", "body": {"subject": {"type": "user", "id": "john"}, "action": {"name": "read"}, "resource": {"type": "document"}, "page": {"next_token": "t 2"}}}],
+      "reply": [{"status": 200, "body": {"results": [{"type": "document", "id": "a"}], "page": {"next_token": "t 1/é"}}}, {"status": 200, "body": {"results": [{"type": "document", "id": "a"}], "page": {"next_token": "t 2"}}}, {"status": 200, "body": {"results": [{"type": "document", "id": "a"}], "page": {"next_token": "t 1/é"}}}],
+      "fail": {"kind": "unexpected_response", "status": 200}
     },
     {
       "id": "authZen.searchResources/error-on-the-second-page",
@@ -2406,7 +2424,16 @@
       "args": {"body": {"subject": {"type": "user", "id": "john"}, "resource": {"type": "document"}}},
       "request": [{"server": "pdp", "method": "POST", "target": "/access/v1/search/action", "body": {"subject": {"type": "user", "id": "john"}, "resource": {"type": "document"}}}, {"server": "pdp", "method": "POST", "target": "/access/v1/search/action", "body": {"subject": {"type": "user", "id": "john"}, "resource": {"type": "document"}, "page": {"next_token": "t 1/é"}}}],
       "reply": [{"status": 200, "body": {"results": [{"name": "read"}], "page": {"next_token": "t 1/é"}}}, {"status": 200, "body": {"results": [{"name": "read"}], "page": {"next_token": "t 1/é"}}}],
-      "fail": {"kind": "unexpected_response"}
+      "fail": {"kind": "unexpected_response", "status": 200}
+    },
+    {
+      "id": "authZen.searchActions/token-of-an-earlier-page",
+      "operation": "search_action_handler",
+      "do": "authZen.searchActions",
+      "args": {"body": {"subject": {"type": "user", "id": "john"}, "resource": {"type": "document"}}},
+      "request": [{"server": "pdp", "method": "POST", "target": "/access/v1/search/action", "body": {"subject": {"type": "user", "id": "john"}, "resource": {"type": "document"}}}, {"server": "pdp", "method": "POST", "target": "/access/v1/search/action", "body": {"subject": {"type": "user", "id": "john"}, "resource": {"type": "document"}, "page": {"next_token": "t 1/é"}}}, {"server": "pdp", "method": "POST", "target": "/access/v1/search/action", "body": {"subject": {"type": "user", "id": "john"}, "resource": {"type": "document"}, "page": {"next_token": "t 2"}}}],
+      "reply": [{"status": 200, "body": {"results": [{"name": "read"}], "page": {"next_token": "t 1/é"}}}, {"status": 200, "body": {"results": [{"name": "read"}], "page": {"next_token": "t 2"}}}, {"status": 200, "body": {"results": [{"name": "read"}], "page": {"next_token": "t 1/é"}}}],
+      "fail": {"kind": "unexpected_response", "status": 200}
     },
     {
       "id": "authZen.searchActions/error-on-the-second-page",
@@ -2466,6 +2493,119 @@
       "request": {"server": "pdp", "method": "POST", "target": "/access/v1/search/action", "body": {"subject": {"type": "user", "id": "john"}, "resource": {"type": "document"}, "context": {"region": "eu"}}},
       "reply": {"status": 200, "body": {"results": []}},
       "ok": []
+    },
+    {
+      "id": "authZen.evaluation/empty-properties-and-context",
+      "operation": "access_evaluation_handler",
+      "do": "authZen.evaluation",
+      "args": {"body": {"subject": {"type": "user", "id": "john", "properties": {}}, "action": {"name": "read"}, "resource": {"type": "document", "properties": {}}, "context": {}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/access/v1/evaluation", "body": {"subject": {"type": "user", "id": "john"}, "action": {"name": "read"}, "resource": {"type": "document"}}},
+      "reply": {"status": 200, "body": {"decision": true}},
+      "ok": {"decision": true}
+    },
+    {
+      "id": "authZen.evaluation/merged-contexts",
+      "operation": "access_evaluation_handler",
+      "do": "authZen.evaluation",
+      "client": {"context": {"region": "eu", "o": {"x": 1}}},
+      "args": {"body": {"subject": {"type": "user", "id": "john"}, "action": {"name": "read"}, "resource": {"type": "document"}, "context": {"o": {"y": 2}}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/access/v1/evaluation", "body": {"subject": {"type": "user", "id": "john"}, "action": {"name": "read"}, "resource": {"type": "document"}, "context": {"region": "eu", "o": {"x": 1, "y": 2}}}},
+      "reply": {"status": 200, "body": {"decision": true}},
+      "ok": {"decision": true}
+    },
+    {
+      "id": "authZen.evaluations/merged-contexts",
+      "operation": "access_evaluations_handler",
+      "do": "authZen.evaluations",
+      "client": {"context": {"region": "eu", "o": {"x": 1}}},
+      "args": {"body": {"evaluations": [{"subject": {"type": "user", "id": "john"}, "action": {"name": "read"}, "resource": {"type": "document"}, "context": {"o": {"y": 2}}}, {"subject": {"type": "user", "id": "john"}, "action": {"name": "read"}, "resource": {"type": "document"}}]}},
+      "request": {"server": "pdp", "method": "POST", "target": "/access/v1/evaluations", "body": {"evaluations": [{"subject": {"type": "user", "id": "john"}, "action": {"name": "read"}, "resource": {"type": "document"}, "context": {"region": "eu", "o": {"x": 1, "y": 2}}}, {"subject": {"type": "user", "id": "john"}, "action": {"name": "read"}, "resource": {"type": "document"}, "context": {"region": "eu", "o": {"x": 1}}}]}},
+      "reply": {"status": 200, "body": {"evaluations": [{"decision": true}, {"decision": true}]}},
+      "ok": [{"decision": true}, {"decision": true}]
+    },
+    {
+      "id": "authZen.searchSubjects/empty-properties-and-context",
+      "operation": "search_subject_handler",
+      "do": "authZen.searchSubjects",
+      "args": {"body": {"subject": {"type": "user"}, "action": {"name": "read"}, "resource": {"type": "document", "properties": {}}, "context": {}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/access/v1/search/subject", "body": {"subject": {"type": "user"}, "action": {"name": "read"}, "resource": {"type": "document"}}},
+      "reply": {"status": 200, "body": {"results": []}},
+      "ok": []
+    },
+    {
+      "id": "authZen.searchSubjects/merged-contexts",
+      "operation": "search_subject_handler",
+      "do": "authZen.searchSubjects",
+      "client": {"context": {"region": "eu", "o": {"x": 1}}},
+      "args": {"body": {"subject": {"type": "user"}, "action": {"name": "read"}, "resource": {"type": "document"}, "context": {"o": {"y": 2}}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/access/v1/search/subject", "body": {"subject": {"type": "user"}, "action": {"name": "read"}, "resource": {"type": "document"}, "context": {"region": "eu", "o": {"x": 1, "y": 2}}}},
+      "reply": {"status": 200, "body": {"results": []}},
+      "ok": []
+    },
+    {
+      "id": "authZen.searchResources/empty-properties-and-context",
+      "operation": "search_resource_handler",
+      "do": "authZen.searchResources",
+      "args": {"body": {"subject": {"type": "user", "id": "john", "properties": {}}, "action": {"name": "read"}, "resource": {"type": "document", "properties": {}}, "context": {}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/access/v1/search/resource", "body": {"subject": {"type": "user", "id": "john"}, "action": {"name": "read"}, "resource": {"type": "document"}}},
+      "reply": {"status": 200, "body": {"results": []}},
+      "ok": []
+    },
+    {
+      "id": "authZen.searchResources/merged-contexts",
+      "operation": "search_resource_handler",
+      "do": "authZen.searchResources",
+      "client": {"context": {"region": "eu", "o": {"x": 1}}},
+      "args": {"body": {"subject": {"type": "user", "id": "john"}, "action": {"name": "read"}, "resource": {"type": "document"}, "context": {"o": {"y": 2}}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/access/v1/search/resource", "body": {"subject": {"type": "user", "id": "john"}, "action": {"name": "read"}, "resource": {"type": "document"}, "context": {"region": "eu", "o": {"x": 1, "y": 2}}}},
+      "reply": {"status": 200, "body": {"results": []}},
+      "ok": []
+    },
+    {
+      "id": "authZen.searchActions/empty-properties-and-context",
+      "operation": "search_action_handler",
+      "do": "authZen.searchActions",
+      "args": {"body": {"subject": {"type": "user", "id": "john", "properties": {}}, "resource": {"type": "document", "properties": {}}, "context": {}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/access/v1/search/action", "body": {"subject": {"type": "user", "id": "john"}, "resource": {"type": "document"}}},
+      "reply": {"status": 200, "body": {"results": []}},
+      "ok": []
+    },
+    {
+      "id": "authZen.searchActions/merged-contexts",
+      "operation": "search_action_handler",
+      "do": "authZen.searchActions",
+      "client": {"context": {"region": "eu", "o": {"x": 1}}},
+      "args": {"body": {"subject": {"type": "user", "id": "john"}, "resource": {"type": "document"}, "context": {"o": {"y": 2}}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/access/v1/search/action", "body": {"subject": {"type": "user", "id": "john"}, "resource": {"type": "document"}, "context": {"region": "eu", "o": {"x": 1, "y": 2}}}},
+      "reply": {"status": 200, "body": {"results": []}},
+      "ok": []
+    },
+    {
+      "id": "authZen.evaluation/null-context",
+      "operation": "access_evaluation_handler",
+      "do": "authZen.evaluation",
+      "args": {"body": {"subject": {"type": "user", "id": "john"}, "action": {"name": "read"}, "resource": {"type": "document"}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/access/v1/evaluation", "body": {"subject": {"type": "user", "id": "john"}, "action": {"name": "read"}, "resource": {"type": "document"}}},
+      "reply": {"status": 200, "body": {"decision": true, "context": null}},
+      "ok": {"decision": true}
+    },
+    {
+      "id": "authZen.searchSubjects/null-properties-and-page",
+      "operation": "search_subject_handler",
+      "do": "authZen.searchSubjects",
+      "args": {"body": {"subject": {"type": "user"}, "action": {"name": "read"}, "resource": {"type": "document"}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/access/v1/search/subject", "body": {"subject": {"type": "user"}, "action": {"name": "read"}, "resource": {"type": "document"}}},
+      "reply": {"status": 200, "body": {"results": [{"type": "user", "id": "ann", "properties": null}], "page": null}},
+      "ok": [{"type": "user", "id": "ann"}]
+    },
+    {
+      "id": "authZen.searchResources/tenant-that-is-no-text",
+      "operation": "search_resource_handler",
+      "do": "authZen.searchResources",
+      "args": {"body": {"subject": {"type": "user", "id": "john"}, "action": {"name": "read"}, "resource": {"type": "document"}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/access/v1/search/resource", "body": {"subject": {"type": "user", "id": "john"}, "action": {"name": "read"}, "resource": {"type": "document"}}},
+      "reply": {"status": 200, "body": {"results": [{"type": "document", "id": "a", "properties": {"tenant": {"key": "acme"}, "Tenant": "b", "size": 1}}]}},
+      "ok": [{"type": "document", "id": "a", "properties": {"Tenant": "b", "size": 1}}]
     },
     {
       "id": "authZen.evaluation/blank-subject-type",

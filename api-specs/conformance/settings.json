@@ -3,7 +3,7 @@
   "about": "The scope of the API key, and settings that are refused.",
   "secrets": {"api_key": "conformance-key-0123456789", "elements": "elements-token-0123456789"},
   "reasons": {},
-  "defaults": {"access_level": ["admin"], "action_groups": [{}], "actions": [[], {}], "allow": [[]], "allowed_tenants": [[]], "assigned_roles": [[]], "assignments_created": [0], "assignments_removed": [0], "associated_tenants": [[]], "attributes": [{}, []], "auth_mechanism": ["Bearer"], "conditions": [{}], "context": [{}], "created": [[]], "debug_audit_logs": [true], "email_notifications": [false], "environment_object": [{}], "evaluations": [[]], "extends": [[]], "granted_to": [{}], "group_resource_type_key": ["group"], "headers": [{}], "jwks_unpinned": [[]], "keys": [[]], "mapping_rules": [[]], "message": [""], "no_direct_roles_on_object": [false], "object_type": ["env"], "objects": [{}], "organization_object": [{}], "pdp_config_object": [{}], "pdp_configs": [[]], "pdp_ids": [[]], "permissions": [[]], "policy_guard_scope_details": [[]], "project_object": [{}], "properties": [{}], "raw_data": [{}], "relations": [{}], "relationships": [[]], "resource_instance_roles": [[]], "results": [[]], "roles": [[], {}], "roles_to_levels": [{}], "settings": [{}], "ttl": [600], "type": ["access_request", "userset", "operation_approval"], "type_attributes": [{}], "updated": [[]], "users": [{}, []], "users_with_role": [[]]},
+  "defaults": {"access_level": ["admin"], "action_groups": [{}], "actions": [[], {}], "allow": [[]], "allowed_tenants": [[]], "assigned_roles": [[]], "assignments_created": [0], "assignments_removed": [0], "associated_tenants": [[]], "attributes": [{}, []], "conditions": [{}], "context": [{}], "created": [[]], "debug_audit_logs": [true], "email_notifications": [false], "environment_object": [{}], "evaluations": [[]], "extends": [[]], "headers": [{}], "jwks_unpinned": [[]], "keys": [[]], "mapping_rules": [[]], "message": [""], "no_direct_roles_on_object": [false], "object_type": ["env"], "organization_object": [{}], "pdp_config_object": [{}], "pdp_configs": [[]], "pdp_ids": [[]], "permissions": [[]], "policy_guard_scope_details": [[]], "project_object": [{}], "properties": [{}], "raw_data": [{}], "relations": [{}], "relationships": [[]], "resource_instance_roles": [[]], "results": [[]], "roles": [[], {}], "roles_to_levels": [{}], "settings": [{}], "type": ["access_request", "userset", "operation_approval"], "type_attributes": [{}], "updated": [[]], "users": [{}, []], "users_with_role": [[]]},
   "cases": [
     {
       "id": "users.get/looks-up-the-scope",
@@ -138,6 +138,26 @@
       "request": [],
       "reply": [],
       "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "permit.getScope/of-the-settings",
+      "operation": "get_api_key_scope",
+      "do": "permit.getScope",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {},
+      "request": [],
+      "reply": [],
+      "ok": {"project": "p", "environment": "e"}
+    },
+    {
+      "id": "permit.getScope/of-another-scope",
+      "operation": "get_api_key_scope",
+      "do": "permit.getScope",
+      "derive": {"scope": {"project": "other project", "environment": "staging"}},
+      "args": {},
+      "request": [],
+      "reply": [],
+      "ok": {"project": "other project", "environment": "staging"}
     },
     {
       "id": "users.get/longer-timeout",

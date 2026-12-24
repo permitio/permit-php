@@ -90,7 +90,10 @@
       {
         "name": "users",
         "doc": "Lists only decisions about some users.\n\nThe API searches for each value in the key, the email and the name of a user, so it can also find other users: `ann@acme.com` finds `joann@acme.com`, and `123` finds `5123`. Compare the [[AuditLogRead.user_key]] of each audit log if you need exactly these users. For a value of fewer than 3 characters, the API can return an empty list although there are decisions.",
-        "value": "The key, the email or the name of each user, in full."
+        "value": "The key, the email or the name of each user, in full.",
+        "refuses": [
+          "empty"
+        ]
       },
       {
         "name": "decision",
@@ -100,7 +103,10 @@
       {
         "name": "resources",
         "doc": "Lists only decisions about some types of resources. The API cannot list the decisions about one resource instance.",
-        "value": "The key of each resource type, such as `document`."
+        "value": "The key of each resource type, such as `document`.",
+        "refuses": [
+          "empty"
+        ]
       },
       {
         "name": "tenant",
@@ -373,9 +379,10 @@
       {
         "name": "search",
         "doc": "Lists only the instances that match one of the values. A key is given without its resource, such as `doc-1`.\n\n[[resourceInstances.list]] finds each key that contains a value, in upper or lower case, and takes up to 25 values. [[resourceInstances.listDetailed]] finds only equal keys, and takes up to 100.",
-        "value": "The keys or IDs. An empty list does not filter, so it lists all instances.",
+        "value": "The keys or IDs.",
         "refuses": [
-          "blank"
+          "blank",
+          "empty"
         ]
       }
     ],
@@ -405,25 +412,28 @@
       {
         "name": "user",
         "doc": "Lists only the assignments of some users.",
-        "value": "The keys or IDs of up to 100 users. An empty list does not filter, so it lists the assignments of all users.",
+        "value": "The keys or IDs of up to 100 users.",
         "refuses": [
-          "blank"
+          "blank",
+          "empty"
         ]
       },
       {
         "name": "role",
         "doc": "Lists only the assignments of some roles.",
-        "value": "The keys or IDs of up to 100 roles. An empty list does not filter, so it lists the assignments of all roles.",
+        "value": "The keys or IDs of up to 100 roles.",
         "refuses": [
-          "blank"
+          "blank",
+          "empty"
         ]
       },
       {
         "name": "tenant",
         "doc": "Lists only the assignments in some tenants.",
-        "value": "The keys or IDs of up to 100 tenants. An empty list does not filter, so it lists the assignments in all tenants.",
+        "value": "The keys or IDs of up to 100 tenants.",
         "refuses": [
-          "blank"
+          "blank",
+          "empty"
         ]
       },
       {
@@ -587,7 +597,7 @@
         "conditionSets.ancestors",
         "conditionSets.descendants"
       ],
-      "reason": "The reply is a plain list without counts, and the SDK returns it as one list."
+      "reason": "The API ignores it here, and gives the whole list in one reply."
     },
     {
       "parameter": "query page",
@@ -603,7 +613,7 @@
         "conditionSets.ancestors",
         "conditionSets.descendants"
       ],
-      "reason": "The reply is a plain list without counts, and the SDK returns it as one list."
+      "reason": "The API ignores it here, and gives the whole list in one reply."
     },
     {
       "parameter": "query per_page",
@@ -1127,6 +1137,9 @@
       "doc": "Reads one page of the audit logs, with the newest first.\n\nThe API gives only the first 10,000 audit logs of a list. It answers a page that would end after them with status 400, also if the page starts before. Use the filters to read others, such as `timestamp_from` and `timestamp_to`.",
       "returns": "The page.",
       "filters": "auditLog",
+      "refuses": [
+        "a `timestamp_to` before the `timestamp_from`"
+      ],
       "iterator": {
         "name": "all",
         "doc": "With the default page size, this reads up to 9,900 audit logs to the end. If there are more, it reads on until [[auditLogs.list]] cannot reach the next page, and then fails with an API error with status 400. That can be after the last audit log, because only an empty page ends the list. With a page size that does not divide 10,000, the last audit logs before the limit can be missing. Use `timestamp_from` and `timestamp_to` to read a shorter time."

@@ -134,7 +134,6 @@ def _failure_problems(wanted: Json, found: Json) -> list[str]:
     for name, value in wanted.items():
         if name == "says":
             continue
-        allowed = files.one_or_many(value) if name == "kind" else [marks.resolve(value)]
-        if not any(marks.same(one, found.get(name)) for one in allowed):
+        if not marks.same(marks.resolve(value), found.get(name)):
             problems.append(f"The {name} of the failure is {found.get(name)!r}, and not {value!r}.")
     return problems

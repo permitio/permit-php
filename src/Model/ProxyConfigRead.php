@@ -33,8 +33,8 @@ final readonly class ProxyConfigRead extends Model
      * @param string $projectId Unique id of the project that the proxy config belongs to.
      * @param \DateTimeImmutable $updatedAt Date and time when the proxy config was last
      *     updated/modified (ISO_8601 format).
-     * @param value-of<AuthMechanism>|string $authMechanism Proxy config auth mechanism will define
-     *     the authentication mechanism that will be used to authenticate the request. Bearer
+     * @param value-of<AuthMechanism>|string|null $authMechanism Proxy config auth mechanism will
+     *     define the authentication mechanism that will be used to authenticate the request. Bearer
      *     injects the secret into the Authorization header as a Bearer token, Basic injects the
      *     secret into the Authorization header as a Basic user:password, Headers injects plain
      *     headers into the request.
@@ -54,7 +54,7 @@ final readonly class ProxyConfigRead extends Model
         public string $organizationId,
         public string $projectId,
         public \DateTimeImmutable $updatedAt,
-        public string $authMechanism,
+        public ?string $authMechanism,
         public array $mappingRules,
         #[\SensitiveParameter]
         public ?ProxyConfigSecret $secret,
@@ -74,7 +74,7 @@ final readonly class ProxyConfigRead extends Model
             organizationId: $in->required('organization_id', Read::string(...)),
             projectId: $in->required('project_id', Read::string(...)),
             updatedAt: $in->required('updated_at', Read::time(...)),
-            authMechanism: $in->optional('auth_mechanism', Read::string(...)) ?? 'Bearer',
+            authMechanism: $in->optional('auth_mechanism', Read::string(...)),
             mappingRules: $in->optional(
                 'mapping_rules',
                 Read::listOf(MappingRule::read(...)),

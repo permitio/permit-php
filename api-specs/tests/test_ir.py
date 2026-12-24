@@ -79,10 +79,15 @@ class OperationTest(SmallIrTest):
         self.assertEqual(list(query), ["attr_*", "kind", "page", "per_page"])
         self.assertTrue(query["kind"]["repeated"])
         self.assertEqual(query["kind"]["type"], {"kind": "string"})
+        self.assertEqual(query["kind"]["refuses"], ["empty"])
         self.assertEqual(query["page"]["send"], "always")
         self.assertEqual(
             found["omitted"], [{"in": "query", "name": "old", "reason": "Deprecated."}]
         )
+
+    def test_a_filter_with_a_list_has_to_refuse_an_empty_one(self) -> None:
+        self.data.calls["filters"]["pet"][0]["refuses"] = ["blank"]
+        self._assert_problem("pets.list: calls.json must say that kind refuses `empty`")
 
     def test_describes_a_creation(self) -> None:
         found = self._operation("pets.create")
@@ -179,6 +184,31 @@ class ModelTest(SmallIrTest):
     def test_takes_no_default_for_a_field_that_must_be_there(self) -> None:
         allow = self._field("CheckResult", "allow")
         self.assertEqual((allow["required"], allow["default"]), (True, None))
+
+    def test_a_reply_has_no_default_where_null_says_something(self) -> None:
+        fields = self.schemas["PetRead"]["properties"]
+        self.data.models["fields"][0]["field"] = "PetRead.attributes"
+        null = {"type": "null"}
+        for schema, expected in (
+            ({**TEXT, "default": "a"}, "a"),
+            ({"anyOf": [TEXT, null], "default": "a"}, None),
+            ({"type": "array", "items": TEXT, "default": []}, []),
+            ({"anyOf": [{"type": "array", "items": TEXT}, null], "default": []}, []),
+            ({"anyOf": [{"type": "object"}, null], "default": {}}, {}),
+        ):
+            with self.subTest(schema), mock.patch.dict(fields, {"attributes": schema}):
+                self.assertEqual(self._field("PetRead", "attributes")["default"], expected)
+
+    def test_a_reply_has_no_default_for_an_object_with_a_model(self) -> None:
+        self.schemas["Shape"] = model({"size": TEXT})
+        self.data.models["models"].append({"schema": "Shape", "name": "Shape"})
+        self.schemas["PetRead"]["properties"]["shape"] = {**ref("Shape"), "default": {}}
+        self.assertIsNone(self._field("PetRead", "shape")["default"])
+
+    def test_a_request_keeps_the_default_of_the_spec(self) -> None:
+        email = {"anyOf": [TEXT, {"type": "null"}], "default": "a"}
+        self.schemas["PetCreate"]["properties"]["email"] = email
+        self.assertEqual(self._field("PetCreate", "email")["default"], "a")
 
     def test_leaves_out_what_no_operation_holds(self) -> None:
         self.schemas["Unused"] = model({"a": TEXT})

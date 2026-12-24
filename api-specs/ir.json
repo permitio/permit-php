@@ -2234,7 +2234,9 @@
           "constraints": {},
           "doc": "Lists only decisions about some types of resources. The API cannot list the decisions about one resource instance.",
           "value_doc": "The key of each resource type, such as `document`.",
-          "refuses": []
+          "refuses": [
+            "empty"
+          ]
         },
         {
           "name": "tenant",
@@ -2298,7 +2300,9 @@
           },
           "doc": "Lists only decisions about some users.\n\nThe API searches for each value in the key, the email and the name of a user, so it can also find other users: `ann@acme.com` finds `joann@acme.com`, and `123` finds `5123`. Compare the [[AuditLogRead.user_key]] of each audit log if you need exactly these users. For a value of fewer than 3 characters, the API can return an empty list although there are decisions.",
           "value_doc": "The key, the email or the name of each user, in full.",
-          "refuses": []
+          "refuses": [
+            "empty"
+          ]
         }
       ],
       "omitted": [
@@ -2351,7 +2355,9 @@
       "doc": "Reads one page of the audit logs, with the newest first.\n\nThe API gives only the first 10,000 audit logs of a list. It answers a page that would end after them with status 400, also if the page starts before. Use the filters to read others, such as `timestamp_from` and `timestamp_to`.",
       "returns": "The page.",
       "errors": [],
-      "refuses": [],
+      "refuses": [
+        "a `timestamp_to` before the `timestamp_from`"
+      ],
       "java": [
         "Page<AuditLogRead> list(AuditLogListOptions options)",
         "Page<AuditLogRead> list()"
@@ -3409,12 +3415,12 @@
         {
           "in": "query",
           "name": "page",
-          "reason": "The reply is a plain list without counts, and the SDK returns it as one list."
+          "reason": "The API ignores it here, and gives the whole list in one reply."
         },
         {
           "in": "query",
           "name": "per_page",
-          "reason": "The reply is a plain list without counts, and the SDK returns it as one list."
+          "reason": "The API ignores it here, and gives the whole list in one reply."
         }
       ],
       "headers": [],
@@ -3709,12 +3715,12 @@
         {
           "in": "query",
           "name": "page",
-          "reason": "The reply is a plain list without counts, and the SDK returns it as one list."
+          "reason": "The API ignores it here, and gives the whole list in one reply."
         },
         {
           "in": "query",
           "name": "per_page",
-          "reason": "The reply is a plain list without counts, and the SDK returns it as one list."
+          "reason": "The API ignores it here, and gives the whole list in one reply."
         }
       ],
       "headers": [],
@@ -16209,9 +16215,10 @@
             "maxItems": 25
           },
           "doc": "Lists only the instances that match one of the values. A key is given without its resource, such as `doc-1`.\n\n[[resourceInstances.list]] finds each key that contains a value, in upper or lower case, and takes up to 25 values. [[resourceInstances.listDetailed]] finds only equal keys, and takes up to 100.",
-          "value_doc": "The keys or IDs. An empty list does not filter, so it lists all instances.",
+          "value_doc": "The keys or IDs.",
           "refuses": [
-            "blank"
+            "blank",
+            "empty"
           ]
         },
         {
@@ -16390,9 +16397,10 @@
             "maxItems": 100
           },
           "doc": "Lists only the instances that match one of the values. A key is given without its resource, such as `doc-1`.\n\n[[resourceInstances.list]] finds each key that contains a value, in upper or lower case, and takes up to 25 values. [[resourceInstances.listDetailed]] finds only equal keys, and takes up to 100.",
-          "value_doc": "The keys or IDs. An empty list does not filter, so it lists all instances.",
+          "value_doc": "The keys or IDs.",
           "refuses": [
-            "blank"
+            "blank",
+            "empty"
           ]
         },
         {
@@ -19702,9 +19710,10 @@
             "maxItems": 100
           },
           "doc": "Lists only the assignments of some roles.",
-          "value_doc": "The keys or IDs of up to 100 roles. An empty list does not filter, so it lists the assignments of all roles.",
+          "value_doc": "The keys or IDs of up to 100 roles.",
           "refuses": [
-            "blank"
+            "blank",
+            "empty"
           ]
         },
         {
@@ -19721,9 +19730,10 @@
             "maxItems": 100
           },
           "doc": "Lists only the assignments in some tenants.",
-          "value_doc": "The keys or IDs of up to 100 tenants. An empty list does not filter, so it lists the assignments in all tenants.",
+          "value_doc": "The keys or IDs of up to 100 tenants.",
           "refuses": [
-            "blank"
+            "blank",
+            "empty"
           ]
         },
         {
@@ -19740,9 +19750,10 @@
             "maxItems": 100
           },
           "doc": "Lists only the assignments of some users.",
-          "value_doc": "The keys or IDs of up to 100 users. An empty list does not filter, so it lists the assignments of all users.",
+          "value_doc": "The keys or IDs of up to 100 users.",
           "refuses": [
-            "blank"
+            "blank",
+            "empty"
           ]
         }
       ],
@@ -19921,9 +19932,10 @@
             "maxItems": 100
           },
           "doc": "Lists only the assignments of some roles.",
-          "value_doc": "The keys or IDs of up to 100 roles. An empty list does not filter, so it lists the assignments of all roles.",
+          "value_doc": "The keys or IDs of up to 100 roles.",
           "refuses": [
-            "blank"
+            "blank",
+            "empty"
           ]
         },
         {
@@ -19940,9 +19952,10 @@
             "maxItems": 100
           },
           "doc": "Lists only the assignments in some tenants.",
-          "value_doc": "The keys or IDs of up to 100 tenants. An empty list does not filter, so it lists the assignments in all tenants.",
+          "value_doc": "The keys or IDs of up to 100 tenants.",
           "refuses": [
-            "blank"
+            "blank",
+            "empty"
           ]
         },
         {
@@ -19959,9 +19972,10 @@
             "maxItems": 100
           },
           "doc": "Lists only the assignments of some users.",
-          "value_doc": "The keys or IDs of up to 100 users. An empty list does not filter, so it lists the assignments of all users.",
+          "value_doc": "The keys or IDs of up to 100 users.",
           "refuses": [
-            "blank"
+            "blank",
+            "empty"
           ]
         }
       ],
@@ -26950,7 +26964,7 @@
           },
           "required": false,
           "nullable": false,
-          "default": {},
+          "default": null,
           "clears": false,
           "secret": false,
           "redacted": false,
@@ -30855,7 +30869,7 @@
         "RoleUpdate"
       ],
       "kind": "object",
-      "doc": "A part of [[ResourceRoleCreate]], [[ResourceRoleUpdate]], [[RoleBlockEditable]] and 3 more. For a role that exists, the API keeps the part that this leaves out. `users_with_role` replaces the list of rules. To change the settings of a rule that the role already has, remove the rule with one call, and add it with the new settings in the next. The `when` of this block counts for all rules of the role.",
+      "doc": "A part of [[ResourceRoleCreate]], [[ResourceRoleUpdate]], [[RoleBlockEditable]] and 3 more. For a role that exists, the API keeps the part that this leaves out. `users_with_role` replaces the list of rules. To change the settings of a rule that the role already has, remove the rule with one call, and add it with the new settings in the next. The [[DerivedRoleBlockEdit.when]] of this block counts for all rules of the role.",
       "required_arguments": [],
       "fields": [
         {
@@ -33707,7 +33721,7 @@
           },
           "required": false,
           "nullable": true,
-          "default": "group",
+          "default": null,
           "clears": false,
           "secret": false,
           "redacted": false,
@@ -33991,7 +34005,7 @@
           },
           "required": false,
           "nullable": true,
-          "default": "group",
+          "default": null,
           "clears": false,
           "secret": false,
           "redacted": false,
@@ -34181,13 +34195,13 @@
         {
           "name": "ttl",
           "sdk_name": "ttl",
-          "doc": "JWKS cache TTL (in seconds)",
+          "doc": "If you leave it out, it is 600, also in an update.\n\nJWKS cache TTL (in seconds)",
           "type": {
             "kind": "integer"
           },
           "required": false,
           "nullable": true,
-          "default": 600,
+          "default": null,
           "clears": true,
           "secret": false,
           "redacted": false,
@@ -37400,7 +37414,7 @@
           },
           "required": false,
           "nullable": true,
-          "default": "Bearer",
+          "default": null,
           "clears": false,
           "secret": false,
           "redacted": false,
@@ -44379,7 +44393,7 @@
           },
           "required": false,
           "nullable": true,
-          "default": {},
+          "default": null,
           "clears": false,
           "secret": false,
           "redacted": false,
