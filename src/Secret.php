@@ -11,6 +11,7 @@ final readonly class Secret implements \JsonSerializable, \Stringable
 
     private \SensitiveParameterValue $value;
 
+    /** @param string $value The credential itself, as {@see Secret::reveal()} returns it */
     public function __construct(#[\SensitiveParameter] string $value)
     {
         $this->value = new \SensitiveParameterValue($value);
