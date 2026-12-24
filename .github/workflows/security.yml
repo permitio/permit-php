@@ -50,7 +50,7 @@ jobs:
 
   trivy:
     if: github.ref == 'refs/heads/main'
-    name: Scan lockfiles and Composer dependency ranges
+    name: Scan the lockfiles
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -226,15 +226,13 @@ jobs:
                 },
                 {
                   "type": "report",
-                  "title": "Trivy (locks and published ranges)",
+                  "title": "Trivy",
                   "job": "trivy",
                   "step": "trivy",
                   "format": "trivy",
                   "file": "{env.RUNNER_TEMP}/trivy/trivy.json",
                   "targets": {
                     "composer.lock": "composer",
-                    "highest/composer.lock": "composer",
-                    "lowest/composer.lock": "composer",
                     "pnpm-lock.yaml": "pnpm"
                   }
                 },

@@ -6,7 +6,8 @@ and report vulnerabilities [privately](SECURITY.md).
 
 ## Set up a checkout
 
-Use PHP 8.3–8.5 with cURL, mbstring, JSON, DOM, XML and tokenizer, plus Composer 2.11.4.
+Use PHP 8.3–8.5 with cURL, mbstring, JSON, DOM, XML, tokenizer and pcntl, plus Composer 2.11.4
+and Python 3.11 or later.
 This matches CI and honors the seven-day cooldown in [composer.json](composer.json).
 The [private Node package](package.json) pins Node.js, pnpm and prek for
 [workflow scripts](.github/scripts/). Run pnpm at the repository root. The workflow
@@ -26,26 +27,24 @@ pnpm exec prek install
 ## Validate a change
 
 ```sh
-composer lint
 composer format:check
 composer typecheck
 composer test
+python3 api-specs/kit.py check
 pnpm run check
 pnpm run test
 pnpm exec prek run --all-files
 ```
 
-Run `composer format` to apply PHP formatting. Composer loads the library from `lib/`
+Run `composer format` to apply PHP formatting. Composer loads the library from `src/`
 via PSR-4. There is no separate compilation step. The tests run without an API key.
 
-The generated clients and models live under `lib/Api` and `lib/Model`. Check call
-signatures and request and response formats when changing them. Keep examples in
-[the API reference](docs/README.md) aligned with the generated classes. Use synthetic
-fixtures in tests and keep credentials and raw API responses out of diagnostics.
+The [spec kit](api-specs/README.md) in `api-specs/` describes the operations of the API and the
+PDP. Other SDKs have the same copy. Use synthetic fixtures in tests and keep credentials and raw
+API responses out of diagnostics.
 
-Commit lockfiles with dependency changes. CI checks the locked packages and resolves
-the highest and lowest compatible runtime dependencies. A weekly scan checks both
-lockfiles, the runtime dependency ranges and the Git history.
+The library needs no Composer package at run time. Commit lockfiles with dependency changes. A
+weekly scan checks both lockfiles and the Git history.
 
 The workflows post to Slack with the shared action `slack-notify` of
 [permitio/actions](https://github.com/permitio/actions). The `config` of the step says what

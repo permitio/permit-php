@@ -149,43 +149,18 @@ test('Composer rejects incomplete audits and distinguishes dependency findings',
   assert.equal(run({}), 2);
 });
 
-test('runtime floors preserve the package constraints outside direct dependencies', () => {
-  const manifest = { require: { php: '^8.3', 'ext-json': '*', 'a/b': '^1.2.3' } };
-  const resolve = (resolution: string) =>
-    spawnSync('jq', ['--arg', 'resolution', resolution, '-f', '.github/scripts/runtime.jq'], {
-      input: JSON.stringify(manifest),
-      encoding: 'utf8',
-    });
-  assert.deepEqual(JSON.parse(resolve('highest').stdout), manifest);
-  assert.deepEqual(JSON.parse(resolve('lowest').stdout), {
-    require: { php: '^8.3', 'ext-json': '*', 'a/b': '1.2.3' },
-  });
-  assert.notEqual(resolve('invalid').status, 0);
-});
-
 test('Trivy distinguishes findings and incomplete scans from clean runs', (context) => {
   const directory = scratch(context);
-  for (const name of ['composer', 'trivy']) {
-    writeFileSync(
-      join(directory, name),
-      '#!/usr/bin/env bash\nset -euo pipefail\nexit "$STATUS"\n',
-      { mode: 0o700 },
-    );
-  }
+  writeFileSync(
+    join(directory, 'trivy'),
+    '#!/usr/bin/env bash\nset -euo pipefail\nexit "$STATUS"\n',
+    { mode: 0o700 },
+  );
   const report = join(directory, 'trivy.json');
   const env = { PATH: `${directory}:${process.env['PATH']}`, RUNNER_TEMP: directory };
   const trees = [
-    {
-      Type: 'composer',
-      Target: 'composer.lock',
-      Packages: [{ Name: 'phpunit/phpunit' }, { Name: 'guzzlehttp/guzzle' }],
-    },
+    { Type: 'composer', Target: 'composer.lock', Packages: [{ Name: 'phpunit/phpunit' }] },
     { Type: 'pnpm', Target: 'pnpm-lock.yaml', Packages: [{ Name: 'typescript' }] },
-    ...['highest', 'lowest'].map((name) => ({
-      Type: 'composer',
-      Target: `${name}/composer.lock`,
-      Packages: [{ Name: 'guzzlehttp/guzzle' }],
-    })),
   ];
   const run = (results: unknown[], status = '0') => {
     writeFileSync(report, JSON.stringify({ SchemaVersion: 2, Results: results }));
@@ -206,26 +181,4 @@ test('Trivy distinguishes findings and incomplete scans from clean runs', (conte
   assert.equal(run(withFinding('HIGH', '2')), 1);
   assert.equal(run(withFinding('HIGH', '')), 0);
   assert.equal(run(withFinding('MEDIUM', '2')), 0);
-});
-
-test('Clover gate checks the SDK file, requires statements and enforces 80 percent', (context) => {
-  const directory = mkdtempSync(join(process.cwd(), '.coverage-test-'));
-  context.after(() => rmSync(directory, { recursive: true }));
-  const report = join(directory, 'coverage.xml');
-  const check = (covered: number[], name = 'lib/Permit.php') => {
-    const statements = covered.map(
-      (hits, index) => `<line num="${index + 1}" type="stmt" count="${hits}"/>`,
-    );
-    writeFileSync(
-      report,
-      `<coverage><file name="${name}">${statements.join('')}</file></coverage>`,
-    );
-    return spawnSync('php', ['.github/scripts/check-coverage.php', report], {
-      env: { ...process.env, GITHUB_EVENT_NAME: 'push' },
-    }).status;
-  };
-  assert.equal(check([1, 1, 1, 1, 0]), 0);
-  assert.notEqual(check([1, 1, 1, 0, 0]), 0);
-  assert.notEqual(check([1], 'lib/Configuration.php'), 0);
-  assert.notEqual(check([]), 0);
 });

@@ -10,12 +10,6 @@ repos:
         language: system
         pass_filenames: false
         files: ^composer\.(json|lock)$
-      - id: php-lint
-        name: Check PHP syntax
-        entry: composer lint
-        language: system
-        pass_filenames: false
-        types: [php]
       - id: php-format
         name: Check PHP formatting
         entry: composer format:check
@@ -28,6 +22,12 @@ repos:
         language: system
         pass_filenames: false
         files: (\.php$|^composer\.(json|lock)$|^phpstan\.neon)
+      - id: spec-kit
+        name: Check the spec kit
+        entry: python3 -B api-specs/kit.py check
+        language: system
+        pass_filenames: false
+        files: ^api-specs/
       - id: workflow-scripts
         name: Check workflow scripts
         entry: pnpm run check

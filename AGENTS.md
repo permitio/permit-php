@@ -1,12 +1,13 @@
 # Working on Permit PHP
 
-The Composer package is `permitio/permit-php`. The public PHP namespace is
-`OpenAPI\Client`. Start with [Contributing](CONTRIBUTING.md) for the pinned tools.
+The Composer package is `permitio/permit-php`. The public PHP namespace is `Permit`, and
+everything in `Permit\Internal` can change in any version. Start with
+[Contributing](CONTRIBUTING.md) for the pinned tools.
 
-- Keep the PDP and management clients separate. Test permission checks with mocked
-  HTTP responses for both allowed and denied actions, bad bodies and failed requests.
-- Keep the wire format and generated namespaces compatible. Update related reference
-  pages when a public method or model changes.
+- Test permission checks against a local stub server, for both allowed and denied actions,
+  bad bodies and failed requests.
+- The [spec kit](api-specs/README.md) lists the operations of the SDK. Other SDKs have the same
+  copy, so change a shared file in all of them. Never edit a generated file by hand.
 - Use synthetic identities in tests. Never log a bearer token, raw request, response
   body or unfiltered exception. Do not post to Slack or call a real PDP.
 - Keep Composer and workflow dependency changes in their respective lockfiles.
@@ -17,10 +18,10 @@ Run checks from the project root.
 ```sh
 composer validate --strict
 composer install --no-plugins --no-scripts --prefer-dist
-composer lint
 composer format:check
 composer typecheck
 composer test
+python3 api-specs/kit.py check
 composer audit --locked --abandoned=fail
 pnpm run check
 pnpm run test
