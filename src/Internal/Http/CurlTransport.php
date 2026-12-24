@@ -56,7 +56,8 @@ final class CurlTransport implements Transport
         $tunnel = curl_getinfo($handle, CURLINFO_HTTP_CONNECTCODE);
         $error = curl_errno($handle);
         $why = curl_error($handle);
-        $this->keep($handle);
+        curl_reset($handle);
+        $this->idle[] = $handle;
         if ($reply->tooLong || ($done !== false && $error === CURLE_OK)) {
             return new Reply($status, $reply->headers, $reply->body, cut: $reply->tooLong);
         }
@@ -89,15 +90,6 @@ final class CurlTransport implements Transport
         }
 
         return array_pop($this->idle) ?? curl_init();
-    }
-
-    private function keep(\CurlHandle $handle): void
-    {
-        curl_reset($handle);
-        // A signal handler of the application can have closed the client in the meantime.
-        if (!$this->closed) {
-            $this->idle[] = $handle;
-        }
     }
 
     /** @return array<int, mixed> */

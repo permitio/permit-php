@@ -325,20 +325,30 @@ final class CurlTransportTest extends TestCase
     }
 
     #[Test]
-    public function givesEachFiberItsOwnHandle(): void
+    public function sendsARequestInASignalHandlerDuringAnotherOne(): void
     {
-        $this->server->then(StubServer::reply(200, '"one"'), StubServer::reply(200, '"two"'));
-        $bodies = [];
-        $read = function (string $target) use (&$bodies): void {
-            $reply = $this->send('GET', $target);
-            \Fiber::suspend();
-            $bodies[] = $reply instanceof Reply ? $reply->body : null;
-        };
-        $fibers = [new \Fiber($read), new \Fiber($read)];
-        array_map(static fn(\Fiber $fiber): mixed => $fiber->start('/'), $fibers);
-        array_map(static fn(\Fiber $fiber): mixed => $fiber->resume(), $fibers);
+        $this->server->then(StubServer::drip(0.02), StubServer::reply(200, '"inner"'));
+        $inner = null;
+        pcntl_async_signals(true);
+        pcntl_signal(SIGUSR1, function () use (&$inner): void {
+            $inner = $this->send('GET', '/inner');
+            $this->server->stop();
+        });
+        $pipes = [];
+        $sender = proc_open(['/bin/sh', '-c', 'sleep 0.1; kill -USR1 ' . getmypid()], [], $pipes);
+        self::assertIsResource($sender);
+        try {
+            $outer = $this->send('GET', '/outer', seconds: 10.0);
+        } finally {
+            pcntl_signal(SIGUSR1, SIG_DFL);
+            pcntl_async_signals(false);
+            proc_close($sender);
+        }
 
-        self::assertSame(['"one"', '"two"'], $bodies);
+        self::assertInstanceOf(Reply::class, $inner);
+        self::assertSame('"inner"', $inner->body);
+        self::assertInstanceOf(NoReply::class, $outer);
+        self::assertFalse($outer->timedOut);
     }
 
     #[Test]

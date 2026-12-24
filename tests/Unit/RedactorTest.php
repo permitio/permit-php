@@ -61,6 +61,7 @@ final class RedactorTest extends TestCase
         yield 'on two lines' => ['pass word', "pass\nword"];
         yield 'on two lines of another kind' => ['pass word', "pass\u{2028}word"];
         yield 'with other control characters' => ["pass\u{85}word", "pass\u{85}word"];
+        yield 'with a control character in JSON' => ["pass\"\u{85}word", "pass\\\"\u{85}word"];
         yield 'only digits' => ['12345678', '12345678'];
         yield 'not valid UTF-8' => ["pass\xFFword", "pass\xFFword"];
         yield 'very short' => ['x', 'x'];

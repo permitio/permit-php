@@ -92,15 +92,22 @@ final readonly class Redactor
         foreach ($secrets as $secret) {
             array_push(
                 $forms,
-                self::oneLine($secret) ?? $secret,
+                $secret,
                 substr((string) json_encode($secret, $escaped), 1, -1),
                 substr((string) json_encode($secret, $plain), 1, -1),
                 rawurlencode($secret),
             );
         }
-        $forms = array_filter($forms, static fn(string $form): bool => trim($form, ' ') !== '');
+        $marks = [];
+        foreach ($forms as $form) {
+            // The texts to clean are on one line too.
+            $form = self::oneLine($form) ?? $form;
+            if (trim($form, ' ') !== '') {
+                $marks[$form] = self::HIDDEN;
+            }
+        }
 
-        return array_fill_keys($forms, self::HIDDEN);
+        return $marks;
     }
 
     private static function oneLine(#[\SensitiveParameter] string $text): ?string

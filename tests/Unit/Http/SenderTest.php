@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace Permit\Tests\Unit\Http;
 
+use Permit\Internal\Http\Call;
 use Permit\Internal\Http\CurlTransport;
 use Permit\Internal\Http\Deadline;
+use Permit\Internal\Http\Endpoint;
 use Permit\Internal\Http\NoReply;
+use Permit\Internal\Http\Query;
 use Permit\Internal\Http\Reply;
 use Permit\Internal\Http\Request;
 use Permit\Internal\Http\Resend;
@@ -15,7 +18,10 @@ use Permit\Internal\Http\Sender;
 use Permit\Internal\Log;
 use Permit\LogEvent;
 use Permit\RetryPolicy;
+use Permit\Scope;
+use Permit\Secret;
 use Permit\Tests\Support\StubServer;
+use Permit\Tests\Support\Values;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -223,17 +229,18 @@ final class SenderTest extends TestCase
     #[Test]
     public function waitsALongerRandomTimeAfterEachAttempt(): void
     {
-        for ($round = 0; $round < 20; ++$round) {
+        for ($round = 0; $round < 30; ++$round) {
             $this->server->then(...array_fill(0, 7, StubServer::reply(500)));
             $this->send(Resend::IfFailed, new RetryPolicy(6, 5.0), 60.0);
         }
 
-        self::assertCount(120, $this->waits);
+        self::assertCount(180, $this->waits);
         foreach ([0.2, 0.4, 0.8, 1.6, 3.2, 5.0] as $index => $longest) {
             $waits = array_column(array_chunk($this->waits, 6), $index);
             self::assertGreaterThanOrEqual(0.0, min($waits));
             self::assertLessThanOrEqual($longest, max($waits));
-            // With 20 random times, the chance that all are in the lower half is one in a million.
+            // The chance that 30 random times are all in one half is below one in a billion.
+            self::assertLessThan($longest / 2, min($waits));
             self::assertGreaterThan($longest / 2, max($waits));
         }
     }
@@ -330,6 +337,37 @@ final class SenderTest extends TestCase
                 $this->events,
             ),
         );
+    }
+
+    #[Test]
+    public function showsNoKeyInAMessageATraceOrALogLine(): void
+    {
+        $this->server->then(...array_fill(0, 4, StubServer::drop()));
+        $events = [];
+        $sender = new Sender(
+            new CurlTransport(),
+            new RetryPolicy(maxWait: 0.0),
+            new Log(static function (LogEvent $event) use (&$events): void {
+                $events[] = $event;
+            }),
+        );
+        $key = new Secret(Values::SECRET);
+        $endpoint = Endpoint::pdp($this->server->url, $key);
+        $call = Call::inScope(Route::put('replace_user', '/v2/{proj_id}/{env_id}/{user_id}'), 'ann')
+            ->withQuery(Query::of(['search' => Values::SECRET]))
+            ->withBody('body', ['secret' => $key]);
+
+        $shown = Values::trace(static fn(): Reply => $sender->send(
+            $endpoint->request($call, new Scope('p', 'e')),
+            $call->route,
+            Deadline::after(5.0),
+        ));
+
+        self::assertCount(4, $events);
+        self::assertStringContainsString('Sender', $shown);
+        self::assertStringNotContainsString(Values::SECRET, $shown);
+        self::assertStringNotContainsString(Values::SECRET, print_r($events, true));
+        self::assertStringContainsString(Values::SECRET, print_r($this->server->requests(), true));
     }
 
     /** Sends a call to the server, without the time of the waits. */
