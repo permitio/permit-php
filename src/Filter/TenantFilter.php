@@ -14,13 +14,14 @@ final readonly class TenantFilter
     /**
      * @param string|NotSet $search Lists only the tenants whose name or key has this text. An empty
      *     text does not filter.
-     * @param array<string, string|int|float|bool>|NotSet $attributes Lists only the tenants that
+     * @param array<array-key, string|int|float|bool>|NotSet $attributes Lists only the tenants that
      *     have all of these attribute values, such as `['tier' => 'gold']`. The API compares the
      *     text of the values, with the same case. So `true` also finds the text `"true"`, and `10`
      *     does not find a value that was saved as `10.0`.
      */
     public function __construct(
         public string|NotSet $search = NotSet::Value,
+        #[\SensitiveParameter]
         public array|NotSet $attributes = NotSet::Value,
     ) {}
 
