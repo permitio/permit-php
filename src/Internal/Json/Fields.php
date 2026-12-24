@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace Permit\Internal\Json;
 
-use Permit\NotSet;
-
 /**
  * The fields of one object of a reply. It ignores those that nobody asks for.
  *
@@ -59,20 +57,6 @@ final readonly class Fields
         $value = $this->values[$name] ?? null;
 
         return $value === null ? null : $read($value, "{$this->path}.{$name}");
-    }
-
-    /**
-     * Returns a field, null if it is null, or NotSet::Value if it is missing.
-     *
-     * @template T
-     * @param callable(mixed, string): T $read
-     * @return T|NotSet|null
-     */
-    public function orNotSet(string $name, callable $read): mixed
-    {
-        return \array_key_exists($name, $this->values)
-            ? $this->optional($name, $read)
-            : NotSet::Value;
     }
 
     /**

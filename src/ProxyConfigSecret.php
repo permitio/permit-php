@@ -7,19 +7,26 @@ namespace Permit;
 use Permit\Internal\Json\Read;
 use Permit\Internal\Json\Same;
 use Permit\Internal\Json\Write;
+use Permit\Model\AuthMechanism;
 
 /** The credential that the Permit proxy adds to the requests it sends on. It does not print. */
 final readonly class ProxyConfigSecret implements \JsonSerializable, \Stringable
 {
     private const string HIDDEN = '[REDACTED]';
 
+    /** The API gives this in place of a credential, and keeps the stored one if it gets this. */
+    private const string MASK = '********';
+
     /** @param Secret|array<array-key, Secret> $value */
-    private function __construct(private Secret|array $value) {}
+    private function __construct(
+        private Secret|array $value,
+        private ?AuthMechanism $mechanism,
+    ) {}
 
     /** Returns a bearer token. */
     public static function bearer(#[\SensitiveParameter] string $token): self
     {
-        return new self(new Secret($token));
+        return new self(new Secret($token), AuthMechanism::Bearer);
     }
 
     /**
@@ -35,7 +42,7 @@ final readonly class ProxyConfigSecret implements \JsonSerializable, \Stringable
             );
         }
 
-        return new self(new Secret("{$user}:{$password}"));
+        return new self(new Secret("{$user}:{$password}"), AuthMechanism::Basic);
     }
 
     /**
@@ -58,17 +65,31 @@ final readonly class ProxyConfigSecret implements \JsonSerializable, \Stringable
             $values[$name] = new Secret($value);
         }
 
-        return new self($values);
+        return new self($values, AuthMechanism::Headers);
     }
 
     /** @internal */
     public static function read(#[\SensitiveParameter] mixed $value, string $path): self
     {
         return match (true) {
-            \is_string($value) => new self(new Secret($value)),
-            $value instanceof \stdClass => new self(Read::mapOf(Read::secret(...))($value, $path)),
+            \is_string($value) => new self(new Secret($value), null),
+            $value instanceof \stdClass => new self(
+                Read::mapOf(Read::secret(...))($value, $path),
+                AuthMechanism::Headers,
+            ),
             default => throw Read::isNot('a text or an object', $path),
         };
+    }
+
+    /**
+     * Returns the auth mechanism that the credential needs, or null if nothing says it. A text that
+     * the API returned can be a token, or a user and a password.
+     */
+    public function mechanism(): ?AuthMechanism
+    {
+        $masked = $this->value instanceof Secret && $this->value->reveal() === self::MASK;
+
+        return $masked ? null : $this->mechanism;
     }
 
     /**

@@ -7,7 +7,6 @@ namespace Permit\Tests\Unit\Json;
 use Permit\Internal\Json\Fields;
 use Permit\Internal\Json\InvalidReply;
 use Permit\Internal\Json\Read;
-use Permit\NotSet;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
@@ -26,7 +25,6 @@ final class FieldsTest extends TestCase
         self::assertSame('x', $this->in->required('a', Read::string(...)));
         self::assertSame('x', $this->in->nullable('a', Read::string(...)));
         self::assertSame('x', $this->in->optional('a', Read::string(...)));
-        self::assertSame('x', $this->in->orNotSet('a', Read::string(...)));
     }
 
     #[Test]
@@ -34,14 +32,12 @@ final class FieldsTest extends TestCase
     {
         self::assertNull($this->in->nullable('none', Read::string(...)));
         self::assertNull($this->in->optional('none', Read::string(...)));
-        self::assertNull($this->in->orNotSet('none', Read::string(...)));
     }
 
     #[Test]
-    public function returnsWhatAMissingFieldMeans(): void
+    public function returnsNullForAFieldThatCanBeMissing(): void
     {
         self::assertNull($this->in->optional('missing', Read::string(...)));
-        self::assertSame(NotSet::Value, $this->in->orNotSet('missing', Read::string(...)));
     }
 
     #[Test]

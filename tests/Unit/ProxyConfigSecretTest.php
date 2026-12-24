@@ -7,6 +7,7 @@ namespace Permit\Tests\Unit;
 use Permit\Internal\Json\Decode;
 use Permit\Internal\Json\InvalidReply;
 use Permit\Internal\Json\Write;
+use Permit\Model\AuthMechanism;
 use Permit\ProxyConfigSecret;
 use Permit\Tests\Support\Values;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -56,6 +57,40 @@ final class ProxyConfigSecretTest extends TestCase
         self::assertTrue($secret->equals(ProxyConfigSecret::headers(['b' => 'x', 'a' => '1e3'])));
         self::assertFalse($secret->equals(ProxyConfigSecret::headers(['b' => 'x', 'a' => '1000'])));
         self::assertFalse($secret->equals(ProxyConfigSecret::bearer('1e3')));
+    }
+
+    /** @return iterable<string, array{ProxyConfigSecret, AuthMechanism|null}> */
+    public static function mechanisms(): iterable
+    {
+        yield 'a token' => [ProxyConfigSecret::bearer('t'), AuthMechanism::Bearer];
+        yield 'a token with a colon' => [ProxyConfigSecret::bearer('t:u'), AuthMechanism::Bearer];
+        yield 'a password' => [ProxyConfigSecret::basic('ann', 'p'), AuthMechanism::Basic];
+        yield 'headers' => [ProxyConfigSecret::headers(['a' => 'b']), AuthMechanism::Headers];
+        yield 'a text that was read' => [ProxyConfigSecret::read('ann:p', 'reply'), null];
+        yield 'headers that were read' => [
+            ProxyConfigSecret::read((object) ['a' => 'b'], 'reply'),
+            AuthMechanism::Headers,
+        ];
+        yield 'a hidden credential' => [ProxyConfigSecret::read('********', 'reply'), null];
+        yield 'a hidden credential that is given' => [ProxyConfigSecret::bearer('********'), null];
+    }
+
+    #[Test]
+    #[DataProvider('mechanisms')]
+    public function knowsTheMechanismThatItNeeds(
+        ProxyConfigSecret $secret,
+        ?AuthMechanism $mechanism,
+    ): void {
+        self::assertSame($mechanism, $secret->mechanism());
+    }
+
+    #[Test]
+    public function comparesNoMechanism(): void
+    {
+        $read = ProxyConfigSecret::read('ann:p', 'reply');
+
+        self::assertTrue($read->equals(ProxyConfigSecret::basic('ann', 'p')));
+        self::assertTrue($read->equals(ProxyConfigSecret::bearer('ann:p')));
     }
 
     #[Test]

@@ -28,6 +28,12 @@ repos:
         language: system
         pass_filenames: false
         files: ^api-specs/
+      - id: models
+        name: Check the generated models
+        entry: python3 -B api-specs/kit.py models --check
+        language: system
+        pass_filenames: false
+        files: ^(api-specs/|src/Model/|tests/Generated/)
       - id: workflow-scripts
         name: Check workflow scripts
         entry: pnpm run check
