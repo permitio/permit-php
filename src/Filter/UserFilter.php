@@ -1,0 +1,48 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Permit\Filter;
+
+use Permit\Internal\Http\Query;
+use Permit\Model\SearchOperator;
+use Permit\NotSet;
+
+/** Which users {@see \Permit\Service\UsersService} lists. Without a value, it lists all. */
+final readonly class UserFilter
+{
+    /**
+     * @param string|NotSet $search Lists only users whose key, email, first name or last name has
+     *     this text, in upper or lower case. An empty text does not filter.
+     * @param SearchOperator|string|NotSet $searchOperator Where the text of $search has to be.
+     *     Without it, that is anywhere, as with `contains`.
+     * @param string|NotSet $role Lists only users who have the role with this key or ID in a
+     *     tenant. Roles on resource instances do not count. An empty text lists the users who have
+     *     no role at all, also none on a resource instance.
+     * @param bool $includeResourceInstanceRoles Whether the tenants of each user also hold the
+     *     roles of the user on resource instances
+     */
+    public function __construct(
+        public string|NotSet $search = NotSet::Value,
+        public SearchOperator|string|NotSet $searchOperator = NotSet::Value,
+        public string|NotSet $role = NotSet::Value,
+        public bool $includeResourceInstanceRoles = false,
+    ) {}
+
+    /**
+     * @internal
+     *
+     * @throws \InvalidArgumentException If a text is not valid UTF-8
+     */
+    public function query(): Query
+    {
+        return Query::of([
+            'search' => $this->search,
+            'search_operator' => $this->searchOperator,
+            'role' => $this->role,
+            'include_resource_instance_roles' => $this->includeResourceInstanceRoles
+                ? true
+                : NotSet::Value,
+        ]);
+    }
+}

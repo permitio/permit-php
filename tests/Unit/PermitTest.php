@@ -1,0 +1,418 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Permit\Tests\Unit;
+
+use Permit\ClientOptions;
+use Permit\Exception\NotFoundException;
+use Permit\Exception\TimeoutException;
+use Permit\LogEvent;
+use Permit\Permit;
+use Permit\RetryPolicy;
+use Permit\Scope;
+use Permit\Tests\Support\StubServer;
+use Permit\Tests\Support\Values;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
+
+final class PermitTest extends TestCase
+{
+    private const array VARIABLES = ['PERMIT_API_KEY', 'PERMIT_API_URL', 'PERMIT_PDP_URL'];
+    private const string USER = '{"key":"ann","id":"1","organization_id":"o","project_id":"p",'
+        . '"environment_id":"e","created_at":"2026-01-02T03:04:05Z",'
+        . '"updated_at":"2026-01-02T03:04:05Z"}';
+
+    private StubServer $server;
+
+    /** @var array<string, string|false> */
+    private array $variables = [];
+
+    protected function setUp(): void
+    {
+        foreach (self::VARIABLES as $name) {
+            $this->variables[$name] = getenv($name);
+            putenv($name);
+        }
+        $this->server = new StubServer();
+    }
+
+    protected function tearDown(): void
+    {
+        foreach ($this->variables as $name => $value) {
+            putenv($value === false ? $name : "{$name}={$value}");
+        }
+    }
+
+    #[Test]
+    public function readsItsSettingsFromTheEnvironment(): void
+    {
+        putenv('PERMIT_API_KEY=' . Values::SECRET);
+        putenv("PERMIT_API_URL={$this->server->url}/api/");
+        putenv('PERMIT_PDP_URL=http://pdp:7766');
+        $this->server->then(
+            StubServer::reply(200, '{"organization_id":"o","project_id":"p","environment_id":"e"}'),
+        );
+
+        $permit = new Permit();
+
+        self::assertEquals(new Scope('p', 'e'), $permit->getScope());
+        self::assertSame(['/api/v2/api-key/scope'], $this->targets());
+        self::assertContains(
+            ['Authorization', 'Bearer ' . Values::SECRET],
+            $this->server->requests()[0]['headers'],
+        );
+        self::assertSame('http://pdp:7766', $permit->__debugInfo()['pdpUrl']);
+    }
+
+    #[Test]
+    public function needsAnApiKey(): void
+    {
+        $this->expectExceptionObject(new \InvalidArgumentException(
+            'There is no API key. Pass apiKey, or set PERMIT_API_KEY.',
+        ));
+
+        new Permit();
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function services(): iterable
+    {
+        foreach ((array) glob(\dirname(__DIR__, 2) . '/src/Service/*.php') as $path) {
+            $class = basename((string) $path, '.php');
+            yield $class => [$class];
+        }
+    }
+
+    #[Test]
+    #[DataProvider('services')]
+    public function hasAMethodForEachService(string $class): void
+    {
+        $method = [$this->permit(), lcfirst(substr($class, 0, -\strlen('Service')))];
+
+        self::assertIsCallable($method);
+        self::assertSame("Permit\\Service\\{$class}", get_debug_type($method()));
+    }
+
+    #[Test]
+    public function has28Services(): void
+    {
+        self::assertCount(28, iterator_to_array(self::services()));
+    }
+
+    #[Test]
+    public function changesTheScopeOfACopy(): void
+    {
+        $this->server->then(StubServer::reply(204), StubServer::reply(204));
+        $permit = $this->permit();
+
+        $permit->withScope('my project', 'f')->users()->delete('ann');
+        $permit->users()->delete('ann');
+
+        self::assertSame(
+            ['/v2/facts/my%20project/f/users/ann', '/v2/facts/p/e/users/ann'],
+            $this->targets(),
+        );
+    }
+
+    #[Test]
+    public function refusesAScopeThatIsNoPartOfAPath(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        $this->permit()->withScope('a/b', 'e');
+    }
+
+    #[Test]
+    public function changesTheTimeLimitOfACopy(): void
+    {
+        $slow = StubServer::delayed(0.4, StubServer::reply(204));
+        $this->server->then($slow, $slow);
+        $permit = $this->permit();
+
+        $permit->withTimeout(5.0)->users()->delete('ann');
+
+        $this->expectException(TimeoutException::class);
+        $this->expectExceptionMessage('within 100 ms.');
+        $permit->withTimeout(0.1)->users()->delete('ann');
+    }
+
+    #[Test]
+    public function keepsTheScopeWithAnotherTimeLimit(): void
+    {
+        $permit = $this->permit()->withScope('q', 'f')->withTimeout(1.0);
+
+        self::assertEquals(new Scope('q', 'f'), $permit->getScope());
+        self::assertSame(1.0, $permit->withScope('r')->__debugInfo()['apiTimeout']);
+    }
+
+    #[Test]
+    public function refusesATimeLimitOfZero(): void
+    {
+        $this->expectExceptionObject(new \InvalidArgumentException(
+            'seconds is not a finite number above 0.',
+        ));
+
+        $this->permit()->withTimeout(0.0);
+    }
+
+    #[Test]
+    public function sharesTheConnectionsWithItsCopies(): void
+    {
+        $user = StubServer::reply(200, self::USER);
+        $this->server->then($user, $user, $user);
+        $permit = $this->permit();
+
+        $permit->users()->get('ann');
+        $permit->withScope('q', 'f')->users()->get('ann');
+        $permit->withTimeout(5.0)->users()->get('ann');
+
+        self::assertSame(1, $this->server->connections());
+    }
+
+    #[Test]
+    public function endsAllClientsWithTheFirstOne(): void
+    {
+        $permit = $this->permit();
+        $clients = [
+            $permit,
+            $permit->withScope('q', 'f'),
+            $permit->withScope('q')->withTimeout(1.0),
+        ];
+        $users = $permit->users();
+        $all = $users->all();
+
+        $permit->close();
+        $permit->close();
+
+        $calls = [
+            static fn() => $users->delete('ann'),
+            static fn() => iterator_to_array($all),
+        ];
+        foreach ($clients as $client) {
+            array_push(
+                $calls,
+                static fn() => $client->users()->delete('ann'),
+                static fn() => $client->getScope(),
+                static fn() => $client->withScope('q'),
+                static fn() => $client->withTimeout(1.0),
+            );
+        }
+        foreach ($calls as $call) {
+            self::assertClosed($call);
+        }
+        self::assertSame([], $this->targets());
+    }
+
+    #[Test]
+    public function endsOnlyItsOwnCallsWithACopy(): void
+    {
+        $this->server->then(StubServer::reply(204), StubServer::reply(204), StubServer::reply(204));
+        $permit = $this->permit();
+        $copy = $permit->withScope('q', 'f');
+        $copyOfCopy = $copy->withTimeout(5.0);
+        $other = $permit->withTimeout(5.0);
+
+        $copy->close();
+
+        self::assertClosed(static fn() => $copy->users()->delete('ann'));
+        self::assertClosed(static fn() => $copy->withTimeout(5.0));
+        $permit->users()->delete('a');
+        $copyOfCopy->users()->delete('b');
+        $other->users()->delete('c');
+        self::assertSame(
+            ['/v2/facts/p/e/users/a', '/v2/facts/q/f/users/b', '/v2/facts/p/e/users/c'],
+            $this->targets(),
+        );
+    }
+
+    #[Test]
+    public function worksAfterTheVariableOfTheClientIsGone(): void
+    {
+        $user = StubServer::reply(200, self::USER);
+        $page = StubServer::reply(200, '[' . self::USER . ']');
+        $this->server->then($user, $user, $page, StubServer::reply(200, '[]'));
+
+        $copy = $this->permit()->withScope('q', 'f');
+        $users = $this->permit()->users();
+        $all = $this->permit()->users()->all();
+        gc_collect_cycles();
+
+        self::assertSame('ann', $copy->users()->get('ann')->key);
+        self::assertSame('ann', $users->get('ann')->key);
+        self::assertCount(1, iterator_to_array($all));
+    }
+
+    #[Test]
+    public function freesTheConnectionsWhenNothingUsesThem(): void
+    {
+        $permit = $this->permit();
+        $copy = \WeakReference::create($permit->withScope('q'));
+        $first = \WeakReference::create($permit);
+
+        self::assertNull($copy->get());
+        unset($permit);
+        self::assertNull($first->get());
+        self::assertSame(0, gc_collect_cycles());
+    }
+
+    #[Test]
+    public function logsEachRequestWithoutItsKeys(): void
+    {
+        /** @var list<LogEvent> $events */
+        $events = [];
+        $this->server->then(StubServer::reply(500), StubServer::reply(204));
+        $permit = $this->permit(new ClientOptions(
+            retry: new RetryPolicy(1, 0.0),
+            scope: new Scope('p', 'e'),
+            logger: static function (LogEvent $event) use (&$events): void {
+                $events[] = $event;
+            },
+        ));
+
+        $permit->withTimeout(5.0)->users()->delete('ann');
+
+        self::assertSame(['debug', 'debug'], array_column($events, 'level'));
+        self::assertSame([500, 204], array_column(array_column($events, 'context'), 'status'));
+        self::assertSame([1, 2], array_column(array_column($events, 'context'), 'attempt'));
+        $text = print_r($events, true);
+        self::assertStringContainsString('/v2/facts/{proj_id}/{env_id}/users/{user_id}', $text);
+        self::assertStringNotContainsString('ann', $text);
+        self::assertStringNotContainsString('CANARY', $text);
+    }
+
+    #[Test]
+    public function warnsAboutItsSettings(): void
+    {
+        /** @var list<LogEvent> $events */
+        $events = [];
+        $logger = static function (LogEvent $event) use (&$events): void {
+            $events[] = $event;
+        };
+
+        $permit = new Permit(
+            Values::SECRET,
+            'https://cloudpdp.api.permit.io',
+            'http://api.example.com',
+            new ClientOptions(factsViaPdp: true, logger: $logger),
+        );
+        $permit->withTimeout(1.0);
+
+        self::assertSame(['warning', 'warning'], array_column($events, 'level'));
+        self::assertStringContainsString('http://api.example.com uses http', $events[0]->message);
+        self::assertStringContainsString('the cloud PDP does not serve', $events[1]->message);
+    }
+
+    #[Test]
+    public function ignoresALoggerThatThrows(): void
+    {
+        $this->expectErrorLog();
+        $this->server->then(StubServer::reply(200, self::USER), StubServer::reply(404, '{}'));
+        $permit = $this->permit(new ClientOptions(
+            scope: new Scope('p', 'e'),
+            logger: static fn(LogEvent $event): never => throw new \Error($event->message),
+        ));
+
+        self::assertSame('ann', $permit->users()->get('ann')->key);
+
+        $this->expectException(NotFoundException::class);
+        $permit->users()->get('ann');
+    }
+
+    #[Test]
+    public function showsItsUrlsAndTimeLimits(): void
+    {
+        $permit = new Permit(
+            Values::SECRET,
+            'http://pdp:7766/' . Values::SECRET,
+            'https://api.example.com/v',
+            new ClientOptions(timeout: 5.0, pdpTimeout: 1.0, context: ['private' => 'data']),
+        );
+
+        self::assertSame([
+            'apiUrl' => 'https://api.example.com/v',
+            'pdpUrl' => 'http://pdp:7766/[REDACTED]',
+            'apiTimeout' => 5.0,
+            'pdpTimeout' => 1.0,
+        ], $permit->__debugInfo());
+        self::assertStringNotContainsString('private', print_r($permit, true));
+    }
+
+    #[Test]
+    public function showsNoKeyInAnyForm(): void
+    {
+        $this->server->then(StubServer::reply(204), StubServer::reply(204));
+        $permit = $this->permit();
+        $permit->users()->delete('ann');
+        $users = $permit->users();
+        $users->delete('ann');
+
+        foreach ([$permit, $users, $users->all()] as $value) {
+            foreach (Values::forms($value) as $form => $text) {
+                self::assertStringNotContainsString('CANARY', $text, $form);
+            }
+        }
+    }
+
+    #[Test]
+    public function showsNoSettingInTheTraceOfARefusedOne(): void
+    {
+        $text = Values::trace(static fn() => new Permit(
+            Values::SECRET,
+            'https://user:CANARY@pdp',
+            'https://api/CANARY',
+            new ClientOptions(context: ['a' => 'CANARY']),
+        ));
+
+        self::assertStringContainsString('pdpUrl is not a URL', $text);
+        self::assertStringNotContainsString('CANARY', $text);
+    }
+
+    #[Test]
+    public function cannotBeSerialized(): void
+    {
+        $this->expectExceptionObject(new \LogicException(
+            'A Permit client cannot be serialized. Create one where it is used.',
+        ));
+
+        serialize($this->permit());
+    }
+
+    #[Test]
+    public function cannotBeUnserialized(): void
+    {
+        $this->expectExceptionObject(new \LogicException(
+            'A Permit client cannot be unserialized.',
+        ));
+
+        unserialize('O:13:"Permit\Permit":0:{}');
+    }
+
+    private function permit(?ClientOptions $options = null): Permit
+    {
+        return new Permit(
+            Values::SECRET,
+            $this->server->url,
+            $this->server->url,
+            $options ?? new ClientOptions(retry: RetryPolicy::none(), scope: new Scope('p', 'e')),
+        );
+    }
+
+    /** @param \Closure(): mixed $call */
+    private static function assertClosed(\Closure $call): void
+    {
+        try {
+            $call();
+            self::fail('The client is not closed.');
+        } catch (\LogicException $e) {
+            self::assertSame('The Permit client is closed.', $e->getMessage());
+        }
+    }
+
+    /** @return list<string> */
+    private function targets(): array
+    {
+        return array_column($this->server->requests(), 'target');
+    }
+}

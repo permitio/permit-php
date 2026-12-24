@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace Permit\Tests\Unit\Http;
 
+use Permit\ClientOptions;
 use Permit\Internal\Http\CurlTransport;
 use Permit\Internal\Http\Deadline;
 use Permit\Internal\Http\NoReply;
 use Permit\Internal\Http\Reply;
 use Permit\Internal\Http\Request;
+use Permit\Permit;
+use Permit\Scope;
 use Permit\Tests\Support\StubServer;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -41,6 +44,26 @@ final class TlsTest extends TestCase
 
         self::assertInstanceOf(Reply::class, $reply);
         self::assertSame('"safe"', $reply->body);
+    }
+
+    #[Test]
+    public function trustsTheFileOfTheClientOptionsForBothServers(): void
+    {
+        $this->server->then(StubServer::reply(204), StubServer::reply(204));
+        $url = $this->server->url;
+        foreach ([false, true] as $factsViaPdp) {
+            $options = new ClientOptions(
+                scope: new Scope('p', 'e'),
+                factsViaPdp: $factsViaPdp,
+                caFile: $this->path,
+            );
+            (new Permit('key', $url, $url, $options))->users()->delete('ann');
+        }
+
+        self::assertSame(
+            ['/v2/facts/p/e/users/ann', '/facts/users/ann'],
+            array_column($this->server->requests(), 'target'),
+        );
     }
 
     #[Test]

@@ -27,7 +27,7 @@ final readonly class Endpoint
 
     /** @param string $url Without a slash at the end */
     private function __construct(
-        private string $url,
+        public string $url,
         #[\SensitiveParameter]
         private Secret $apiKey,
         public bool $isPdp,
@@ -123,7 +123,9 @@ final readonly class Endpoint
         }
         $count = \count($call->keys);
         if ($count !== \count($names)) {
-            throw new \LogicException("{$count} keys do not fill the path {$call->route->template}");
+            throw new \LogicException(
+                "{$count} keys do not fill the path {$call->route->template}",
+            );
         }
         $keys = [];
         foreach ($names as $index => $name) {
