@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Permit\Tests\Conformance;
 
+use Permit\Tests\Docs\PublicApi;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -11,8 +12,8 @@ use PHPUnit\Framework\TestCase;
 /** Compares the methods of the services with the operations in api-specs/ir.json. */
 final class CoverageTest extends TestCase
 {
-    /** The public methods of a service that are no operation. */
-    private const array HELPERS = ['__construct', 'waitForSync'];
+    /** The method of a service that is no operation, apart from those that are @internal. */
+    private const string HELPER = 'waitForSync';
 
     /** @return iterable<string, array{string}> The operations that the SDK has */
     public static function operations(): iterable
@@ -101,8 +102,8 @@ final class CoverageTest extends TestCase
                 continue;
             }
             $class = new \ReflectionClass(Operation::classOf($operation->service));
-            foreach ($class->getMethods(\ReflectionMethod::IS_PUBLIC) as $method) {
-                if (!\in_array($method->name, self::HELPERS, true)) {
+            foreach (PublicApi::methods($class) as $method) {
+                if ($method->name !== self::HELPER) {
                     $found[] = "{$operation->service}.{$method->name}";
                 }
             }
