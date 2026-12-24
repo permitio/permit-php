@@ -7,7 +7,7 @@ namespace Permit\Internal;
 use Permit\Exception\FieldError;
 use Permit\Internal\Json\Read;
 
-/** @internal What an error reply says, as the server wrote it. Clean each text before showing it. */
+/** @internal What an error reply says. Its texts are not clean yet, so clean each one. */
 final readonly class ErrorBody
 {
     private const int MAX_LEVELS = 512;
@@ -85,7 +85,8 @@ final readonly class ErrorBody
             $message = self::text($in, 'msg') ?? self::text($in, 'message');
             if ($message !== null) {
                 $fields[] = new FieldError(
-                    self::text($in, 'reference') ?? self::place($in['loc'] ?? $in['location'] ?? null),
+                    self::text($in, 'reference')
+                        ?? self::place($in['loc'] ?? $in['location'] ?? null),
                     $message,
                     self::text($in, 'type') ?? self::text($in, 'code'),
                 );

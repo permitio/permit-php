@@ -29,8 +29,8 @@ final readonly class Failures
 {
     private const string CONTAINER_ONLY
         = 'Only the PDP container serves this call. The cloud PDP does not';
-    private const string ALL_TENANTS_ELSEWHERE = '. There, getUserPermissions without tenants returns'
-        . " the user's permissions in every tenant";
+    private const string ALL_TENANTS_ELSEWHERE = '. There, getUserPermissions without tenants'
+        . " returns the user's permissions in every tenant";
     private const int MAX_LISTED_FIELDS = 10;
 
     private Route $route;
@@ -110,7 +110,8 @@ final readonly class Failures
 
             return new TimeoutException(
                 $this->route->operation,
-                "no complete reply from {$this->server()} within {$limit} ms. {$this->whatToCheck()}",
+                "no complete reply from {$this->server()} within {$limit} ms."
+                    . " {$this->whatToCheck()}",
             );
         }
 
@@ -143,8 +144,8 @@ final readonly class Failures
     {
         if (!$this->endpoint->isPdp) {
             return $reply->status === 404 && $error->isUnknownPath
-                ? 'If the object exists, check the API URL: the API answers an unknown path like this'
-                    . ' too'
+                ? 'If the object exists, check the API URL: the API answers an unknown path like'
+                    . ' this too'
                 : null;
         }
         // The cloud PDP gives no body for a route that it doesn't serve. With a body, the object

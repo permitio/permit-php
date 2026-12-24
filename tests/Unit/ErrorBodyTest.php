@@ -16,8 +16,9 @@ final class ErrorBodyTest extends TestCase
     public function readsAnErrorOfTheApi(): void
     {
         $error = ErrorBody::parse(
-            '{"id":"request-1","title":"The title","error_code":"NOT_FOUND","message":"No such user",'
-                . '"support_link":"https://example.com","additional_info":null}',
+            '{"id":"request-1","title":"The title","error_code":"NOT_FOUND",'
+                . '"message":"No such user","support_link":"https://example.com",'
+                . '"additional_info":null}',
         );
 
         self::assertSame('request-1', $error->id);
@@ -34,11 +35,11 @@ final class ErrorBodyTest extends TestCase
     {
         yield 'a text' => ['{"detail":"You may not"}', 'You may not', []];
         yield 'a text and a message' => ['{"detail":"b","message":"a"}', 'a', []];
-        yield 'an error' => ['{"detail":{"error":"It is built in","token":"x"}}', 'It is built in', []];
+        yield 'an error' => ['{"detail":{"error":"Is built in","token":"x"}}', 'Is built in', []];
         yield 'a number' => ['{"detail":5}', null, []];
         yield 'fields' => [
-            '{"detail":[{"loc":["body",0,"email"],"msg":"not valid","type":"value_error","input":"x"},'
-                . '{"loc":["body"],"msg":"too long"}]}',
+            '{"detail":[{"loc":["body",0,"email"],"msg":"not valid","type":"value_error",'
+                . '"input":"x"},{"loc":["body"],"msg":"too long"}]}',
             null,
             [
                 new FieldError('body.0.email', 'not valid', 'value_error'),
@@ -101,7 +102,9 @@ final class ErrorBodyTest extends TestCase
         yield 'a part of an object' => ['{"message":"private"'];
         yield 'invalid UTF-8' => ["{\"message\":\"private \xFF\"}"];
         yield 'a name that PHP cannot hold' => ['{"\u0000a":1,"message":"private"}'];
-        yield 'other types' => ['{"id":1,"error_code":[],"message":{"a":"b"},"title":true,"detail":null}'];
+        yield 'other types' => [
+            '{"id":1,"error_code":[],"message":{"a":"b"},"title":true,"detail":null}',
+        ];
         yield 'too many levels' => ['{"a":' . str_repeat('[', 600) . str_repeat(']', 600) . '}'];
     }
 
@@ -127,8 +130,8 @@ final class ErrorBodyTest extends TestCase
     public function keepsTheAdditionalInformation(): void
     {
         $error = ErrorBody::parse(
-            '{"additional_info":{"n":9007199254740993,"big":18446744073709551616,"none":{},"list":[1],'
-                . '"in":{"a":null}}}',
+            '{"additional_info":{"n":9007199254740993,"big":18446744073709551616,"none":{},'
+                . '"list":[1],"in":{"a":null}}}',
         );
 
         self::assertEquals([

@@ -191,9 +191,14 @@ final class FailuresTest extends TestCase
         $path = ': Not Found. If the object exists, check the API URL: the API answers an unknown'
             . ' path like this too';
 
-        yield 'an unknown path of the API' => [self::API, $get, new Reply(404, [], $unknown), $path];
+        yield 'an unknown path' => [self::API, $get, new Reply(404, [], $unknown), $path];
         yield 'an object of the API' => [self::API, $get, new Reply(404, [], '{}'), ''];
-        yield 'an unknown path of a PDP' => [self::PDP, $get, new Reply(404, [], $unknown), ': Not Found'];
+        yield 'an unknown path of a PDP' => [
+            self::PDP,
+            $get,
+            new Reply(404, [], $unknown),
+            ': Not Found',
+        ];
         yield 'another status of the API' => [self::API, $get, new Reply(501, [], ''), ''];
         yield 'the key and the API' => [self::API, $get, new Reply(401, [], ''), ''];
         foreach ([401, 403] as $status) {
@@ -223,10 +228,11 @@ final class FailuresTest extends TestCase
                 new Reply($status, [], $body),
                 ". {$container}",
             ];
-            yield "any PDP, {$status}" => [self::CLOUD_PDP, $get, new Reply($status, [], $body), ''];
+            $refusal = new Reply($status, [], $body);
+            yield "any PDP, {$status}" => [self::CLOUD_PDP, $get, $refusal, ''];
         }
-        yield 'no such object in the container' => [self::PDP, $facts, new Reply(404, [], '{}'), ''];
-        yield 'a body that is too long' => [self::PDP, $facts, new Reply(404, [], '', cut: true), ''];
+        yield 'no such object' => [self::PDP, $facts, new Reply(404, [], '{}'), ''];
+        yield 'a long body' => [self::PDP, $facts, new Reply(404, [], '', cut: true), ''];
         yield 'all tenants' => [
             self::CLOUD_PDP,
             $all,
@@ -264,7 +270,8 @@ final class FailuresTest extends TestCase
         ];
         yield 'a PDP elsewhere' => [
             'http://pdp:7766/a',
-            'the PDP at http://pdp:7766%s Check that the PDP is running, and that the PDP URL is right',
+            'the PDP at http://pdp:7766%s Check that the PDP is running, and that the PDP URL is'
+                . ' right',
         ];
         yield 'the cloud PDP' => [
             self::CLOUD_PDP,

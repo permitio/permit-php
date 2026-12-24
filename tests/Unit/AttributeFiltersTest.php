@@ -52,8 +52,9 @@ final class AttributeFiltersTest extends TestCase
     public static function refused(): iterable
     {
         yield 'a blank name' => [[' ' => 'x'], 'The name of an attribute is blank.'];
-        yield 'null' => [['a' => null], 'attributes.a is a value of the type null, and not a text, a number or a boolean.'];
-        yield 'a list' => [['a' => ['x']], 'attributes.a is a value of the type array, and not a text, a number or a boolean.'];
+        $type = 'attributes.a is a value of the type %s, and not a text, a number or a boolean.';
+        yield 'null' => [['a' => null], \sprintf($type, 'null')];
+        yield 'a list' => [['a' => ['x']], \sprintf($type, 'array')];
         yield 'an endless number' => [['a' => INF], 'attributes.a is not a finite number.'];
         yield 'no number' => [['a' => NAN], 'attributes.a is not a finite number.'];
     }

@@ -106,13 +106,19 @@ final class QueryTest extends TestCase
     public static function refused(): iterable
     {
         yield 'invalid UTF-8' => [['a' => "\xED\xA0\x80"], 'The query a is not valid UTF-8.'];
-        yield 'invalid UTF-8 in a list' => [['a' => ['b', "\xFF"]], 'The query a is not valid UTF-8.'];
+        yield 'invalid UTF-8 in a list' => [
+            ['a' => ['b', "\xFF"]],
+            'The query a is not valid UTF-8.',
+        ];
         yield 'a name with invalid UTF-8' => [
             ["attr_\xFF" => 'b'],
             'The name of a query parameter is not valid UTF-8.',
         ];
         yield 'no number' => [['a' => NAN], 'A query cannot have a number that is not finite.'];
-        yield 'an endless number' => [['a' => -INF], 'A query cannot have a number that is not finite.'];
+        yield 'an endless number' => [
+            ['a' => -INF],
+            'A query cannot have a number that is not finite.',
+        ];
         yield 'an empty list' => [['a' => []], 'The query a is an empty list.'];
     }
 
