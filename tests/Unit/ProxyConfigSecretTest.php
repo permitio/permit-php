@@ -1,0 +1,163 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Permit\Tests\Unit;
+
+use Permit\Internal\Json\Decode;
+use Permit\Internal\Json\InvalidReply;
+use Permit\Internal\Json\Write;
+use Permit\ProxyConfigSecret;
+use Permit\Tests\Support\Values;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\TestCase;
+
+final class ProxyConfigSecretTest extends TestCase
+{
+    /** @return iterable<string, array{ProxyConfigSecret, string, list<string>}> */
+    public static function credentials(): iterable
+    {
+        yield 'a token' => [ProxyConfigSecret::bearer('t0ken'), '"t0ken"', ['t0ken']];
+        yield 'a user and a password' => [
+            ProxyConfigSecret::basic('ann', 'pa:ss'),
+            '"ann:pa:ss"',
+            ['ann:pa:ss', 'pa:ss', base64_encode('ann:pa:ss')],
+        ];
+        yield 'headers' => [
+            ProxyConfigSecret::headers(['X-Key' => 'k1', '7' => 'k2']),
+            '{"X-Key":"k1","7":"k2"}',
+            ['k1', 'k2'],
+        ];
+    }
+
+    /** @param list<string> $secrets */
+    #[Test]
+    #[DataProvider('credentials')]
+    public function isSentAndReadAsItIs(
+        ProxyConfigSecret $secret,
+        string $json,
+        array $secrets,
+    ): void {
+        $read = ProxyConfigSecret::read(Decode::body($json), 'reply.secret');
+
+        self::assertSame($json, Write::encode($secret, 'secret'));
+        self::assertSame($json, Write::encode($read, 'secret'));
+        self::assertTrue($secret->equals($read));
+        self::assertSame($secrets, $secret->secrets());
+        self::assertSame($secrets, $read->secrets());
+    }
+
+    #[Test]
+    public function comparesTheCredentials(): void
+    {
+        $secret = ProxyConfigSecret::headers(['a' => '1e3', 'b' => 'x']);
+
+        self::assertTrue($secret->equals(ProxyConfigSecret::headers(['b' => 'x', 'a' => '1e3'])));
+        self::assertFalse($secret->equals(ProxyConfigSecret::headers(['b' => 'x', 'a' => '1000'])));
+        self::assertFalse($secret->equals(ProxyConfigSecret::bearer('1e3')));
+    }
+
+    #[Test]
+    public function refusesAUserWithAColon(): void
+    {
+        $this->expectExceptionObject(new \InvalidArgumentException(
+            'user has a colon, which would start the password.',
+        ));
+
+        ProxyConfigSecret::basic('a:b', 'c');
+    }
+
+    #[Test]
+    public function refusesHeadersWithoutNames(): void
+    {
+        $this->expectExceptionObject(new \InvalidArgumentException(
+            'headers is a list. Give each value a name.',
+        ));
+
+        ProxyConfigSecret::headers(['a']);
+    }
+
+    #[Test]
+    public function refusesAHeaderThatIsNoText(): void
+    {
+        $this->expectExceptionObject(new \InvalidArgumentException(
+            'headers has a value of the type int. Each value has to be a text.',
+        ));
+
+        // @phpstan-ignore argument.type (PHP can't check the values of an array)
+        ProxyConfigSecret::headers(['X-Key' => 1]);
+    }
+
+    /** @return iterable<string, array{string, string}> */
+    public static function brokenReplies(): iterable
+    {
+        yield 'a number' => ['1', 'reply.secret is not a text or an object'];
+        yield 'a list' => ['["a"]', 'reply.secret is not a text or an object'];
+        yield 'a header that is no text' => ['{"X-Key":1}', 'reply.secret.* is not a text'];
+    }
+
+    #[Test]
+    #[DataProvider('brokenReplies')]
+    public function refusesAReplyOfAnotherType(string $json, string $message): void
+    {
+        $this->expectExceptionObject(new InvalidReply($message));
+
+        ProxyConfigSecret::read(Decode::body($json), 'reply.secret');
+    }
+
+    /** @return iterable<string, array{ProxyConfigSecret}> */
+    public static function secrets(): iterable
+    {
+        yield 'a token' => [ProxyConfigSecret::bearer(Values::SECRET)];
+        yield 'a password' => [ProxyConfigSecret::basic('ann', Values::SECRET)];
+        yield 'headers' => [ProxyConfigSecret::headers(['X-Key' => Values::SECRET])];
+        yield 'no headers' => [ProxyConfigSecret::headers([])];
+    }
+
+    #[Test]
+    #[DataProvider('secrets')]
+    public function showsTheCredentialInNoForm(ProxyConfigSecret $secret): void
+    {
+        foreach (Values::forms($secret) as $form => $text) {
+            self::assertNotSame('', $text, $form);
+            self::assertStringNotContainsString(Values::SECRET, $text, $form);
+        }
+        self::assertSame('[REDACTED]', (string) $secret);
+        self::assertSame('"[REDACTED]"', json_encode($secret));
+        self::assertStringContainsString('[REDACTED]', print_r($secret, true));
+    }
+
+    #[Test]
+    public function showsTheCredentialInNoTrace(): void
+    {
+        $traces = [
+            Values::trace(static fn(): mixed => ProxyConfigSecret::basic('a:b', Values::SECRET)),
+            Values::trace(static fn(): mixed => ProxyConfigSecret::headers([Values::SECRET])),
+            Values::trace(static fn(): mixed => ProxyConfigSecret::read([Values::SECRET], 'reply')),
+        ];
+
+        self::assertStringNotContainsString(Values::SECRET, implode('', $traces));
+    }
+
+    #[Test]
+    #[DataProvider('secrets')]
+    public function cannotBeSerialized(ProxyConfigSecret $secret): void
+    {
+        $this->expectExceptionObject(new \LogicException(
+            'A ProxyConfigSecret cannot be serialized. Store the credential itself.',
+        ));
+
+        serialize($secret);
+    }
+
+    #[Test]
+    public function cannotBeUnserialized(): void
+    {
+        $this->expectExceptionObject(new \LogicException(
+            'A ProxyConfigSecret cannot be unserialized.',
+        ));
+
+        unserialize('O:24:"Permit\ProxyConfigSecret":0:{}');
+    }
+}
