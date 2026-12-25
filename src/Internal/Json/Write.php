@@ -187,8 +187,11 @@ final class Write
      * Returns the text of a credential. Refuses one that a caller made of the text form of a
      * Secret, because it would take the place of the credential that the API has.
      */
-    private static function credential(Secret $secret, string $path): string
-    {
+    private static function credential(
+        #[\SensitiveParameter]
+        Secret $secret,
+        string $path,
+    ): string {
         $text = self::text($secret->reveal(), $path);
 
         return str_contains($text, (string) $secret)
