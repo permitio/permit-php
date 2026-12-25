@@ -294,7 +294,7 @@ final class CurlTransportTest extends TestCase
     {
         $this->server->then(StubServer::closing(StubServer::reply(200)), StubServer::reply(200));
         $this->send('GET', '/');
-        usleep(100_000);
+        $this->assertOpenConnections(0);
 
         self::assertInstanceOf(Reply::class, $this->send('GET', '/'));
         self::assertCount(2, $this->server->requests());
@@ -575,9 +575,10 @@ final class CurlTransportTest extends TestCase
         try {
             return $this->send('GET', '/outer', seconds: 10.0);
         } finally {
+            // Without its handler, a signal that comes late would end the whole test run.
+            proc_close($sender);
             pcntl_signal(SIGUSR1, SIG_DFL);
             pcntl_async_signals(false);
-            proc_close($sender);
         }
     }
 
