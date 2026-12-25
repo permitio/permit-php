@@ -15,4 +15,33 @@ final class NoReply extends \RuntimeException
     ) {
         parent::__construct($why);
     }
+
+    /**
+     * Reads the result of curl.
+     *
+     * @param bool $sent Whether the request left
+     * @param float $left The seconds that the call has left
+     */
+    public static function ofCurl(
+        int $error,
+        #[\SensitiveParameter]
+        string $why,
+        bool $sent,
+        float $left,
+    ): self {
+        $text = match (true) {
+            // This text of curl quotes the setting, which can have a password.
+            str_starts_with($why, 'Unsupported proxy')
+                => 'libcurl cannot use the proxy that https_proxy or all_proxy names',
+            // This one names the host. With an "@" and a slash in it, that is a part of a password.
+            $error === CURLE_COULDNT_RESOLVE_PROXY
+                => 'libcurl cannot find the host of the proxy that https_proxy or all_proxy names',
+            $why === '' => (string) curl_strerror($error),
+            default => $why,
+        };
+        // curl has the same number for a connection that the system gives up before the deadline.
+        $timedOut = $error === CURLE_OPERATION_TIMEDOUT && ($sent || $left < 1.0);
+
+        return new self($text, $timedOut, maybeSent: $sent);
+    }
 }

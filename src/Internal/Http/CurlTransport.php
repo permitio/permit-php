@@ -58,20 +58,9 @@ final class CurlTransport implements Transport
             return new Reply($status, $reply->headers, $reply->body, cut: $reply->tooLong);
         }
 
-        $text = match (true) {
-            $tunnel >= 300 => "the proxy answered {$tunnel} to CONNECT",
-            // This text of curl quotes the setting, which can have a password.
-            str_starts_with($why, 'Unsupported proxy')
-                => 'libcurl cannot use the proxy that https_proxy or all_proxy names',
-            // This one names the host. With an "@" and a slash in it, that is a part of a password.
-            $error === CURLE_COULDNT_RESOLVE_PROXY
-                => 'libcurl cannot find the host of the proxy that https_proxy or all_proxy names',
-            $why === '' => (string) curl_strerror($error),
-            default => $why,
-        };
-        $timedOut = $error === CURLE_OPERATION_TIMEDOUT;
-
-        throw new NoReply($text, $timedOut, maybeSent: $sent);
+        throw $tunnel >= 300
+            ? new NoReply("the proxy answered {$tunnel} to CONNECT", maybeSent: false)
+            : NoReply::ofCurl($error, $why, $sent, $deadline->left());
     }
 
     public function close(): void
