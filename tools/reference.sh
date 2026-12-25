@@ -12,7 +12,7 @@ if [[ ! -e $phar ]]; then
     --output "$phar" \
     "https://github.com/phpDocumentor/phpDocumentor/releases/download/v$version/phpDocumentor.phar"
 fi
-if [[ $(php -r 'echo hash_file("sha256", $argv[1]);' "$phar") != "$sha256" ]]; then
+if ! shasum -a 256 --check <<<"$sha256  $phar"; then
   echo "::error::$phar is not the expected file. Delete it and try again."
   exit 1
 fi

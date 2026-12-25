@@ -32,8 +32,11 @@ $pages = $read($site, '.html');
 $errors = $pages['reports/errors.html'] ?? '';
 if (!str_contains($errors, 'No errors have been found in this project.')) {
     preg_match_all('~<h3><abbr title="([^"]+)"|<td[^>]*>([^<]*)</td>~', $errors, $found);
-    $problems[] = 'phpDocumentor lists errors: '
-        . html_entity_decode(implode(' ', array_filter([...$found[1], ...$found[2]])));
+    $texts = array_filter(
+        [...$found[1], ...$found[2]],
+        static fn(string $text): bool => $text !== '',
+    );
+    $problems[] = 'phpDocumentor lists errors: ' . html_entity_decode(implode(' ', $texts));
 }
 
 $expected = [];
