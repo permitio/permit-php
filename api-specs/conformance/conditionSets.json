@@ -1,0 +1,329 @@
+{
+  "format": 1,
+  "about": "Every method of conditionSets: all options, only what is required, unusual keys, an error, and refused keys.",
+  "secrets": {"api_key": "conformance-key-0123456789", "elements": "elements-token-0123456789"},
+  "reasons": {},
+  "defaults": {"access_level": ["admin"], "action_groups": [{}], "actions": [[], {}], "allow": [[]], "allowed_tenants": [[]], "assigned_roles": [[]], "assignments_created": [0], "assignments_removed": [0], "associated_tenants": [[]], "attributes": [{}, []], "conditions": [{}], "context": [{}], "created": [[]], "debug_audit_logs": [true], "email_notifications": [false], "environment_object": [{}], "evaluations": [[]], "extends": [[]], "headers": [{}], "jwks_unpinned": [[]], "keys": [[]], "mapping_rules": [[]], "message": [""], "no_direct_roles_on_object": [false], "object_type": ["env"], "organization_object": [{}], "pdp_config_object": [{}], "pdp_configs": [[]], "pdp_ids": [[]], "permissions": [[]], "policy_guard_scope_details": [[]], "project_object": [{}], "properties": [{}], "raw_data": [{}], "relations": [{}], "relationships": [[]], "resource_instance_roles": [[]], "results": [[]], "roles": [[], {}], "roles_to_levels": [{}], "settings": [{}], "type": ["access_request", "userset", "operation_approval"], "type_attributes": [{}], "updated": [[]], "users": [{}, []], "users_with_role": [[]]},
+  "cases": [
+    {
+      "id": "conditionSets.ancestors/all",
+      "operation": "get_condition_set_ancestors",
+      "do": "conditionSets.ancestors",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"condition_set_id": "condition-set-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/condition_sets/condition-set-1/ancestors"},
+      "reply": {"status": 200, "body": [{"conditions": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "parent_id": "parent-id-1", "project_id": "166d1f9c-0000-4000-8000-000000000001", "render_issue": {"code": "opa_check", "message": "message-1", "since": "2026-03-04T05:06:07Z"}, "resource": {"action_groups": {"editing": ["action_groups-1", "action_groups-2"]}, "actions": {"read": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "What it is for", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name"}}, "attributes": {"owner": {"description": "What it is for", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "type": "bool"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "relations": {"parent": {"resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001"}}, "roles": {"editor": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "extends": ["viewer", "commenter"], "granted_to": {"id": "bf396750-0000-4000-8000-000000000001", "users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "permissions": ["document:read", "document:write"], "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}}, "type_attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "updated_at": "2026-02-03T04:05:06.123456Z", "urn": "urn-1"}, "resource_id": "resource-id-1", "type": "resourceset", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}]},
+      "ok": [{"conditions": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "parent_id": "parent-id-1", "project_id": "166d1f9c-0000-4000-8000-000000000001", "render_issue": {"code": "opa_check", "message": "message-1", "since": "2026-03-04T05:06:07Z"}, "resource": {"action_groups": {"editing": ["action_groups-1", "action_groups-2"]}, "actions": {"read": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "What it is for", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name"}}, "attributes": {"owner": {"description": "What it is for", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "type": "bool"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "relations": {"parent": {"resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001"}}, "roles": {"editor": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "extends": ["viewer", "commenter"], "granted_to": {"id": "bf396750-0000-4000-8000-000000000001", "users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "permissions": ["document:read", "document:write"], "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}}, "type_attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "updated_at": "2026-02-03T04:05:06.123456Z", "urn": "urn-1"}, "resource_id": "resource-id-1", "type": "resourceset", "updated_at": "2026-02-03T04:05:06.123456Z"}]
+    },
+    {
+      "id": "conditionSets.ancestors/required",
+      "operation": "get_condition_set_ancestors",
+      "do": "conditionSets.ancestors",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"condition_set_id": "condition-set-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/condition_sets/condition-set-1/ancestors"},
+      "reply": {"status": 200, "body": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]},
+      "ok": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]
+    },
+    {
+      "id": "conditionSets.ancestors/keys",
+      "operation": "get_condition_set_ancestors",
+      "do": "conditionSets.ancestors",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"condition_set_id": "condition_set b+c%é"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/condition_sets/condition_set%20b%2Bc%25%C3%A9/ancestors"},
+      "reply": {"status": 200, "body": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]},
+      "ok": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]
+    },
+    {
+      "id": "conditionSets.ancestors/error",
+      "operation": "get_condition_set_ancestors",
+      "do": "conditionSets.ancestors",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"condition_set_id": "condition-set-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/condition_sets/condition-set-1/ancestors"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["get_condition_set_ancestors", "What is wrong"]}
+    },
+    {
+      "id": "conditionSets.ancestors/refuses-slash-in-condition_set_id",
+      "operation": "get_condition_set_ancestors",
+      "do": "conditionSets.ancestors",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"condition_set_id": "a/b"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "conditionSets.create/all",
+      "operation": "create_condition_set",
+      "do": "conditionSets.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"conditions": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "What it is for", "key": "item-1", "name": "The name", "parent_id": "parent-id-1", "resource_id": "resource-id-1", "type": "resourceset"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/p/e/condition_sets", "body": {"conditions": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "What it is for", "key": "item-1", "name": "The name", "parent_id": "parent-id-1", "resource_id": "resource-id-1", "type": "resourceset"}},
+      "reply": {"status": 200, "body": {"conditions": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "parent_id": "parent-id-1", "project_id": "166d1f9c-0000-4000-8000-000000000001", "render_issue": {"code": "opa_check", "message": "message-1", "since": "2026-03-04T05:06:07Z"}, "resource": {"action_groups": {"editing": ["action_groups-1", "action_groups-2"]}, "actions": {"read": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "What it is for", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name"}}, "attributes": {"owner": {"description": "What it is for", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "type": "bool"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "relations": {"parent": {"resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001"}}, "roles": {"editor": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "extends": ["viewer", "commenter"], "granted_to": {"id": "bf396750-0000-4000-8000-000000000001", "users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "permissions": ["document:read", "document:write"], "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}}, "type_attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "updated_at": "2026-02-03T04:05:06.123456Z", "urn": "urn-1"}, "resource_id": "resource-id-1", "type": "resourceset", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}},
+      "ok": {"conditions": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "parent_id": "parent-id-1", "project_id": "166d1f9c-0000-4000-8000-000000000001", "render_issue": {"code": "opa_check", "message": "message-1", "since": "2026-03-04T05:06:07Z"}, "resource": {"action_groups": {"editing": ["action_groups-1", "action_groups-2"]}, "actions": {"read": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "What it is for", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name"}}, "attributes": {"owner": {"description": "What it is for", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "type": "bool"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "relations": {"parent": {"resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001"}}, "roles": {"editor": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "extends": ["viewer", "commenter"], "granted_to": {"id": "bf396750-0000-4000-8000-000000000001", "users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "permissions": ["document:read", "document:write"], "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}}, "type_attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "updated_at": "2026-02-03T04:05:06.123456Z", "urn": "urn-1"}, "resource_id": "resource-id-1", "type": "resourceset", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "conditionSets.create/required",
+      "operation": "create_condition_set",
+      "do": "conditionSets.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"key": "item-1", "name": "The name"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/p/e/condition_sets", "body": {"key": "item-1", "name": "The name"}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "conditionSets.create/keys",
+      "operation": "create_condition_set",
+      "do": "conditionSets.create",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"body": {"key": "a/b c+d%é\"\\", "name": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/condition_sets", "body": {"key": "a/b c+d%é\"\\", "name": "a/b c+d%é\"\\"}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "conditionSets.create/error",
+      "operation": "create_condition_set",
+      "do": "conditionSets.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"key": "item-1", "name": "The name"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/p/e/condition_sets", "body": {"key": "item-1", "name": "The name"}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["create_condition_set", "What is wrong"]}
+    },
+    {
+      "id": "conditionSets.delete/all",
+      "operation": "delete_condition_set",
+      "do": "conditionSets.delete",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"condition_set_id": "condition-set-1"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/schema/p/e/condition_sets/condition-set-1"},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "conditionSets.delete/keys",
+      "operation": "delete_condition_set",
+      "do": "conditionSets.delete",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"condition_set_id": "condition_set b+c%é"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/condition_sets/condition_set%20b%2Bc%25%C3%A9"},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "conditionSets.delete/error",
+      "operation": "delete_condition_set",
+      "do": "conditionSets.delete",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"condition_set_id": "condition-set-1"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/schema/p/e/condition_sets/condition-set-1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["delete_condition_set", "What is wrong"]}
+    },
+    {
+      "id": "conditionSets.delete/refuses-slash-in-condition_set_id",
+      "operation": "delete_condition_set",
+      "do": "conditionSets.delete",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"condition_set_id": "a/b"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "conditionSets.descendants/all",
+      "operation": "get_condition_set_descendants",
+      "do": "conditionSets.descendants",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"condition_set_id": "condition-set-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/condition_sets/condition-set-1/descendants"},
+      "reply": {"status": 200, "body": [{"conditions": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "parent_id": "parent-id-1", "project_id": "166d1f9c-0000-4000-8000-000000000001", "render_issue": {"code": "opa_check", "message": "message-1", "since": "2026-03-04T05:06:07Z"}, "resource": {"action_groups": {"editing": ["action_groups-1", "action_groups-2"]}, "actions": {"read": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "What it is for", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name"}}, "attributes": {"owner": {"description": "What it is for", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "type": "bool"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "relations": {"parent": {"resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001"}}, "roles": {"editor": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "extends": ["viewer", "commenter"], "granted_to": {"id": "bf396750-0000-4000-8000-000000000001", "users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "permissions": ["document:read", "document:write"], "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}}, "type_attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "updated_at": "2026-02-03T04:05:06.123456Z", "urn": "urn-1"}, "resource_id": "resource-id-1", "type": "resourceset", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}]},
+      "ok": [{"conditions": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "parent_id": "parent-id-1", "project_id": "166d1f9c-0000-4000-8000-000000000001", "render_issue": {"code": "opa_check", "message": "message-1", "since": "2026-03-04T05:06:07Z"}, "resource": {"action_groups": {"editing": ["action_groups-1", "action_groups-2"]}, "actions": {"read": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "What it is for", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name"}}, "attributes": {"owner": {"description": "What it is for", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "type": "bool"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "relations": {"parent": {"resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001"}}, "roles": {"editor": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "extends": ["viewer", "commenter"], "granted_to": {"id": "bf396750-0000-4000-8000-000000000001", "users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "permissions": ["document:read", "document:write"], "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}}, "type_attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "updated_at": "2026-02-03T04:05:06.123456Z", "urn": "urn-1"}, "resource_id": "resource-id-1", "type": "resourceset", "updated_at": "2026-02-03T04:05:06.123456Z"}]
+    },
+    {
+      "id": "conditionSets.descendants/required",
+      "operation": "get_condition_set_descendants",
+      "do": "conditionSets.descendants",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"condition_set_id": "condition-set-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/condition_sets/condition-set-1/descendants"},
+      "reply": {"status": 200, "body": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]},
+      "ok": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]
+    },
+    {
+      "id": "conditionSets.descendants/keys",
+      "operation": "get_condition_set_descendants",
+      "do": "conditionSets.descendants",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"condition_set_id": "condition_set b+c%é"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/condition_sets/condition_set%20b%2Bc%25%C3%A9/descendants"},
+      "reply": {"status": 200, "body": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]},
+      "ok": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]
+    },
+    {
+      "id": "conditionSets.descendants/error",
+      "operation": "get_condition_set_descendants",
+      "do": "conditionSets.descendants",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"condition_set_id": "condition-set-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/condition_sets/condition-set-1/descendants"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["get_condition_set_descendants", "What is wrong"]}
+    },
+    {
+      "id": "conditionSets.descendants/refuses-slash-in-condition_set_id",
+      "operation": "get_condition_set_descendants",
+      "do": "conditionSets.descendants",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"condition_set_id": "a/b"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "conditionSets.get/all",
+      "operation": "get_condition_set",
+      "do": "conditionSets.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"condition_set_id": "condition-set-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/condition_sets/condition-set-1"},
+      "reply": {"status": 200, "body": {"conditions": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "parent_id": "parent-id-1", "project_id": "166d1f9c-0000-4000-8000-000000000001", "render_issue": {"code": "opa_check", "message": "message-1", "since": "2026-03-04T05:06:07Z"}, "resource": {"action_groups": {"editing": ["action_groups-1", "action_groups-2"]}, "actions": {"read": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "What it is for", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name"}}, "attributes": {"owner": {"description": "What it is for", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "type": "bool"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "relations": {"parent": {"resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001"}}, "roles": {"editor": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "extends": ["viewer", "commenter"], "granted_to": {"id": "bf396750-0000-4000-8000-000000000001", "users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "permissions": ["document:read", "document:write"], "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}}, "type_attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "updated_at": "2026-02-03T04:05:06.123456Z", "urn": "urn-1"}, "resource_id": "resource-id-1", "type": "resourceset", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}},
+      "ok": {"conditions": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "parent_id": "parent-id-1", "project_id": "166d1f9c-0000-4000-8000-000000000001", "render_issue": {"code": "opa_check", "message": "message-1", "since": "2026-03-04T05:06:07Z"}, "resource": {"action_groups": {"editing": ["action_groups-1", "action_groups-2"]}, "actions": {"read": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "What it is for", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name"}}, "attributes": {"owner": {"description": "What it is for", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "type": "bool"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "relations": {"parent": {"resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001"}}, "roles": {"editor": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "extends": ["viewer", "commenter"], "granted_to": {"id": "bf396750-0000-4000-8000-000000000001", "users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "permissions": ["document:read", "document:write"], "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}}, "type_attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "updated_at": "2026-02-03T04:05:06.123456Z", "urn": "urn-1"}, "resource_id": "resource-id-1", "type": "resourceset", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "conditionSets.get/required",
+      "operation": "get_condition_set",
+      "do": "conditionSets.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"condition_set_id": "condition-set-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/condition_sets/condition-set-1"},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "conditionSets.get/keys",
+      "operation": "get_condition_set",
+      "do": "conditionSets.get",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"condition_set_id": "condition_set b+c%é"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/condition_sets/condition_set%20b%2Bc%25%C3%A9"},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "conditionSets.get/error",
+      "operation": "get_condition_set",
+      "do": "conditionSets.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"condition_set_id": "condition-set-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/condition_sets/condition-set-1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["get_condition_set", "What is wrong"]}
+    },
+    {
+      "id": "conditionSets.get/refuses-slash-in-condition_set_id",
+      "operation": "get_condition_set",
+      "do": "conditionSets.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"condition_set_id": "a/b"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "conditionSets.list/all",
+      "operation": "list_condition_sets",
+      "do": "conditionSets.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"include_total_count": true, "page": 2, "per_page": 5, "search": "search-1", "type": "userset"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/condition_sets?include_total_count=true&search=search-1&type=userset&page=2&per_page=5"},
+      "reply": {"status": 200, "body": {"data": [{"conditions": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "parent_id": "parent-id-1", "project_id": "166d1f9c-0000-4000-8000-000000000001", "render_issue": {"code": "opa_check", "message": "message-1", "since": "2026-03-04T05:06:07Z"}, "resource": {"action_groups": {"editing": ["action_groups-1", "action_groups-2"]}, "actions": {"read": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "What it is for", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name"}}, "attributes": {"owner": {"description": "What it is for", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "type": "bool"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "relations": {"parent": {"resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001"}}, "roles": {"editor": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "extends": ["viewer", "commenter"], "granted_to": {"id": "bf396750-0000-4000-8000-000000000001", "users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "permissions": ["document:read", "document:write"], "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}}, "type_attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "updated_at": "2026-02-03T04:05:06.123456Z", "urn": "urn-1"}, "resource_id": "resource-id-1", "type": "resourceset", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"conditions": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "parent_id": "parent-id-1", "project_id": "166d1f9c-0000-4000-8000-000000000001", "render_issue": {"code": "opa_check", "message": "message-1", "since": "2026-03-04T05:06:07Z"}, "resource": {"action_groups": {"editing": ["action_groups-1", "action_groups-2"]}, "actions": {"read": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "What it is for", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name"}}, "attributes": {"owner": {"description": "What it is for", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "type": "bool"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "relations": {"parent": {"resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001"}}, "roles": {"editor": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "extends": ["viewer", "commenter"], "granted_to": {"id": "bf396750-0000-4000-8000-000000000001", "users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "permissions": ["document:read", "document:write"], "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}}, "type_attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "updated_at": "2026-02-03T04:05:06.123456Z", "urn": "urn-1"}, "resource_id": "resource-id-1", "type": "resourceset", "updated_at": "2026-02-03T04:05:06.123456Z"}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "conditionSets.list/required",
+      "operation": "list_condition_sets",
+      "do": "conditionSets.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/condition_sets?page=1"},
+      "reply": {"status": 200, "body": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]},
+      "ok": {"items": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]}
+    },
+    {
+      "id": "conditionSets.list/keys",
+      "operation": "list_condition_sets",
+      "do": "conditionSets.list",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"query": {"search": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/condition_sets?search=a%2Fb%20c%2Bd%25%C3%A9%22%5C&page=1"},
+      "reply": {"status": 200, "body": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]},
+      "ok": {"items": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]}
+    },
+    {
+      "id": "conditionSets.list/error",
+      "operation": "list_condition_sets",
+      "do": "conditionSets.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/condition_sets?page=1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["list_condition_sets", "What is wrong"]}
+    },
+    {
+      "id": "conditionSets.update/all",
+      "operation": "update_condition_set",
+      "do": "conditionSets.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"condition_set_id": "condition-set-1"}, "body": {"conditions": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "What it is for", "name": "The name", "parent_id": "parent-id-1"}},
+      "request": {"server": "api", "method": "PATCH", "target": "/v2/schema/p/e/condition_sets/condition-set-1", "body": {"conditions": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "What it is for", "name": "The name", "parent_id": "parent-id-1"}},
+      "reply": {"status": 200, "body": {"conditions": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "parent_id": "parent-id-1", "project_id": "166d1f9c-0000-4000-8000-000000000001", "render_issue": {"code": "opa_check", "message": "message-1", "since": "2026-03-04T05:06:07Z"}, "resource": {"action_groups": {"editing": ["action_groups-1", "action_groups-2"]}, "actions": {"read": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "What it is for", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name"}}, "attributes": {"owner": {"description": "What it is for", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "type": "bool"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "relations": {"parent": {"resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001"}}, "roles": {"editor": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "extends": ["viewer", "commenter"], "granted_to": {"id": "bf396750-0000-4000-8000-000000000001", "users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "permissions": ["document:read", "document:write"], "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}}, "type_attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "updated_at": "2026-02-03T04:05:06.123456Z", "urn": "urn-1"}, "resource_id": "resource-id-1", "type": "resourceset", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}},
+      "ok": {"conditions": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "parent_id": "parent-id-1", "project_id": "166d1f9c-0000-4000-8000-000000000001", "render_issue": {"code": "opa_check", "message": "message-1", "since": "2026-03-04T05:06:07Z"}, "resource": {"action_groups": {"editing": ["action_groups-1", "action_groups-2"]}, "actions": {"read": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "What it is for", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name"}}, "attributes": {"owner": {"description": "What it is for", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "type": "bool"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "relations": {"parent": {"resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001"}}, "roles": {"editor": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "extends": ["viewer", "commenter"], "granted_to": {"id": "bf396750-0000-4000-8000-000000000001", "users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "permissions": ["document:read", "document:write"], "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}}, "type_attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "updated_at": "2026-02-03T04:05:06.123456Z", "urn": "urn-1"}, "resource_id": "resource-id-1", "type": "resourceset", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "conditionSets.update/required",
+      "operation": "update_condition_set",
+      "do": "conditionSets.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"condition_set_id": "condition-set-1"}, "body": {}},
+      "request": {"server": "api", "method": "PATCH", "target": "/v2/schema/p/e/condition_sets/condition-set-1", "body": {}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "conditionSets.update/keys",
+      "operation": "update_condition_set",
+      "do": "conditionSets.update",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"condition_set_id": "condition_set b+c%é"}, "body": {"conditions": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "a/b c+d%é\"\\", "name": "a/b c+d%é\"\\", "parent_id": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "PATCH", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/condition_sets/condition_set%20b%2Bc%25%C3%A9", "body": {"conditions": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "a/b c+d%é\"\\", "name": "a/b c+d%é\"\\", "parent_id": "a/b c+d%é\"\\"}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "conditionSets.update/error",
+      "operation": "update_condition_set",
+      "do": "conditionSets.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"condition_set_id": "condition-set-1"}, "body": {}},
+      "request": {"server": "api", "method": "PATCH", "target": "/v2/schema/p/e/condition_sets/condition-set-1", "body": {}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["update_condition_set", "What is wrong"]}
+    },
+    {
+      "id": "conditionSets.update/refuses-slash-in-condition_set_id",
+      "operation": "update_condition_set",
+      "do": "conditionSets.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"condition_set_id": "a/b"}, "body": {}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    }
+  ]
+}

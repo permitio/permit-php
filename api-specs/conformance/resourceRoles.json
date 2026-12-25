@@ -1,0 +1,699 @@
+{
+  "format": 1,
+  "about": "Every method of resourceRoles: all options, only what is required, unusual keys, an error, and refused keys.",
+  "secrets": {"api_key": "conformance-key-0123456789", "elements": "elements-token-0123456789"},
+  "reasons": {},
+  "defaults": {"access_level": ["admin"], "action_groups": [{}], "actions": [[], {}], "allow": [[]], "allowed_tenants": [[]], "assigned_roles": [[]], "assignments_created": [0], "assignments_removed": [0], "associated_tenants": [[]], "attributes": [{}, []], "conditions": [{}], "context": [{}], "created": [[]], "debug_audit_logs": [true], "email_notifications": [false], "environment_object": [{}], "evaluations": [[]], "extends": [[]], "headers": [{}], "jwks_unpinned": [[]], "keys": [[]], "mapping_rules": [[]], "message": [""], "no_direct_roles_on_object": [false], "object_type": ["env"], "organization_object": [{}], "pdp_config_object": [{}], "pdp_configs": [[]], "pdp_ids": [[]], "permissions": [[]], "policy_guard_scope_details": [[]], "project_object": [{}], "properties": [{}], "raw_data": [{}], "relations": [{}], "relationships": [[]], "resource_instance_roles": [[]], "results": [[]], "roles": [[], {}], "roles_to_levels": [{}], "settings": [{}], "type": ["access_request", "userset", "operation_approval"], "type_attributes": [{}], "updated": [[]], "users": [{}, []], "users_with_role": [[]]},
+  "cases": [
+    {
+      "id": "resourceRoles.ancestors/all",
+      "operation": "get_resource_role_ancestors",
+      "do": "resourceRoles.ancestors",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "editor"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/resources/document/roles/editor/ancestors"},
+      "reply": {"status": 200, "body": {"roles": [{"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "extends": ["viewer", "commenter"], "granted_to": {"id": "bf396750-0000-4000-8000-000000000001", "users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "permissions": ["document:read", "document:write"], "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}]}},
+      "ok": [{"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "extends": ["viewer", "commenter"], "granted_to": {"id": "bf396750-0000-4000-8000-000000000001", "users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "permissions": ["document:read", "document:write"], "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]
+    },
+    {
+      "id": "resourceRoles.ancestors/required",
+      "operation": "get_resource_role_ancestors",
+      "do": "resourceRoles.ancestors",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "editor"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/resources/document/roles/editor/ancestors"},
+      "reply": {"status": 200, "body": {"roles": {"data": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}], "total_count": 1, "page_count": 1}}},
+      "ok": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]
+    },
+    {
+      "id": "resourceRoles.ancestors/keys",
+      "operation": "get_resource_role_ancestors",
+      "do": "resourceRoles.ancestors",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"resource_id": "resource b+c%é", "role_id": "role b+c%é"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/resources/resource%20b%2Bc%25%C3%A9/roles/role%20b%2Bc%25%C3%A9/ancestors"},
+      "reply": {"status": 200, "body": {"roles": {"data": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}], "total_count": 1, "page_count": 1}}},
+      "ok": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]
+    },
+    {
+      "id": "resourceRoles.ancestors/error",
+      "operation": "get_resource_role_ancestors",
+      "do": "resourceRoles.ancestors",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "editor"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/resources/document/roles/editor/ancestors"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["get_resource_role_ancestors", "What is wrong"]}
+    },
+    {
+      "id": "resourceRoles.ancestors/refuses-slash-in-resource_id",
+      "operation": "get_resource_role_ancestors",
+      "do": "resourceRoles.ancestors",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "a/b", "role_id": "editor"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resourceRoles.ancestors/refuses-slash-in-role_id",
+      "operation": "get_resource_role_ancestors",
+      "do": "resourceRoles.ancestors",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "a/b"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resourceRoles.assignPermissions/all",
+      "operation": "assign_permissions_to_resource_role",
+      "do": "resourceRoles.assignPermissions",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "editor"}, "body": ["body-1", "body-2"]},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/p/e/resources/document/roles/editor/permissions", "body": {"permissions": ["body-1", "body-2"]}},
+      "reply": {"status": 200, "body": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "extends": ["viewer", "commenter"], "granted_to": {"id": "bf396750-0000-4000-8000-000000000001", "users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "permissions": ["document:read", "document:write"], "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}},
+      "ok": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "extends": ["viewer", "commenter"], "granted_to": {"id": "bf396750-0000-4000-8000-000000000001", "users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "permissions": ["document:read", "document:write"], "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "resourceRoles.assignPermissions/required",
+      "operation": "assign_permissions_to_resource_role",
+      "do": "resourceRoles.assignPermissions",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "editor"}, "body": ["body-1", "body-2"]},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/p/e/resources/document/roles/editor/permissions", "body": {"permissions": ["body-1", "body-2"]}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "resourceRoles.assignPermissions/keys",
+      "operation": "assign_permissions_to_resource_role",
+      "do": "resourceRoles.assignPermissions",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"resource_id": "resource b+c%é", "role_id": "role b+c%é"}, "body": ["a/b c+d%é\"\\"]},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/resources/resource%20b%2Bc%25%C3%A9/roles/role%20b%2Bc%25%C3%A9/permissions", "body": {"permissions": ["a/b c+d%é\"\\"]}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "resourceRoles.assignPermissions/error",
+      "operation": "assign_permissions_to_resource_role",
+      "do": "resourceRoles.assignPermissions",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "editor"}, "body": ["body-1", "body-2"]},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/p/e/resources/document/roles/editor/permissions", "body": {"permissions": ["body-1", "body-2"]}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["assign_permissions_to_resource_role", "What is wrong"]}
+    },
+    {
+      "id": "resourceRoles.assignPermissions/refuses-slash-in-resource_id",
+      "operation": "assign_permissions_to_resource_role",
+      "do": "resourceRoles.assignPermissions",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "a/b", "role_id": "editor"}, "body": ["body-1", "body-2"]},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resourceRoles.assignPermissions/refuses-slash-in-role_id",
+      "operation": "assign_permissions_to_resource_role",
+      "do": "resourceRoles.assignPermissions",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "a/b"}, "body": ["body-1", "body-2"]},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resourceRoles.create/all",
+      "operation": "create_resource_role",
+      "do": "resourceRoles.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document"}, "body": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "What it is for", "extends": ["viewer", "commenter"], "granted_to": {"users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "role": "editor", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "key": "item-1", "name": "The name", "permissions": ["document:read", "document:write"]}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/p/e/resources/document/roles", "body": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "What it is for", "extends": ["viewer", "commenter"], "granted_to": {"users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "role": "editor", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "key": "item-1", "name": "The name", "permissions": ["document:read", "document:write"]}},
+      "reply": {"status": 200, "body": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "extends": ["viewer", "commenter"], "granted_to": {"id": "bf396750-0000-4000-8000-000000000001", "users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "permissions": ["document:read", "document:write"], "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}},
+      "ok": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "extends": ["viewer", "commenter"], "granted_to": {"id": "bf396750-0000-4000-8000-000000000001", "users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "permissions": ["document:read", "document:write"], "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "resourceRoles.create/required",
+      "operation": "create_resource_role",
+      "do": "resourceRoles.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document"}, "body": {"key": "item-1", "name": "The name"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/p/e/resources/document/roles", "body": {"key": "item-1", "name": "The name"}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "resourceRoles.create/keys",
+      "operation": "create_resource_role",
+      "do": "resourceRoles.create",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"resource_id": "resource b+c%é"}, "body": {"key": "a/b c+d%é\"\\", "name": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/resources/resource%20b%2Bc%25%C3%A9/roles", "body": {"key": "a/b c+d%é\"\\", "name": "a/b c+d%é\"\\"}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "resourceRoles.create/error",
+      "operation": "create_resource_role",
+      "do": "resourceRoles.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document"}, "body": {"key": "item-1", "name": "The name"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/p/e/resources/document/roles", "body": {"key": "item-1", "name": "The name"}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["create_resource_role", "What is wrong"]}
+    },
+    {
+      "id": "resourceRoles.create/refuses-slash-in-resource_id",
+      "operation": "create_resource_role",
+      "do": "resourceRoles.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "a/b"}, "body": {"key": "item-1", "name": "The name"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resourceRoles.createRoleDerivation/all",
+      "operation": "create_implicit_grant",
+      "do": "resourceRoles.createRoleDerivation",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "editor"}, "body": {"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "role": "editor", "when": {"no_direct_roles_on_object": true}}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/p/e/resources/document/roles/editor/implicit_grants", "body": {"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "role": "editor", "when": {"no_direct_roles_on_object": true}}},
+      "reply": {"status": 200, "body": {"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "when": {"no_direct_roles_on_object": true}, "a_later_field": {"n": 1}}},
+      "ok": {"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "when": {"no_direct_roles_on_object": true}}
+    },
+    {
+      "id": "resourceRoles.createRoleDerivation/required",
+      "operation": "create_implicit_grant",
+      "do": "resourceRoles.createRoleDerivation",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "editor"}, "body": {"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "role": "editor"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/p/e/resources/document/roles/editor/implicit_grants", "body": {"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "role": "editor"}},
+      "reply": {"status": 200, "body": {"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001"}},
+      "ok": {"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001"}
+    },
+    {
+      "id": "resourceRoles.createRoleDerivation/keys",
+      "operation": "create_implicit_grant",
+      "do": "resourceRoles.createRoleDerivation",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"resource_id": "resource b+c%é", "role_id": "role b+c%é"}, "body": {"linked_by_relation": "a/b c+d%é\"\\", "on_resource": "a/b c+d%é\"\\", "role": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/resources/resource%20b%2Bc%25%C3%A9/roles/role%20b%2Bc%25%C3%A9/implicit_grants", "body": {"linked_by_relation": "a/b c+d%é\"\\", "on_resource": "a/b c+d%é\"\\", "role": "a/b c+d%é\"\\"}},
+      "reply": {"status": 200, "body": {"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001"}},
+      "ok": {"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001"}
+    },
+    {
+      "id": "resourceRoles.createRoleDerivation/error",
+      "operation": "create_implicit_grant",
+      "do": "resourceRoles.createRoleDerivation",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "editor"}, "body": {"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "role": "editor"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/p/e/resources/document/roles/editor/implicit_grants", "body": {"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "role": "editor"}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["create_implicit_grant", "What is wrong"]}
+    },
+    {
+      "id": "resourceRoles.createRoleDerivation/refuses-slash-in-resource_id",
+      "operation": "create_implicit_grant",
+      "do": "resourceRoles.createRoleDerivation",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "a/b", "role_id": "editor"}, "body": {"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "role": "editor"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resourceRoles.createRoleDerivation/refuses-slash-in-role_id",
+      "operation": "create_implicit_grant",
+      "do": "resourceRoles.createRoleDerivation",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "a/b"}, "body": {"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "role": "editor"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resourceRoles.delete/all",
+      "operation": "delete_resource_role",
+      "do": "resourceRoles.delete",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "editor"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/schema/p/e/resources/document/roles/editor"},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "resourceRoles.delete/keys",
+      "operation": "delete_resource_role",
+      "do": "resourceRoles.delete",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"resource_id": "resource b+c%é", "role_id": "role b+c%é"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/resources/resource%20b%2Bc%25%C3%A9/roles/role%20b%2Bc%25%C3%A9"},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "resourceRoles.delete/error",
+      "operation": "delete_resource_role",
+      "do": "resourceRoles.delete",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "editor"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/schema/p/e/resources/document/roles/editor"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["delete_resource_role", "What is wrong"]}
+    },
+    {
+      "id": "resourceRoles.delete/refuses-slash-in-resource_id",
+      "operation": "delete_resource_role",
+      "do": "resourceRoles.delete",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "a/b", "role_id": "editor"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resourceRoles.delete/refuses-slash-in-role_id",
+      "operation": "delete_resource_role",
+      "do": "resourceRoles.delete",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "a/b"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resourceRoles.deleteRoleDerivation/all",
+      "operation": "delete_implicit_grant",
+      "do": "resourceRoles.deleteRoleDerivation",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "editor"}, "body": {"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "role": "editor", "when": {"no_direct_roles_on_object": true}}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/schema/p/e/resources/document/roles/editor/implicit_grants", "body": {"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "role": "editor", "when": {"no_direct_roles_on_object": true}}},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "resourceRoles.deleteRoleDerivation/required",
+      "operation": "delete_implicit_grant",
+      "do": "resourceRoles.deleteRoleDerivation",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "editor"}, "body": {"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "role": "editor"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/schema/p/e/resources/document/roles/editor/implicit_grants", "body": {"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "role": "editor"}},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "resourceRoles.deleteRoleDerivation/keys",
+      "operation": "delete_implicit_grant",
+      "do": "resourceRoles.deleteRoleDerivation",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"resource_id": "resource b+c%é", "role_id": "role b+c%é"}, "body": {"linked_by_relation": "a/b c+d%é\"\\", "on_resource": "a/b c+d%é\"\\", "role": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/resources/resource%20b%2Bc%25%C3%A9/roles/role%20b%2Bc%25%C3%A9/implicit_grants", "body": {"linked_by_relation": "a/b c+d%é\"\\", "on_resource": "a/b c+d%é\"\\", "role": "a/b c+d%é\"\\"}},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "resourceRoles.deleteRoleDerivation/error",
+      "operation": "delete_implicit_grant",
+      "do": "resourceRoles.deleteRoleDerivation",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "editor"}, "body": {"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "role": "editor"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/schema/p/e/resources/document/roles/editor/implicit_grants", "body": {"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "role": "editor"}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["delete_implicit_grant", "What is wrong"]}
+    },
+    {
+      "id": "resourceRoles.deleteRoleDerivation/refuses-slash-in-resource_id",
+      "operation": "delete_implicit_grant",
+      "do": "resourceRoles.deleteRoleDerivation",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "a/b", "role_id": "editor"}, "body": {"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "role": "editor"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resourceRoles.deleteRoleDerivation/refuses-slash-in-role_id",
+      "operation": "delete_implicit_grant",
+      "do": "resourceRoles.deleteRoleDerivation",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "a/b"}, "body": {"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "role": "editor"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resourceRoles.descendants/all",
+      "operation": "get_resource_role_descendants",
+      "do": "resourceRoles.descendants",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "editor"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/resources/document/roles/editor/descendants"},
+      "reply": {"status": 200, "body": {"roles": [{"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "extends": ["viewer", "commenter"], "granted_to": {"id": "bf396750-0000-4000-8000-000000000001", "users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "permissions": ["document:read", "document:write"], "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}]}},
+      "ok": [{"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "extends": ["viewer", "commenter"], "granted_to": {"id": "bf396750-0000-4000-8000-000000000001", "users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "permissions": ["document:read", "document:write"], "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]
+    },
+    {
+      "id": "resourceRoles.descendants/required",
+      "operation": "get_resource_role_descendants",
+      "do": "resourceRoles.descendants",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "editor"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/resources/document/roles/editor/descendants"},
+      "reply": {"status": 200, "body": {"roles": {"data": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}], "total_count": 1, "page_count": 1}}},
+      "ok": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]
+    },
+    {
+      "id": "resourceRoles.descendants/keys",
+      "operation": "get_resource_role_descendants",
+      "do": "resourceRoles.descendants",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"resource_id": "resource b+c%é", "role_id": "role b+c%é"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/resources/resource%20b%2Bc%25%C3%A9/roles/role%20b%2Bc%25%C3%A9/descendants"},
+      "reply": {"status": 200, "body": {"roles": {"data": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}], "total_count": 1, "page_count": 1}}},
+      "ok": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]
+    },
+    {
+      "id": "resourceRoles.descendants/error",
+      "operation": "get_resource_role_descendants",
+      "do": "resourceRoles.descendants",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "editor"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/resources/document/roles/editor/descendants"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["get_resource_role_descendants", "What is wrong"]}
+    },
+    {
+      "id": "resourceRoles.descendants/refuses-slash-in-resource_id",
+      "operation": "get_resource_role_descendants",
+      "do": "resourceRoles.descendants",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "a/b", "role_id": "editor"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resourceRoles.descendants/refuses-slash-in-role_id",
+      "operation": "get_resource_role_descendants",
+      "do": "resourceRoles.descendants",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "a/b"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resourceRoles.get/all",
+      "operation": "get_resource_role",
+      "do": "resourceRoles.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "editor"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/resources/document/roles/editor"},
+      "reply": {"status": 200, "body": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "extends": ["viewer", "commenter"], "granted_to": {"id": "bf396750-0000-4000-8000-000000000001", "users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "permissions": ["document:read", "document:write"], "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}},
+      "ok": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "extends": ["viewer", "commenter"], "granted_to": {"id": "bf396750-0000-4000-8000-000000000001", "users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "permissions": ["document:read", "document:write"], "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "resourceRoles.get/required",
+      "operation": "get_resource_role",
+      "do": "resourceRoles.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "editor"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/resources/document/roles/editor"},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "resourceRoles.get/keys",
+      "operation": "get_resource_role",
+      "do": "resourceRoles.get",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"resource_id": "resource b+c%é", "role_id": "role b+c%é"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/resources/resource%20b%2Bc%25%C3%A9/roles/role%20b%2Bc%25%C3%A9"},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "resourceRoles.get/error",
+      "operation": "get_resource_role",
+      "do": "resourceRoles.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "editor"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/resources/document/roles/editor"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["get_resource_role", "What is wrong"]}
+    },
+    {
+      "id": "resourceRoles.get/refuses-slash-in-resource_id",
+      "operation": "get_resource_role",
+      "do": "resourceRoles.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "a/b", "role_id": "editor"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resourceRoles.get/refuses-slash-in-role_id",
+      "operation": "get_resource_role",
+      "do": "resourceRoles.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "a/b"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resourceRoles.list/all",
+      "operation": "list_resource_roles",
+      "do": "resourceRoles.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document"}, "query": {"page": 2, "per_page": 5}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/resources/document/roles?page=2&per_page=5"},
+      "reply": {"status": 200, "body": [{"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "extends": ["viewer", "commenter"], "granted_to": {"id": "bf396750-0000-4000-8000-000000000001", "users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "permissions": ["document:read", "document:write"], "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}]},
+      "ok": {"items": [{"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "extends": ["viewer", "commenter"], "granted_to": {"id": "bf396750-0000-4000-8000-000000000001", "users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "permissions": ["document:read", "document:write"], "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]}
+    },
+    {
+      "id": "resourceRoles.list/required",
+      "operation": "list_resource_roles",
+      "do": "resourceRoles.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/resources/document/roles?page=1"},
+      "reply": {"status": 200, "body": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]},
+      "ok": {"items": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]}
+    },
+    {
+      "id": "resourceRoles.list/keys",
+      "operation": "list_resource_roles",
+      "do": "resourceRoles.list",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"resource_id": "resource b+c%é"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/resources/resource%20b%2Bc%25%C3%A9/roles?page=1"},
+      "reply": {"status": 200, "body": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]},
+      "ok": {"items": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]}
+    },
+    {
+      "id": "resourceRoles.list/error",
+      "operation": "list_resource_roles",
+      "do": "resourceRoles.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/resources/document/roles?page=1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["list_resource_roles", "What is wrong"]}
+    },
+    {
+      "id": "resourceRoles.list/refuses-slash-in-resource_id",
+      "operation": "list_resource_roles",
+      "do": "resourceRoles.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "a/b"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resourceRoles.removePermissions/all",
+      "operation": "remove_permissions_from_resource_role",
+      "do": "resourceRoles.removePermissions",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "editor"}, "body": ["body-1", "body-2"]},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/schema/p/e/resources/document/roles/editor/permissions", "body": {"permissions": ["body-1", "body-2"]}},
+      "reply": {"status": 200, "body": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "extends": ["viewer", "commenter"], "granted_to": {"id": "bf396750-0000-4000-8000-000000000001", "users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "permissions": ["document:read", "document:write"], "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}},
+      "ok": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "extends": ["viewer", "commenter"], "granted_to": {"id": "bf396750-0000-4000-8000-000000000001", "users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "permissions": ["document:read", "document:write"], "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "resourceRoles.removePermissions/required",
+      "operation": "remove_permissions_from_resource_role",
+      "do": "resourceRoles.removePermissions",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "editor"}, "body": ["body-1", "body-2"]},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/schema/p/e/resources/document/roles/editor/permissions", "body": {"permissions": ["body-1", "body-2"]}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "resourceRoles.removePermissions/keys",
+      "operation": "remove_permissions_from_resource_role",
+      "do": "resourceRoles.removePermissions",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"resource_id": "resource b+c%é", "role_id": "role b+c%é"}, "body": ["a/b c+d%é\"\\"]},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/resources/resource%20b%2Bc%25%C3%A9/roles/role%20b%2Bc%25%C3%A9/permissions", "body": {"permissions": ["a/b c+d%é\"\\"]}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "resourceRoles.removePermissions/error",
+      "operation": "remove_permissions_from_resource_role",
+      "do": "resourceRoles.removePermissions",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "editor"}, "body": ["body-1", "body-2"]},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/schema/p/e/resources/document/roles/editor/permissions", "body": {"permissions": ["body-1", "body-2"]}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["remove_permissions_from_resource_role", "What is wrong"]}
+    },
+    {
+      "id": "resourceRoles.removePermissions/refuses-slash-in-resource_id",
+      "operation": "remove_permissions_from_resource_role",
+      "do": "resourceRoles.removePermissions",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "a/b", "role_id": "editor"}, "body": ["body-1", "body-2"]},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resourceRoles.removePermissions/refuses-slash-in-role_id",
+      "operation": "remove_permissions_from_resource_role",
+      "do": "resourceRoles.removePermissions",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "a/b"}, "body": ["body-1", "body-2"]},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resourceRoles.update/all",
+      "operation": "update_resource_role",
+      "do": "resourceRoles.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "editor"}, "body": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "What it is for", "extends": ["viewer", "commenter"], "granted_to": {"users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "role": "editor", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "name": "The name", "permissions": ["document:read", "document:write"]}},
+      "request": {"server": "api", "method": "PATCH", "target": "/v2/schema/p/e/resources/document/roles/editor", "body": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "What it is for", "extends": ["viewer", "commenter"], "granted_to": {"users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "role": "editor", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "name": "The name", "permissions": ["document:read", "document:write"]}},
+      "reply": {"status": 200, "body": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "extends": ["viewer", "commenter"], "granted_to": {"id": "bf396750-0000-4000-8000-000000000001", "users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "permissions": ["document:read", "document:write"], "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}},
+      "ok": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "extends": ["viewer", "commenter"], "granted_to": {"id": "bf396750-0000-4000-8000-000000000001", "users_with_role": [{"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "permissions": ["document:read", "document:write"], "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "resourceRoles.update/required",
+      "operation": "update_resource_role",
+      "do": "resourceRoles.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "editor"}, "body": {}},
+      "request": {"server": "api", "method": "PATCH", "target": "/v2/schema/p/e/resources/document/roles/editor", "body": {}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "resourceRoles.update/keys",
+      "operation": "update_resource_role",
+      "do": "resourceRoles.update",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"resource_id": "resource b+c%é", "role_id": "role b+c%é"}, "body": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "a/b c+d%é\"\\", "extends": ["a/b c+d%é\"\\"], "granted_to": {"users_with_role": [{"linked_by_relation": "a/b c+d%é\"\\", "on_resource": "a/b c+d%é\"\\", "role": "a/b c+d%é\"\\", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "name": "a/b c+d%é\"\\", "permissions": ["a/b c+d%é\"\\"]}},
+      "request": {"server": "api", "method": "PATCH", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/resources/resource%20b%2Bc%25%C3%A9/roles/role%20b%2Bc%25%C3%A9", "body": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "a/b c+d%é\"\\", "extends": ["a/b c+d%é\"\\"], "granted_to": {"users_with_role": [{"linked_by_relation": "a/b c+d%é\"\\", "on_resource": "a/b c+d%é\"\\", "role": "a/b c+d%é\"\\", "when": {"no_direct_roles_on_object": true}}], "when": {"no_direct_roles_on_object": true}}, "name": "a/b c+d%é\"\\", "permissions": ["a/b c+d%é\"\\"]}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "resourceRoles.update/error",
+      "operation": "update_resource_role",
+      "do": "resourceRoles.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "editor"}, "body": {}},
+      "request": {"server": "api", "method": "PATCH", "target": "/v2/schema/p/e/resources/document/roles/editor", "body": {}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["update_resource_role", "What is wrong"]}
+    },
+    {
+      "id": "resourceRoles.update/refuses-slash-in-resource_id",
+      "operation": "update_resource_role",
+      "do": "resourceRoles.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "a/b", "role_id": "editor"}, "body": {}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resourceRoles.update/refuses-slash-in-role_id",
+      "operation": "update_resource_role",
+      "do": "resourceRoles.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "a/b"}, "body": {}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resourceRoles.updateRoleDerivationConditions/all",
+      "operation": "update_implicit_grants_conditions",
+      "do": "resourceRoles.updateRoleDerivationConditions",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "editor"}, "body": {"no_direct_roles_on_object": true}},
+      "request": {"server": "api", "method": "PUT", "target": "/v2/schema/p/e/resources/document/roles/editor/implicit_grants/conditions", "body": {"no_direct_roles_on_object": true}},
+      "reply": {"status": 200, "body": {"no_direct_roles_on_object": true, "a_later_field": {"n": 1}}},
+      "ok": {"no_direct_roles_on_object": true}
+    },
+    {
+      "id": "resourceRoles.updateRoleDerivationConditions/required",
+      "operation": "update_implicit_grants_conditions",
+      "do": "resourceRoles.updateRoleDerivationConditions",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "editor"}, "body": {"no_direct_roles_on_object": true}},
+      "request": {"server": "api", "method": "PUT", "target": "/v2/schema/p/e/resources/document/roles/editor/implicit_grants/conditions", "body": {"no_direct_roles_on_object": true}},
+      "reply": {"status": 200, "body": {"no_direct_roles_on_object": true}},
+      "ok": {"no_direct_roles_on_object": true}
+    },
+    {
+      "id": "resourceRoles.updateRoleDerivationConditions/keys",
+      "operation": "update_implicit_grants_conditions",
+      "do": "resourceRoles.updateRoleDerivationConditions",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"resource_id": "resource b+c%é", "role_id": "role b+c%é"}, "body": {"no_direct_roles_on_object": true}},
+      "request": {"server": "api", "method": "PUT", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/resources/resource%20b%2Bc%25%C3%A9/roles/role%20b%2Bc%25%C3%A9/implicit_grants/conditions", "body": {"no_direct_roles_on_object": true}},
+      "reply": {"status": 200, "body": {"no_direct_roles_on_object": true}},
+      "ok": {"no_direct_roles_on_object": true}
+    },
+    {
+      "id": "resourceRoles.updateRoleDerivationConditions/error",
+      "operation": "update_implicit_grants_conditions",
+      "do": "resourceRoles.updateRoleDerivationConditions",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "editor"}, "body": {"no_direct_roles_on_object": true}},
+      "request": {"server": "api", "method": "PUT", "target": "/v2/schema/p/e/resources/document/roles/editor/implicit_grants/conditions", "body": {"no_direct_roles_on_object": true}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["update_implicit_grants_conditions", "What is wrong"]}
+    },
+    {
+      "id": "resourceRoles.updateRoleDerivationConditions/refuses-slash-in-resource_id",
+      "operation": "update_implicit_grants_conditions",
+      "do": "resourceRoles.updateRoleDerivationConditions",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "a/b", "role_id": "editor"}, "body": {"no_direct_roles_on_object": true}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resourceRoles.updateRoleDerivationConditions/refuses-slash-in-role_id",
+      "operation": "update_implicit_grants_conditions",
+      "do": "resourceRoles.updateRoleDerivationConditions",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "a/b"}, "body": {"no_direct_roles_on_object": true}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    }
+  ]
+}

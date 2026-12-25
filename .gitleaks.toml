@@ -8,3 +8,7 @@ id = "permit-api-key"
 description = "Permit API key"
 regex = '''permit_key_[A-Za-z0-9]{20,}'''
 keywords = ["permit_key_"]
+
+[[allowlists]]
+description = "The invented API key of the unit tests"
+regexes = ['''^key-0123456789$''']

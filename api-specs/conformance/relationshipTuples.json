@@ -1,0 +1,229 @@
+{
+  "format": 1,
+  "about": "Every method of relationshipTuples: all options, only what is required, unusual keys, an error, and refused keys.",
+  "secrets": {"api_key": "conformance-key-0123456789", "elements": "elements-token-0123456789"},
+  "reasons": {},
+  "defaults": {"access_level": ["admin"], "action_groups": [{}], "actions": [[], {}], "allow": [[]], "allowed_tenants": [[]], "assigned_roles": [[]], "assignments_created": [0], "assignments_removed": [0], "associated_tenants": [[]], "attributes": [{}, []], "conditions": [{}], "context": [{}], "created": [[]], "debug_audit_logs": [true], "email_notifications": [false], "environment_object": [{}], "evaluations": [[]], "extends": [[]], "headers": [{}], "jwks_unpinned": [[]], "keys": [[]], "mapping_rules": [[]], "message": [""], "no_direct_roles_on_object": [false], "object_type": ["env"], "organization_object": [{}], "pdp_config_object": [{}], "pdp_configs": [[]], "pdp_ids": [[]], "permissions": [[]], "policy_guard_scope_details": [[]], "project_object": [{}], "properties": [{}], "raw_data": [{}], "relations": [{}], "relationships": [[]], "resource_instance_roles": [[]], "results": [[]], "roles": [[], {}], "roles_to_levels": [{}], "settings": [{}], "type": ["access_request", "userset", "operation_approval"], "type_attributes": [{}], "updated": [[]], "users": [{}, []], "users_with_role": [[]]},
+  "cases": [
+    {
+      "id": "relationshipTuples.bulkCreate/all",
+      "operation": "bulk_create_relationship_tuples",
+      "do": "relationshipTuples.bulkCreate",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": [{"object": "document:doc-1", "relation": "parent", "subject": "folder:f1", "tenant": "acme"}]},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/p/e/relationship_tuples/bulk", "body": {"operations": [{"object": "document:doc-1", "relation": "parent", "subject": "folder:f1", "tenant": "acme"}]}},
+      "reply": {"status": 200, "body": {}},
+      "ok": null
+    },
+    {
+      "id": "relationshipTuples.bulkCreate/required",
+      "operation": "bulk_create_relationship_tuples",
+      "do": "relationshipTuples.bulkCreate",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": [{"object": "document:doc-1", "relation": "parent", "subject": "folder:f1"}]},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/p/e/relationship_tuples/bulk", "body": {"operations": [{"object": "document:doc-1", "relation": "parent", "subject": "folder:f1"}]}},
+      "reply": {"status": 200, "body": {}},
+      "ok": null
+    },
+    {
+      "id": "relationshipTuples.bulkCreate/keys",
+      "operation": "bulk_create_relationship_tuples",
+      "do": "relationshipTuples.bulkCreate",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"body": [{"object": "a/b c+d%é\"\\", "relation": "a/b c+d%é\"\\", "subject": "a/b c+d%é\"\\"}]},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/my%20project/%C3%A9t%C3%A9%2B%25/relationship_tuples/bulk", "body": {"operations": [{"object": "a/b c+d%é\"\\", "relation": "a/b c+d%é\"\\", "subject": "a/b c+d%é\"\\"}]}},
+      "reply": {"status": 200, "body": {}},
+      "ok": null
+    },
+    {
+      "id": "relationshipTuples.bulkCreate/error",
+      "operation": "bulk_create_relationship_tuples",
+      "do": "relationshipTuples.bulkCreate",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": [{"object": "document:doc-1", "relation": "parent", "subject": "folder:f1"}]},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/p/e/relationship_tuples/bulk", "body": {"operations": [{"object": "document:doc-1", "relation": "parent", "subject": "folder:f1"}]}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["bulk_create_relationship_tuples", "What is wrong"]}
+    },
+    {
+      "id": "relationshipTuples.bulkDelete/all",
+      "operation": "bulk_delete_relationship_tuples",
+      "do": "relationshipTuples.bulkDelete",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": [{"object": "document:doc-1", "relation": "parent", "subject": "folder:f1"}]},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/facts/p/e/relationship_tuples/bulk", "body": {"idents": [{"object": "document:doc-1", "relation": "parent", "subject": "folder:f1"}]}},
+      "reply": {"status": 200, "body": {}},
+      "ok": null
+    },
+    {
+      "id": "relationshipTuples.bulkDelete/keys",
+      "operation": "bulk_delete_relationship_tuples",
+      "do": "relationshipTuples.bulkDelete",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"body": [{"object": "a/b c+d%é\"\\", "relation": "a/b c+d%é\"\\", "subject": "a/b c+d%é\"\\"}]},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/facts/my%20project/%C3%A9t%C3%A9%2B%25/relationship_tuples/bulk", "body": {"idents": [{"object": "a/b c+d%é\"\\", "relation": "a/b c+d%é\"\\", "subject": "a/b c+d%é\"\\"}]}},
+      "reply": {"status": 200, "body": {}},
+      "ok": null
+    },
+    {
+      "id": "relationshipTuples.bulkDelete/error",
+      "operation": "bulk_delete_relationship_tuples",
+      "do": "relationshipTuples.bulkDelete",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": [{"object": "document:doc-1", "relation": "parent", "subject": "folder:f1"}]},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/facts/p/e/relationship_tuples/bulk", "body": {"idents": [{"object": "document:doc-1", "relation": "parent", "subject": "folder:f1"}]}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["bulk_delete_relationship_tuples", "What is wrong"]}
+    },
+    {
+      "id": "relationshipTuples.create/all",
+      "operation": "create_relationship_tuple",
+      "do": "relationshipTuples.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"object": "document:doc-1", "relation": "parent", "subject": "folder:f1", "tenant": "acme"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/p/e/relationship_tuples", "body": {"object": "document:doc-1", "relation": "parent", "subject": "folder:f1", "tenant": "acme"}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "object": "document:doc-1", "object_id": "232d562b-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "relation": "parent", "relation_id": "3256915b-0000-4000-8000-000000000001", "subject": "folder:f1", "subject_id": "023edc87-0000-4000-8000-000000000001", "tenant": "acme", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "object": "document:doc-1", "object_id": "232d562b-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "relation": "parent", "relation_id": "3256915b-0000-4000-8000-000000000001", "subject": "folder:f1", "subject_id": "023edc87-0000-4000-8000-000000000001", "tenant": "acme", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "relationshipTuples.create/required",
+      "operation": "create_relationship_tuple",
+      "do": "relationshipTuples.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"object": "document:doc-1", "relation": "parent", "subject": "folder:f1"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/p/e/relationship_tuples", "body": {"object": "document:doc-1", "relation": "parent", "subject": "folder:f1"}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "object": "document:doc-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "relation": "parent", "relation_id": "3256915b-0000-4000-8000-000000000001", "subject": "folder:f1", "subject_id": "023edc87-0000-4000-8000-000000000001", "tenant": "acme", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "object": "document:doc-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "relation": "parent", "relation_id": "3256915b-0000-4000-8000-000000000001", "subject": "folder:f1", "subject_id": "023edc87-0000-4000-8000-000000000001", "tenant": "acme", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "relationshipTuples.create/keys",
+      "operation": "create_relationship_tuple",
+      "do": "relationshipTuples.create",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"body": {"object": "a/b c+d%é\"\\", "relation": "a/b c+d%é\"\\", "subject": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/my%20project/%C3%A9t%C3%A9%2B%25/relationship_tuples", "body": {"object": "a/b c+d%é\"\\", "relation": "a/b c+d%é\"\\", "subject": "a/b c+d%é\"\\"}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "object": "document:doc-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "relation": "parent", "relation_id": "3256915b-0000-4000-8000-000000000001", "subject": "folder:f1", "subject_id": "023edc87-0000-4000-8000-000000000001", "tenant": "acme", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "object": "document:doc-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "relation": "parent", "relation_id": "3256915b-0000-4000-8000-000000000001", "subject": "folder:f1", "subject_id": "023edc87-0000-4000-8000-000000000001", "tenant": "acme", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "relationshipTuples.create/error",
+      "operation": "create_relationship_tuple",
+      "do": "relationshipTuples.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"object": "document:doc-1", "relation": "parent", "subject": "folder:f1"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/p/e/relationship_tuples", "body": {"object": "document:doc-1", "relation": "parent", "subject": "folder:f1"}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["create_relationship_tuple", "What is wrong"]}
+    },
+    {
+      "id": "relationshipTuples.delete/all",
+      "operation": "delete_relationship_tuple",
+      "do": "relationshipTuples.delete",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"object": "document:doc-1", "relation": "parent", "subject": "folder:f1"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/facts/p/e/relationship_tuples", "body": {"object": "document:doc-1", "relation": "parent", "subject": "folder:f1"}},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "relationshipTuples.delete/keys",
+      "operation": "delete_relationship_tuple",
+      "do": "relationshipTuples.delete",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"body": {"object": "a/b c+d%é\"\\", "relation": "a/b c+d%é\"\\", "subject": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/facts/my%20project/%C3%A9t%C3%A9%2B%25/relationship_tuples", "body": {"object": "a/b c+d%é\"\\", "relation": "a/b c+d%é\"\\", "subject": "a/b c+d%é\"\\"}},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "relationshipTuples.delete/error",
+      "operation": "delete_relationship_tuple",
+      "do": "relationshipTuples.delete",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"object": "document:doc-1", "relation": "parent", "subject": "folder:f1"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/facts/p/e/relationship_tuples", "body": {"object": "document:doc-1", "relation": "parent", "subject": "folder:f1"}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["delete_relationship_tuple", "What is wrong"]}
+    },
+    {
+      "id": "relationshipTuples.list/all",
+      "operation": "list_relationship_tuples",
+      "do": "relationshipTuples.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"object": "document:doc-1", "object_type": "object-type-1", "page": 2, "per_page": 5, "relation": "parent", "subject": "folder:f1", "subject_type": "subject-type-1", "tenant": "acme"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/relationship_tuples?object=document%3Adoc-1&object_type=object-type-1&relation=parent&subject=folder%3Af1&subject_type=subject-type-1&tenant=acme&page=2&per_page=5"},
+      "reply": {"status": 200, "body": {"data": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "object": "document:doc-1", "object_id": "232d562b-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "relation": "parent", "relation_id": "3256915b-0000-4000-8000-000000000001", "subject": "folder:f1", "subject_id": "023edc87-0000-4000-8000-000000000001", "tenant": "acme", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "object": "document:doc-1", "object_id": "232d562b-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "relation": "parent", "relation_id": "3256915b-0000-4000-8000-000000000001", "subject": "folder:f1", "subject_id": "023edc87-0000-4000-8000-000000000001", "tenant": "acme", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "relationshipTuples.list/required",
+      "operation": "list_relationship_tuples",
+      "do": "relationshipTuples.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/relationship_tuples?page=1"},
+      "reply": {"status": 200, "body": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "object": "document:doc-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "relation": "parent", "relation_id": "3256915b-0000-4000-8000-000000000001", "subject": "folder:f1", "subject_id": "023edc87-0000-4000-8000-000000000001", "tenant": "acme", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]},
+      "ok": {"items": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "object": "document:doc-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "relation": "parent", "relation_id": "3256915b-0000-4000-8000-000000000001", "subject": "folder:f1", "subject_id": "023edc87-0000-4000-8000-000000000001", "tenant": "acme", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]}
+    },
+    {
+      "id": "relationshipTuples.list/keys",
+      "operation": "list_relationship_tuples",
+      "do": "relationshipTuples.list",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"query": {"object": "a/b c+d%é\"\\", "object_type": "a/b c+d%é\"\\", "relation": "a/b c+d%é\"\\", "subject": "a/b c+d%é\"\\", "subject_type": "a/b c+d%é\"\\", "tenant": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/my%20project/%C3%A9t%C3%A9%2B%25/relationship_tuples?object=a%2Fb%20c%2Bd%25%C3%A9%22%5C&object_type=a%2Fb%20c%2Bd%25%C3%A9%22%5C&relation=a%2Fb%20c%2Bd%25%C3%A9%22%5C&subject=a%2Fb%20c%2Bd%25%C3%A9%22%5C&subject_type=a%2Fb%20c%2Bd%25%C3%A9%22%5C&tenant=a%2Fb%20c%2Bd%25%C3%A9%22%5C&page=1"},
+      "reply": {"status": 200, "body": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "object": "document:doc-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "relation": "parent", "relation_id": "3256915b-0000-4000-8000-000000000001", "subject": "folder:f1", "subject_id": "023edc87-0000-4000-8000-000000000001", "tenant": "acme", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]},
+      "ok": {"items": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "object": "document:doc-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "relation": "parent", "relation_id": "3256915b-0000-4000-8000-000000000001", "subject": "folder:f1", "subject_id": "023edc87-0000-4000-8000-000000000001", "tenant": "acme", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]}
+    },
+    {
+      "id": "relationshipTuples.list/error",
+      "operation": "list_relationship_tuples",
+      "do": "relationshipTuples.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/relationship_tuples?page=1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["list_relationship_tuples", "What is wrong"]}
+    },
+    {
+      "id": "relationshipTuples.listDetailed/all",
+      "operation": "list_relationship_tuples_detailed",
+      "do": "relationshipTuples.listDetailed",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"object": "document:doc-1", "object_type": "object-type-1", "page": 2, "per_page": 5, "relation": "parent", "subject": "folder:f1", "subject_type": "subject-type-1", "tenant": "acme"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/relationship_tuples/detailed?object=document%3Adoc-1&object_type=object-type-1&relation=parent&subject=folder%3Af1&subject_type=subject-type-1&tenant=acme&page=2&per_page=5"},
+      "reply": {"status": 200, "body": {"data": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "object": "document:doc-1", "object_details": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "key": "item-1", "resource": "document", "tenant": "acme"}, "object_id": "232d562b-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "relation": "parent", "relation_details": {"description": "What it is for", "key": "item-1", "name": "The name"}, "relation_id": "3256915b-0000-4000-8000-000000000001", "subject": "folder:f1", "subject_details": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "key": "item-1", "resource": "document", "tenant": "acme"}, "subject_id": "023edc87-0000-4000-8000-000000000001", "tenant": "acme", "tenant_details": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "What it is for", "key": "item-1", "name": "The name"}, "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "object": "document:doc-1", "object_details": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "key": "item-1", "resource": "document", "tenant": "acme"}, "object_id": "232d562b-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "relation": "parent", "relation_details": {"description": "What it is for", "key": "item-1", "name": "The name"}, "relation_id": "3256915b-0000-4000-8000-000000000001", "subject": "folder:f1", "subject_details": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "key": "item-1", "resource": "document", "tenant": "acme"}, "subject_id": "023edc87-0000-4000-8000-000000000001", "tenant": "acme", "tenant_details": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "What it is for", "key": "item-1", "name": "The name"}, "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "relationshipTuples.listDetailed/required",
+      "operation": "list_relationship_tuples_detailed",
+      "do": "relationshipTuples.listDetailed",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/relationship_tuples/detailed?page=1"},
+      "reply": {"status": 200, "body": {"data": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "object": "document:doc-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "relation": "parent", "relation_id": "3256915b-0000-4000-8000-000000000001", "subject": "folder:f1", "subject_id": "023edc87-0000-4000-8000-000000000001", "tenant": "acme", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "object": "document:doc-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "relation": "parent", "relation_id": "3256915b-0000-4000-8000-000000000001", "subject": "folder:f1", "subject_id": "023edc87-0000-4000-8000-000000000001", "tenant": "acme", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "relationshipTuples.listDetailed/keys",
+      "operation": "list_relationship_tuples_detailed",
+      "do": "relationshipTuples.listDetailed",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"query": {"object": "a/b c+d%é\"\\", "object_type": "a/b c+d%é\"\\", "relation": "a/b c+d%é\"\\", "subject": "a/b c+d%é\"\\", "subject_type": "a/b c+d%é\"\\", "tenant": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/my%20project/%C3%A9t%C3%A9%2B%25/relationship_tuples/detailed?object=a%2Fb%20c%2Bd%25%C3%A9%22%5C&object_type=a%2Fb%20c%2Bd%25%C3%A9%22%5C&relation=a%2Fb%20c%2Bd%25%C3%A9%22%5C&subject=a%2Fb%20c%2Bd%25%C3%A9%22%5C&subject_type=a%2Fb%20c%2Bd%25%C3%A9%22%5C&tenant=a%2Fb%20c%2Bd%25%C3%A9%22%5C&page=1"},
+      "reply": {"status": 200, "body": {"data": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "object": "document:doc-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "relation": "parent", "relation_id": "3256915b-0000-4000-8000-000000000001", "subject": "folder:f1", "subject_id": "023edc87-0000-4000-8000-000000000001", "tenant": "acme", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "object": "document:doc-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "relation": "parent", "relation_id": "3256915b-0000-4000-8000-000000000001", "subject": "folder:f1", "subject_id": "023edc87-0000-4000-8000-000000000001", "tenant": "acme", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "relationshipTuples.listDetailed/error",
+      "operation": "list_relationship_tuples_detailed",
+      "do": "relationshipTuples.listDetailed",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/relationship_tuples/detailed?page=1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["list_relationship_tuples_detailed", "What is wrong"]}
+    }
+  ]
+}

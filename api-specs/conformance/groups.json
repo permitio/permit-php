@@ -1,0 +1,669 @@
+{
+  "format": 1,
+  "about": "Every method of groups: all options, only what is required, unusual keys, an error, and refused keys.",
+  "secrets": {"api_key": "conformance-key-0123456789", "elements": "elements-token-0123456789"},
+  "reasons": {},
+  "defaults": {"access_level": ["admin"], "action_groups": [{}], "actions": [[], {}], "allow": [[]], "allowed_tenants": [[]], "assigned_roles": [[]], "assignments_created": [0], "assignments_removed": [0], "associated_tenants": [[]], "attributes": [{}, []], "conditions": [{}], "context": [{}], "created": [[]], "debug_audit_logs": [true], "email_notifications": [false], "environment_object": [{}], "evaluations": [[]], "extends": [[]], "headers": [{}], "jwks_unpinned": [[]], "keys": [[]], "mapping_rules": [[]], "message": [""], "no_direct_roles_on_object": [false], "object_type": ["env"], "organization_object": [{}], "pdp_config_object": [{}], "pdp_configs": [[]], "pdp_ids": [[]], "permissions": [[]], "policy_guard_scope_details": [[]], "project_object": [{}], "properties": [{}], "raw_data": [{}], "relations": [{}], "relationships": [[]], "resource_instance_roles": [[]], "results": [[]], "roles": [[], {}], "roles_to_levels": [{}], "settings": [{}], "type": ["access_request", "userset", "operation_approval"], "type_attributes": [{}], "updated": [[]], "users": [{}, []], "users_with_role": [[]]},
+  "cases": [
+    {
+      "id": "groups.assignRoleToGroup/all",
+      "operation": "assign_role_to_group",
+      "do": "groups.assignRoleToGroup",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "group-1"}, "body": {"resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": "acme"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/p/e/groups/group-1/roles", "body": {"resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": "acme"}},
+      "reply": {"status": 200, "body": {"assigned_roles": ["document:doc-1#editor", "document:doc-2#viewer"], "group_instance_key": "group-instance-key-1", "group_resource_type_key": "team", "group_tenant": "acme", "users": ["192d436b-0000-4000-8000-000000000001", "802412d1-0000-4000-8000-000000000001"], "a_later_field": {"n": 1}}},
+      "ok": {"assigned_roles": ["document:doc-1#editor", "document:doc-2#viewer"], "group_instance_key": "group-instance-key-1", "group_resource_type_key": "team", "group_tenant": "acme", "users": ["192d436b-0000-4000-8000-000000000001", "802412d1-0000-4000-8000-000000000001"]}
+    },
+    {
+      "id": "groups.assignRoleToGroup/required",
+      "operation": "assign_role_to_group",
+      "do": "groups.assignRoleToGroup",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "group-1"}, "body": {"resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": "acme"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/p/e/groups/group-1/roles", "body": {"resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": "acme"}},
+      "reply": {"status": 200, "body": {"group_instance_key": "group-instance-key-1", "group_tenant": "acme"}},
+      "ok": {"group_instance_key": "group-instance-key-1", "group_tenant": "acme"}
+    },
+    {
+      "id": "groups.assignRoleToGroup/keys",
+      "operation": "assign_role_to_group",
+      "do": "groups.assignRoleToGroup",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"group_instance_key": "group b+c%é"}, "body": {"resource": "a/b c+d%é\"\\", "resource_instance": "a/b c+d%é\"\\", "role": "a/b c+d%é\"\\", "tenant": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/groups/group%20b%2Bc%25%C3%A9/roles", "body": {"resource": "a/b c+d%é\"\\", "resource_instance": "a/b c+d%é\"\\", "role": "a/b c+d%é\"\\", "tenant": "a/b c+d%é\"\\"}},
+      "reply": {"status": 200, "body": {"group_instance_key": "group-instance-key-1", "group_tenant": "acme"}},
+      "ok": {"group_instance_key": "group-instance-key-1", "group_tenant": "acme"}
+    },
+    {
+      "id": "groups.assignRoleToGroup/error",
+      "operation": "assign_role_to_group",
+      "do": "groups.assignRoleToGroup",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "group-1"}, "body": {"resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": "acme"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/p/e/groups/group-1/roles", "body": {"resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": "acme"}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["assign_role_to_group", "What is wrong"]}
+    },
+    {
+      "id": "groups.assignRoleToGroup/refuses-slash-in-group_instance_key",
+      "operation": "assign_role_to_group",
+      "do": "groups.assignRoleToGroup",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "a/b"}, "body": {"resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": "acme"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "groups.assignUserToGroup/all",
+      "operation": "assign_user_to_group",
+      "do": "groups.assignUserToGroup",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_id": "ann", "group_instance_key": "group-1"}, "body": {"tenant": "acme"}},
+      "request": {"server": "api", "method": "PUT", "target": "/v2/schema/p/e/groups/group-1/users/ann", "body": {"tenant": "acme"}},
+      "reply": {"status": 200, "body": {"assigned_roles": ["document:doc-1#editor", "document:doc-2#viewer"], "group_instance_key": "group-instance-key-1", "group_resource_type_key": "team", "group_tenant": "acme", "users": ["192d436b-0000-4000-8000-000000000001", "802412d1-0000-4000-8000-000000000001"], "a_later_field": {"n": 1}}},
+      "ok": {"assigned_roles": ["document:doc-1#editor", "document:doc-2#viewer"], "group_instance_key": "group-instance-key-1", "group_resource_type_key": "team", "group_tenant": "acme", "users": ["192d436b-0000-4000-8000-000000000001", "802412d1-0000-4000-8000-000000000001"]}
+    },
+    {
+      "id": "groups.assignUserToGroup/required",
+      "operation": "assign_user_to_group",
+      "do": "groups.assignUserToGroup",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_id": "ann", "group_instance_key": "group-1"}, "body": {"tenant": "acme"}},
+      "request": {"server": "api", "method": "PUT", "target": "/v2/schema/p/e/groups/group-1/users/ann", "body": {"tenant": "acme"}},
+      "reply": {"status": 200, "body": {"group_instance_key": "group-instance-key-1", "group_tenant": "acme"}},
+      "ok": {"group_instance_key": "group-instance-key-1", "group_tenant": "acme"}
+    },
+    {
+      "id": "groups.assignUserToGroup/keys",
+      "operation": "assign_user_to_group",
+      "do": "groups.assignUserToGroup",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"user_id": "user b+c%é", "group_instance_key": "group b+c%é"}, "body": {"tenant": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "PUT", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/groups/group%20b%2Bc%25%C3%A9/users/user%20b%2Bc%25%C3%A9", "body": {"tenant": "a/b c+d%é\"\\"}},
+      "reply": {"status": 200, "body": {"group_instance_key": "group-instance-key-1", "group_tenant": "acme"}},
+      "ok": {"group_instance_key": "group-instance-key-1", "group_tenant": "acme"}
+    },
+    {
+      "id": "groups.assignUserToGroup/error",
+      "operation": "assign_user_to_group",
+      "do": "groups.assignUserToGroup",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_id": "ann", "group_instance_key": "group-1"}, "body": {"tenant": "acme"}},
+      "request": {"server": "api", "method": "PUT", "target": "/v2/schema/p/e/groups/group-1/users/ann", "body": {"tenant": "acme"}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["assign_user_to_group", "What is wrong"]}
+    },
+    {
+      "id": "groups.assignUserToGroup/refuses-slash-in-user_id",
+      "operation": "assign_user_to_group",
+      "do": "groups.assignUserToGroup",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_id": "a/b", "group_instance_key": "group-1"}, "body": {"tenant": "acme"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "groups.assignUserToGroup/refuses-slash-in-group_instance_key",
+      "operation": "assign_user_to_group",
+      "do": "groups.assignUserToGroup",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_id": "ann", "group_instance_key": "a/b"}, "body": {"tenant": "acme"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "groups.create/all",
+      "operation": "create_group",
+      "do": "groups.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"group_instance_key": "group-instance-key-1", "group_resource_type_key": "team", "group_tenant": "acme"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/p/e/groups", "body": {"group_instance_key": "group-instance-key-1", "group_resource_type_key": "team", "group_tenant": "acme"}},
+      "reply": {"status": 200, "body": {"assigned_roles": ["document:doc-1#editor", "document:doc-2#viewer"], "group_instance_key": "group-instance-key-1", "group_resource_type_key": "team", "group_tenant": "acme", "users": ["192d436b-0000-4000-8000-000000000001", "802412d1-0000-4000-8000-000000000001"], "a_later_field": {"n": 1}}},
+      "ok": {"assigned_roles": ["document:doc-1#editor", "document:doc-2#viewer"], "group_instance_key": "group-instance-key-1", "group_resource_type_key": "team", "group_tenant": "acme", "users": ["192d436b-0000-4000-8000-000000000001", "802412d1-0000-4000-8000-000000000001"]}
+    },
+    {
+      "id": "groups.create/required",
+      "operation": "create_group",
+      "do": "groups.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"group_instance_key": "group-instance-key-1", "group_tenant": "acme"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/p/e/groups", "body": {"group_instance_key": "group-instance-key-1", "group_tenant": "acme"}},
+      "reply": {"status": 200, "body": {"group_instance_key": "group-instance-key-1", "group_tenant": "acme"}},
+      "ok": {"group_instance_key": "group-instance-key-1", "group_tenant": "acme"}
+    },
+    {
+      "id": "groups.create/keys",
+      "operation": "create_group",
+      "do": "groups.create",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"body": {"group_instance_key": "a/b c+d%é\"\\", "group_tenant": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/groups", "body": {"group_instance_key": "a/b c+d%é\"\\", "group_tenant": "a/b c+d%é\"\\"}},
+      "reply": {"status": 200, "body": {"group_instance_key": "group-instance-key-1", "group_tenant": "acme"}},
+      "ok": {"group_instance_key": "group-instance-key-1", "group_tenant": "acme"}
+    },
+    {
+      "id": "groups.create/error",
+      "operation": "create_group",
+      "do": "groups.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"group_instance_key": "group-instance-key-1", "group_tenant": "acme"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/p/e/groups", "body": {"group_instance_key": "group-instance-key-1", "group_tenant": "acme"}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["create_group", "What is wrong"]}
+    },
+    {
+      "id": "groups.delete/all",
+      "operation": "delete_group",
+      "do": "groups.delete",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "group-1"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/schema/p/e/groups/group-1"},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "groups.delete/keys",
+      "operation": "delete_group",
+      "do": "groups.delete",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"group_instance_key": "group b+c%é"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/groups/group%20b%2Bc%25%C3%A9"},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "groups.delete/error",
+      "operation": "delete_group",
+      "do": "groups.delete",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "group-1"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/schema/p/e/groups/group-1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["delete_group", "What is wrong"]}
+    },
+    {
+      "id": "groups.delete/refuses-slash-in-group_instance_key",
+      "operation": "delete_group",
+      "do": "groups.delete",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "a/b"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "groups.get/all",
+      "operation": "get_direct_group",
+      "do": "groups.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "group-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/groups/direct/group-1"},
+      "reply": {"status": 200, "body": {"group_instance_key": "group-instance-key-1", "group_resource_type_key": "team", "group_tenant": "acme", "id": "bf396750-0000-4000-8000-000000000001", "a_later_field": {"n": 1}}},
+      "ok": {"group_instance_key": "group-instance-key-1", "group_resource_type_key": "team", "group_tenant": "acme", "id": "bf396750-0000-4000-8000-000000000001"}
+    },
+    {
+      "id": "groups.get/required",
+      "operation": "get_direct_group",
+      "do": "groups.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "group-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/groups/direct/group-1"},
+      "reply": {"status": 200, "body": {"group_instance_key": "group-instance-key-1", "group_tenant": "acme", "id": "bf396750-0000-4000-8000-000000000001"}},
+      "ok": {"group_instance_key": "group-instance-key-1", "group_tenant": "acme", "id": "bf396750-0000-4000-8000-000000000001"}
+    },
+    {
+      "id": "groups.get/keys",
+      "operation": "get_direct_group",
+      "do": "groups.get",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"group_instance_key": "group b+c%é"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/groups/direct/group%20b%2Bc%25%C3%A9"},
+      "reply": {"status": 200, "body": {"group_instance_key": "group-instance-key-1", "group_tenant": "acme", "id": "bf396750-0000-4000-8000-000000000001"}},
+      "ok": {"group_instance_key": "group-instance-key-1", "group_tenant": "acme", "id": "bf396750-0000-4000-8000-000000000001"}
+    },
+    {
+      "id": "groups.get/error",
+      "operation": "get_direct_group",
+      "do": "groups.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "group-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/groups/direct/group-1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["get_direct_group", "What is wrong"]}
+    },
+    {
+      "id": "groups.get/refuses-slash-in-group_instance_key",
+      "operation": "get_direct_group",
+      "do": "groups.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "a/b"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "groups.joinGroup/all",
+      "operation": "assign_group_to_group",
+      "do": "groups.joinGroup",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "member-1"}, "body": {"group_instance_key": "group-instance-key-1"}},
+      "request": {"server": "api", "method": "PUT", "target": "/v2/schema/p/e/groups/member-1/assign_group", "body": {"group_instance_key": "group-instance-key-1"}},
+      "reply": {"status": 200, "body": {"assigned_roles": ["document:doc-1#editor", "document:doc-2#viewer"], "group_instance_key": "group-instance-key-1", "group_resource_type_key": "team", "group_tenant": "acme", "users": ["192d436b-0000-4000-8000-000000000001", "802412d1-0000-4000-8000-000000000001"], "a_later_field": {"n": 1}}},
+      "ok": {"assigned_roles": ["document:doc-1#editor", "document:doc-2#viewer"], "group_instance_key": "group-instance-key-1", "group_resource_type_key": "team", "group_tenant": "acme", "users": ["192d436b-0000-4000-8000-000000000001", "802412d1-0000-4000-8000-000000000001"]}
+    },
+    {
+      "id": "groups.joinGroup/required",
+      "operation": "assign_group_to_group",
+      "do": "groups.joinGroup",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "member-1"}, "body": {"group_instance_key": "group-instance-key-1"}},
+      "request": {"server": "api", "method": "PUT", "target": "/v2/schema/p/e/groups/member-1/assign_group", "body": {"group_instance_key": "group-instance-key-1"}},
+      "reply": {"status": 200, "body": {"group_instance_key": "group-instance-key-1", "group_tenant": "acme"}},
+      "ok": {"group_instance_key": "group-instance-key-1", "group_tenant": "acme"}
+    },
+    {
+      "id": "groups.joinGroup/keys",
+      "operation": "assign_group_to_group",
+      "do": "groups.joinGroup",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"group_instance_key": "member b+c%é"}, "body": {"group_instance_key": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "PUT", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/groups/member%20b%2Bc%25%C3%A9/assign_group", "body": {"group_instance_key": "a/b c+d%é\"\\"}},
+      "reply": {"status": 200, "body": {"group_instance_key": "group-instance-key-1", "group_tenant": "acme"}},
+      "ok": {"group_instance_key": "group-instance-key-1", "group_tenant": "acme"}
+    },
+    {
+      "id": "groups.joinGroup/error",
+      "operation": "assign_group_to_group",
+      "do": "groups.joinGroup",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "member-1"}, "body": {"group_instance_key": "group-instance-key-1"}},
+      "request": {"server": "api", "method": "PUT", "target": "/v2/schema/p/e/groups/member-1/assign_group", "body": {"group_instance_key": "group-instance-key-1"}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["assign_group_to_group", "What is wrong"]}
+    },
+    {
+      "id": "groups.joinGroup/refuses-slash-in-group_instance_key",
+      "operation": "assign_group_to_group",
+      "do": "groups.joinGroup",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "a/b"}, "body": {"group_instance_key": "group-instance-key-1"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "groups.leaveGroup/all",
+      "operation": "remove_group_from_group",
+      "do": "groups.leaveGroup",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "member-1"}, "body": {"group_instance_key": "group-instance-key-1"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/schema/p/e/groups/member-1/assign_group", "body": {"group_instance_key": "group-instance-key-1"}},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "groups.leaveGroup/keys",
+      "operation": "remove_group_from_group",
+      "do": "groups.leaveGroup",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"group_instance_key": "member b+c%é"}, "body": {"group_instance_key": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/groups/member%20b%2Bc%25%C3%A9/assign_group", "body": {"group_instance_key": "a/b c+d%é\"\\"}},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "groups.leaveGroup/error",
+      "operation": "remove_group_from_group",
+      "do": "groups.leaveGroup",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "member-1"}, "body": {"group_instance_key": "group-instance-key-1"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/schema/p/e/groups/member-1/assign_group", "body": {"group_instance_key": "group-instance-key-1"}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["remove_group_from_group", "What is wrong"]}
+    },
+    {
+      "id": "groups.leaveGroup/refuses-slash-in-group_instance_key",
+      "operation": "remove_group_from_group",
+      "do": "groups.leaveGroup",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "a/b"}, "body": {"group_instance_key": "group-instance-key-1"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "groups.list/all",
+      "operation": "list_direct_group",
+      "do": "groups.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"page": 2, "per_page": 5, "resource": "document", "search": "search-1", "tenant": "acme"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/groups/direct?resource=document&search=search-1&tenant=acme&page=2&per_page=5"},
+      "reply": {"status": 200, "body": {"data": [{"group_instance_key": "group-instance-key-1", "group_resource_type_key": "team", "group_tenant": "acme", "id": "bf396750-0000-4000-8000-000000000001", "a_later_field": {"n": 1}}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"group_instance_key": "group-instance-key-1", "group_resource_type_key": "team", "group_tenant": "acme", "id": "bf396750-0000-4000-8000-000000000001"}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "groups.list/required",
+      "operation": "list_direct_group",
+      "do": "groups.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/groups/direct?page=1"},
+      "reply": {"status": 200, "body": {"data": [{"group_instance_key": "group-instance-key-1", "group_tenant": "acme", "id": "bf396750-0000-4000-8000-000000000001"}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"group_instance_key": "group-instance-key-1", "group_tenant": "acme", "id": "bf396750-0000-4000-8000-000000000001"}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "groups.list/keys",
+      "operation": "list_direct_group",
+      "do": "groups.list",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"query": {"resource": "a/b c+d%é\"\\", "search": "a/b c+d%é\"\\", "tenant": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/groups/direct?resource=a%2Fb%20c%2Bd%25%C3%A9%22%5C&search=a%2Fb%20c%2Bd%25%C3%A9%22%5C&tenant=a%2Fb%20c%2Bd%25%C3%A9%22%5C&page=1"},
+      "reply": {"status": 200, "body": {"data": [{"group_instance_key": "group-instance-key-1", "group_tenant": "acme", "id": "bf396750-0000-4000-8000-000000000001"}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"group_instance_key": "group-instance-key-1", "group_tenant": "acme", "id": "bf396750-0000-4000-8000-000000000001"}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "groups.list/error",
+      "operation": "list_direct_group",
+      "do": "groups.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/groups/direct?page=1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["list_direct_group", "What is wrong"]}
+    },
+    {
+      "id": "groups.listChildren/all",
+      "operation": "list_group_children",
+      "do": "groups.listChildren",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "group-1"}, "query": {"page": 2, "per_page": 5}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/groups/group-1/children?page=2&per_page=5"},
+      "reply": {"status": 200, "body": {"data": [{"group_instance_key": "group-instance-key-1", "group_resource_type_key": "team", "group_tenant": "acme", "id": "bf396750-0000-4000-8000-000000000001", "a_later_field": {"n": 1}}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"group_instance_key": "group-instance-key-1", "group_resource_type_key": "team", "group_tenant": "acme", "id": "bf396750-0000-4000-8000-000000000001"}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "groups.listChildren/required",
+      "operation": "list_group_children",
+      "do": "groups.listChildren",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "group-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/groups/group-1/children?page=1"},
+      "reply": {"status": 200, "body": {"data": [{"group_instance_key": "group-instance-key-1", "group_tenant": "acme", "id": "bf396750-0000-4000-8000-000000000001"}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"group_instance_key": "group-instance-key-1", "group_tenant": "acme", "id": "bf396750-0000-4000-8000-000000000001"}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "groups.listChildren/keys",
+      "operation": "list_group_children",
+      "do": "groups.listChildren",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"group_instance_key": "group b+c%é"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/groups/group%20b%2Bc%25%C3%A9/children?page=1"},
+      "reply": {"status": 200, "body": {"data": [{"group_instance_key": "group-instance-key-1", "group_tenant": "acme", "id": "bf396750-0000-4000-8000-000000000001"}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"group_instance_key": "group-instance-key-1", "group_tenant": "acme", "id": "bf396750-0000-4000-8000-000000000001"}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "groups.listChildren/error",
+      "operation": "list_group_children",
+      "do": "groups.listChildren",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "group-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/groups/group-1/children?page=1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["list_group_children", "What is wrong"]}
+    },
+    {
+      "id": "groups.listChildren/refuses-slash-in-group_instance_key",
+      "operation": "list_group_children",
+      "do": "groups.listChildren",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "a/b"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "groups.listParents/all",
+      "operation": "list_group_parents",
+      "do": "groups.listParents",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "group-1"}, "query": {"page": 2, "per_page": 5}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/groups/group-1/parents?page=2&per_page=5"},
+      "reply": {"status": 200, "body": {"data": [{"group_instance_key": "group-instance-key-1", "group_resource_type_key": "team", "group_tenant": "acme", "id": "bf396750-0000-4000-8000-000000000001", "a_later_field": {"n": 1}}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"group_instance_key": "group-instance-key-1", "group_resource_type_key": "team", "group_tenant": "acme", "id": "bf396750-0000-4000-8000-000000000001"}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "groups.listParents/required",
+      "operation": "list_group_parents",
+      "do": "groups.listParents",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "group-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/groups/group-1/parents?page=1"},
+      "reply": {"status": 200, "body": {"data": [{"group_instance_key": "group-instance-key-1", "group_tenant": "acme", "id": "bf396750-0000-4000-8000-000000000001"}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"group_instance_key": "group-instance-key-1", "group_tenant": "acme", "id": "bf396750-0000-4000-8000-000000000001"}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "groups.listParents/keys",
+      "operation": "list_group_parents",
+      "do": "groups.listParents",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"group_instance_key": "group b+c%é"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/groups/group%20b%2Bc%25%C3%A9/parents?page=1"},
+      "reply": {"status": 200, "body": {"data": [{"group_instance_key": "group-instance-key-1", "group_tenant": "acme", "id": "bf396750-0000-4000-8000-000000000001"}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"group_instance_key": "group-instance-key-1", "group_tenant": "acme", "id": "bf396750-0000-4000-8000-000000000001"}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "groups.listParents/error",
+      "operation": "list_group_parents",
+      "do": "groups.listParents",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "group-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/groups/group-1/parents?page=1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["list_group_parents", "What is wrong"]}
+    },
+    {
+      "id": "groups.listParents/refuses-slash-in-group_instance_key",
+      "operation": "list_group_parents",
+      "do": "groups.listParents",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "a/b"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "groups.listRoles/all",
+      "operation": "list_group_roles",
+      "do": "groups.listRoles",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "group-1"}, "query": {"page": 2, "per_page": 5}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/groups/group-1/roles?page=2&per_page=5"},
+      "reply": {"status": 200, "body": {"data": [{"key": "item-1", "resource": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1"}, "resource_instance": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1"}, "a_later_field": {"n": 1}}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"key": "item-1", "resource": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1"}, "resource_instance": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1"}}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "groups.listRoles/required",
+      "operation": "list_group_roles",
+      "do": "groups.listRoles",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "group-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/groups/group-1/roles?page=1"},
+      "reply": {"status": 200, "body": {"data": [{"key": "item-1", "resource": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1"}, "resource_instance": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1"}}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"key": "item-1", "resource": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1"}, "resource_instance": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1"}}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "groups.listRoles/keys",
+      "operation": "list_group_roles",
+      "do": "groups.listRoles",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"group_instance_key": "group b+c%é"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/groups/group%20b%2Bc%25%C3%A9/roles?page=1"},
+      "reply": {"status": 200, "body": {"data": [{"key": "item-1", "resource": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1"}, "resource_instance": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1"}}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"key": "item-1", "resource": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1"}, "resource_instance": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1"}}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "groups.listRoles/error",
+      "operation": "list_group_roles",
+      "do": "groups.listRoles",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "group-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/groups/group-1/roles?page=1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["list_group_roles", "What is wrong"]}
+    },
+    {
+      "id": "groups.listRoles/refuses-slash-in-group_instance_key",
+      "operation": "list_group_roles",
+      "do": "groups.listRoles",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "a/b"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "groups.listUsers/all",
+      "operation": "list_group_users",
+      "do": "groups.listUsers",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "group-1"}, "query": {"page": 2, "per_page": 5}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/groups/group-1/users?page=2&per_page=5"},
+      "reply": {"status": 200, "body": {"data": [{"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "a_later_field": {"n": 1}}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1"}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "groups.listUsers/required",
+      "operation": "list_group_users",
+      "do": "groups.listUsers",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "group-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/groups/group-1/users?page=1"},
+      "reply": {"status": 200, "body": {"data": [{"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1"}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1"}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "groups.listUsers/keys",
+      "operation": "list_group_users",
+      "do": "groups.listUsers",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"group_instance_key": "group b+c%é"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/groups/group%20b%2Bc%25%C3%A9/users?page=1"},
+      "reply": {"status": 200, "body": {"data": [{"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1"}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1"}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "groups.listUsers/error",
+      "operation": "list_group_users",
+      "do": "groups.listUsers",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "group-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/groups/group-1/users?page=1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["list_group_users", "What is wrong"]}
+    },
+    {
+      "id": "groups.listUsers/refuses-slash-in-group_instance_key",
+      "operation": "list_group_users",
+      "do": "groups.listUsers",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "a/b"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "groups.removeRoleFromGroup/all",
+      "operation": "remove_role_from_group",
+      "do": "groups.removeRoleFromGroup",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "group-1"}, "body": {"resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": "acme"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/schema/p/e/groups/group-1/roles", "body": {"resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": "acme"}},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "groups.removeRoleFromGroup/keys",
+      "operation": "remove_role_from_group",
+      "do": "groups.removeRoleFromGroup",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"group_instance_key": "group b+c%é"}, "body": {"resource": "a/b c+d%é\"\\", "resource_instance": "a/b c+d%é\"\\", "role": "a/b c+d%é\"\\", "tenant": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/groups/group%20b%2Bc%25%C3%A9/roles", "body": {"resource": "a/b c+d%é\"\\", "resource_instance": "a/b c+d%é\"\\", "role": "a/b c+d%é\"\\", "tenant": "a/b c+d%é\"\\"}},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "groups.removeRoleFromGroup/error",
+      "operation": "remove_role_from_group",
+      "do": "groups.removeRoleFromGroup",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "group-1"}, "body": {"resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": "acme"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/schema/p/e/groups/group-1/roles", "body": {"resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": "acme"}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["remove_role_from_group", "What is wrong"]}
+    },
+    {
+      "id": "groups.removeRoleFromGroup/refuses-slash-in-group_instance_key",
+      "operation": "remove_role_from_group",
+      "do": "groups.removeRoleFromGroup",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "a/b"}, "body": {"resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": "acme"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "groups.removeUserFromGroup/all",
+      "operation": "remove_user_from_group",
+      "do": "groups.removeUserFromGroup",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_id": "ann", "group_instance_key": "group-1"}, "body": {"tenant": "acme"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/schema/p/e/groups/group-1/users/ann", "body": {"tenant": "acme"}},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "groups.removeUserFromGroup/keys",
+      "operation": "remove_user_from_group",
+      "do": "groups.removeUserFromGroup",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"user_id": "user b+c%é", "group_instance_key": "group b+c%é"}, "body": {"tenant": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/groups/group%20b%2Bc%25%C3%A9/users/user%20b%2Bc%25%C3%A9", "body": {"tenant": "a/b c+d%é\"\\"}},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "groups.removeUserFromGroup/error",
+      "operation": "remove_user_from_group",
+      "do": "groups.removeUserFromGroup",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_id": "ann", "group_instance_key": "group-1"}, "body": {"tenant": "acme"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/schema/p/e/groups/group-1/users/ann", "body": {"tenant": "acme"}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["remove_user_from_group", "What is wrong"]}
+    },
+    {
+      "id": "groups.removeUserFromGroup/refuses-slash-in-user_id",
+      "operation": "remove_user_from_group",
+      "do": "groups.removeUserFromGroup",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_id": "a/b", "group_instance_key": "group-1"}, "body": {"tenant": "acme"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "groups.removeUserFromGroup/refuses-slash-in-group_instance_key",
+      "operation": "remove_user_from_group",
+      "do": "groups.removeUserFromGroup",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_id": "ann", "group_instance_key": "a/b"}, "body": {"tenant": "acme"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    }
+  ]
+}

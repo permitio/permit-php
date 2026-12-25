@@ -1,0 +1,601 @@
+{
+  "format": 1,
+  "about": "The kind of each error, and what is read from its body.",
+  "secrets": {"api_key": "conformance-key-0123456789", "elements": "elements-token-0123456789"},
+  "reasons": {},
+  "defaults": {"access_level": ["admin"], "action_groups": [{}], "actions": [[], {}], "allow": [[]], "allowed_tenants": [[]], "assigned_roles": [[]], "assignments_created": [0], "assignments_removed": [0], "associated_tenants": [[]], "attributes": [{}, []], "conditions": [{}], "context": [{}], "created": [[]], "debug_audit_logs": [true], "email_notifications": [false], "environment_object": [{}], "evaluations": [[]], "extends": [[]], "headers": [{}], "jwks_unpinned": [[]], "keys": [[]], "mapping_rules": [[]], "message": [""], "no_direct_roles_on_object": [false], "object_type": ["env"], "organization_object": [{}], "pdp_config_object": [{}], "pdp_configs": [[]], "pdp_ids": [[]], "permissions": [[]], "policy_guard_scope_details": [[]], "project_object": [{}], "properties": [{}], "raw_data": [{}], "relations": [{}], "relationships": [[]], "resource_instance_roles": [[]], "results": [[]], "roles": [[], {}], "roles_to_levels": [{}], "settings": [{}], "type": ["access_request", "userset", "operation_approval"], "type_attributes": [{}], "updated": [[]], "users": [{}, []], "users_with_role": [[]]},
+  "cases": [
+    {
+      "id": "users.get/status-400",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "body": {}},
+      "fail": {"status": 400, "kind": "api", "says": ["get_user"]}
+    },
+    {
+      "id": "users.get/status-401",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 401, "body": {}},
+      "fail": {"status": 401, "kind": "unauthorized", "says": ["get_user"]}
+    },
+    {
+      "id": "users.get/status-402",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 402, "body": {}},
+      "fail": {"status": 402, "kind": "api", "says": ["get_user"]}
+    },
+    {
+      "id": "users.get/status-403",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 403, "body": {}},
+      "fail": {"status": 403, "kind": "forbidden", "says": ["get_user"]}
+    },
+    {
+      "id": "users.get/status-404",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 404, "body": {}},
+      "fail": {"status": 404, "kind": "not_found", "says": ["get_user"]}
+    },
+    {
+      "id": "users.get/status-405",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 405, "body": {}},
+      "fail": {"status": 405, "kind": "api", "says": ["get_user"]}
+    },
+    {
+      "id": "users.get/status-408",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 408, "body": {}},
+      "fail": {"status": 408, "kind": "api", "says": ["get_user"]}
+    },
+    {
+      "id": "users.get/status-409",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 409, "body": {}},
+      "fail": {"status": 409, "kind": "conflict", "says": ["get_user"]}
+    },
+    {
+      "id": "users.get/status-410",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 410, "body": {}},
+      "fail": {"status": 410, "kind": "api", "says": ["get_user"]}
+    },
+    {
+      "id": "users.get/status-413",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 413, "body": {}},
+      "fail": {"status": 413, "kind": "api", "says": ["get_user"]}
+    },
+    {
+      "id": "users.get/status-422",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 422, "body": {}},
+      "fail": {"status": 422, "kind": "validation", "says": ["get_user"]}
+    },
+    {
+      "id": "users.get/status-424",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 424, "body": {}},
+      "fail": {"status": 424, "kind": "api", "says": ["get_user"]}
+    },
+    {
+      "id": "users.get/status-429",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 429, "body": {}},
+      "fail": {"status": 429, "kind": "rate_limited", "says": ["get_user"]}
+    },
+    {
+      "id": "users.get/status-451",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 451, "body": {}},
+      "fail": {"status": 451, "kind": "api", "says": ["get_user"]}
+    },
+    {
+      "id": "users.get/status-500",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 500, "body": {}},
+      "fail": {"status": 500, "kind": "server", "says": ["get_user"]}
+    },
+    {
+      "id": "users.get/status-501",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 501, "body": {}},
+      "fail": {"status": 501, "kind": "server", "says": ["get_user"]}
+    },
+    {
+      "id": "users.get/status-502",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 502, "body": {}},
+      "fail": {"status": 502, "kind": "server", "says": ["get_user"]}
+    },
+    {
+      "id": "users.get/status-503",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 503, "body": {}},
+      "fail": {"status": 503, "kind": "server", "says": ["get_user"]}
+    },
+    {
+      "id": "users.get/status-504",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 504, "body": {}},
+      "fail": {"status": 504, "kind": "server", "says": ["get_user"]}
+    },
+    {
+      "id": "users.get/status-520",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 520, "body": {}},
+      "fail": {"status": 520, "kind": "server", "says": ["get_user"]}
+    },
+    {
+      "id": "users.get/redirect-301",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 301, "headers": {"Location": "http://127.0.0.1:1/elsewhere"}, "body": {}},
+      "fail": {"status": 301, "kind": "unexpected_response", "says": ["get_user"]}
+    },
+    {
+      "id": "users.get/redirect-302",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 302, "headers": {"Location": "http://127.0.0.1:1/elsewhere"}, "body": {}},
+      "fail": {"status": 302, "kind": "unexpected_response", "says": ["get_user"]}
+    },
+    {
+      "id": "users.get/redirect-303",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 303, "headers": {"Location": "http://127.0.0.1:1/elsewhere"}, "body": {}},
+      "fail": {"status": 303, "kind": "unexpected_response", "says": ["get_user"]}
+    },
+    {
+      "id": "users.get/redirect-307",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 307, "headers": {"Location": "http://127.0.0.1:1/elsewhere"}, "body": {}},
+      "fail": {"status": 307, "kind": "unexpected_response", "says": ["get_user"]}
+    },
+    {
+      "id": "users.get/redirect-308",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 308, "headers": {"Location": "http://127.0.0.1:1/elsewhere"}, "body": {}},
+      "fail": {"status": 308, "kind": "unexpected_response", "says": ["get_user"]}
+    },
+    {
+      "id": "users.get/body-complete",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 422, "body": {"id": "request-1", "title": "The title", "error_code": "INVALID_INPUT", "message": "What is wrong", "support_link": "https://example.com/support", "additional_info": {"reports": [{"code": "UNDECLARED_REFERENCE", "message": "no such attribute", "reference": "subject.agee", "surface": null}], "n": {"$int": "9007199254740993"}}}},
+      "fail": {"status": 422, "kind": "validation", "code": "INVALID_INPUT", "request_id": "request-1", "details": {"reports": [{"code": "UNDECLARED_REFERENCE", "message": "no such attribute", "reference": "subject.agee", "surface": null}], "n": {"$int": "9007199254740993"}}, "says": ["get_user", "What is wrong", "subject.agee", "no such attribute"]}
+    },
+    {
+      "id": "users.get/body-without-information",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 409, "body": {"id": "request-1", "error_code": "DUPLICATE_ENTITY", "message": "It exists"}},
+      "fail": {"status": 409, "kind": "conflict", "code": "DUPLICATE_ENTITY", "details": null, "says": ["get_user", "It exists"]}
+    },
+    {
+      "id": "users.get/body-only-a-title",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "body": {"title": "The title"}},
+      "fail": {"status": 400, "kind": "api", "says": ["get_user", "The title"]}
+    },
+    {
+      "id": "users.get/body-request-id-in-a-header",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "headers": {"X-Request-ID": "request-2"}, "body": {}},
+      "fail": {"status": 400, "kind": "api", "request_id": "request-2", "says": ["get_user"]}
+    },
+    {
+      "id": "users.get/body-request-id-in-both",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "headers": {"X-Request-ID": "request-2"}, "body": {"id": "request-1"}},
+      "fail": {"status": 400, "kind": "api", "request_id": "request-1", "says": ["get_user"]}
+    },
+    {
+      "id": "users.get/body-text-as-detail",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 403, "body": {"detail": "You may not"}},
+      "fail": {"status": 403, "kind": "forbidden", "code": null, "says": ["get_user", "You may not"]}
+    },
+    {
+      "id": "users.get/body-fields-as-detail",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 422, "body": {"detail": [{"loc": ["body", 0, "email"], "msg": "not valid", "type": "value_error"}, {"loc": ["body", "key"], "msg": "too long", "type": "value_error"}]}},
+      "fail": {"status": 422, "kind": "validation", "says": ["get_user", "body.0.email", "not valid", "body.key", "too long"]}
+    },
+    {
+      "id": "users.get/body-error-in-detail",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 403, "body": {"detail": {"error": "It is built in"}}},
+      "fail": {"status": 403, "kind": "forbidden", "says": ["get_user", "It is built in"]}
+    },
+    {
+      "id": "users.get/body-errors-in-detail",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "body": {"detail": {"errors": {"error-0": {"location": ["conditions", 0, "a"], "message": "Field required"}}}}},
+      "fail": {"status": 400, "kind": "api", "says": ["get_user", "conditions.0.a", "Field required"]}
+    },
+    {
+      "id": "users.get/body-errors-in-detail-as-list",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "body": {"detail": {"errors": [{"location": ["conditions", 0, "a"], "message": "Field required"}]}}},
+      "fail": {"status": 400, "kind": "api", "says": ["get_user", "conditions.0.a", "Field required"]}
+    },
+    {
+      "id": "users.get/body-error-entries-in-detail",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "body": {"detail": {"error": {"error-0": {"loc": ["conditions", 0, "a"], "msg": "Field required"}}}}},
+      "fail": {"status": 400, "kind": "api", "says": ["get_user", "conditions.0.a", "Field required"]}
+    },
+    {
+      "id": "users.get/body-error-entries-in-detail-as-list",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "body": {"detail": {"error": [{"loc": ["conditions", 0, "a"], "msg": "Field required"}]}}},
+      "fail": {"status": 400, "kind": "api", "says": ["get_user", "conditions.0.a", "Field required"]}
+    },
+    {
+      "id": "users.get/body-reports-in-detail",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "body": {"detail": {"reports": {"error-0": {"reference": "conditions.0.a", "message": "Field required"}}}}},
+      "fail": {"status": 400, "kind": "api", "says": ["get_user", "conditions.0.a", "Field required"]}
+    },
+    {
+      "id": "users.get/body-reports-in-detail-as-list",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "body": {"detail": {"reports": [{"reference": "conditions.0.a", "message": "Field required"}]}}},
+      "fail": {"status": 400, "kind": "api", "says": ["get_user", "conditions.0.a", "Field required"]}
+    },
+    {
+      "id": "users.get/body-errors-in-information",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "body": {"additional_info": {"errors": {"error-0": {"location": ["conditions", 0, "a"], "message": "Field required"}}}}},
+      "fail": {"status": 400, "kind": "api", "says": ["get_user", "conditions.0.a", "Field required"]}
+    },
+    {
+      "id": "users.get/body-errors-in-information-as-list",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "body": {"additional_info": {"errors": [{"location": ["conditions", 0, "a"], "message": "Field required"}]}}},
+      "fail": {"status": 400, "kind": "api", "says": ["get_user", "conditions.0.a", "Field required"]}
+    },
+    {
+      "id": "users.get/body-error-entries-in-information",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "body": {"additional_info": {"error": {"error-0": {"loc": ["conditions", 0, "a"], "msg": "Field required"}}}}},
+      "fail": {"status": 400, "kind": "api", "says": ["get_user", "conditions.0.a", "Field required"]}
+    },
+    {
+      "id": "users.get/body-error-entries-in-information-as-list",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "body": {"additional_info": {"error": [{"loc": ["conditions", 0, "a"], "msg": "Field required"}]}}},
+      "fail": {"status": 400, "kind": "api", "says": ["get_user", "conditions.0.a", "Field required"]}
+    },
+    {
+      "id": "users.get/body-reports-in-information",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "body": {"additional_info": {"reports": {"error-0": {"reference": "conditions.0.a", "message": "Field required"}}}}},
+      "fail": {"status": 400, "kind": "api", "says": ["get_user", "conditions.0.a", "Field required"]}
+    },
+    {
+      "id": "users.get/body-reports-in-information-as-list",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "body": {"additional_info": {"reports": [{"reference": "conditions.0.a", "message": "Field required"}]}}},
+      "fail": {"status": 400, "kind": "api", "says": ["get_user", "conditions.0.a", "Field required"]}
+    },
+    {
+      "id": "users.get/body-html",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "text": "<html>private-text</html>"},
+      "fail": {"status": 400, "kind": "api", "code": null, "says": ["get_user"]},
+      "hides": ["private-text"]
+    },
+    {
+      "id": "users.get/body-text",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "text": "private-text"},
+      "fail": {"status": 400, "kind": "api", "code": null, "says": ["get_user"]},
+      "hides": ["private-text"]
+    },
+    {
+      "id": "users.get/body-null",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "text": "null"},
+      "fail": {"status": 400, "kind": "api", "code": null, "says": ["get_user"]},
+      "hides": ["private-text"]
+    },
+    {
+      "id": "users.get/body-list",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "text": "[\"private-text\"]"},
+      "fail": {"status": 400, "kind": "api", "code": null, "says": ["get_user"]},
+      "hides": ["private-text"]
+    },
+    {
+      "id": "users.get/body-quoted-text",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "text": "\"private-text\""},
+      "fail": {"status": 400, "kind": "api", "code": null, "says": ["get_user"]},
+      "hides": ["private-text"]
+    },
+    {
+      "id": "users.get/body-cut",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "text": "{\"message\":\"private-text\""},
+      "fail": {"status": 400, "kind": "api", "code": null, "says": ["get_user"]},
+      "hides": ["private-text"]
+    },
+    {
+      "id": "users.get/body-single-quotes",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "text": "{message: 'private-text'}"},
+      "fail": {"status": 400, "kind": "api", "code": null, "says": ["get_user"]},
+      "hides": ["private-text"]
+    },
+    {
+      "id": "users.get/body-object-as-message",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "text": "{\"message\":{\"a\":\"private-text\"}}"},
+      "fail": {"status": 400, "kind": "api", "code": null, "says": ["get_user"]},
+      "hides": ["private-text"]
+    },
+    {
+      "id": "users.get/body-unknown-details",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "text": "{\"detail\":[null,1,\"private-text\",{\"loc\":\"private-text\"}]}"},
+      "fail": {"status": 400, "kind": "api", "code": null, "says": ["get_user"]},
+      "hides": ["private-text"]
+    },
+    {
+      "id": "users.get/body-input-of-a-field",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 422, "body": {"detail": [{"loc": ["body", "email"], "msg": "not valid", "type": "value_error", "input": "sent-by-the-caller"}]}},
+      "fail": {"status": 422, "kind": "validation", "says": ["get_user", "body.email", "not valid"]},
+      "hides": ["sent-by-the-caller"]
+    },
+    {
+      "id": "users.get/body-input-of-a-named-field",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "body": {"detail": {"errors": {"error-0": {"message": "too long", "location": ["conditions"], "input": "sent-by-the-caller"}}}}},
+      "fail": {"status": 400, "kind": "api", "says": ["get_user", "conditions", "too long"]},
+      "hides": ["sent-by-the-caller"]
+    },
+    {
+      "id": "users.get/body-token-in-detail",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 403, "body": {"detail": {"error": "It is built in", "token": "sent-by-the-caller"}}},
+      "fail": {"status": 403, "kind": "forbidden", "says": ["get_user", "It is built in"]},
+      "hides": ["sent-by-the-caller"]
+    },
+    {
+      "id": "users.get/no-server",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false, "api_url": "http://127.0.0.1:1"},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "connection", "says": ["get_user"]}
+    }
+  ]
+}

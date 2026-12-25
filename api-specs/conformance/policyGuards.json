@@ -1,0 +1,369 @@
+{
+  "format": 1,
+  "about": "Every method of policyGuards: all options, only what is required, unusual keys, an error, and refused keys.",
+  "secrets": {"api_key": "conformance-key-0123456789", "elements": "elements-token-0123456789"},
+  "reasons": {},
+  "defaults": {"access_level": ["admin"], "action_groups": [{}], "actions": [[], {}], "allow": [[]], "allowed_tenants": [[]], "assigned_roles": [[]], "assignments_created": [0], "assignments_removed": [0], "associated_tenants": [[]], "attributes": [{}, []], "conditions": [{}], "context": [{}], "created": [[]], "debug_audit_logs": [true], "email_notifications": [false], "environment_object": [{}], "evaluations": [[]], "extends": [[]], "headers": [{}], "jwks_unpinned": [[]], "keys": [[]], "mapping_rules": [[]], "message": [""], "no_direct_roles_on_object": [false], "object_type": ["env"], "organization_object": [{}], "pdp_config_object": [{}], "pdp_configs": [[]], "pdp_ids": [[]], "permissions": [[]], "policy_guard_scope_details": [[]], "project_object": [{}], "properties": [{}], "raw_data": [{}], "relations": [{}], "relationships": [[]], "resource_instance_roles": [[]], "results": [[]], "roles": [[], {}], "roles_to_levels": [{}], "settings": [{}], "type": ["access_request", "userset", "operation_approval"], "type_attributes": [{}], "updated": [[]], "users": [{}, []], "users_with_role": [[]]},
+  "cases": [
+    {
+      "id": "policyGuards.associateProject/all",
+      "operation": "associate_policy_guard_scope",
+      "do": "policyGuards.associateProject",
+      "args": {"path": {"policy_guard_scope_id": "scope-1"}, "query": {"wait": 2.5}, "body": {"project_id": "project-id-1"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/policy_guards/scopes/scope-1/associate?wait=2.5", "body": {"project_id": "project-id-1"}},
+      "reply": {"status": 200, "body": {"error": {"additional_info": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "error_code": "INVALID_INPUT", "id": "id-1", "message": "message-1", "support_link": "https://example.com/support", "title": "title-1"}, "result": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "policy_guard_scope_details": [{"project_id": "166d1f9c-0000-4000-8000-000000000001"}]}, "status": "processing", "task_id": "task-id-1", "a_later_field": {"n": 1}}},
+      "ok": {"error": {"additional_info": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "error_code": "INVALID_INPUT", "id": "id-1", "message": "message-1", "support_link": "https://example.com/support", "title": "title-1"}, "result": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "policy_guard_scope_details": [{"project_id": "166d1f9c-0000-4000-8000-000000000001"}]}, "status": "processing", "task_id": "task-id-1"}
+    },
+    {
+      "id": "policyGuards.associateProject/required",
+      "operation": "associate_policy_guard_scope",
+      "do": "policyGuards.associateProject",
+      "args": {"path": {"policy_guard_scope_id": "scope-1"}, "body": {"project_id": "project-id-1"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/policy_guards/scopes/scope-1/associate", "body": {"project_id": "project-id-1"}},
+      "reply": {"status": 200, "body": {"status": "processing", "task_id": "task-id-1"}},
+      "ok": {"status": "processing", "task_id": "task-id-1"}
+    },
+    {
+      "id": "policyGuards.associateProject/keys",
+      "operation": "associate_policy_guard_scope",
+      "do": "policyGuards.associateProject",
+      "args": {"path": {"policy_guard_scope_id": "scope b+c%é"}, "body": {"project_id": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/policy_guards/scopes/scope%20b%2Bc%25%C3%A9/associate", "body": {"project_id": "a/b c+d%é\"\\"}},
+      "reply": {"status": 200, "body": {"status": "processing", "task_id": "task-id-1"}},
+      "ok": {"status": "processing", "task_id": "task-id-1"}
+    },
+    {
+      "id": "policyGuards.associateProject/error",
+      "operation": "associate_policy_guard_scope",
+      "do": "policyGuards.associateProject",
+      "args": {"path": {"policy_guard_scope_id": "scope-1"}, "body": {"project_id": "project-id-1"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/policy_guards/scopes/scope-1/associate", "body": {"project_id": "project-id-1"}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["associate_policy_guard_scope", "What is wrong"]}
+    },
+    {
+      "id": "policyGuards.associateProject/refuses-slash-in-policy_guard_scope_id",
+      "operation": "associate_policy_guard_scope",
+      "do": "policyGuards.associateProject",
+      "args": {"path": {"policy_guard_scope_id": "a/b"}, "body": {"project_id": "project-id-1"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "policyGuards.createRule/all",
+      "operation": "create_policy_guard_rule",
+      "do": "policyGuards.createRule",
+      "args": {"path": {"policy_guard_scope_id": "scope-1"}, "query": {"wait": 2.5}, "body": {"action_key": "read", "is_allowed": true, "resource_key": "document", "resource_set": {"attribute": "attribute-1", "key": "item-1", "operator": "equals", "value": "core"}, "user_set": {"attribute": "attribute-1", "key": "item-1", "operator": "equals", "value": "core"}}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/policy_guards/scopes/scope-1/rules?wait=2.5", "body": {"action_key": "read", "is_allowed": true, "resource_key": "document", "resource_set": {"attribute": "attribute-1", "key": "item-1", "operator": "equals", "value": "core"}, "user_set": {"attribute": "attribute-1", "key": "item-1", "operator": "equals", "value": "core"}}},
+      "reply": {"status": 200, "body": {"error": {"additional_info": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "error_code": "INVALID_INPUT", "id": "id-1", "message": "message-1", "support_link": "https://example.com/support", "title": "title-1"}, "result": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "policy_guard_scope_details": [{"project_id": "166d1f9c-0000-4000-8000-000000000001"}]}, "status": "processing", "task_id": "task-id-1", "a_later_field": {"n": 1}}},
+      "ok": {"error": {"additional_info": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "error_code": "INVALID_INPUT", "id": "id-1", "message": "message-1", "support_link": "https://example.com/support", "title": "title-1"}, "result": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "policy_guard_scope_details": [{"project_id": "166d1f9c-0000-4000-8000-000000000001"}]}, "status": "processing", "task_id": "task-id-1"}
+    },
+    {
+      "id": "policyGuards.createRule/required",
+      "operation": "create_policy_guard_rule",
+      "do": "policyGuards.createRule",
+      "args": {"path": {"policy_guard_scope_id": "scope-1"}, "body": {"action_key": "read", "is_allowed": true, "resource_key": "document"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/policy_guards/scopes/scope-1/rules", "body": {"action_key": "read", "is_allowed": true, "resource_key": "document"}},
+      "reply": {"status": 200, "body": {"status": "processing", "task_id": "task-id-1"}},
+      "ok": {"status": "processing", "task_id": "task-id-1"}
+    },
+    {
+      "id": "policyGuards.createRule/keys",
+      "operation": "create_policy_guard_rule",
+      "do": "policyGuards.createRule",
+      "args": {"path": {"policy_guard_scope_id": "scope b+c%é"}, "body": {"action_key": "a/b c+d%é\"\\", "is_allowed": true, "resource_key": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/policy_guards/scopes/scope%20b%2Bc%25%C3%A9/rules", "body": {"action_key": "a/b c+d%é\"\\", "is_allowed": true, "resource_key": "a/b c+d%é\"\\"}},
+      "reply": {"status": 200, "body": {"status": "processing", "task_id": "task-id-1"}},
+      "ok": {"status": "processing", "task_id": "task-id-1"}
+    },
+    {
+      "id": "policyGuards.createRule/error",
+      "operation": "create_policy_guard_rule",
+      "do": "policyGuards.createRule",
+      "args": {"path": {"policy_guard_scope_id": "scope-1"}, "body": {"action_key": "read", "is_allowed": true, "resource_key": "document"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/policy_guards/scopes/scope-1/rules", "body": {"action_key": "read", "is_allowed": true, "resource_key": "document"}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["create_policy_guard_rule", "What is wrong"]}
+    },
+    {
+      "id": "policyGuards.createRule/refuses-slash-in-policy_guard_scope_id",
+      "operation": "create_policy_guard_rule",
+      "do": "policyGuards.createRule",
+      "args": {"path": {"policy_guard_scope_id": "a/b"}, "body": {"action_key": "read", "is_allowed": true, "resource_key": "document"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "policyGuards.createScope/all",
+      "operation": "create_policy_guard_scope",
+      "do": "policyGuards.createScope",
+      "args": {"body": {"key": "item-1", "policy_guard_scope_details": [{"project_id": "project-id-1"}]}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/policy_guards/scopes", "body": {"key": "item-1", "policy_guard_scope_details": [{"project_id": "project-id-1"}]}},
+      "reply": {"status": 200, "body": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "policy_guard_scope_details": [{"project_id": "166d1f9c-0000-4000-8000-000000000001"}], "a_later_field": {"n": 1}}},
+      "ok": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "policy_guard_scope_details": [{"project_id": "166d1f9c-0000-4000-8000-000000000001"}]}
+    },
+    {
+      "id": "policyGuards.createScope/required",
+      "operation": "create_policy_guard_scope",
+      "do": "policyGuards.createScope",
+      "args": {"body": {"key": "item-1"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/policy_guards/scopes", "body": {"key": "item-1"}},
+      "reply": {"status": 200, "body": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001"}},
+      "ok": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001"}
+    },
+    {
+      "id": "policyGuards.createScope/keys",
+      "operation": "create_policy_guard_scope",
+      "do": "policyGuards.createScope",
+      "args": {"body": {"key": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/policy_guards/scopes", "body": {"key": "a/b c+d%é\"\\"}},
+      "reply": {"status": 200, "body": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001"}},
+      "ok": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001"}
+    },
+    {
+      "id": "policyGuards.createScope/error",
+      "operation": "create_policy_guard_scope",
+      "do": "policyGuards.createScope",
+      "args": {"body": {"key": "item-1"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/policy_guards/scopes", "body": {"key": "item-1"}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["create_policy_guard_scope", "What is wrong"]}
+    },
+    {
+      "id": "policyGuards.deleteRule/all",
+      "operation": "delete_policy_guard_rule",
+      "do": "policyGuards.deleteRule",
+      "args": {"path": {"policy_guard_scope_id": "scope-1"}, "body": {"action_key": "read", "resource_key": "document", "resource_set": {"attribute": "attribute-1", "key": "item-1", "operator": "equals", "value": "core"}, "user_set": {"attribute": "attribute-1", "key": "item-1", "operator": "equals", "value": "core"}}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/policy_guards/scopes/scope-1/rules", "body": {"action_key": "read", "resource_key": "document", "resource_set": {"attribute": "attribute-1", "key": "item-1", "operator": "equals", "value": "core"}, "user_set": {"attribute": "attribute-1", "key": "item-1", "operator": "equals", "value": "core"}}},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "policyGuards.deleteRule/required",
+      "operation": "delete_policy_guard_rule",
+      "do": "policyGuards.deleteRule",
+      "args": {"path": {"policy_guard_scope_id": "scope-1"}, "body": {"action_key": "read", "resource_key": "document"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/policy_guards/scopes/scope-1/rules", "body": {"action_key": "read", "resource_key": "document"}},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "policyGuards.deleteRule/keys",
+      "operation": "delete_policy_guard_rule",
+      "do": "policyGuards.deleteRule",
+      "args": {"path": {"policy_guard_scope_id": "scope b+c%é"}, "body": {"action_key": "a/b c+d%é\"\\", "resource_key": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/policy_guards/scopes/scope%20b%2Bc%25%C3%A9/rules", "body": {"action_key": "a/b c+d%é\"\\", "resource_key": "a/b c+d%é\"\\"}},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "policyGuards.deleteRule/error",
+      "operation": "delete_policy_guard_rule",
+      "do": "policyGuards.deleteRule",
+      "args": {"path": {"policy_guard_scope_id": "scope-1"}, "body": {"action_key": "read", "resource_key": "document"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/policy_guards/scopes/scope-1/rules", "body": {"action_key": "read", "resource_key": "document"}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["delete_policy_guard_rule", "What is wrong"]}
+    },
+    {
+      "id": "policyGuards.deleteRule/refuses-slash-in-policy_guard_scope_id",
+      "operation": "delete_policy_guard_rule",
+      "do": "policyGuards.deleteRule",
+      "args": {"path": {"policy_guard_scope_id": "a/b"}, "body": {"action_key": "read", "resource_key": "document"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "policyGuards.deleteScope/all",
+      "operation": "delete_policy_guard_scope",
+      "do": "policyGuards.deleteScope",
+      "args": {"path": {"policy_guard_scope_id": "scope-1"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/policy_guards/scopes/scope-1"},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "policyGuards.deleteScope/keys",
+      "operation": "delete_policy_guard_scope",
+      "do": "policyGuards.deleteScope",
+      "args": {"path": {"policy_guard_scope_id": "scope b+c%é"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/policy_guards/scopes/scope%20b%2Bc%25%C3%A9"},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "policyGuards.deleteScope/error",
+      "operation": "delete_policy_guard_scope",
+      "do": "policyGuards.deleteScope",
+      "args": {"path": {"policy_guard_scope_id": "scope-1"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/policy_guards/scopes/scope-1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["delete_policy_guard_scope", "What is wrong"]}
+    },
+    {
+      "id": "policyGuards.deleteScope/refuses-slash-in-policy_guard_scope_id",
+      "operation": "delete_policy_guard_scope",
+      "do": "policyGuards.deleteScope",
+      "args": {"path": {"policy_guard_scope_id": "a/b"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "policyGuards.disassociateProject/all",
+      "operation": "disassociate_policy_guard_scope",
+      "do": "policyGuards.disassociateProject",
+      "args": {"path": {"policy_guard_scope_id": "scope-1"}, "body": {"project_id": "project-id-1"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/policy_guards/scopes/scope-1/disassociate", "body": {"project_id": "project-id-1"}},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "policyGuards.disassociateProject/keys",
+      "operation": "disassociate_policy_guard_scope",
+      "do": "policyGuards.disassociateProject",
+      "args": {"path": {"policy_guard_scope_id": "scope b+c%é"}, "body": {"project_id": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/policy_guards/scopes/scope%20b%2Bc%25%C3%A9/disassociate", "body": {"project_id": "a/b c+d%é\"\\"}},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "policyGuards.disassociateProject/error",
+      "operation": "disassociate_policy_guard_scope",
+      "do": "policyGuards.disassociateProject",
+      "args": {"path": {"policy_guard_scope_id": "scope-1"}, "body": {"project_id": "project-id-1"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/policy_guards/scopes/scope-1/disassociate", "body": {"project_id": "project-id-1"}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["disassociate_policy_guard_scope", "What is wrong"]}
+    },
+    {
+      "id": "policyGuards.disassociateProject/refuses-slash-in-policy_guard_scope_id",
+      "operation": "disassociate_policy_guard_scope",
+      "do": "policyGuards.disassociateProject",
+      "args": {"path": {"policy_guard_scope_id": "a/b"}, "body": {"project_id": "project-id-1"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "policyGuards.getScope/all",
+      "operation": "get_policy_guard_scope",
+      "do": "policyGuards.getScope",
+      "args": {"path": {"policy_guard_scope_id": "scope-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/policy_guards/scopes/scope-1"},
+      "reply": {"status": 200, "body": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "policy_guard_scope_details": [{"project_id": "166d1f9c-0000-4000-8000-000000000001"}], "a_later_field": {"n": 1}}},
+      "ok": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "policy_guard_scope_details": [{"project_id": "166d1f9c-0000-4000-8000-000000000001"}]}
+    },
+    {
+      "id": "policyGuards.getScope/required",
+      "operation": "get_policy_guard_scope",
+      "do": "policyGuards.getScope",
+      "args": {"path": {"policy_guard_scope_id": "scope-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/policy_guards/scopes/scope-1"},
+      "reply": {"status": 200, "body": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001"}},
+      "ok": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001"}
+    },
+    {
+      "id": "policyGuards.getScope/keys",
+      "operation": "get_policy_guard_scope",
+      "do": "policyGuards.getScope",
+      "args": {"path": {"policy_guard_scope_id": "scope b+c%é"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/policy_guards/scopes/scope%20b%2Bc%25%C3%A9"},
+      "reply": {"status": 200, "body": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001"}},
+      "ok": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001"}
+    },
+    {
+      "id": "policyGuards.getScope/error",
+      "operation": "get_policy_guard_scope",
+      "do": "policyGuards.getScope",
+      "args": {"path": {"policy_guard_scope_id": "scope-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/policy_guards/scopes/scope-1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["get_policy_guard_scope", "What is wrong"]}
+    },
+    {
+      "id": "policyGuards.getScope/refuses-slash-in-policy_guard_scope_id",
+      "operation": "get_policy_guard_scope",
+      "do": "policyGuards.getScope",
+      "args": {"path": {"policy_guard_scope_id": "a/b"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "policyGuards.listRules/all",
+      "operation": "list_policy_guard_rules",
+      "do": "policyGuards.listRules",
+      "args": {"path": {"policy_guard_scope_id": "scope-1"}, "query": {"page": 2, "per_page": 5}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/policy_guards/scopes/scope-1/rules?page=2&per_page=5"},
+      "reply": {"status": 200, "body": [{"action_key": "read", "id": "bf396750-0000-4000-8000-000000000001", "is_allowed": true, "organization_id": "32c8a3de-0000-4000-8000-000000000001", "resource_key": "document", "resource_set": {"attribute": "attribute-1", "key": "item-1", "operator": "equals", "value": "core"}, "role_key": "editor", "scope_id": "682b5931-0000-4000-8000-000000000001", "user_set": {"attribute": "attribute-1", "key": "item-1", "operator": "equals", "value": "core"}, "a_later_field": {"n": 1}}]},
+      "ok": {"items": [{"action_key": "read", "id": "bf396750-0000-4000-8000-000000000001", "is_allowed": true, "organization_id": "32c8a3de-0000-4000-8000-000000000001", "resource_key": "document", "resource_set": {"attribute": "attribute-1", "key": "item-1", "operator": "equals", "value": "core"}, "role_key": "editor", "scope_id": "682b5931-0000-4000-8000-000000000001", "user_set": {"attribute": "attribute-1", "key": "item-1", "operator": "equals", "value": "core"}}]}
+    },
+    {
+      "id": "policyGuards.listRules/required",
+      "operation": "list_policy_guard_rules",
+      "do": "policyGuards.listRules",
+      "args": {"path": {"policy_guard_scope_id": "scope-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/policy_guards/scopes/scope-1/rules?page=1"},
+      "reply": {"status": 200, "body": [{"action_key": "read", "id": "bf396750-0000-4000-8000-000000000001", "is_allowed": true, "organization_id": "32c8a3de-0000-4000-8000-000000000001", "resource_key": "document", "scope_id": "682b5931-0000-4000-8000-000000000001"}]},
+      "ok": {"items": [{"action_key": "read", "id": "bf396750-0000-4000-8000-000000000001", "is_allowed": true, "organization_id": "32c8a3de-0000-4000-8000-000000000001", "resource_key": "document", "scope_id": "682b5931-0000-4000-8000-000000000001"}]}
+    },
+    {
+      "id": "policyGuards.listRules/keys",
+      "operation": "list_policy_guard_rules",
+      "do": "policyGuards.listRules",
+      "args": {"path": {"policy_guard_scope_id": "scope b+c%é"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/policy_guards/scopes/scope%20b%2Bc%25%C3%A9/rules?page=1"},
+      "reply": {"status": 200, "body": [{"action_key": "read", "id": "bf396750-0000-4000-8000-000000000001", "is_allowed": true, "organization_id": "32c8a3de-0000-4000-8000-000000000001", "resource_key": "document", "scope_id": "682b5931-0000-4000-8000-000000000001"}]},
+      "ok": {"items": [{"action_key": "read", "id": "bf396750-0000-4000-8000-000000000001", "is_allowed": true, "organization_id": "32c8a3de-0000-4000-8000-000000000001", "resource_key": "document", "scope_id": "682b5931-0000-4000-8000-000000000001"}]}
+    },
+    {
+      "id": "policyGuards.listRules/error",
+      "operation": "list_policy_guard_rules",
+      "do": "policyGuards.listRules",
+      "args": {"path": {"policy_guard_scope_id": "scope-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/policy_guards/scopes/scope-1/rules?page=1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["list_policy_guard_rules", "What is wrong"]}
+    },
+    {
+      "id": "policyGuards.listRules/refuses-slash-in-policy_guard_scope_id",
+      "operation": "list_policy_guard_rules",
+      "do": "policyGuards.listRules",
+      "args": {"path": {"policy_guard_scope_id": "a/b"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "policyGuards.listScopes/all",
+      "operation": "list_policy_guard_scopes",
+      "do": "policyGuards.listScopes",
+      "args": {"query": {"page": 2, "per_page": 5}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/policy_guards/scopes?page=2&per_page=5"},
+      "reply": {"status": 200, "body": [{"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "policy_guard_scope_details": [{"project_id": "166d1f9c-0000-4000-8000-000000000001"}], "a_later_field": {"n": 1}}]},
+      "ok": {"items": [{"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "policy_guard_scope_details": [{"project_id": "166d1f9c-0000-4000-8000-000000000001"}]}]}
+    },
+    {
+      "id": "policyGuards.listScopes/required",
+      "operation": "list_policy_guard_scopes",
+      "do": "policyGuards.listScopes",
+      "args": {},
+      "request": {"server": "api", "method": "GET", "target": "/v2/policy_guards/scopes?page=1"},
+      "reply": {"status": 200, "body": [{"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001"}]},
+      "ok": {"items": [{"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001"}]}
+    },
+    {
+      "id": "policyGuards.listScopes/error",
+      "operation": "list_policy_guard_scopes",
+      "do": "policyGuards.listScopes",
+      "args": {},
+      "request": {"server": "api", "method": "GET", "target": "/v2/policy_guards/scopes?page=1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["list_policy_guard_scopes", "What is wrong"]}
+    }
+  ]
+}

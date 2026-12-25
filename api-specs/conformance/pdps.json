@@ -1,0 +1,139 @@
+{
+  "format": 1,
+  "about": "Every method of pdps: all options, only what is required, unusual keys, an error, and refused keys.",
+  "secrets": {"api_key": "conformance-key-0123456789", "elements": "elements-token-0123456789"},
+  "reasons": {},
+  "defaults": {"access_level": ["admin"], "action_groups": [{}], "actions": [[], {}], "allow": [[]], "allowed_tenants": [[]], "assigned_roles": [[]], "assignments_created": [0], "assignments_removed": [0], "associated_tenants": [[]], "attributes": [{}, []], "conditions": [{}], "context": [{}], "created": [[]], "debug_audit_logs": [true], "email_notifications": [false], "environment_object": [{}], "evaluations": [[]], "extends": [[]], "headers": [{}], "jwks_unpinned": [[]], "keys": [[]], "mapping_rules": [[]], "message": [""], "no_direct_roles_on_object": [false], "object_type": ["env"], "organization_object": [{}], "pdp_config_object": [{}], "pdp_configs": [[]], "pdp_ids": [[]], "permissions": [[]], "policy_guard_scope_details": [[]], "project_object": [{}], "properties": [{}], "raw_data": [{}], "relations": [{}], "relationships": [[]], "resource_instance_roles": [[]], "results": [[]], "roles": [[], {}], "roles_to_levels": [{}], "settings": [{}], "type": ["access_request", "userset", "operation_approval"], "type_attributes": [{}], "updated": [[]], "users": [{}, []], "users_with_role": [[]]},
+  "cases": [
+    {
+      "id": "pdps.list/all",
+      "operation": "list_pdp_configs",
+      "do": "pdps.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"page": 2, "per_page": 5}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/pdps/p/e/configs?page=2&per_page=5"},
+      "reply": {"status": 200, "body": [{"debug_audit_logs": false, "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "min_pdp_version": "0.9.0", "name": "The name", "num_shards": 3, "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "a_later_field": {"n": 1}}]},
+      "ok": {"items": [{"debug_audit_logs": false, "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "min_pdp_version": "0.9.0", "name": "The name", "num_shards": 3, "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001"}]}
+    },
+    {
+      "id": "pdps.list/required",
+      "operation": "list_pdp_configs",
+      "do": "pdps.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {},
+      "request": {"server": "api", "method": "GET", "target": "/v2/pdps/p/e/configs?page=1"},
+      "reply": {"status": 200, "body": [{"environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001"}]},
+      "ok": {"items": [{"environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001"}]}
+    },
+    {
+      "id": "pdps.list/keys",
+      "operation": "list_pdp_configs",
+      "do": "pdps.list",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {},
+      "request": {"server": "api", "method": "GET", "target": "/v2/pdps/my%20project/%C3%A9t%C3%A9%2B%25/configs?page=1"},
+      "reply": {"status": 200, "body": [{"environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001"}]},
+      "ok": {"items": [{"environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001"}]}
+    },
+    {
+      "id": "pdps.list/error",
+      "operation": "list_pdp_configs",
+      "do": "pdps.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {},
+      "request": {"server": "api", "method": "GET", "target": "/v2/pdps/p/e/configs?page=1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["list_pdp_configs", "What is wrong"]}
+    },
+    {
+      "id": "pdps.refresh/all",
+      "operation": "refresh_environment_pdp_data",
+      "do": "pdps.refresh",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"reason": "reason-1", "shard_id": 0}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/pdps/p/e/configs/refresh", "body": {"reason": "reason-1", "shard_id": 0}},
+      "reply": {"status": 200, "body": {"pdp_ids": ["549eea87-0000-4000-8000-000000000001", "cd97bb3d-0000-4000-8000-000000000001"], "update_id": "d596eab1-0000-4000-8000-000000000001", "a_later_field": {"n": 1}}},
+      "ok": {"pdp_ids": ["549eea87-0000-4000-8000-000000000001", "cd97bb3d-0000-4000-8000-000000000001"], "update_id": "d596eab1-0000-4000-8000-000000000001"}
+    },
+    {
+      "id": "pdps.refresh/required",
+      "operation": "refresh_environment_pdp_data",
+      "do": "pdps.refresh",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/pdps/p/e/configs/refresh", "body": {}},
+      "reply": {"status": 200, "body": {"pdp_ids": ["549eea87-0000-4000-8000-000000000001", "cd97bb3d-0000-4000-8000-000000000001"], "update_id": "d596eab1-0000-4000-8000-000000000001"}},
+      "ok": {"pdp_ids": ["549eea87-0000-4000-8000-000000000001", "cd97bb3d-0000-4000-8000-000000000001"], "update_id": "d596eab1-0000-4000-8000-000000000001"}
+    },
+    {
+      "id": "pdps.refresh/keys",
+      "operation": "refresh_environment_pdp_data",
+      "do": "pdps.refresh",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"body": {"reason": "a/b c+d%é\"\\", "shard_id": 0}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/pdps/my%20project/%C3%A9t%C3%A9%2B%25/configs/refresh", "body": {"reason": "a/b c+d%é\"\\", "shard_id": 0}},
+      "reply": {"status": 200, "body": {"pdp_ids": ["549eea87-0000-4000-8000-000000000001", "cd97bb3d-0000-4000-8000-000000000001"], "update_id": "d596eab1-0000-4000-8000-000000000001"}},
+      "ok": {"pdp_ids": ["549eea87-0000-4000-8000-000000000001", "cd97bb3d-0000-4000-8000-000000000001"], "update_id": "d596eab1-0000-4000-8000-000000000001"}
+    },
+    {
+      "id": "pdps.refresh/error",
+      "operation": "refresh_environment_pdp_data",
+      "do": "pdps.refresh",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/pdps/p/e/configs/refresh", "body": {}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["refresh_environment_pdp_data", "What is wrong"]}
+    },
+    {
+      "id": "pdps.refreshPdp/all",
+      "operation": "refresh_pdp_data",
+      "do": "pdps.refreshPdp",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"pdp_id": "pdp-id-1"}, "body": {"reason": "reason-1", "shard_id": 0}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/pdps/p/e/configs/pdp-id-1/refresh", "body": {"reason": "reason-1", "shard_id": 0}},
+      "reply": {"status": 200, "body": {"pdp_ids": ["549eea87-0000-4000-8000-000000000001", "cd97bb3d-0000-4000-8000-000000000001"], "update_id": "d596eab1-0000-4000-8000-000000000001", "a_later_field": {"n": 1}}},
+      "ok": {"pdp_ids": ["549eea87-0000-4000-8000-000000000001", "cd97bb3d-0000-4000-8000-000000000001"], "update_id": "d596eab1-0000-4000-8000-000000000001"}
+    },
+    {
+      "id": "pdps.refreshPdp/required",
+      "operation": "refresh_pdp_data",
+      "do": "pdps.refreshPdp",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"pdp_id": "pdp-id-1"}, "body": {}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/pdps/p/e/configs/pdp-id-1/refresh", "body": {}},
+      "reply": {"status": 200, "body": {"pdp_ids": ["549eea87-0000-4000-8000-000000000001", "cd97bb3d-0000-4000-8000-000000000001"], "update_id": "d596eab1-0000-4000-8000-000000000001"}},
+      "ok": {"pdp_ids": ["549eea87-0000-4000-8000-000000000001", "cd97bb3d-0000-4000-8000-000000000001"], "update_id": "d596eab1-0000-4000-8000-000000000001"}
+    },
+    {
+      "id": "pdps.refreshPdp/keys",
+      "operation": "refresh_pdp_data",
+      "do": "pdps.refreshPdp",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"pdp_id": "pdp_id b+c%é"}, "body": {"reason": "a/b c+d%é\"\\", "shard_id": 0}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/pdps/my%20project/%C3%A9t%C3%A9%2B%25/configs/pdp_id%20b%2Bc%25%C3%A9/refresh", "body": {"reason": "a/b c+d%é\"\\", "shard_id": 0}},
+      "reply": {"status": 200, "body": {"pdp_ids": ["549eea87-0000-4000-8000-000000000001", "cd97bb3d-0000-4000-8000-000000000001"], "update_id": "d596eab1-0000-4000-8000-000000000001"}},
+      "ok": {"pdp_ids": ["549eea87-0000-4000-8000-000000000001", "cd97bb3d-0000-4000-8000-000000000001"], "update_id": "d596eab1-0000-4000-8000-000000000001"}
+    },
+    {
+      "id": "pdps.refreshPdp/error",
+      "operation": "refresh_pdp_data",
+      "do": "pdps.refreshPdp",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"pdp_id": "pdp-id-1"}, "body": {}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/pdps/p/e/configs/pdp-id-1/refresh", "body": {}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["refresh_pdp_data", "What is wrong"]}
+    },
+    {
+      "id": "pdps.refreshPdp/refuses-slash-in-pdp_id",
+      "operation": "refresh_pdp_data",
+      "do": "pdps.refreshPdp",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"pdp_id": "a/b"}, "body": {}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    }
+  ]
+}

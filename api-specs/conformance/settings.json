@@ -1,0 +1,604 @@
+{
+  "format": 1,
+  "about": "The scope of the API key, and settings that are refused.",
+  "secrets": {"api_key": "conformance-key-0123456789", "elements": "elements-token-0123456789"},
+  "reasons": {},
+  "defaults": {"access_level": ["admin"], "action_groups": [{}], "actions": [[], {}], "allow": [[]], "allowed_tenants": [[]], "assigned_roles": [[]], "assignments_created": [0], "assignments_removed": [0], "associated_tenants": [[]], "attributes": [{}, []], "conditions": [{}], "context": [{}], "created": [[]], "debug_audit_logs": [true], "email_notifications": [false], "environment_object": [{}], "evaluations": [[]], "extends": [[]], "headers": [{}], "jwks_unpinned": [[]], "keys": [[]], "mapping_rules": [[]], "message": [""], "no_direct_roles_on_object": [false], "object_type": ["env"], "organization_object": [{}], "pdp_config_object": [{}], "pdp_configs": [[]], "pdp_ids": [[]], "permissions": [[]], "policy_guard_scope_details": [[]], "project_object": [{}], "properties": [{}], "raw_data": [{}], "relations": [{}], "relationships": [[]], "resource_instance_roles": [[]], "results": [[]], "roles": [[], {}], "roles_to_levels": [{}], "settings": [{}], "type": ["access_request", "userset", "operation_approval"], "type_attributes": [{}], "updated": [[]], "users": [{}, []], "users_with_role": [[]]},
+  "cases": [
+    {
+      "id": "users.get/looks-up-the-scope",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [{"server": "api", "method": "GET", "target": "/v2/api-key/scope"}, {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"}],
+      "reply": [{"status": 200, "body": {"organization_id": "o", "project_id": "p", "environment_id": "e"}}, {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}}],
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "users.get/looks-up-the-scope-once",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {},
+      "repeat": 3,
+      "args": {"path": {"user_id": "ann"}},
+      "request": [{"server": "api", "method": "GET", "target": "/v2/api-key/scope"}, {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"}, {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"}, {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"}],
+      "reply": [{"status": 200, "body": {"organization_id": "o", "project_id": "p", "environment_id": "e"}}, {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}}, {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}}, {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}}],
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "users.get/scope-with-later-fields",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [{"server": "api", "method": "GET", "target": "/v2/api-key/scope"}, {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"}],
+      "reply": [{"status": 200, "body": {"organization_id": "o", "project_id": "p", "environment_id": "e", "added": [1]}}, {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}}],
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "users.get/scope-of-a-project",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [{"server": "api", "method": "GET", "target": "/v2/api-key/scope"}],
+      "reply": [{"status": 200, "body": {"organization_id": "o", "project_id": "p", "environment_id": null}}],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "users.get/scope-of-an-organization",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [{"server": "api", "method": "GET", "target": "/v2/api-key/scope"}],
+      "reply": [{"status": 200, "body": {"organization_id": "o", "project_id": null}}],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "users.get/refused-lookup-is-not-kept",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {},
+      "repeat": 2,
+      "args": {"path": {"user_id": "ann"}},
+      "request": [{"server": "api", "method": "GET", "target": "/v2/api-key/scope"}, {"server": "api", "method": "GET", "target": "/v2/api-key/scope"}, {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"}],
+      "reply": [{"status": 401, "body": {}}, {"status": 200, "body": {"organization_id": "o", "project_id": "p", "environment_id": "e"}}, {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}}],
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "users.get/refused-lookup",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [{"server": "api", "method": "GET", "target": "/v2/api-key/scope"}],
+      "reply": [{"status": 401, "body": {}}],
+      "fail": {"kind": "unauthorized", "status": 401, "says": ["get_api_key_scope"]}
+    },
+    {
+      "id": "users.get/scope-reply-empty-object",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [{"server": "api", "method": "GET", "target": "/v2/api-key/scope"}],
+      "reply": [{"status": 200, "body": {}}],
+      "fail": {"kind": "unexpected_response", "status": 200, "says": ["get_api_key_scope"]}
+    },
+    {
+      "id": "users.get/scope-reply-number",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [{"server": "api", "method": "GET", "target": "/v2/api-key/scope"}],
+      "reply": [{"status": 200, "body": {"organization_id": "o", "project_id": 1, "environment_id": "e"}}],
+      "fail": {"kind": "unexpected_response", "status": 200, "says": ["get_api_key_scope"]}
+    },
+    {
+      "id": "environments.list/needs-no-scope",
+      "operation": "list_environments",
+      "do": "environments.list",
+      "client": {},
+      "args": {"path": {"proj_id": "project-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/projects/project-1/envs?page=1"},
+      "reply": {"status": 200, "body": [{"created_at": "2026-01-02T03:04:05Z", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]},
+      "ok": {"items": [{"created_at": "2026-01-02T03:04:05Z", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]}
+    },
+    {
+      "id": "users.get/another-scope",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "derive": {"scope": {"project": "other project", "environment": "staging"}},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/other%20project/staging/users/ann"},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "users.get/another-scope-without-a-lookup",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {},
+      "derive": {"scope": {"project": "other project", "environment": "staging"}},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/other%20project/staging/users/ann"},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "users.get/needs-the-environment",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p"}},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "permit.getScope/of-the-settings",
+      "operation": "get_api_key_scope",
+      "do": "permit.getScope",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {},
+      "request": [],
+      "reply": [],
+      "ok": {"project": "p", "environment": "e"}
+    },
+    {
+      "id": "permit.getScope/of-another-scope",
+      "operation": "get_api_key_scope",
+      "do": "permit.getScope",
+      "derive": {"scope": {"project": "other project", "environment": "staging"}},
+      "args": {},
+      "request": [],
+      "reply": [],
+      "ok": {"project": "other project", "environment": "staging"}
+    },
+    {
+      "id": "users.get/longer-timeout",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "derive": {"timeout_ms": 60000},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "users.create/pdp-needs-no-scope",
+      "operation": "create_user_facts_users_post",
+      "do": "users.create",
+      "client": {"facts_via_pdp": true},
+      "args": {"body": {"key": "item-1"}},
+      "request": {"server": "pdp", "method": "POST", "target": "/facts/users", "body": {"key": "item-1"}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "users.get/refuses-api-url-empty",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "api_url": ""},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"}
+    },
+    {
+      "id": "users.get/refuses-api-url-no-scheme",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "api_url": "api.example.invalid"},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"}
+    },
+    {
+      "id": "users.get/refuses-api-url-other-scheme",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "api_url": "ftp://api.example.invalid"},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"}
+    },
+    {
+      "id": "users.get/refuses-api-url-no-host",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "api_url": "http://"},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"}
+    },
+    {
+      "id": "users.get/refuses-api-url-credentials",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "api_url": "https://user:hidden@api.example.invalid"},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"},
+      "hides": ["hidden"]
+    },
+    {
+      "id": "users.get/refuses-api-url-query",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "api_url": "https://api.example.invalid?token=hidden"},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"},
+      "hides": ["hidden"]
+    },
+    {
+      "id": "users.get/refuses-api-url-fragment",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "api_url": "https://api.example.invalid#hidden"},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"},
+      "hides": ["hidden"]
+    },
+    {
+      "id": "users.get/refuses-api-url-port-zero",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "api_url": "http://localhost:0"},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"}
+    },
+    {
+      "id": "users.get/refuses-api-url-port-too-large",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "api_url": "http://localhost:70000"},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"}
+    },
+    {
+      "id": "users.get/refuses-api-url-dots",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "api_url": "https://api.example.invalid/a/../b"},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"}
+    },
+    {
+      "id": "users.get/refuses-api-url-space-at-the-end",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "api_url": "https://api.example.invalid "},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"}
+    },
+    {
+      "id": "users.get/refuses-api-url-newline",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "api_url": "https://api.example.invalid\n"},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"}
+    },
+    {
+      "id": "users.get/refuses-pdp-url-empty",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "pdp_url": ""},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"}
+    },
+    {
+      "id": "users.get/refuses-pdp-url-no-scheme",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "pdp_url": "api.example.invalid"},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"}
+    },
+    {
+      "id": "users.get/refuses-pdp-url-other-scheme",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "pdp_url": "ftp://api.example.invalid"},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"}
+    },
+    {
+      "id": "users.get/refuses-pdp-url-no-host",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "pdp_url": "http://"},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"}
+    },
+    {
+      "id": "users.get/refuses-pdp-url-credentials",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "pdp_url": "https://user:hidden@api.example.invalid"},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"},
+      "hides": ["hidden"]
+    },
+    {
+      "id": "users.get/refuses-pdp-url-query",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "pdp_url": "https://api.example.invalid?token=hidden"},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"},
+      "hides": ["hidden"]
+    },
+    {
+      "id": "users.get/refuses-pdp-url-fragment",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "pdp_url": "https://api.example.invalid#hidden"},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"},
+      "hides": ["hidden"]
+    },
+    {
+      "id": "users.get/refuses-pdp-url-port-zero",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "pdp_url": "http://localhost:0"},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"}
+    },
+    {
+      "id": "users.get/refuses-pdp-url-port-too-large",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "pdp_url": "http://localhost:70000"},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"}
+    },
+    {
+      "id": "users.get/refuses-pdp-url-dots",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "pdp_url": "https://api.example.invalid/a/../b"},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"}
+    },
+    {
+      "id": "users.get/refuses-pdp-url-space-at-the-end",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "pdp_url": "https://api.example.invalid "},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"}
+    },
+    {
+      "id": "users.get/refuses-pdp-url-newline",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "pdp_url": "https://api.example.invalid\n"},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"}
+    },
+    {
+      "id": "users.get/refuses-empty-api-key",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "api_key": ""},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"}
+    },
+    {
+      "id": "users.get/refuses-blank-api-key",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "api_key": " "},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"}
+    },
+    {
+      "id": "users.get/refuses-api-key-with-a-space",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "api_key": "hidden key"},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"},
+      "hides": ["hidden"]
+    },
+    {
+      "id": "users.get/refuses-api-key-with-a-newline",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "api_key": "hidden\nkey"},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"},
+      "hides": ["hidden"]
+    },
+    {
+      "id": "users.get/refuses-timeout-zero",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "timeout_ms": 0},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"}
+    },
+    {
+      "id": "users.get/refuses-timeout-below-zero",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "timeout_ms": -1},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"}
+    },
+    {
+      "id": "users.get/refuses-api-timeout-zero",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "api_timeout_ms": 0},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"}
+    },
+    {
+      "id": "users.get/refuses-pdp-timeout-zero",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "pdp_timeout_ms": 0},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"}
+    },
+    {
+      "id": "users.get/refuses-backoff-below-zero",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": {"attempts": 2, "backoff_ms": -1}},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"}
+    },
+    {
+      "id": "users.get/refuses-no-attempts",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": {"attempts": 0, "backoff_ms": 1}},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"}
+    },
+    {
+      "id": "users.get/refuses-blank-default-tenant",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "default_tenant": " "},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"}
+    },
+    {
+      "id": "users.get/refuses-project-with-a-slash",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "a/b", "environment": "e"}},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"}
+    },
+    {
+      "id": "users.get/refuses-environment-of-dots",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": ".."}},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"}
+    },
+    {
+      "id": "users.get/refuses-wait-without-the-pdp",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "wait_for_sync": {"ms": 1000}},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"}
+    },
+    {
+      "id": "users.get/refuses-wait-below-zero",
+      "operation": "forward_remaining_requests",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "facts_via_pdp": true, "wait_for_sync": {"ms": -1}},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_config"}
+    },
+    {
+      "id": "users.get/refuses-timeout-zero-for-one-call",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "derive": {"timeout_ms": 0},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "users.get/refuses-timeout-below-zero-for-one-call",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "derive": {"timeout_ms": -1},
+      "args": {"path": {"user_id": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+# A release holds only src/, composer.json, the license and the guides for its users. `composer
+# archive` needs the second line, because its `*` does not match a name that starts with a dot.
+/* export-ignore
+/.* export-ignore
+/src -export-ignore
+/composer.json -export-ignore
+/LICENSE -export-ignore
+/*.md -export-ignore
+# Rules for work on this repository. A coding agent of an application would follow them as well.
+/AGENTS.md export-ignore
+/CLAUDE.md export-ignore
+
+# Written by python3 api-specs/kit.py.
+/src/Model/*.php linguist-generated
+/tests/Generated/*.php linguist-generated
+/api-specs/ir.json linguist-generated
+/api-specs/conformance/*.json linguist-generated
+
+# Pinned as published. The other files beside them are written by hand.
+/api-specs/specs/control-plane.json linguist-generated
+/api-specs/specs/pdp-cloud.json linguist-generated
+/api-specs/specs/pdp-container.json linguist-generated

@@ -1,0 +1,229 @@
+{
+  "format": 1,
+  "about": "Every method of proxyConfigs: all options, only what is required, unusual keys, an error, and refused keys.",
+  "secrets": {"api_key": "conformance-key-0123456789", "elements": "elements-token-0123456789"},
+  "reasons": {},
+  "defaults": {"access_level": ["admin"], "action_groups": [{}], "actions": [[], {}], "allow": [[]], "allowed_tenants": [[]], "assigned_roles": [[]], "assignments_created": [0], "assignments_removed": [0], "associated_tenants": [[]], "attributes": [{}, []], "conditions": [{}], "context": [{}], "created": [[]], "debug_audit_logs": [true], "email_notifications": [false], "environment_object": [{}], "evaluations": [[]], "extends": [[]], "headers": [{}], "jwks_unpinned": [[]], "keys": [[]], "mapping_rules": [[]], "message": [""], "no_direct_roles_on_object": [false], "object_type": ["env"], "organization_object": [{}], "pdp_config_object": [{}], "pdp_configs": [[]], "pdp_ids": [[]], "permissions": [[]], "policy_guard_scope_details": [[]], "project_object": [{}], "properties": [{}], "raw_data": [{}], "relations": [{}], "relationships": [[]], "resource_instance_roles": [[]], "results": [[]], "roles": [[], {}], "roles_to_levels": [{}], "settings": [{}], "type": ["access_request", "userset", "operation_approval"], "type_attributes": [{}], "updated": [[]], "users": [{}, []], "users_with_role": [[]]},
+  "cases": [
+    {
+      "id": "proxyConfigs.create/all",
+      "operation": "create_proxy_config",
+      "do": "proxyConfigs.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"auth_mechanism": "Bearer", "key": "item-1", "mapping_rules": [{"action": "read", "headers": {"X-Region": "headers-1"}, "http_method": "get", "priority": 7, "resource": "document", "url": "https://example.com/hook", "url_type": "regex"}], "name": "The name", "secret": "stored-secret-0123456789"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/p/e/proxy_configs", "body": {"auth_mechanism": "Bearer", "key": "item-1", "mapping_rules": [{"action": "read", "headers": {"X-Region": "headers-1"}, "http_method": "get", "priority": 7, "resource": "document", "url": "https://example.com/hook", "url_type": "regex"}], "name": "The name", "secret": "stored-secret-0123456789"}},
+      "reply": {"status": 200, "body": {"auth_mechanism": "Bearer", "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "mapping_rules": [{"action": "read", "headers": {"X-Region": "headers-1"}, "http_method": "get", "priority": 7, "resource": "document", "url": "https://example.com/hook", "url_type": "regex"}], "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": "stored-secret-0123456789", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}},
+      "ok": {"auth_mechanism": "Bearer", "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "mapping_rules": [{"action": "read", "headers": {"X-Region": "headers-1"}, "http_method": "get", "priority": 7, "resource": "document", "url": "https://example.com/hook", "url_type": "regex"}], "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": "stored-secret-0123456789", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "proxyConfigs.create/required",
+      "operation": "create_proxy_config",
+      "do": "proxyConfigs.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"key": "item-1", "name": "The name", "secret": null}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/p/e/proxy_configs", "body": {"key": "item-1", "name": "The name", "secret": null}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": null, "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": null, "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "proxyConfigs.create/keys",
+      "operation": "create_proxy_config",
+      "do": "proxyConfigs.create",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"body": {"key": "a/b c+d%é\"\\", "name": "a/b c+d%é\"\\", "secret": null}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/my%20project/%C3%A9t%C3%A9%2B%25/proxy_configs", "body": {"key": "a/b c+d%é\"\\", "name": "a/b c+d%é\"\\", "secret": null}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": null, "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": null, "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "proxyConfigs.create/error",
+      "operation": "create_proxy_config",
+      "do": "proxyConfigs.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"key": "item-1", "name": "The name", "secret": null}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/p/e/proxy_configs", "body": {"key": "item-1", "name": "The name", "secret": null}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["create_proxy_config", "What is wrong"]}
+    },
+    {
+      "id": "proxyConfigs.delete/all",
+      "operation": "delete_proxy_config",
+      "do": "proxyConfigs.delete",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"proxy_config_id": "proxy-config-1"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/facts/p/e/proxy_configs/proxy-config-1"},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "proxyConfigs.delete/keys",
+      "operation": "delete_proxy_config",
+      "do": "proxyConfigs.delete",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"proxy_config_id": "proxy_config b+c%é"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/facts/my%20project/%C3%A9t%C3%A9%2B%25/proxy_configs/proxy_config%20b%2Bc%25%C3%A9"},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "proxyConfigs.delete/error",
+      "operation": "delete_proxy_config",
+      "do": "proxyConfigs.delete",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"proxy_config_id": "proxy-config-1"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/facts/p/e/proxy_configs/proxy-config-1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["delete_proxy_config", "What is wrong"]}
+    },
+    {
+      "id": "proxyConfigs.delete/refuses-slash-in-proxy_config_id",
+      "operation": "delete_proxy_config",
+      "do": "proxyConfigs.delete",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"proxy_config_id": "a/b"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "proxyConfigs.get/all",
+      "operation": "get_proxy_config",
+      "do": "proxyConfigs.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"proxy_config_id": "proxy-config-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/proxy_configs/proxy-config-1"},
+      "reply": {"status": 200, "body": {"auth_mechanism": "Bearer", "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "mapping_rules": [{"action": "read", "headers": {"X-Region": "headers-1"}, "http_method": "get", "priority": 7, "resource": "document", "url": "https://example.com/hook", "url_type": "regex"}], "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": "stored-secret-0123456789", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}},
+      "ok": {"auth_mechanism": "Bearer", "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "mapping_rules": [{"action": "read", "headers": {"X-Region": "headers-1"}, "http_method": "get", "priority": 7, "resource": "document", "url": "https://example.com/hook", "url_type": "regex"}], "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": "stored-secret-0123456789", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "proxyConfigs.get/required",
+      "operation": "get_proxy_config",
+      "do": "proxyConfigs.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"proxy_config_id": "proxy-config-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/proxy_configs/proxy-config-1"},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": null, "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": null, "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "proxyConfigs.get/keys",
+      "operation": "get_proxy_config",
+      "do": "proxyConfigs.get",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"proxy_config_id": "proxy_config b+c%é"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/my%20project/%C3%A9t%C3%A9%2B%25/proxy_configs/proxy_config%20b%2Bc%25%C3%A9"},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": null, "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": null, "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "proxyConfigs.get/error",
+      "operation": "get_proxy_config",
+      "do": "proxyConfigs.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"proxy_config_id": "proxy-config-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/proxy_configs/proxy-config-1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["get_proxy_config", "What is wrong"]}
+    },
+    {
+      "id": "proxyConfigs.get/refuses-slash-in-proxy_config_id",
+      "operation": "get_proxy_config",
+      "do": "proxyConfigs.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"proxy_config_id": "a/b"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "proxyConfigs.list/all",
+      "operation": "list_proxy_configs",
+      "do": "proxyConfigs.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"page": 2, "per_page": 5}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/proxy_configs?page=2&per_page=5"},
+      "reply": {"status": 200, "body": [{"auth_mechanism": "Bearer", "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "mapping_rules": [{"action": "read", "headers": {"X-Region": "headers-1"}, "http_method": "get", "priority": 7, "resource": "document", "url": "https://example.com/hook", "url_type": "regex"}], "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": "stored-secret-0123456789", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}]},
+      "ok": {"items": [{"auth_mechanism": "Bearer", "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "mapping_rules": [{"action": "read", "headers": {"X-Region": "headers-1"}, "http_method": "get", "priority": 7, "resource": "document", "url": "https://example.com/hook", "url_type": "regex"}], "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": "stored-secret-0123456789", "updated_at": "2026-02-03T04:05:06.123456Z"}]}
+    },
+    {
+      "id": "proxyConfigs.list/required",
+      "operation": "list_proxy_configs",
+      "do": "proxyConfigs.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/proxy_configs?page=1"},
+      "reply": {"status": 200, "body": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": null, "updated_at": "2026-02-03T04:05:06.123456Z"}]},
+      "ok": {"items": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": null, "updated_at": "2026-02-03T04:05:06.123456Z"}]}
+    },
+    {
+      "id": "proxyConfigs.list/keys",
+      "operation": "list_proxy_configs",
+      "do": "proxyConfigs.list",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/my%20project/%C3%A9t%C3%A9%2B%25/proxy_configs?page=1"},
+      "reply": {"status": 200, "body": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": null, "updated_at": "2026-02-03T04:05:06.123456Z"}]},
+      "ok": {"items": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": null, "updated_at": "2026-02-03T04:05:06.123456Z"}]}
+    },
+    {
+      "id": "proxyConfigs.list/error",
+      "operation": "list_proxy_configs",
+      "do": "proxyConfigs.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/proxy_configs?page=1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["list_proxy_configs", "What is wrong"]}
+    },
+    {
+      "id": "proxyConfigs.update/all",
+      "operation": "update_proxy_config",
+      "do": "proxyConfigs.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"proxy_config_id": "proxy-config-1"}, "body": {"auth_mechanism": "Bearer", "mapping_rules": [{"action": "read", "headers": {"X-Region": "headers-1"}, "http_method": "get", "priority": 7, "resource": "document", "should_delete": true, "url": "https://example.com/hook", "url_type": "regex"}], "name": "The name", "secret": "stored-secret-0123456789"}},
+      "request": {"server": "api", "method": "PATCH", "target": "/v2/facts/p/e/proxy_configs/proxy-config-1", "body": {"auth_mechanism": "Bearer", "mapping_rules": [{"action": "read", "headers": {"X-Region": "headers-1"}, "http_method": "get", "priority": 7, "resource": "document", "should_delete": true, "url": "https://example.com/hook", "url_type": "regex"}], "name": "The name", "secret": "stored-secret-0123456789"}},
+      "reply": {"status": 200, "body": {"auth_mechanism": "Bearer", "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "mapping_rules": [{"action": "read", "headers": {"X-Region": "headers-1"}, "http_method": "get", "priority": 7, "resource": "document", "url": "https://example.com/hook", "url_type": "regex"}], "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": "stored-secret-0123456789", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}},
+      "ok": {"auth_mechanism": "Bearer", "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "mapping_rules": [{"action": "read", "headers": {"X-Region": "headers-1"}, "http_method": "get", "priority": 7, "resource": "document", "url": "https://example.com/hook", "url_type": "regex"}], "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": "stored-secret-0123456789", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "proxyConfigs.update/required",
+      "operation": "update_proxy_config",
+      "do": "proxyConfigs.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"proxy_config_id": "proxy-config-1"}, "body": {}},
+      "request": {"server": "api", "method": "PATCH", "target": "/v2/facts/p/e/proxy_configs/proxy-config-1", "body": {}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": null, "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": null, "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "proxyConfigs.update/keys",
+      "operation": "update_proxy_config",
+      "do": "proxyConfigs.update",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"proxy_config_id": "proxy_config b+c%é"}, "body": {"auth_mechanism": "Bearer", "mapping_rules": [{"action": "a/b c+d%é\"\\", "headers": {"X-Region": "a/b c+d%é\"\\"}, "http_method": "get", "priority": 7, "resource": "a/b c+d%é\"\\", "should_delete": true, "url": "a/b c+d%é\"\\", "url_type": "regex"}], "name": "a/b c+d%é\"\\", "secret": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "PATCH", "target": "/v2/facts/my%20project/%C3%A9t%C3%A9%2B%25/proxy_configs/proxy_config%20b%2Bc%25%C3%A9", "body": {"auth_mechanism": "Bearer", "mapping_rules": [{"action": "a/b c+d%é\"\\", "headers": {"X-Region": "a/b c+d%é\"\\"}, "http_method": "get", "priority": 7, "resource": "a/b c+d%é\"\\", "should_delete": true, "url": "a/b c+d%é\"\\", "url_type": "regex"}], "name": "a/b c+d%é\"\\", "secret": "a/b c+d%é\"\\"}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": null, "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": null, "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "proxyConfigs.update/error",
+      "operation": "update_proxy_config",
+      "do": "proxyConfigs.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"proxy_config_id": "proxy-config-1"}, "body": {}},
+      "request": {"server": "api", "method": "PATCH", "target": "/v2/facts/p/e/proxy_configs/proxy-config-1", "body": {}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["update_proxy_config", "What is wrong"]}
+    },
+    {
+      "id": "proxyConfigs.update/refuses-slash-in-proxy_config_id",
+      "operation": "update_proxy_config",
+      "do": "proxyConfigs.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"proxy_config_id": "a/b"}, "body": {}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    }
+  ]
+}

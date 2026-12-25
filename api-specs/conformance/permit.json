@@ -1,0 +1,360 @@
+{
+  "format": 1,
+  "about": "Every method of permit: all options, only what is required, unusual keys, an error, and refused keys.",
+  "secrets": {"api_key": "conformance-key-0123456789", "elements": "elements-token-0123456789"},
+  "reasons": {},
+  "defaults": {"access_level": ["admin"], "action_groups": [{}], "actions": [[], {}], "allow": [[]], "allowed_tenants": [[]], "assigned_roles": [[]], "assignments_created": [0], "assignments_removed": [0], "associated_tenants": [[]], "attributes": [{}, []], "conditions": [{}], "context": [{}], "created": [[]], "debug_audit_logs": [true], "email_notifications": [false], "environment_object": [{}], "evaluations": [[]], "extends": [[]], "headers": [{}], "jwks_unpinned": [[]], "keys": [[]], "mapping_rules": [[]], "message": [""], "no_direct_roles_on_object": [false], "object_type": ["env"], "organization_object": [{}], "pdp_config_object": [{}], "pdp_configs": [[]], "pdp_ids": [[]], "permissions": [[]], "policy_guard_scope_details": [[]], "project_object": [{}], "properties": [{}], "raw_data": [{}], "relations": [{}], "relationships": [[]], "resource_instance_roles": [[]], "results": [[]], "roles": [[], {}], "roles_to_levels": [{}], "settings": [{}], "type": ["access_request", "userset", "operation_approval"], "type_attributes": [{}], "updated": [[]], "users": [{}, []], "users_with_role": [[]]},
+  "cases": [
+    {
+      "id": "permit.check/all",
+      "operation": "is_allowed_allowed_post",
+      "do": "permit.check",
+      "args": {"body": {"user": {"key": "john", "first_name": "John", "last_name": "Doe", "email": "john@example.com", "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}}, "action": "read", "resource": {"type": "document", "key": "budget", "tenant": "acme", "attributes": {"secret": false}, "context": {"zone": "eu"}}, "context": {"ip": "10.0.0.1", "large": {"$int": "9007199254740993"}, "none": null}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed", "headers": {"X-Tenant-ID": "acme"}, "body": {"user": {"key": "john", "first_name": "John", "last_name": "Doe", "email": "john@example.com", "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}}, "action": "read", "resource": {"type": "document", "key": "budget", "tenant": "acme", "attributes": {"secret": false}, "context": {"zone": "eu", "tenant": "acme"}}, "context": {"ip": "10.0.0.1", "large": {"$int": "9007199254740993"}, "none": null}}},
+      "reply": {"status": 200, "body": {"allow": false, "result": true, "query": {"allow": true}, "debug": null}},
+      "ok": false
+    },
+    {
+      "id": "permit.check/required",
+      "operation": "is_allowed_allowed_post",
+      "do": "permit.check",
+      "args": {"body": {"user": "john", "action": "read", "resource": "document:budget"}},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed", "headers": {"X-Tenant-ID": "default"}, "body": {"user": {"key": "john"}, "action": "read", "resource": {"type": "document", "key": "budget", "tenant": "default", "context": {"tenant": "default"}}}},
+      "reply": {"status": 200, "body": {"allow": true}},
+      "ok": true
+    },
+    {
+      "id": "permit.check/keys",
+      "operation": "is_allowed_allowed_post",
+      "do": "permit.check",
+      "args": {"body": {"user": "a/b c+d%é\"\\", "action": "a/b c+d%é\"\\", "resource": {"type": "a/b c+d%é\"\\", "key": "a/b c+d%é\"\\", "tenant": "a/b c+d%é\"\\"}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed", "body": {"user": {"key": "a/b c+d%é\"\\"}, "action": "a/b c+d%é\"\\", "resource": {"type": "a/b c+d%é\"\\", "key": "a/b c+d%é\"\\", "tenant": "a/b c+d%é\"\\", "context": {"tenant": "a/b c+d%é\"\\"}}}},
+      "reply": {"status": 200, "body": {"allow": true}},
+      "ok": true
+    },
+    {
+      "id": "permit.check/error",
+      "operation": "is_allowed_allowed_post",
+      "do": "permit.check",
+      "args": {"body": {"user": "john", "action": "read", "resource": "document:budget"}},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed", "headers": {"X-Tenant-ID": "default"}, "body": {"user": {"key": "john"}, "action": "read", "resource": {"type": "document", "key": "budget", "tenant": "default", "context": {"tenant": "default"}}}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["check", "What is wrong"]}
+    },
+    {
+      "id": "permit.checkUrl/all",
+      "operation": "is_allowed_url_allowed_url_post",
+      "do": "permit.checkUrl",
+      "args": {"body": {"user": {"key": "john", "first_name": "John", "last_name": "Doe", "email": "john@example.com", "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}}, "http_method": "GET", "url": "https://app.example.com/a?b=c", "tenant": "acme", "context": {"ip": "10.0.0.1", "large": {"$int": "9007199254740993"}, "none": null}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed_url", "headers": {"X-Tenant-ID": "acme"}, "body": {"user": {"key": "john", "first_name": "John", "last_name": "Doe", "email": "john@example.com", "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}}, "http_method": "GET", "url": "https://app.example.com/a?b=c", "tenant": "acme", "context": {"ip": "10.0.0.1", "large": {"$int": "9007199254740993"}, "none": null}}},
+      "reply": {"status": 200, "body": {"result": true, "allow": false}},
+      "ok": false
+    },
+    {
+      "id": "permit.checkUrl/required",
+      "operation": "is_allowed_url_allowed_url_post",
+      "do": "permit.checkUrl",
+      "args": {"body": {"user": "john", "http_method": "GET", "url": "https://app.example.com/a?b=c", "tenant": "acme"}},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed_url", "headers": {"X-Tenant-ID": "acme"}, "body": {"user": {"key": "john"}, "http_method": "GET", "url": "https://app.example.com/a?b=c", "tenant": "acme"}},
+      "reply": {"status": 200, "body": {"allow": true}},
+      "ok": true
+    },
+    {
+      "id": "permit.checkUrl/keys",
+      "operation": "is_allowed_url_allowed_url_post",
+      "do": "permit.checkUrl",
+      "args": {"body": {"user": "a/b c+d%é\"\\", "http_method": "a/b c+d%é\"\\", "url": "a/b c+d%é\"\\", "tenant": "a/b c+d%é\"\\"}},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed_url", "body": {"user": {"key": "a/b c+d%é\"\\"}, "http_method": "a/b c+d%é\"\\", "url": "a/b c+d%é\"\\", "tenant": "a/b c+d%é\"\\"}},
+      "reply": {"status": 200, "body": {"allow": true}},
+      "ok": true
+    },
+    {
+      "id": "permit.checkUrl/error",
+      "operation": "is_allowed_url_allowed_url_post",
+      "do": "permit.checkUrl",
+      "args": {"body": {"user": "john", "http_method": "GET", "url": "https://app.example.com/a?b=c", "tenant": "acme"}},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed_url", "headers": {"X-Tenant-ID": "acme"}, "body": {"user": {"key": "john"}, "http_method": "GET", "url": "https://app.example.com/a?b=c", "tenant": "acme"}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["check_url", "What is wrong"]}
+    },
+    {
+      "id": "permit.bulkCheck/all",
+      "operation": "is_allowed_bulk_allowed_bulk_post",
+      "do": "permit.bulkCheck",
+      "args": {"body": [{"user": {"key": "john", "first_name": "John", "last_name": "Doe", "email": "john@example.com", "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}}, "action": "read", "resource": {"type": "document", "key": "budget", "tenant": "acme", "attributes": {"secret": false}, "context": {"zone": "eu"}}, "context": {"ip": "10.0.0.1", "large": {"$int": "9007199254740993"}, "none": null}}, {"user": "john", "action": "read", "resource": "document:budget"}, {"user": "john", "action": "read", "resource": "document:budget"}]},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed/bulk", "body": [{"user": {"key": "john", "first_name": "John", "last_name": "Doe", "email": "john@example.com", "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}}, "action": "read", "resource": {"type": "document", "key": "budget", "tenant": "acme", "attributes": {"secret": false}, "context": {"zone": "eu", "tenant": "acme"}}, "context": {"ip": "10.0.0.1", "large": {"$int": "9007199254740993"}, "none": null}}, {"user": {"key": "john"}, "action": "read", "resource": {"type": "document", "key": "budget", "tenant": "default", "context": {"tenant": "default"}}}, {"user": {"key": "john"}, "action": "read", "resource": {"type": "document", "key": "budget", "tenant": "default", "context": {"tenant": "default"}}}]},
+      "reply": {"status": 200, "body": {"allow": [{"allow": true, "result": false}, {"allow": false}, {"allow": true}], "result": []}},
+      "ok": [true, false, true]
+    },
+    {
+      "id": "permit.bulkCheck/required",
+      "operation": "is_allowed_bulk_allowed_bulk_post",
+      "do": "permit.bulkCheck",
+      "args": {"body": [{"user": "john", "action": "read", "resource": "document:budget"}]},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed/bulk", "body": [{"user": {"key": "john"}, "action": "read", "resource": {"type": "document", "key": "budget", "tenant": "default", "context": {"tenant": "default"}}}]},
+      "reply": {"status": 200, "body": {"allow": [{"allow": true}]}},
+      "ok": [true]
+    },
+    {
+      "id": "permit.bulkCheck/keys",
+      "operation": "is_allowed_bulk_allowed_bulk_post",
+      "do": "permit.bulkCheck",
+      "args": {"body": [{"user": "a/b c+d%é\"\\", "action": "a/b c+d%é\"\\", "resource": {"type": "a/b c+d%é\"\\", "key": "a/b c+d%é\"\\", "tenant": "a/b c+d%é\"\\"}}]},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed/bulk", "body": [{"user": {"key": "a/b c+d%é\"\\"}, "action": "a/b c+d%é\"\\", "resource": {"type": "a/b c+d%é\"\\", "key": "a/b c+d%é\"\\", "tenant": "a/b c+d%é\"\\", "context": {"tenant": "a/b c+d%é\"\\"}}}]},
+      "reply": {"status": 200, "body": {"allow": [{"allow": true}]}},
+      "ok": [true]
+    },
+    {
+      "id": "permit.bulkCheck/error",
+      "operation": "is_allowed_bulk_allowed_bulk_post",
+      "do": "permit.bulkCheck",
+      "args": {"body": [{"user": "john", "action": "read", "resource": "document:budget"}]},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed/bulk", "body": [{"user": {"key": "john"}, "action": "read", "resource": {"type": "document", "key": "budget", "tenant": "default", "context": {"tenant": "default"}}}]},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["bulk_check", "What is wrong"]}
+    },
+    {
+      "id": "permit.filterObjects/all",
+      "operation": "is_allowed_bulk_allowed_bulk_post",
+      "do": "permit.filterObjects",
+      "args": {"body": {"user": {"key": "john", "first_name": "John", "last_name": "Doe", "email": "john@example.com", "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}}, "action": "read", "objects": ["document:a", {"type": "document", "key": "budget", "tenant": "acme", "attributes": {"secret": false}, "context": {"zone": "eu"}}, "document:a"], "context": {"ip": "10.0.0.1", "large": {"$int": "9007199254740993"}, "none": null}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed/bulk", "body": [{"user": {"key": "john", "first_name": "John", "last_name": "Doe", "email": "john@example.com", "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}}, "action": "read", "resource": {"type": "document", "key": "a", "tenant": "default", "context": {"tenant": "default"}}, "context": {"ip": "10.0.0.1", "large": {"$int": "9007199254740993"}, "none": null}}, {"user": {"key": "john", "first_name": "John", "last_name": "Doe", "email": "john@example.com", "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}}, "action": "read", "resource": {"type": "document", "key": "budget", "tenant": "acme", "attributes": {"secret": false}, "context": {"zone": "eu", "tenant": "acme"}}, "context": {"ip": "10.0.0.1", "large": {"$int": "9007199254740993"}, "none": null}}, {"user": {"key": "john", "first_name": "John", "last_name": "Doe", "email": "john@example.com", "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}}, "action": "read", "resource": {"type": "document", "key": "a", "tenant": "default", "context": {"tenant": "default"}}, "context": {"ip": "10.0.0.1", "large": {"$int": "9007199254740993"}, "none": null}}]},
+      "reply": {"status": 200, "body": {"allow": [{"allow": true}, {"allow": false}, {"allow": true}]}},
+      "ok": ["document:a", "document:a"]
+    },
+    {
+      "id": "permit.filterObjects/required",
+      "operation": "is_allowed_bulk_allowed_bulk_post",
+      "do": "permit.filterObjects",
+      "args": {"body": {"user": "john", "action": "read", "objects": ["document:budget"]}},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed/bulk", "body": [{"user": {"key": "john"}, "action": "read", "resource": {"type": "document", "key": "budget", "tenant": "default", "context": {"tenant": "default"}}}]},
+      "reply": {"status": 200, "body": {"allow": [{"allow": true}]}},
+      "ok": ["document:budget"]
+    },
+    {
+      "id": "permit.filterObjects/keys",
+      "operation": "is_allowed_bulk_allowed_bulk_post",
+      "do": "permit.filterObjects",
+      "args": {"body": {"user": "a/b c+d%é\"\\", "action": "a/b c+d%é\"\\", "objects": [{"type": "a/b c+d%é\"\\", "key": "a/b c+d%é\"\\", "tenant": "a/b c+d%é\"\\"}]}},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed/bulk", "body": [{"user": {"key": "a/b c+d%é\"\\"}, "action": "a/b c+d%é\"\\", "resource": {"type": "a/b c+d%é\"\\", "key": "a/b c+d%é\"\\", "tenant": "a/b c+d%é\"\\", "context": {"tenant": "a/b c+d%é\"\\"}}}]},
+      "reply": {"status": 200, "body": {"allow": [{"allow": true}]}},
+      "ok": [{"type": "a/b c+d%é\"\\", "key": "a/b c+d%é\"\\", "tenant": "a/b c+d%é\"\\"}]
+    },
+    {
+      "id": "permit.filterObjects/error",
+      "operation": "is_allowed_bulk_allowed_bulk_post",
+      "do": "permit.filterObjects",
+      "args": {"body": {"user": "john", "action": "read", "objects": ["document:budget"]}},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed/bulk", "body": [{"user": {"key": "john"}, "action": "read", "resource": {"type": "document", "key": "budget", "tenant": "default", "context": {"tenant": "default"}}}]},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["bulk_check", "What is wrong"]}
+    },
+    {
+      "id": "permit.checkInAllTenants/all",
+      "operation": "is_allowed_all_tenants_allowed_all_tenants_post",
+      "do": "permit.checkInAllTenants",
+      "args": {"body": {"user": {"key": "john", "first_name": "John", "last_name": "Doe", "email": "john@example.com", "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}}, "action": "read", "resource": {"type": "document", "key": "budget", "tenant": "acme", "attributes": {"secret": false}, "context": {"zone": "eu"}}, "context": {"ip": "10.0.0.1", "large": {"$int": "9007199254740993"}, "none": null}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed/all-tenants", "body": {"user": {"key": "john", "first_name": "John", "last_name": "Doe", "email": "john@example.com", "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}}, "action": "read", "resource": {"type": "document", "key": "budget", "tenant": "acme", "attributes": {"secret": false}, "context": {"zone": "eu"}}, "context": {"ip": "10.0.0.1", "large": {"$int": "9007199254740993"}, "none": null}}},
+      "reply": {"status": 200, "body": {"allowed_tenants": [{"allow": true, "tenant": {"key": "b", "attributes": {"tier": 1, "tags": [null]}}, "result": false}, {"allow": false, "tenant": {"key": "denied", "attributes": {}}, "result": true}, {"allow": true, "tenant": {"key": "a", "attributes": null}}]}},
+      "ok": [{"key": "b", "attributes": {"tier": 1, "tags": [null]}}, {"key": "a", "attributes": {}}]
+    },
+    {
+      "id": "permit.checkInAllTenants/required",
+      "operation": "is_allowed_all_tenants_allowed_all_tenants_post",
+      "do": "permit.checkInAllTenants",
+      "args": {"body": {"user": "john", "action": "read", "resource": "document:budget"}},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed/all-tenants", "body": {"user": {"key": "john"}, "action": "read", "resource": {"type": "document", "key": "budget", "tenant": "default"}}},
+      "reply": {"status": 200, "body": {"allowed_tenants": []}},
+      "ok": []
+    },
+    {
+      "id": "permit.checkInAllTenants/keys",
+      "operation": "is_allowed_all_tenants_allowed_all_tenants_post",
+      "do": "permit.checkInAllTenants",
+      "args": {"body": {"user": "a/b c+d%é\"\\", "action": "a/b c+d%é\"\\", "resource": {"type": "a/b c+d%é\"\\", "key": "a/b c+d%é\"\\", "tenant": "a/b c+d%é\"\\"}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed/all-tenants", "body": {"user": {"key": "a/b c+d%é\"\\"}, "action": "a/b c+d%é\"\\", "resource": {"type": "a/b c+d%é\"\\", "key": "a/b c+d%é\"\\", "tenant": "a/b c+d%é\"\\"}}},
+      "reply": {"status": 200, "body": {"allowed_tenants": []}},
+      "ok": []
+    },
+    {
+      "id": "permit.checkInAllTenants/error",
+      "operation": "is_allowed_all_tenants_allowed_all_tenants_post",
+      "do": "permit.checkInAllTenants",
+      "args": {"body": {"user": "john", "action": "read", "resource": "document:budget"}},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed/all-tenants", "body": {"user": {"key": "john"}, "action": "read", "resource": {"type": "document", "key": "budget", "tenant": "default"}}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["check_in_all_tenants", "What is wrong"]}
+    },
+    {
+      "id": "permit.getUserTenants/all",
+      "operation": "Get_User_Tenants_user_tenants_post",
+      "do": "permit.getUserTenants",
+      "args": {"body": {"user": {"key": "john", "first_name": "John", "last_name": "Doe", "email": "john@example.com", "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}}, "context": {"ip": "10.0.0.1", "large": {"$int": "9007199254740993"}, "none": null}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/user-tenants", "body": {"user": {"key": "john", "first_name": "John", "last_name": "Doe", "email": "john@example.com", "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}}, "context": {"ip": "10.0.0.1", "large": {"$int": "9007199254740993"}, "none": null}}},
+      "reply": {"status": 200, "body": [{"key": "b", "attributes": {"tier": 1, "tags": [null]}, "a_later_field": {"n": 1}}, {"key": "a"}]},
+      "ok": [{"key": "b", "attributes": {"tier": 1, "tags": [null]}}, {"key": "a", "attributes": {}}]
+    },
+    {
+      "id": "permit.getUserTenants/required",
+      "operation": "Get_User_Tenants_user_tenants_post",
+      "do": "permit.getUserTenants",
+      "args": {"body": {"user": "john"}},
+      "request": {"server": "pdp", "method": "POST", "target": "/user-tenants", "body": {"user": {"key": "john"}}},
+      "reply": {"status": 200, "body": []},
+      "ok": []
+    },
+    {
+      "id": "permit.getUserTenants/keys",
+      "operation": "Get_User_Tenants_user_tenants_post",
+      "do": "permit.getUserTenants",
+      "args": {"body": {"user": "a/b c+d%é\"\\"}},
+      "request": {"server": "pdp", "method": "POST", "target": "/user-tenants", "body": {"user": {"key": "a/b c+d%é\"\\"}}},
+      "reply": {"status": 200, "body": []},
+      "ok": []
+    },
+    {
+      "id": "permit.getUserTenants/error",
+      "operation": "Get_User_Tenants_user_tenants_post",
+      "do": "permit.getUserTenants",
+      "args": {"body": {"user": "john"}},
+      "request": {"server": "pdp", "method": "POST", "target": "/user-tenants", "body": {"user": {"key": "john"}}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["get_user_tenants", "What is wrong"]}
+    },
+    {
+      "id": "permit.getUserPermissions/all",
+      "operation": "Get_User_Permissions_user_permissions_post",
+      "do": "permit.getUserPermissions",
+      "args": {"body": {"user": {"key": "john", "first_name": "John", "last_name": "Doe", "email": "john@example.com", "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}}, "tenants": ["acme"], "resources": ["document:budget"], "resource_types": ["document", "__tenant"], "context": {"ip": "10.0.0.1", "large": {"$int": "9007199254740993"}, "none": null}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/user-permissions", "body": {"user": {"key": "john", "first_name": "John", "last_name": "Doe", "email": "john@example.com", "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}}, "tenants": ["acme"], "resources": ["document:budget"], "resource_types": ["document", "__tenant"], "context": {"ip": "10.0.0.1", "large": {"$int": "9007199254740993"}, "none": null}}},
+      "reply": {"status": 200, "body": {"__tenant:default": {"tenant": {"key": "default", "attributes": {}}, "permissions": ["document:read"], "roles": ["viewer"]}, "document:budget": {"tenant": {"key": "default", "attributes": {}}, "resource": {"type": "document", "key": "budget", "attributes": {"x": 1}}, "permissions": [], "roles": []}}},
+      "ok": {"__tenant:default": {"tenant": {"key": "default", "attributes": {}}, "permissions": ["document:read"], "roles": ["viewer"]}, "document:budget": {"tenant": {"key": "default", "attributes": {}}, "resource": {"type": "document", "key": "budget", "attributes": {"x": 1}}, "permissions": [], "roles": []}}
+    },
+    {
+      "id": "permit.getUserPermissions/required",
+      "operation": "Get_User_Permissions_user_permissions_post",
+      "do": "permit.getUserPermissions",
+      "args": {"body": {"user": "john"}},
+      "request": {"server": "pdp", "method": "POST", "target": "/user-permissions", "body": {"user": {"key": "john"}}},
+      "reply": {"status": 200, "body": {}},
+      "ok": {}
+    },
+    {
+      "id": "permit.getUserPermissions/keys",
+      "operation": "Get_User_Permissions_user_permissions_post",
+      "do": "permit.getUserPermissions",
+      "args": {"body": {"user": "a/b c+d%é\"\\", "tenants": ["a/b c+d%é\"\\"], "resources": ["a/b c+d%é\"\\"], "resource_types": ["a/b c+d%é\"\\"]}},
+      "request": {"server": "pdp", "method": "POST", "target": "/user-permissions", "body": {"user": {"key": "a/b c+d%é\"\\"}, "tenants": ["a/b c+d%é\"\\"], "resources": ["a/b c+d%é\"\\"], "resource_types": ["a/b c+d%é\"\\"]}},
+      "reply": {"status": 200, "body": {}},
+      "ok": {}
+    },
+    {
+      "id": "permit.getUserPermissions/error",
+      "operation": "Get_User_Permissions_user_permissions_post",
+      "do": "permit.getUserPermissions",
+      "args": {"body": {"user": "john"}},
+      "request": {"server": "pdp", "method": "POST", "target": "/user-permissions", "body": {"user": {"key": "john"}}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["get_user_permissions", "What is wrong"]}
+    },
+    {
+      "id": "permit.getAuthorizedUsers/all",
+      "operation": "authorized_users_authorized_users_post",
+      "do": "permit.getAuthorizedUsers",
+      "args": {"body": {"action": "read", "resource": {"type": "document", "key": "budget", "tenant": "acme", "attributes": {"secret": false}, "context": {"zone": "eu"}}, "context": {"ip": "10.0.0.1", "large": {"$int": "9007199254740993"}, "none": null}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/authorized_users", "body": {"action": "read", "resource": {"type": "document", "key": "budget", "tenant": "acme", "attributes": {"secret": false}, "context": {"zone": "eu", "tenant": "acme"}}, "context": {"ip": "10.0.0.1", "large": {"$int": "9007199254740993"}, "none": null}}},
+      "reply": {"status": 200, "body": {"resource": "document:budget", "tenant": "acme", "users": {"john": [{"user": "john", "tenant": "acme", "resource": "document:budget", "role": "document#viewer", "a_later_field": {"n": 1}}], "nobody": []}}},
+      "ok": {"resource": "document:budget", "tenant": "acme", "users": {"john": [{"user": "john", "tenant": "acme", "resource": "document:budget", "role": "document#viewer"}]}}
+    },
+    {
+      "id": "permit.getAuthorizedUsers/required",
+      "operation": "authorized_users_authorized_users_post",
+      "do": "permit.getAuthorizedUsers",
+      "args": {"body": {"action": "read", "resource": "document:budget"}},
+      "request": {"server": "pdp", "method": "POST", "target": "/authorized_users", "body": {"action": "read", "resource": {"type": "document", "key": "budget", "tenant": "default", "context": {"tenant": "default"}}}},
+      "reply": {"status": 200, "body": {"resource": "document:budget", "tenant": "default", "users": {}}},
+      "ok": {"resource": "document:budget", "tenant": "default", "users": {}}
+    },
+    {
+      "id": "permit.getAuthorizedUsers/keys",
+      "operation": "authorized_users_authorized_users_post",
+      "do": "permit.getAuthorizedUsers",
+      "args": {"body": {"action": "a/b c+d%é\"\\", "resource": {"type": "a/b c+d%é\"\\", "key": "a/b c+d%é\"\\", "tenant": "a/b c+d%é\"\\"}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/authorized_users", "body": {"action": "a/b c+d%é\"\\", "resource": {"type": "a/b c+d%é\"\\", "key": "a/b c+d%é\"\\", "tenant": "a/b c+d%é\"\\", "context": {"tenant": "a/b c+d%é\"\\"}}}},
+      "reply": {"status": 200, "body": {"resource": "document:budget", "tenant": "default", "users": {}}},
+      "ok": {"resource": "document:budget", "tenant": "default", "users": {}}
+    },
+    {
+      "id": "permit.getAuthorizedUsers/error",
+      "operation": "authorized_users_authorized_users_post",
+      "do": "permit.getAuthorizedUsers",
+      "args": {"body": {"action": "read", "resource": "document:budget"}},
+      "request": {"server": "pdp", "method": "POST", "target": "/authorized_users", "body": {"action": "read", "resource": {"type": "document", "key": "budget", "tenant": "default", "context": {"tenant": "default"}}}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["get_authorized_users", "What is wrong"]}
+    },
+    {
+      "id": "permit.getLocalRoleAssignments/all",
+      "operation": "list_role_assignments_local_role_assignments_get",
+      "do": "permit.getLocalRoleAssignments",
+      "args": {"query": {"page": 2, "per_page": 5, "resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": "acme", "user": "ann"}},
+      "request": {"server": "pdp", "method": "GET", "target": "/local/role_assignments?resource=document&resource_instance=document%3Adoc-1&role=editor&tenant=acme&user=ann&page=2&per_page=5"},
+      "reply": {"status": 200, "body": [{"resource_instance": "document:doc-1", "role": "editor", "tenant": "acme", "user": "ann", "a_later_field": {"n": 1}}]},
+      "ok": {"items": [{"resource_instance": "document:doc-1", "role": "editor", "tenant": "acme", "user": "ann"}]}
+    },
+    {
+      "id": "permit.getLocalRoleAssignments/required",
+      "operation": "list_role_assignments_local_role_assignments_get",
+      "do": "permit.getLocalRoleAssignments",
+      "args": {},
+      "request": {"server": "pdp", "method": "GET", "target": "/local/role_assignments?page=1"},
+      "reply": {"status": 200, "body": [{"role": "editor", "tenant": "acme", "user": "ann"}]},
+      "ok": {"items": [{"role": "editor", "tenant": "acme", "user": "ann"}]}
+    },
+    {
+      "id": "permit.getLocalRoleAssignments/keys",
+      "operation": "list_role_assignments_local_role_assignments_get",
+      "do": "permit.getLocalRoleAssignments",
+      "args": {"query": {"resource": "a/b c+d%é\"\\", "resource_instance": "a/b c+d%é\"\\", "role": "a/b c+d%é\"\\", "tenant": "a/b c+d%é\"\\", "user": "a/b c+d%é\"\\"}},
+      "request": {"server": "pdp", "method": "GET", "target": "/local/role_assignments?resource=a%2Fb%20c%2Bd%25%C3%A9%22%5C&resource_instance=a%2Fb%20c%2Bd%25%C3%A9%22%5C&role=a%2Fb%20c%2Bd%25%C3%A9%22%5C&tenant=a%2Fb%20c%2Bd%25%C3%A9%22%5C&user=a%2Fb%20c%2Bd%25%C3%A9%22%5C&page=1"},
+      "reply": {"status": 200, "body": [{"role": "editor", "tenant": "acme", "user": "ann"}]},
+      "ok": {"items": [{"role": "editor", "tenant": "acme", "user": "ann"}]}
+    },
+    {
+      "id": "permit.getLocalRoleAssignments/error",
+      "operation": "list_role_assignments_local_role_assignments_get",
+      "do": "permit.getLocalRoleAssignments",
+      "args": {},
+      "request": {"server": "pdp", "method": "GET", "target": "/local/role_assignments?page=1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["get_local_role_assignments", "What is wrong"]}
+    },
+    {
+      "id": "permit.getScope/all",
+      "operation": "get_api_key_scope",
+      "do": "permit.getScope",
+      "args": {},
+      "request": {"server": "api", "method": "GET", "target": "/v2/api-key/scope"},
+      "reply": {"status": 200, "body": {"environment_id": "903e3a94-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "a_later_field": {"n": 1}}},
+      "ok": {"project": "166d1f9c-0000-4000-8000-000000000001", "environment": "903e3a94-0000-4000-8000-000000000001"}
+    },
+    {
+      "id": "permit.getScope/required",
+      "operation": "get_api_key_scope",
+      "do": "permit.getScope",
+      "args": {},
+      "request": {"server": "api", "method": "GET", "target": "/v2/api-key/scope"},
+      "reply": {"status": 200, "body": {"organization_id": "32c8a3de-0000-4000-8000-000000000001"}},
+      "ok": {"project": null, "environment": null}
+    },
+    {
+      "id": "permit.getScope/error",
+      "operation": "get_api_key_scope",
+      "do": "permit.getScope",
+      "args": {},
+      "request": {"server": "api", "method": "GET", "target": "/v2/api-key/scope"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["get_api_key_scope", "What is wrong"]}
+    }
+  ]
+}
