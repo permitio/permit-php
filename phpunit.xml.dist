@@ -12,6 +12,8 @@
   <php>
     <!-- Tests look for secrets in a trace. The php.ini for production leaves arguments out. -->
     <ini name="zend.exception_ignore_args" value="0"/>
+    <!-- Some tests read 64 MiB, and PHP can need twice as much while it collects them. -->
+    <ini name="memory_limit" value="-1"/>
   </php>
   <testsuites>
     <testsuite name="SDK">
