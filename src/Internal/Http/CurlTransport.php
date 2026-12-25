@@ -103,6 +103,8 @@ final class CurlTransport implements Transport
             CURLOPT_TIMEOUT_MS => (int) max(1.0, ceil(min($seconds, self::MAX_SECONDS) * 1000)),
             CURLOPT_NOSIGNAL => true,
             CURLOPT_FRESH_CONNECT => $request->newConnection,
+            // A handle needs one connection. Each new one would stay open next to the others.
+            CURLOPT_MAXCONNECTS => 1,
             CURLOPT_SSL_VERIFYPEER => true,
             CURLOPT_SSL_VERIFYHOST => 2,
             // A proxy that opens a tunnel gets none of the headers, and none of its own are kept.

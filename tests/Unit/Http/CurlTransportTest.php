@@ -238,6 +238,7 @@ final class CurlTransportTest extends TestCase
         self::assertCount(3, array_unique([$get, $post, $delete]));
         self::assertSame(3, $this->server->connections());
         self::assertContains($last, [$get, $post, $delete]);
+        $this->assertOpenConnections(1);
     }
 
     #[Test]
