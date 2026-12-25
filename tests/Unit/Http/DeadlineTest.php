@@ -11,16 +11,28 @@ use PHPUnit\Framework\TestCase;
 final class DeadlineTest extends TestCase
 {
     #[Test]
-    public function countsDownToZero(): void
+    public function countsDown(): void
     {
-        $deadline = Deadline::after(0.02);
+        $deadline = Deadline::after(60.0);
 
         $first = $deadline->left();
-        self::assertGreaterThan(0.0, $first);
-        self::assertLessThanOrEqual(0.02, $first);
-        usleep(25_000);
+        usleep(1_000);
+        $second = $deadline->left();
+
+        self::assertLessThanOrEqual(60.0, $first);
+        self::assertLessThan($first, $second);
+        self::assertGreaterThan(30.0, $second);
+        self::assertSame(60.0, $deadline->seconds);
+    }
+
+    #[Test]
+    public function hasNothingLeftAfterTheEnd(): void
+    {
+        $deadline = Deadline::after(0.001);
+
+        usleep(2_000);
+
         self::assertSame(0.0, $deadline->left());
-        self::assertSame(0.02, $deadline->seconds);
     }
 
     #[Test]
