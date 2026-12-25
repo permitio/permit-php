@@ -120,6 +120,36 @@ final class Write
         }
     }
 
+    /**
+     * Returns a text that JSON and a URL can hold.
+     *
+     * @throws \InvalidArgumentException If it is not valid UTF-8
+     */
+    public static function text(#[\SensitiveParameter] string $text, string $path): string
+    {
+        return preg_match('//u', $text) === 1
+            ? $text
+            : throw self::refused($path, 'is not valid UTF-8');
+    }
+
+    /**
+     * Returns the place of a value for a message. A name with other characters than a key is shown
+     * as *.
+     *
+     * @throws \InvalidArgumentException If the name is not valid UTF-8
+     */
+    public static function place(string $path, int|string $name): string
+    {
+        if (\is_int($name)) {
+            return "{$path}[{$name}]";
+        }
+        if (preg_match('//u', $name) !== 1) {
+            throw self::refused($path, 'has a name that is not valid UTF-8');
+        }
+
+        return $path . '.' . (preg_match('/\A[A-Za-z0-9_-]{1,64}\z/', $name) === 1 ? $name : '*');
+    }
+
     /** Returns a value that json_encode() writes as it is. */
     private static function plain(
         #[\SensitiveParameter]
@@ -151,13 +181,6 @@ final class Write
                 'has the type ' . get_debug_type($value) . ', which JSON has no form for',
             ),
         };
-    }
-
-    private static function text(#[\SensitiveParameter] string $text, string $path): string
-    {
-        return preg_match('//u', $text) === 1
-            ? $text
-            : throw self::refused($path, 'is not valid UTF-8');
     }
 
     private static function number(
@@ -213,19 +236,6 @@ final class Write
         }
 
         return $plain;
-    }
-
-    /** Returns the place of a value. A name with other characters than a key is shown as *. */
-    private static function place(string $path, int|string $name): string
-    {
-        if (\is_int($name)) {
-            return "{$path}[{$name}]";
-        }
-        if (preg_match('//u', $name) !== 1) {
-            throw self::refused($path, 'has a name that is not valid UTF-8');
-        }
-
-        return $path . '.' . (preg_match('/\A[A-Za-z0-9_-]{1,64}\z/', $name) === 1 ? $name : '*');
     }
 
     private static function refused(string $path, string $problem): \InvalidArgumentException

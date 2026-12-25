@@ -62,6 +62,19 @@ final class AttributeFiltersTest extends TestCase
         yield 'a list' => [['a' => ['x']], \sprintf($type, 'array')];
         yield 'an endless number' => [['a' => INF], 'attributes.a is not a finite number.'];
         yield 'no number' => [['a' => NAN], 'attributes.a is not a finite number.'];
+        yield 'invalid UTF-8' => [['a' => "\xFF"], 'attributes.a is not valid UTF-8.'];
+        yield 'a name of digits' => [['12' => NAN], 'attributes[12] is not a finite number.'];
+        $name = "a\n[error] b\x1B[31m";
+        $type = str_replace('attributes.a', 'attributes.*', $type);
+        yield 'null under a name of two lines' => [[$name => null], \sprintf($type, 'null')];
+        yield 'no number under a name of two lines' => [
+            [$name => NAN],
+            'attributes.* is not a finite number.',
+        ];
+        yield 'invalid UTF-8 under a name of two lines' => [
+            [$name => "\xFF"],
+            'attributes.* is not valid UTF-8.',
+        ];
     }
 
     /** @param array<array-key, mixed> $attributes */
