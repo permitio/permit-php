@@ -125,13 +125,26 @@ final class EndpointTest extends TestCase
         );
     }
 
-    #[Test]
-    public function refusesAScopeWithAnotherMeaning(): void
+    /** @return iterable<string, array{Call, string}> */
+    public static function scopesWithAnotherMeaning(): iterable
     {
-        $call = Call::of(Route::get('get_project', '/v2/projects/{proj_id}'), 'a?b');
+        yield 'a project' => [
+            Call::of(Route::get('get_project', '/v2/projects/{proj_id}'), 'a?b'),
+            'get_project: proj_id has one of',
+        ];
+        $environment = Route::get('get_environment', '/v2/projects/{proj_id}/envs/{env_id}');
+        yield 'an environment' => [
+            Call::of($environment, 'a', 'b?c'),
+            'get_environment: env_id has one of',
+        ];
+    }
 
+    #[Test]
+    #[DataProvider('scopesWithAnotherMeaning')]
+    public function refusesAScopeWithAnotherMeaning(Call $call, string $problem): void
+    {
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('get_project: proj_id has one of');
+        $this->expectExceptionMessage($problem);
 
         self::api()->check($call);
     }
