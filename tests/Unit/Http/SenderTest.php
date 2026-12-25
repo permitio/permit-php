@@ -176,10 +176,9 @@ final class SenderTest extends TestCase
     #[Test]
     public function decidesByTheStatusOfAReplyThatIsTooLong(): void
     {
-        $long = StubServer::reply(503, '', ['Content-Length' => (string) (65 << 20)]);
-        $this->server->then([...$long, ['fill', 65 << 20]], StubServer::reply(201));
+        $this->server->then(StubServer::large(2 << 20, 503), StubServer::reply(201));
 
-        $reply = $this->send(Resend::IfFailed, seconds: 30.0);
+        $reply = $this->send(Resend::IfFailed);
 
         self::assertInstanceOf(Reply::class, $reply);
         self::assertSame(201, $reply->status);

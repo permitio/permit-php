@@ -11,8 +11,6 @@ namespace Permit\Internal\Http;
  */
 final class CurlTransport implements Transport
 {
-    private const int MAX_BODY = 64 * 1024 * 1024;
-
     /** The longest time that libcurl takes on every platform. */
     private const float MAX_SECONDS = 2_000_000.0;
 
@@ -45,7 +43,7 @@ final class CurlTransport implements Transport
         if ($left <= 0.0) {
             throw new NoReply('no time was left', timedOut: true, maybeSent: false);
         }
-        $reply = new ReplyReader(self::MAX_BODY);
+        $reply = new ReplyReader();
         $options = $this->options($request, $left) + $reply->options();
         $handle = $this->take();
         // Without this check, a request could go out without the options after the refused one.

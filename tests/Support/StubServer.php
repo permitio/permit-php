@@ -122,11 +122,11 @@ final class StubServer
         return [['send', base64_encode($bytes)]];
     }
 
-    /** @return Step Status 200 with a body of this length */
-    public static function large(int $bytes): array
+    /** @return Step A body of this length */
+    public static function large(int $bytes, int $status = 200): array
     {
         return [
-            ...self::reply(200, '', ['Content-Length' => (string) $bytes]),
+            ...self::reply($status, '', ['Content-Length' => (string) $bytes]),
             ['fill', $bytes],
         ];
     }

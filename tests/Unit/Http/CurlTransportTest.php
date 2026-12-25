@@ -21,8 +21,6 @@ use PHPUnit\Framework\TestCase;
  */
 final class CurlTransportTest extends TestCase
 {
-    private const int LIMIT = 64 * 1024 * 1024;
-
     private StubServer $server;
     private CurlTransport $transport;
 
@@ -387,27 +385,39 @@ final class CurlTransportTest extends TestCase
 
     // Size
 
-    #[Test]
-    public function reads64Mebibytes(): void
+    /** @return iterable<string, array{int, int}> The status, and the most bytes of the body */
+    public static function limits(): iterable
     {
-        $this->server->then(StubServer::large(self::LIMIT));
+        yield 'a result' => [200, 64 * 1024 * 1024];
+        yield 'a redirect' => [300, 1024 * 1024];
+        yield 'a refusal' => [422, 1024 * 1024];
+        yield 'a failure' => [503, 1024 * 1024];
+    }
+
+    #[Test]
+    #[DataProvider('limits')]
+    public function readsAReplyUpToTheLimit(int $status, int $limit): void
+    {
+        $this->server->then(StubServer::large($limit, $status));
 
         $reply = $this->send('GET', '/', seconds: 30.0);
 
         self::assertInstanceOf(Reply::class, $reply);
-        self::assertSame(self::LIMIT, \strlen($reply->body));
+        self::assertSame($status, $reply->status);
+        self::assertSame($limit, \strlen($reply->body));
         self::assertFalse($reply->cut);
     }
 
     #[Test]
-    public function keepsTheStatusOfALongerReply(): void
+    #[DataProvider('limits')]
+    public function keepsTheStatusOfALongerReply(int $status, int $limit): void
     {
-        $this->server->then(StubServer::large(self::LIMIT + 1), StubServer::reply(200, '{}'));
+        $this->server->then(StubServer::large($limit + 1, $status), StubServer::reply(200, '{}'));
 
         $reply = $this->send('GET', '/', seconds: 30.0);
 
         self::assertInstanceOf(Reply::class, $reply);
-        self::assertSame(200, $reply->status);
+        self::assertSame($status, $reply->status);
         self::assertTrue($reply->cut);
         self::assertSame('', $reply->body);
         self::assertInstanceOf(Reply::class, $this->send('GET', '/'));

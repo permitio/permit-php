@@ -9,7 +9,7 @@ final readonly class Reply
 {
     /**
      * @param array<string, string> $headers By name in lower case; of two equal names the first
-     * @param bool $cut Whether the body was longer than the limit. It is empty then.
+     * @param bool $cut Whether the body was longer than its limit. It is empty then.
      * @param bool $afterUnclear Whether the server may have acted on an earlier attempt of the call
      */
     public function __construct(

@@ -168,6 +168,7 @@ checks send keys in the body, so they have none of these limits.
   `UnexpectedResponseException`.
 - **Size.** A successful reply can have up to 64 MiB, and a longer one throws an
   `UnexpectedResponseException`. PHP needs several times the size of a reply to read it, so a reply
-  near the limit needs a `memory_limit` above the usual 128 MB. Read long lists in pages.
+  near the limit needs a `memory_limit` above the usual 128 MB. Read long lists in pages. If an
+  error reply has more than 1 MiB, the exception has its status and no details.
 - **JSON.** A reply that is not valid JSON, or that has a name twice in one object, throws an
   `UnexpectedResponseException`. Fields that this version does not know are ignored.
