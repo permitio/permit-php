@@ -82,6 +82,12 @@ final class StubServer
         return $this->ask(['do' => 'count'])['connections'];
     }
 
+    /** Returns how many connections are open now. */
+    public function open(): int
+    {
+        return $this->ask(['do' => 'count'])['open'];
+    }
+
     /** Returns how many planned steps no request has used. */
     public function unused(): int
     {
@@ -176,12 +182,12 @@ final class StubServer
 
     /**
      * @param array<string, mixed> $command
-     * @return array{connections: int, requests: list<Received>, unused: int}
+     * @return array{connections: int, open: int, requests: list<Received>, unused: int}
      */
     private function ask(array $command): array
     {
         fwrite($this->pipes[0], json_encode($command, JSON_THROW_ON_ERROR) . "\n");
-        /** @var array{connections: int, requests: list<Received>, unused: int} $answer */
+        /** @var array{connections: int, open: int, requests: list<Received>, unused: int} $answer */
         $answer = json_decode($this->line(), true, 512, JSON_THROW_ON_ERROR);
 
         return $answer;

@@ -70,6 +70,7 @@ while (true) {
         array_push($plan, ...$command['steps'] ?? []);
         echo json_encode([
             'connections' => $accepted,
+            'open' => count($connections),
             'requests' => $command['do'] === 'requests' ? $requests : [],
             'unused' => count($plan),
         ], JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE), "\n";

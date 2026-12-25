@@ -52,8 +52,7 @@ final class CurlTransport implements Transport
         $sent = curl_getinfo($handle, CURLINFO_PRETRANSFER_TIME) > 0.0;
         $error = curl_errno($handle);
         $why = curl_error($handle);
-        curl_reset($handle);
-        $this->idle[] = $handle;
+        $this->keep($handle);
         if ($reply->tooLong || ($done !== false && $error === CURLE_OK)) {
             return new Reply($status, $reply->headers, $reply->body, cut: $reply->tooLong);
         }
@@ -78,6 +77,15 @@ final class CurlTransport implements Transport
         }
 
         return array_pop($this->idle) ?? curl_init();
+    }
+
+    /** Keeps the connections for later calls, unless the handler of a signal closed the client. */
+    private function keep(\CurlHandle $handle): void
+    {
+        curl_reset($handle);
+        if (!$this->closed) {
+            $this->idle[] = $handle;
+        }
     }
 
     /** @return array<int, mixed> */

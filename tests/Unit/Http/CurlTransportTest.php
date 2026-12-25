@@ -330,21 +330,11 @@ final class CurlTransportTest extends TestCase
     {
         $this->server->then(StubServer::drip(0.02), StubServer::reply(200, '"inner"'));
         $inner = null;
-        pcntl_async_signals(true);
-        pcntl_signal(SIGUSR1, function () use (&$inner): void {
+
+        $outer = $this->interrupt(function () use (&$inner): void {
             $inner = $this->send('GET', '/inner');
             $this->server->stop();
         });
-        $pipes = [];
-        $sender = proc_open(['/bin/sh', '-c', 'sleep 0.1; kill -USR1 ' . getmypid()], [], $pipes);
-        self::assertIsResource($sender);
-        try {
-            $outer = $this->send('GET', '/outer', seconds: 10.0);
-        } finally {
-            pcntl_signal(SIGUSR1, SIG_DFL);
-            pcntl_async_signals(false);
-            proc_close($sender);
-        }
 
         self::assertInstanceOf(Reply::class, $inner);
         self::assertSame('"inner"', $inner->body);
@@ -381,6 +371,17 @@ final class CurlTransportTest extends TestCase
         $this->expectExceptionObject(new \LogicException('The Permit client is closed.'));
 
         $this->send('GET', '/');
+    }
+
+    #[Test]
+    public function endsTheConnectionOfACallThatIsRunningAtClose(): void
+    {
+        $this->server->then(StubServer::delayed(0.3, StubServer::reply(200)));
+
+        $reply = $this->interrupt($this->transport->close(...));
+
+        self::assertInstanceOf(Reply::class, $reply);
+        $this->assertOpenConnections(0);
     }
 
     // Size
@@ -560,6 +561,32 @@ final class CurlTransportTest extends TestCase
 
         self::assertStringContainsString('CurlTransport', $shown);
         self::assertStringNotContainsString(Values::SECRET, $shown);
+    }
+
+    /** Sends a request to the server, and runs the handler of a signal before the reply ends. */
+    private function interrupt(\Closure $handler): Reply|NoReply
+    {
+        pcntl_async_signals(true);
+        pcntl_signal(SIGUSR1, static fn() => $handler());
+        $pipes = [];
+        $sender = proc_open(['/bin/sh', '-c', 'sleep 0.1; kill -USR1 ' . getmypid()], [], $pipes);
+        self::assertIsResource($sender);
+        try {
+            return $this->send('GET', '/outer', seconds: 10.0);
+        } finally {
+            pcntl_signal(SIGUSR1, SIG_DFL);
+            pcntl_async_signals(false);
+            proc_close($sender);
+        }
+    }
+
+    /** The server sees the end of a connection a moment later. */
+    private function assertOpenConnections(int $expected): void
+    {
+        for ($try = 0; $try < 100 && $this->server->open() !== $expected; ++$try) {
+            usleep(10_000);
+        }
+        self::assertSame($expected, $this->server->open());
     }
 
     private function send(
