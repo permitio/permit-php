@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Permit\Tests\Unit;
 
+use Permit\CheckUser;
 use Permit\Internal\Arguments;
 use Permit\Model;
 use Permit\Model\UserUpdate;
@@ -163,6 +164,16 @@ final class ArgumentsTest extends TestCase
         yield 'a blank text' => [['a', ' '], 'tenants[1] is blank.'];
         yield 'invalid UTF-8' => [["\xFF"], 'tenants[0] is not valid UTF-8.'];
         yield 'null' => [[null], 'tenants[0] is a value of the type null, and not a text.'];
+    }
+
+    #[Test]
+    public function refusesTheTextFormOfAModelInAListOfTexts(): void
+    {
+        $this->expectExceptionObject(new \InvalidArgumentException(
+            'users[1] is the text form of a model. Pass the key that the model has.',
+        ));
+
+        Arguments::texts('users', ['a', (string) new CheckUser('ann')]);
     }
 
     /** @param array<array-key, mixed> $texts */

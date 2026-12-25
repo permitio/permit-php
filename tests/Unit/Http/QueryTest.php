@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Permit\Tests\Unit\Http;
 
+use Permit\CheckUser;
 use Permit\Internal\Http\Query;
 use Permit\Model\SearchOperator;
 use Permit\NotSet;
@@ -120,6 +121,10 @@ final class QueryTest extends TestCase
             'A query cannot have a number that is not finite.',
         ];
         yield 'an empty list' => [['a' => []], 'The query a is an empty list.'];
+        yield 'a model in place of its key' => [
+            ['a' => (string) new CheckUser('ann')],
+            'The query a is the text form of a model. Pass the key that the model has.',
+        ];
     }
 
     /** @param array<string, string|int|float|bool|list<string>|null> $values */

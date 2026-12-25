@@ -4,7 +4,12 @@ declare(strict_types=1);
 
 namespace Permit\Tests\Unit\Json;
 
+use Permit\AuthZen\AuthZenSubject;
+use Permit\CheckUser;
+use Permit\Decision\TenantDetails;
 use Permit\Internal\Json\Write;
+use Permit\Model;
+use Permit\Model\UserUpdate;
 use Permit\NotSet;
 use Permit\ProxyConfigSecret;
 use Permit\Secret;
@@ -84,6 +89,44 @@ final class WriteTest extends TestCase
                 . '"email":"a@example.com","key":"a","kind":"second",'
                 . '"parts":[{"attributes":{"x":1},"key":"b"}],"secret":"s3cret"}',
             Write::encode($sample, 'body'),
+        );
+    }
+
+    /** @return iterable<string, array{Model}> */
+    public static function models(): iterable
+    {
+        yield 'a model of the API' => [new UserUpdate(email: 'a@example.com')];
+        yield 'a model without a value' => [new UserUpdate()];
+        yield 'a user of a check' => [new CheckUser('ann')];
+        yield 'a part of a decision' => [new TenantDetails('acme', [])];
+        yield 'an AuthZEN subject' => [new AuthZenSubject('user', 'ann')];
+    }
+
+    /** PHP makes this text of a model if the file of the caller has no strict types. */
+    #[Test]
+    #[DataProvider('models')]
+    public function refusesAModelInPlaceOfAKey(Model $model): void
+    {
+        $this->expectExceptionObject(new \InvalidArgumentException(
+            'samples[0].parts[0].key is the text form of a model. Pass the key that the model has.',
+        ));
+
+        Write::encode([new Sample('a', parts: [new Sample((string) $model)])], 'samples');
+    }
+
+    /** A description can have any text, and so can an attribute. */
+    #[Test]
+    public function writesOtherTextsThatLookLikeAModel(): void
+    {
+        $texts = ['Rule{"id":5}', 'Rule{}', 'Permit{}', 'UserUpdate', 'UserUpdate{id}'];
+        foreach ($texts as $text) {
+            $json = json_encode(['key' => $text], JSON_THROW_ON_ERROR);
+            self::assertSame($json, Write::encode(new Sample($text), 'body'));
+        }
+        $note = (string) new UserUpdate();
+        self::assertSame(
+            '{"attributes":{"note":"UserUpdate{}"},"key":"a"}',
+            Write::encode(new Sample('a', attributes: ['note' => $note]), 'body'),
         );
     }
 

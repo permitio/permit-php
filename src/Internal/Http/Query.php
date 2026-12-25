@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Permit\Internal\Http;
 
+use Permit\Internal\Arguments;
 use Permit\Internal\Dump;
 use Permit\NotSet;
 
@@ -102,7 +103,7 @@ final readonly class Query
         return match (true) {
             \is_bool($item) => $item ? 'true' : 'false',
             \is_string($item) => preg_match('//u', $item) === 1
-                ? $item
+                ? Arguments::noModel("The query {$name}", $item)
                 : throw new \InvalidArgumentException("The query {$name} is not valid UTF-8."),
             default => self::decimal($item),
         };

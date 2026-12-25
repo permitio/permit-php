@@ -175,12 +175,31 @@ final class Write
             $value instanceof \BackedEnum => $value->value,
             $value instanceof \stdClass => self::fields($value, $path, $level, $anyNumber),
             $value instanceof Model
-                => self::fields($value->jsonSerialize(), $path, $level, $anyNumber),
+                => self::fields(self::named($value, $path), $path, $level, $anyNumber),
             default => throw self::refused(
                 $path,
                 'has the type ' . get_debug_type($value) . ', which JSON has no form for',
             ),
         };
+    }
+
+    /**
+     * Returns the fields of a model. Refuses one with a model in place of its key, because a bulk
+     * call skips a key that does not exist. Attributes keep any text.
+     */
+    private static function named(Model $model, string $path): \stdClass
+    {
+        $fields = $model->jsonSerialize();
+        foreach ((array) $fields as $name => $value) {
+            if (\is_string($value) && Arguments::isModel($value)) {
+                throw self::refused(
+                    self::place($path, $name),
+                    'is the text form of a model. Pass the key that the model has',
+                );
+            }
+        }
+
+        return $fields;
     }
 
     private static function number(

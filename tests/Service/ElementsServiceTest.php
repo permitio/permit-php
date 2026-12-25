@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Permit\Tests\Service;
 
+use Permit\CheckUser;
 use Permit\Exception\ServerException;
 use Permit\Filter\ElementsAccessRequestFilter;
 use Permit\Filter\OperationApprovalFilter;
@@ -74,6 +75,25 @@ final class ElementsServiceTest extends ServiceTestCase
         self::assertSame('No such user', $login->error);
         self::assertSame(404, $login->errorCode);
         self::assertNull($login->elementsToken);
+    }
+
+    /** PHP makes this text of a user if the file of the caller has no strict types. */
+    #[Test]
+    public function refusesAModelInPlaceOfAKeyOfALogin(): void
+    {
+        $elements = $this->permit->elements();
+        $model = (string) new CheckUser('ann');
+
+        foreach (['user' => [$model, 'acme'], 'tenant' => ['ann', $model]] as $name => $keys) {
+            $refusal = self::thrownBy(static fn(): mixed => $elements->loginAs(...$keys));
+
+            self::assertInstanceOf(\InvalidArgumentException::class, $refusal);
+            self::assertSame(
+                "{$name} is the text form of a model. Pass the key that the model has.",
+                $refusal->getMessage(),
+            );
+        }
+        $this->assertNothingSent();
     }
 
     #[Test]

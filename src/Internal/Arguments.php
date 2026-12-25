@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Permit\Internal;
 
+use Permit\Model;
 use Permit\NotSet;
 use Permit\Secret;
 
@@ -16,10 +17,10 @@ use Permit\Secret;
 final class Arguments
 {
     /**
-     * How the text form of a {@see \Permit\Model} starts, which no key of Permit does. In a file
-     * without strict types, PHP makes this text of a model that is passed in place of a key.
+     * How the text form of a {@see Model} starts, which no key of Permit does. In a file without
+     * strict types, PHP makes this text of a model that is passed in place of a key.
      */
-    private const string MODEL = '/\A[A-Z]\w*\{(?:"|\}\z)/';
+    private const string MODEL = '/\A([A-Z]\w*)\{(?:"|\}\z)/';
 
     /** Returns whether a text is empty or has nothing but spaces. Invalid UTF-8 counts as blank. */
     public static function blank(string $text): bool
@@ -46,6 +47,38 @@ final class Arguments
 
         return self::blank($text)
             ? throw new \InvalidArgumentException("{$name} is blank.")
+            : $text;
+    }
+
+    /**
+     * Returns whether a text is the text form of a model of the SDK. This looks for the class, for
+     * a text that can be a description as well as a key.
+     */
+    public static function isModel(string $text): bool
+    {
+        if (preg_match(self::MODEL, $text, $part) !== 1) {
+            return false;
+        }
+        foreach (['', 'AuthZen\\', 'Decision\\', 'Model\\'] as $namespace) {
+            if (is_subclass_of("Permit\\{$namespace}{$part[1]}", Model::class)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Returns a text as it is, also a blank one, if it is not the text form of a model.
+     *
+     * @throws \InvalidArgumentException If it is one
+     */
+    public static function noModel(string $name, string $text): string
+    {
+        return self::isModel($text)
+            ? throw new \InvalidArgumentException(
+                "{$name} is the text form of a model. Pass the key that the model has.",
+            )
             : $text;
     }
 
@@ -77,7 +110,7 @@ final class Arguments
         $checked = [];
         foreach (self::list($name, $texts) as $index => $text) {
             $checked[] = \is_string($text)
-                ? $text
+                ? self::noModel("{$name}[{$index}]", $text)
                 : throw self::isNot('a text', "{$name}[{$index}]", $text);
         }
 

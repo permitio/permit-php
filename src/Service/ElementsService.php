@@ -68,7 +68,10 @@ final readonly class ElementsService
     public function loginAs(string $user, string $tenant): ElementsLogin
     {
         $call = Call::of(Route::post('elements_login_as', '/v2/auth/elements_login_as'))
-            ->withBody('login', ['tenant_id' => $tenant, 'user_id' => $user]);
+            ->withBody('login', [
+                'tenant_id' => Arguments::noModel('tenant', $tenant),
+                'user_id' => Arguments::noModel('user', $user),
+            ]);
 
         return $this->api->call($call, ElementsLogin::read(...));
     }

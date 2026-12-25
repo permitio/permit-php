@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Permit\Tests\Service;
 
+use Permit\CheckUser;
 use Permit\Exception\ApiException;
 use Permit\Exception\ConflictException;
 use Permit\Exception\ConnectionException;
@@ -416,6 +417,30 @@ final class RoleAssignmentsServiceTest extends ServiceTestCase
             // @phpstan-ignore argument.type (PHP only checks a list at run time.)
             static fn() => $assignments->bulkUnassign([$remove, $create]),
         );
+        $this->assertNothingSent();
+    }
+
+    /** PHP makes this text of a user if the file of the caller has no strict types. */
+    #[Test]
+    public function refusesAModelInPlaceOfAKey(): void
+    {
+        $assignments = $this->permit->roleAssignments();
+        $user = (string) new CheckUser('ann');
+        $remove = new RoleAssignmentRemove('admin', $user, 'acme');
+        $create = new RoleAssignmentCreate('admin', $user, tenant: 'acme');
+        $message = '%s.user is the text form of a model. Pass the key that the model has.';
+        $one = \sprintf($message, 'assignment');
+        $second = \sprintf($message, 'assignments[1]');
+
+        self::assertRefuses($one, static fn() => $assignments->assign($create));
+        self::assertRefuses($one, static fn() => $assignments->unassign($remove));
+        self::assertRefuses($second, static fn() => $assignments->bulkAssign(
+            [self::toAssign()[0], $create],
+            MissingUserPolicy::Create,
+        ));
+        self::assertRefuses($second, static fn() => $assignments->bulkUnassign(
+            [self::toUnassign()[0], $remove],
+        ));
         $this->assertNothingSent();
     }
 
