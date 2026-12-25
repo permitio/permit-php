@@ -36,6 +36,8 @@ final class NoReply extends \RuntimeException
             // This one names the host. With an "@" and a slash in it, that is a part of a password.
             $error === CURLE_COULDNT_RESOLVE_PROXY
                 => 'libcurl cannot find the host of the proxy that https_proxy or all_proxy names',
+            // The transport stopped curl from sending the request a second time.
+            $error === CURLE_ABORTED_BY_CALLBACK => 'the open connection was lost',
             $why === '' => (string) curl_strerror($error),
             default => $why,
         };

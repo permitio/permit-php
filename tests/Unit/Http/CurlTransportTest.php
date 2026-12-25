@@ -282,6 +282,7 @@ final class CurlTransportTest extends TestCase
             self::assertInstanceOf(NoReply::class, $result);
             self::assertFalse($result->timedOut);
             self::assertTrue($result->maybeSent);
+            self::assertSame(!$new, $result->getMessage() === 'the open connection was lost');
         }
         $this->server->then(StubServer::reply(200));
         self::assertInstanceOf(Reply::class, $this->send('GET', '/third'));
