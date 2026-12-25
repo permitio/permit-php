@@ -16,22 +16,22 @@ use Permit\NotSet;
 final readonly class PdpDataRefreshRequest extends Model
 {
     /**
-     * @param string|null $reason Optional human-readable reason for the refresh, propagated to the
-     *     OPAL DataUpdate and visible in PDP/OPAL logs. Null is left out.
-     * @param int|null $shardId For sharded PDPs, target only this shard. When omitted, the refresh
-     *     targets the PDP's main topic (all shards). Null is left out.
+     * @param string|NotSet $reason Optional human-readable reason for the refresh, propagated to
+     *     the OPAL DataUpdate and visible in PDP/OPAL logs.
+     * @param int|NotSet $shardId For sharded PDPs, target only this shard. When omitted, the
+     *     refresh targets the PDP's main topic (all shards).
      */
     public function __construct(
-        public ?string $reason = null,
-        public ?int $shardId = null,
+        public string|NotSet $reason = NotSet::Value,
+        public int|NotSet $shardId = NotSet::Value,
     ) {}
 
     /** @internal */
     public function wire(): array
     {
         return [
-            'reason' => $this->reason ?? NotSet::Value,
-            'shard_id' => $this->shardId ?? NotSet::Value,
+            'reason' => $this->reason,
+            'shard_id' => $this->shardId,
         ];
     }
 }

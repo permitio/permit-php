@@ -420,15 +420,15 @@ abstract readonly class Permit\Model implements JsonSerializable, Stringable
   function jsonSerialize(): stdClass
 
 final readonly class Permit\Model\AccessRequestCreateDetails extends Permit\Model
-  readonly ?string $resource
-  readonly ?string $resourceInstance
+  readonly Permit\NotSet|string $resource
+  readonly Permit\NotSet|string $resourceInstance
   readonly string $role
   readonly string $tenant
   function __construct(
     string $tenant,
     string $role,
-    ?string $resource = null,
-    ?string $resourceInstance = null,
+    Permit\NotSet|string $resource = Permit\NotSet::Value,
+    Permit\NotSet|string $resourceInstance = Permit\NotSet::Value,
   )
 
 final readonly class Permit\Model\AccessRequestDetails extends Permit\Model
@@ -486,9 +486,12 @@ final readonly class Permit\Model\AccessRequestReviewDeny extends Permit\Model
   function __construct(Permit\NotSet|string $reviewerComment = Permit\NotSet::Value)
 
 final readonly class Permit\Model\AccessRequestUserCreate extends Permit\Model
-  readonly ?string $reason
   readonly Permit\Model\AccessRequestCreateDetails $details
-  function __construct(Permit\Model\AccessRequestCreateDetails $details, ?string $reason = null)
+  readonly Permit\NotSet|string $reason
+  function __construct(
+    Permit\Model\AccessRequestCreateDetails $details,
+    Permit\NotSet|string $reason = Permit\NotSet::Value,
+  )
 
 final readonly class Permit\Model\ActionBlockEditable extends Permit\Model
   readonly Permit\NotSet|array|null $attributes
@@ -535,21 +538,21 @@ enum Permit\Model\ApiErrorCode: string
   case UnsupportedAttributeType = 'UNSUPPORTED_ATTRIBUTE_TYPE'
 
 final readonly class Permit\Model\ApiKeyCreate extends Permit\Model
-  readonly ?string $environmentId
-  readonly ?string $name
-  readonly ?string $projectId
-  readonly Permit\Model\ApiKeyObjectType|string|null $objectType
-  readonly Permit\Model\ApiKeyOwnerType|string|null $ownerType
-  readonly Permit\Model\MemberAccessLevel|string|null $accessLevel
+  readonly Permit\Model\ApiKeyObjectType|Permit\NotSet|string $objectType
+  readonly Permit\Model\ApiKeyOwnerType|Permit\NotSet|string $ownerType
+  readonly Permit\Model\MemberAccessLevel|Permit\NotSet|string $accessLevel
+  readonly Permit\NotSet|string $environmentId
+  readonly Permit\NotSet|string $name
+  readonly Permit\NotSet|string $projectId
   readonly string $organizationId
   function __construct(
     string $organizationId,
-    Permit\Model\MemberAccessLevel|string|null $accessLevel = null,
-    ?string $environmentId = null,
-    ?string $name = null,
-    Permit\Model\ApiKeyObjectType|string|null $objectType = null,
-    Permit\Model\ApiKeyOwnerType|string|null $ownerType = null,
-    ?string $projectId = null,
+    Permit\Model\MemberAccessLevel|Permit\NotSet|string $accessLevel = Permit\NotSet::Value,
+    Permit\NotSet|string $environmentId = Permit\NotSet::Value,
+    Permit\NotSet|string $name = Permit\NotSet::Value,
+    Permit\Model\ApiKeyObjectType|Permit\NotSet|string $objectType = Permit\NotSet::Value,
+    Permit\Model\ApiKeyOwnerType|Permit\NotSet|string $ownerType = Permit\NotSet::Value,
+    Permit\NotSet|string $projectId = Permit\NotSet::Value,
   )
 
 enum Permit\Model\ApiKeyObjectType: string
@@ -708,21 +711,21 @@ final readonly class Permit\Model\BulkRoleUnassignmentReport extends Permit\Mode
   readonly int $assignmentsRemoved
 
 final readonly class Permit\Model\ConditionSetCreate extends Permit\Model
-  readonly ?array $conditions
   readonly ?string $description
-  readonly ?string $parentId
-  readonly ?string $resourceId
-  readonly Permit\Model\ConditionSetType|string|null $type
+  readonly Permit\Model\ConditionSetType|Permit\NotSet|string $type
+  readonly Permit\NotSet|array $conditions
+  readonly Permit\NotSet|string $parentId
+  readonly Permit\NotSet|string $resourceId
   readonly string $key
   readonly string $name
   function __construct(
     string $key,
     string $name,
-    ?array $conditions = null,
+    Permit\NotSet|array $conditions = Permit\NotSet::Value,
     ?string $description = null,
-    ?string $parentId = null,
-    ?string $resourceId = null,
-    Permit\Model\ConditionSetType|string|null $type = null,
+    Permit\NotSet|string $parentId = Permit\NotSet::Value,
+    Permit\NotSet|string $resourceId = Permit\NotSet::Value,
+    Permit\Model\ConditionSetType|Permit\NotSet|string $type = Permit\NotSet::Value,
   )
 
 final readonly class Permit\Model\ConditionSetRead extends Permit\Model
@@ -748,8 +751,8 @@ final readonly class Permit\Model\ConditionSetRenderIssueRead extends Permit\Mod
   readonly string $message
 
 final readonly class Permit\Model\ConditionSetRuleCreate extends Permit\Model
-  readonly ?bool $isResource
-  readonly ?bool $isRole
+  readonly Permit\NotSet|bool $isResource
+  readonly Permit\NotSet|bool $isRole
   readonly string $permission
   readonly string $resourceSet
   readonly string $userSet
@@ -757,8 +760,8 @@ final readonly class Permit\Model\ConditionSetRuleCreate extends Permit\Model
     string $userSet,
     string $permission,
     string $resourceSet,
-    ?bool $isResource = null,
-    ?bool $isRole = null,
+    Permit\NotSet|bool $isResource = Permit\NotSet::Value,
+    Permit\NotSet|bool $isRole = Permit\NotSet::Value,
   )
 
 final readonly class Permit\Model\ConditionSetRuleRead extends Permit\Model
@@ -850,9 +853,9 @@ final readonly class Permit\Model\DerivedRoleRuleRead extends Permit\Model
   readonly string $roleId
 
 final readonly class Permit\Model\ElementsConfigCreate extends Permit\Model
-  readonly ?Permit\Model\WebhookCreateWithElements $webhook
-  readonly ?bool $emailNotifications
   readonly Permit\Model\ElementsType|string $elementsType
+  readonly Permit\Model\WebhookCreateWithElements|Permit\NotSet $webhook
+  readonly Permit\NotSet|bool $emailNotifications
   readonly array $rolesToLevels
   readonly array $settings
   readonly string $key
@@ -863,8 +866,8 @@ final readonly class Permit\Model\ElementsConfigCreate extends Permit\Model
     Permit\Model\ElementsType|string $elementsType,
     array $settings,
     array $rolesToLevels,
-    ?bool $emailNotifications = null,
-    ?Permit\Model\WebhookCreateWithElements $webhook = null,
+    Permit\NotSet|bool $emailNotifications = Permit\NotSet::Value,
+    Permit\Model\WebhookCreateWithElements|Permit\NotSet $webhook = Permit\NotSet::Value,
   )
 
 final readonly class Permit\Model\ElementsConfigRead extends Permit\Model
@@ -915,15 +918,15 @@ enum Permit\Model\ElementsType: string
   case UserManagement = 'user_management'
 
 final readonly class Permit\Model\EnvironmentCopy extends Permit\Model
-  readonly ?Permit\Model\EnvironmentCopyScope $scope
-  readonly ?bool $deleteTargetOnlyConditionSets
-  readonly Permit\Model\EnvironmentCopyConflictStrategy|string|null $conflictStrategy
+  readonly Permit\Model\EnvironmentCopyConflictStrategy|Permit\NotSet|string $conflictStrategy
+  readonly Permit\Model\EnvironmentCopyScope|Permit\NotSet $scope
   readonly Permit\Model\EnvironmentCopyTarget $targetEnvironment
+  readonly Permit\NotSet|bool $deleteTargetOnlyConditionSets
   function __construct(
     Permit\Model\EnvironmentCopyTarget $targetEnvironment,
-    Permit\Model\EnvironmentCopyConflictStrategy|string|null $conflictStrategy = null,
-    ?bool $deleteTargetOnlyConditionSets = null,
-    ?Permit\Model\EnvironmentCopyScope $scope = null,
+    Permit\Model\EnvironmentCopyConflictStrategy|Permit\NotSet|string $conflictStrategy = Permit\NotSet::Value,
+    Permit\NotSet|bool $deleteTargetOnlyConditionSets = Permit\NotSet::Value,
+    Permit\Model\EnvironmentCopyScope|Permit\NotSet $scope = Permit\NotSet::Value,
   )
 
 enum Permit\Model\EnvironmentCopyConflictStrategy: string
@@ -931,46 +934,49 @@ enum Permit\Model\EnvironmentCopyConflictStrategy: string
   case Overwrite = 'overwrite'
 
 final readonly class Permit\Model\EnvironmentCopyScope extends Permit\Model
-  readonly ?Permit\Model\EnvironmentCopyScopeFilters $customPolicies
-  readonly ?Permit\Model\EnvironmentCopyScopeFilters $resourceSets
-  readonly ?Permit\Model\EnvironmentCopyScopeFilters $resources
-  readonly ?Permit\Model\EnvironmentCopyScopeFilters $roles
-  readonly ?Permit\Model\EnvironmentCopyScopeFilters $userSets
+  readonly Permit\Model\EnvironmentCopyScopeFilters|Permit\NotSet $customPolicies
+  readonly Permit\Model\EnvironmentCopyScopeFilters|Permit\NotSet $resourceSets
+  readonly Permit\Model\EnvironmentCopyScopeFilters|Permit\NotSet $resources
+  readonly Permit\Model\EnvironmentCopyScopeFilters|Permit\NotSet $roles
+  readonly Permit\Model\EnvironmentCopyScopeFilters|Permit\NotSet $userSets
   function __construct(
-    ?Permit\Model\EnvironmentCopyScopeFilters $customPolicies = null,
-    ?Permit\Model\EnvironmentCopyScopeFilters $resourceSets = null,
-    ?Permit\Model\EnvironmentCopyScopeFilters $resources = null,
-    ?Permit\Model\EnvironmentCopyScopeFilters $roles = null,
-    ?Permit\Model\EnvironmentCopyScopeFilters $userSets = null,
+    Permit\Model\EnvironmentCopyScopeFilters|Permit\NotSet $customPolicies = Permit\NotSet::Value,
+    Permit\Model\EnvironmentCopyScopeFilters|Permit\NotSet $resourceSets = Permit\NotSet::Value,
+    Permit\Model\EnvironmentCopyScopeFilters|Permit\NotSet $resources = Permit\NotSet::Value,
+    Permit\Model\EnvironmentCopyScopeFilters|Permit\NotSet $roles = Permit\NotSet::Value,
+    Permit\Model\EnvironmentCopyScopeFilters|Permit\NotSet $userSets = Permit\NotSet::Value,
   )
 
 final readonly class Permit\Model\EnvironmentCopyScopeFilters extends Permit\Model
-  readonly ?array $exclude
-  readonly ?array $include
-  function __construct(?array $exclude = null, ?array $include = null)
+  readonly Permit\NotSet|array $exclude
+  readonly Permit\NotSet|array $include
+  function __construct(
+    Permit\NotSet|array $exclude = Permit\NotSet::Value,
+    Permit\NotSet|array $include = Permit\NotSet::Value,
+  )
 
 final readonly class Permit\Model\EnvironmentCopyTarget extends Permit\Model
-  readonly ?Permit\Model\EnvironmentCreate $newEnvironment
-  readonly ?string $existing
+  readonly Permit\Model\EnvironmentCreate|Permit\NotSet $newEnvironment
+  readonly Permit\NotSet|string $existing
   function __construct(
-    ?string $existing = null,
-    ?Permit\Model\EnvironmentCreate $newEnvironment = null,
+    Permit\NotSet|string $existing = Permit\NotSet::Value,
+    Permit\Model\EnvironmentCreate|Permit\NotSet $newEnvironment = Permit\NotSet::Value,
   )
 
 final readonly class Permit\Model\EnvironmentCreate extends Permit\Model
-  readonly ?Permit\Model\JwksConfig $jwks
-  readonly ?array $settings
-  readonly ?string $customBranchName
   readonly ?string $description
+  readonly Permit\Model\JwksConfig|Permit\NotSet $jwks
+  readonly Permit\NotSet|array $settings
+  readonly Permit\NotSet|string $customBranchName
   readonly string $key
   readonly string $name
   function __construct(
     string $key,
     string $name,
-    ?string $customBranchName = null,
+    Permit\NotSet|string $customBranchName = Permit\NotSet::Value,
     ?string $description = null,
-    ?Permit\Model\JwksConfig $jwks = null,
-    ?array $settings = null,
+    Permit\Model\JwksConfig|Permit\NotSet $jwks = Permit\NotSet::Value,
+    Permit\NotSet|array $settings = Permit\NotSet::Value,
   )
 
 final readonly class Permit\Model\EnvironmentRead extends Permit\Model
@@ -1051,13 +1057,13 @@ final readonly class Permit\Model\GroupAssignment extends Permit\Model
   function __construct(string $groupInstanceKey)
 
 final readonly class Permit\Model\GroupCreate extends Permit\Model
-  readonly ?string $groupResourceTypeKey
+  readonly Permit\NotSet|string $groupResourceTypeKey
   readonly string $groupInstanceKey
   readonly string $groupTenant
   function __construct(
     string $groupInstanceKey,
     string $groupTenant,
-    ?string $groupResourceTypeKey = null,
+    Permit\NotSet|string $groupResourceTypeKey = Permit\NotSet::Value,
   )
 
 final readonly class Permit\Model\GroupRead extends Permit\Model
@@ -1107,21 +1113,21 @@ final readonly class Permit\Model\JwksConfig extends Permit\Model
   )
 
 final readonly class Permit\Model\MappingRule extends Permit\Model
-  readonly ?array $headers
-  readonly ?int $priority
-  readonly ?string $action
   readonly Permit\Model\MappingRuleHttpMethod|string $httpMethod
-  readonly Permit\Model\MappingRuleUrlType|string|null $urlType
+  readonly Permit\Model\MappingRuleUrlType|Permit\NotSet|string $urlType
+  readonly Permit\NotSet|array $headers
+  readonly Permit\NotSet|int $priority
+  readonly Permit\NotSet|string $action
   readonly string $resource
   readonly string $url
   function __construct(
     Permit\Model\MappingRuleHttpMethod|string $httpMethod,
     string $url,
     string $resource,
-    ?string $action = null,
-    ?array $headers = null,
-    ?int $priority = null,
-    Permit\Model\MappingRuleUrlType|string|null $urlType = null,
+    Permit\NotSet|string $action = Permit\NotSet::Value,
+    Permit\NotSet|array $headers = Permit\NotSet::Value,
+    Permit\NotSet|int $priority = Permit\NotSet::Value,
+    Permit\Model\MappingRuleUrlType|Permit\NotSet|string $urlType = Permit\NotSet::Value,
   )
 
 enum Permit\Model\MappingRuleHttpMethod: string
@@ -1168,10 +1174,14 @@ enum Permit\Model\MissingUserPolicy: string
   case Ignore = 'ignore'
 
 final readonly class Permit\Model\OperationApprovalCreateDetails extends Permit\Model
-  readonly ?string $resourceInstance
+  readonly Permit\NotSet|string $resourceInstance
   readonly string $resource
   readonly string $tenant
-  function __construct(string $tenant, string $resource, ?string $resourceInstance = null)
+  function __construct(
+    string $tenant,
+    string $resource,
+    Permit\NotSet|string $resourceInstance = Permit\NotSet::Value,
+  )
 
 final readonly class Permit\Model\OperationApprovalDetails extends Permit\Model
   readonly ?string $elementsConfigId
@@ -1221,11 +1231,11 @@ final readonly class Permit\Model\OperationApprovalReview extends Permit\Model
   function __construct(Permit\NotSet|string $reviewerComment = Permit\NotSet::Value)
 
 final readonly class Permit\Model\OperationApprovalUserCreate extends Permit\Model
-  readonly ?string $reason
   readonly Permit\Model\OperationApprovalCreateDetails $details
+  readonly Permit\NotSet|string $reason
   function __construct(
     Permit\Model\OperationApprovalCreateDetails $details,
-    ?string $reason = null,
+    Permit\NotSet|string $reason = Permit\NotSet::Value,
   )
 
 final readonly class Permit\Model\PdpConfigRead extends Permit\Model
@@ -1239,9 +1249,12 @@ final readonly class Permit\Model\PdpConfigRead extends Permit\Model
   readonly string $projectId
 
 final readonly class Permit\Model\PdpDataRefreshRequest extends Permit\Model
-  readonly ?int $shardId
-  readonly ?string $reason
-  function __construct(?string $reason = null, ?int $shardId = null)
+  readonly Permit\NotSet|int $shardId
+  readonly Permit\NotSet|string $reason
+  function __construct(
+    Permit\NotSet|string $reason = Permit\NotSet::Value,
+    Permit\NotSet|int $shardId = Permit\NotSet::Value,
+  )
 
 final readonly class Permit\Model\PdpDataRefreshResponse extends Permit\Model
   readonly array $pdpIds
@@ -1261,9 +1274,9 @@ final readonly class Permit\Model\PolicyGuardConditionSet extends Permit\Model
   function __construct(string $key, string $attribute, string $operator, string $value)
 
 final readonly class Permit\Model\PolicyGuardRuleCreate extends Permit\Model
-  readonly ?Permit\Model\PolicyGuardConditionSet $resourceSet
-  readonly ?Permit\Model\PolicyGuardConditionSet $userSet
-  readonly ?string $roleKey
+  readonly Permit\Model\PolicyGuardConditionSet|Permit\NotSet $resourceSet
+  readonly Permit\Model\PolicyGuardConditionSet|Permit\NotSet $userSet
+  readonly Permit\NotSet|string $roleKey
   readonly bool $isAllowed
   readonly string $actionKey
   readonly string $resourceKey
@@ -1271,9 +1284,9 @@ final readonly class Permit\Model\PolicyGuardRuleCreate extends Permit\Model
     string $resourceKey,
     string $actionKey,
     bool $isAllowed,
-    ?Permit\Model\PolicyGuardConditionSet $resourceSet = null,
-    ?string $roleKey = null,
-    ?Permit\Model\PolicyGuardConditionSet $userSet = null,
+    Permit\Model\PolicyGuardConditionSet|Permit\NotSet $resourceSet = Permit\NotSet::Value,
+    Permit\NotSet|string $roleKey = Permit\NotSet::Value,
+    Permit\Model\PolicyGuardConditionSet|Permit\NotSet $userSet = Permit\NotSet::Value,
   )
 
 final readonly class Permit\Model\PolicyGuardRuleItem extends Permit\Model
@@ -1306,9 +1319,12 @@ final readonly class Permit\Model\PolicyGuardScopeAssociate extends Permit\Model
   function __construct(string $projectId)
 
 final readonly class Permit\Model\PolicyGuardScopeCreate extends Permit\Model
-  readonly ?array $policyGuardScopeDetails
+  readonly Permit\NotSet|array $policyGuardScopeDetails
   readonly string $key
-  function __construct(string $key, ?array $policyGuardScopeDetails = null)
+  function __construct(
+    string $key,
+    Permit\NotSet|array $policyGuardScopeDetails = Permit\NotSet::Value,
+  )
 
 final readonly class Permit\Model\PolicyGuardScopeDetail extends Permit\Model
   readonly string $projectId
@@ -1324,21 +1340,21 @@ final readonly class Permit\Model\PolicyGuardScopeRead extends Permit\Model
   readonly string $organizationId
 
 final readonly class Permit\Model\ProjectCreate extends Permit\Model
-  readonly ?array $initialEnvironments
-  readonly ?array $settings
-  readonly ?string $activePolicyRepoId
   readonly ?string $description
-  readonly ?string $urnNamespace
+  readonly Permit\NotSet|array $initialEnvironments
+  readonly Permit\NotSet|array $settings
+  readonly Permit\NotSet|string $activePolicyRepoId
+  readonly Permit\NotSet|string $urnNamespace
   readonly string $key
   readonly string $name
   function __construct(
     string $key,
     string $name,
-    ?string $activePolicyRepoId = null,
+    Permit\NotSet|string $activePolicyRepoId = Permit\NotSet::Value,
     ?string $description = null,
-    ?array $initialEnvironments = null,
-    ?array $settings = null,
-    ?string $urnNamespace = null,
+    Permit\NotSet|array $initialEnvironments = Permit\NotSet::Value,
+    Permit\NotSet|array $settings = Permit\NotSet::Value,
+    Permit\NotSet|string $urnNamespace = Permit\NotSet::Value,
   )
 
 final readonly class Permit\Model\ProjectRead extends Permit\Model
@@ -1366,8 +1382,8 @@ final readonly class Permit\Model\ProjectUpdate extends Permit\Model
   )
 
 final readonly class Permit\Model\ProxyConfigCreate extends Permit\Model
-  readonly ?array $mappingRules
   readonly Permit\Model\AuthMechanism|Permit\NotSet|string|null $authMechanism
+  readonly Permit\NotSet|array $mappingRules
   readonly Permit\ProxyConfigSecret|Permit\NotSet|null $secret
   readonly string $key
   readonly string $name
@@ -1375,7 +1391,7 @@ final readonly class Permit\Model\ProxyConfigCreate extends Permit\Model
     string $key,
     string $name,
     Permit\Model\AuthMechanism|Permit\NotSet|string|null $authMechanism = Permit\NotSet::Value,
-    ?array $mappingRules = null,
+    Permit\NotSet|array $mappingRules = Permit\NotSet::Value,
     Permit\ProxyConfigSecret|Permit\NotSet|null $secret = Permit\NotSet::Value,
   )
 
@@ -1441,7 +1457,7 @@ final readonly class Permit\Model\RelationSummary extends Permit\Model
   readonly string $name
 
 final readonly class Permit\Model\RelationshipTupleCreate extends Permit\Model
-  readonly ?string $tenant
+  readonly Permit\NotSet|string $tenant
   readonly string $objectKey
   readonly string $relation
   readonly string $subject
@@ -1449,7 +1465,7 @@ final readonly class Permit\Model\RelationshipTupleCreate extends Permit\Model
     string $subject,
     string $relation,
     string $objectKey,
-    ?string $tenant = null,
+    Permit\NotSet|string $tenant = Permit\NotSet::Value,
   )
 
 final readonly class Permit\Model\RelationshipTupleDelete extends Permit\Model
@@ -1516,28 +1532,28 @@ enum Permit\Model\RequestType: string
   case OperationApproval = 'operation_approval'
 
 final readonly class Permit\Model\ResourceActionCreate extends Permit\Model
-  readonly ?array $attributes
   readonly ?string $description
+  readonly Permit\NotSet|array $attributes
   readonly string $key
   readonly string $name
   function __construct(
     string $key,
     string $name,
-    ?array $attributes = null,
+    Permit\NotSet|array $attributes = Permit\NotSet::Value,
     ?string $description = null,
   )
 
 final readonly class Permit\Model\ResourceActionGroupCreate extends Permit\Model
-  readonly ?array $actions
-  readonly ?array $attributes
   readonly ?string $description
+  readonly Permit\NotSet|array $actions
+  readonly Permit\NotSet|array $attributes
   readonly string $key
   readonly string $name
   function __construct(
     string $key,
     string $name,
-    ?array $actions = null,
-    ?array $attributes = null,
+    Permit\NotSet|array $actions = Permit\NotSet::Value,
+    Permit\NotSet|array $attributes = Permit\NotSet::Value,
     ?string $description = null,
   )
 
@@ -1624,12 +1640,12 @@ final readonly class Permit\Model\ResourceAttributeUpdate extends Permit\Model
   )
 
 final readonly class Permit\Model\ResourceCreate extends Permit\Model
-  readonly ?array $attributes
-  readonly ?array $relations
-  readonly ?array $roles
-  readonly ?array $typeAttributes
   readonly ?string $description
-  readonly ?string $urn
+  readonly Permit\NotSet|array $attributes
+  readonly Permit\NotSet|array $relations
+  readonly Permit\NotSet|array $roles
+  readonly Permit\NotSet|array $typeAttributes
+  readonly Permit\NotSet|string $urn
   readonly array $actions
   readonly string $key
   readonly string $name
@@ -1637,20 +1653,25 @@ final readonly class Permit\Model\ResourceCreate extends Permit\Model
     string $key,
     string $name,
     array $actions,
-    ?array $attributes = null,
+    Permit\NotSet|array $attributes = Permit\NotSet::Value,
     ?string $description = null,
-    ?array $relations = null,
-    ?array $roles = null,
-    ?array $typeAttributes = null,
-    ?string $urn = null,
+    Permit\NotSet|array $relations = Permit\NotSet::Value,
+    Permit\NotSet|array $roles = Permit\NotSet::Value,
+    Permit\NotSet|array $typeAttributes = Permit\NotSet::Value,
+    Permit\NotSet|string $urn = Permit\NotSet::Value,
   )
 
 final readonly class Permit\Model\ResourceInstanceCreate extends Permit\Model
-  readonly ?array $attributes
+  readonly Permit\NotSet|array $attributes
   readonly string $key
   readonly string $resource
   readonly string $tenant
-  function __construct(string $key, string $resource, string $tenant, ?array $attributes = null)
+  function __construct(
+    string $key,
+    string $resource,
+    string $tenant,
+    Permit\NotSet|array $attributes = Permit\NotSet::Value,
+  )
 
 final readonly class Permit\Model\ResourceInstanceDetailedRead extends Permit\Model
   readonly DateTimeImmutable $createdAt
@@ -1730,21 +1751,21 @@ final readonly class Permit\Model\ResourceReplace extends Permit\Model
   )
 
 final readonly class Permit\Model\ResourceRoleCreate extends Permit\Model
-  readonly ?Permit\Model\DerivedRoleBlockEdit $grantedTo
-  readonly ?array $attributes
-  readonly ?array $extendedRoles
-  readonly ?array $permissions
   readonly ?string $description
+  readonly Permit\Model\DerivedRoleBlockEdit|Permit\NotSet $grantedTo
+  readonly Permit\NotSet|array $attributes
+  readonly Permit\NotSet|array $extendedRoles
+  readonly Permit\NotSet|array $permissions
   readonly string $key
   readonly string $name
   function __construct(
     string $key,
     string $name,
-    ?array $attributes = null,
+    Permit\NotSet|array $attributes = Permit\NotSet::Value,
     ?string $description = null,
-    ?array $extendedRoles = null,
-    ?Permit\Model\DerivedRoleBlockEdit $grantedTo = null,
-    ?array $permissions = null,
+    Permit\NotSet|array $extendedRoles = Permit\NotSet::Value,
+    Permit\Model\DerivedRoleBlockEdit|Permit\NotSet $grantedTo = Permit\NotSet::Value,
+    Permit\NotSet|array $permissions = Permit\NotSet::Value,
   )
 
 final readonly class Permit\Model\ResourceRoleRead extends Permit\Model
@@ -1801,15 +1822,15 @@ final readonly class Permit\Model\ResourceUpdate extends Permit\Model
   )
 
 final readonly class Permit\Model\RoleAssignmentCreate extends Permit\Model
-  readonly ?string $resourceInstance
-  readonly ?string $tenant
+  readonly Permit\NotSet|string $resourceInstance
+  readonly Permit\NotSet|string $tenant
   readonly string $role
   readonly string $user
   function __construct(
     string $role,
     string $user,
-    ?string $resourceInstance = null,
-    ?string $tenant = null,
+    Permit\NotSet|string $resourceInstance = Permit\NotSet::Value,
+    Permit\NotSet|string $tenant = Permit\NotSet::Value,
   )
 
 final readonly class Permit\Model\RoleAssignmentDetailedRead extends Permit\Model
@@ -1893,21 +1914,21 @@ final readonly class Permit\Model\RoleBlockEditable extends Permit\Model
   )
 
 final readonly class Permit\Model\RoleCreate extends Permit\Model
-  readonly ?Permit\Model\DerivedRoleBlockEdit $grantedTo
-  readonly ?array $attributes
-  readonly ?array $extendedRoles
-  readonly ?array $permissions
   readonly ?string $description
+  readonly Permit\Model\DerivedRoleBlockEdit|Permit\NotSet $grantedTo
+  readonly Permit\NotSet|array $attributes
+  readonly Permit\NotSet|array $extendedRoles
+  readonly Permit\NotSet|array $permissions
   readonly string $key
   readonly string $name
   function __construct(
     string $key,
     string $name,
-    ?array $attributes = null,
+    Permit\NotSet|array $attributes = Permit\NotSet::Value,
     ?string $description = null,
-    ?array $extendedRoles = null,
-    ?Permit\Model\DerivedRoleBlockEdit $grantedTo = null,
-    ?array $permissions = null,
+    Permit\NotSet|array $extendedRoles = Permit\NotSet::Value,
+    Permit\Model\DerivedRoleBlockEdit|Permit\NotSet $grantedTo = Permit\NotSet::Value,
+    Permit\NotSet|array $permissions = Permit\NotSet::Value,
   )
 
 final readonly class Permit\Model\RoleCreateBulk extends Permit\Model
@@ -1993,14 +2014,14 @@ enum Permit\Model\TaskStatus: string
   case Success = 'success'
 
 final readonly class Permit\Model\TenantCreate extends Permit\Model
-  readonly ?array $attributes
   readonly ?string $description
+  readonly Permit\NotSet|array $attributes
   readonly string $key
   readonly string $name
   function __construct(
     string $key,
     string $name,
-    ?array $attributes = null,
+    Permit\NotSet|array $attributes = Permit\NotSet::Value,
     ?string $description = null,
   )
 
@@ -2034,19 +2055,19 @@ final readonly class Permit\Model\TenantUpdate extends Permit\Model
   )
 
 final readonly class Permit\Model\UserCreate extends Permit\Model
-  readonly ?array $attributes
-  readonly ?array $roleAssignments
   readonly ?string $email
   readonly ?string $firstName
   readonly ?string $lastName
+  readonly Permit\NotSet|array $attributes
+  readonly Permit\NotSet|array $roleAssignments
   readonly string $key
   function __construct(
     string $key,
-    ?array $attributes = null,
+    Permit\NotSet|array $attributes = Permit\NotSet::Value,
     ?string $email = null,
     ?string $firstName = null,
     ?string $lastName = null,
-    ?array $roleAssignments = null,
+    Permit\NotSet|array $roleAssignments = Permit\NotSet::Value,
   )
 
 final readonly class Permit\Model\UserInTenant extends Permit\Model
@@ -2146,10 +2167,14 @@ final readonly class Permit\Model\UserRole extends Permit\Model
   readonly string $tenant
 
 final readonly class Permit\Model\UserRoleCreate extends Permit\Model
-  readonly ?string $resourceInstance
-  readonly ?string $tenant
+  readonly Permit\NotSet|string $resourceInstance
+  readonly Permit\NotSet|string $tenant
   readonly string $role
-  function __construct(string $role, ?string $resourceInstance = null, ?string $tenant = null)
+  function __construct(
+    string $role,
+    Permit\NotSet|string $resourceInstance = Permit\NotSet::Value,
+    Permit\NotSet|string $tenant = Permit\NotSet::Value,
+  )
 
 final readonly class Permit\Model\UserRoleRemove extends Permit\Model
   readonly Permit\NotSet|string $resourceInstance
@@ -2178,9 +2203,12 @@ final readonly class Permit\Model\UserUpdate extends Permit\Model
   )
 
 final readonly class Permit\Model\WebhookCreateWithElements extends Permit\Model
-  readonly ?Permit\Secret $bearerToken
+  readonly Permit\Secret|Permit\NotSet $bearerToken
   readonly string $url
-  function __construct(string $url, ?Permit\Secret $bearerToken = null)
+  function __construct(
+    string $url,
+    Permit\Secret|Permit\NotSet $bearerToken = Permit\NotSet::Value,
+  )
 
 final readonly class Permit\Model\WebhookRead extends Permit\Model
   readonly DateTimeImmutable $createdAt

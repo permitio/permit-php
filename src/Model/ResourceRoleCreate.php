@@ -19,40 +19,40 @@ final readonly class ResourceRoleCreate extends Model
      * @param string $key A URL-friendly name of the role (i.e: slug). You will be able to query
      *     later using this key instead of the id (UUID) of the role.
      * @param string $name The name of the role.
-     * @param array<array-key, mixed>|null $attributes Optional dictionary of key-value pairs that
-     *     can be used to store arbitrary metadata about this role. Null is left out.
+     * @param array<array-key, mixed>|NotSet $attributes Optional dictionary of key-value pairs that
+     *     can be used to store arbitrary metadata about this role.
      * @param string|null $description Optional description string explaining what this role
      *     represents, or what permissions are granted to it. Null is left out.
-     * @param list<string>|null $extendedRoles List of role keys that define what roles this role
+     * @param list<string>|NotSet $extendedRoles List of role keys that define what roles this role
      *     extends. In other words: this role will automatically inherit all the permissions of the
-     *     given roles in this list. Null is left out.
-     * @param DerivedRoleBlockEdit|null $grantedTo Derived role that inherit will be applied on this
-     *     role. Null is left out.
-     * @param list<string>|null $permissions List of action keys and action group keys that define
-     *     what actions this role is permitted to do. Null is left out.
+     *     given roles in this list.
+     * @param DerivedRoleBlockEdit|NotSet $grantedTo Derived role that inherit will be applied on
+     *     this role.
+     * @param list<string>|NotSet $permissions List of action keys and action group keys that define
+     *     what actions this role is permitted to do.
      */
     public function __construct(
         public string $key,
         public string $name,
         #[\SensitiveParameter]
-        public ?array $attributes = null,
+        public array|NotSet $attributes = NotSet::Value,
         public ?string $description = null,
-        public ?array $extendedRoles = null,
-        public ?DerivedRoleBlockEdit $grantedTo = null,
-        public ?array $permissions = null,
+        public array|NotSet $extendedRoles = NotSet::Value,
+        public DerivedRoleBlockEdit|NotSet $grantedTo = NotSet::Value,
+        public array|NotSet $permissions = NotSet::Value,
     ) {}
 
     /** @internal */
     public function wire(): array
     {
         return [
-            'attributes' => Write::map('attributes', $this->attributes) ?? NotSet::Value,
+            'attributes' => Write::map('attributes', $this->attributes),
             'description' => $this->description ?? NotSet::Value,
-            'extends' => Write::list('extendedRoles', $this->extendedRoles) ?? NotSet::Value,
-            'granted_to' => $this->grantedTo ?? NotSet::Value,
+            'extends' => Write::list('extendedRoles', $this->extendedRoles),
+            'granted_to' => $this->grantedTo,
             'key' => $this->key,
             'name' => $this->name,
-            'permissions' => Write::list('permissions', $this->permissions) ?? NotSet::Value,
+            'permissions' => Write::list('permissions', $this->permissions),
         ];
     }
 }

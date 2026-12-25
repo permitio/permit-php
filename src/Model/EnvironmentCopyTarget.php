@@ -13,22 +13,21 @@ use Permit\NotSet;
 final readonly class EnvironmentCopyTarget extends Model
 {
     /**
-     * @param string|null $existing Identifier of an existing environment to copy into. Null is left
-     *     out.
-     * @param EnvironmentCreate|null $newEnvironment Description of the environment to create. This
-     *     environment must not already exist. Null is left out.
+     * @param string|NotSet $existing Identifier of an existing environment to copy into.
+     * @param EnvironmentCreate|NotSet $newEnvironment Description of the environment to create.
+     *     This environment must not already exist.
      */
     public function __construct(
-        public ?string $existing = null,
-        public ?EnvironmentCreate $newEnvironment = null,
+        public string|NotSet $existing = NotSet::Value,
+        public EnvironmentCreate|NotSet $newEnvironment = NotSet::Value,
     ) {}
 
     /** @internal */
     public function wire(): array
     {
         return [
-            'existing' => $this->existing ?? NotSet::Value,
-            'new' => $this->newEnvironment ?? NotSet::Value,
+            'existing' => $this->existing,
+            'new' => $this->newEnvironment,
         ];
     }
 }

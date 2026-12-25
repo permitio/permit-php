@@ -19,12 +19,12 @@ final readonly class OperationApprovalUserCreate extends Model
     /**
      * @param OperationApprovalCreateDetails $details Details of the operation approval, including
      *     the resource and tenant.
-     * @param string|null $reason Optional business justification provided by the user requesting
-     *     operation approval. Null is left out.
+     * @param string|NotSet $reason Optional business justification provided by the user requesting
+     *     operation approval.
      */
     public function __construct(
         public OperationApprovalCreateDetails $details,
-        public ?string $reason = null,
+        public string|NotSet $reason = NotSet::Value,
     ) {}
 
     /** @internal */
@@ -32,7 +32,7 @@ final readonly class OperationApprovalUserCreate extends Model
     {
         return [
             'access_request_details' => $this->details,
-            'reason' => $this->reason ?? NotSet::Value,
+            'reason' => $this->reason,
         ];
     }
 }

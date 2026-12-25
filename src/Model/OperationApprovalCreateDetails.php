@@ -20,13 +20,13 @@ final readonly class OperationApprovalCreateDetails extends Model
      * @param string $tenant Tenant id or key that the user is requesting operation approval for.
      * @param string $resource Resource id or key that the user is requesting operation approval
      *     for.
-     * @param string|null $resourceInstance Resource instance id or key that the user is requesting
-     *     operation approval for. Null is left out.
+     * @param string|NotSet $resourceInstance Resource instance id or key that the user is
+     *     requesting operation approval for.
      */
     public function __construct(
         public string $tenant,
         public string $resource,
-        public ?string $resourceInstance = null,
+        public string|NotSet $resourceInstance = NotSet::Value,
     ) {}
 
     /** @internal */
@@ -34,7 +34,7 @@ final readonly class OperationApprovalCreateDetails extends Model
     {
         return [
             'resource' => $this->resource,
-            'resource_instance' => $this->resourceInstance ?? NotSet::Value,
+            'resource_instance' => $this->resourceInstance,
             'tenant' => $this->tenant,
         ];
     }

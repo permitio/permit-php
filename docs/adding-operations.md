@@ -106,11 +106,13 @@ The classes in `src/Model` are generated from `ir.json`. Do not edit them.
 composer models
 ```
 
-The emitter decides from `ir.json` what null does in a field: it clears the value, it is left out,
-or it is no value at all. If a field gets or loses `clears` in `ir.json`, or a model is sent by
-another kind of request than before, null does something else in the code of customers. That is a
-break, so it needs an entry with an ID in [MIGRATION.md](../MIGRATION.md). The snapshot of the
-public API shows it, because the type or the default of the parameter changes.
+The emitter decides what null does in a field of a request. It clears the value if `ir.json` says
+so. It is left out for the few fields that `LEFT_OUT` in `api-specs/emitter.py` names, such as a
+description. Everywhere else it throws a `\TypeError`, because a null for the tenant or the resource
+instance of a role would make the role wider. If a field gets or loses one of these rules, null does
+something else in the code of customers. That is a break, so it needs an entry with an ID in
+[MIGRATION.md](../MIGRATION.md). The snapshot of the public API shows it, because the type or the
+default of the parameter changes.
 
 ## Facts
 

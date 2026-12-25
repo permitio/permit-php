@@ -19,9 +19,9 @@ final readonly class ResourceActionCreate extends Model
      * @param string $key A URL-friendly name of the action (i.e: slug). You will be able to query
      *     later using this key instead of the id (UUID) of the action.
      * @param string $name The name of the action.
-     * @param array<array-key, mixed>|null $attributes Optional dictionary of key-value pairs that
+     * @param array<array-key, mixed>|NotSet $attributes Optional dictionary of key-value pairs that
      *     can be used to store arbitrary metadata about this action. To filter a list by them, see
-     *     {@see \Permit\Service\ResourceActionsService::list()}. Null is left out.
+     *     {@see \Permit\Service\ResourceActionsService::list()}.
      * @param string|null $description An optional longer description of what this action represents
      *     in your system. Null is left out.
      */
@@ -29,7 +29,7 @@ final readonly class ResourceActionCreate extends Model
         public string $key,
         public string $name,
         #[\SensitiveParameter]
-        public ?array $attributes = null,
+        public array|NotSet $attributes = NotSet::Value,
         public ?string $description = null,
     ) {}
 
@@ -37,7 +37,7 @@ final readonly class ResourceActionCreate extends Model
     public function wire(): array
     {
         return [
-            'attributes' => Write::map('attributes', $this->attributes) ?? NotSet::Value,
+            'attributes' => Write::map('attributes', $this->attributes),
             'description' => $this->description ?? NotSet::Value,
             'key' => $this->key,
             'name' => $this->name,

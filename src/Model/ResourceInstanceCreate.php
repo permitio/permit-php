@@ -28,22 +28,22 @@ final readonly class ResourceInstanceCreate extends Model
      *     might be `document`.
      * @param string $tenant The *key* of the tenant that this resource belongs to, used to enforce
      *     tenant boundaries in multi-tenant apps.
-     * @param array<array-key, mixed>|null $attributes Arbitrary resource attributes that will be
-     *     used to enforce attribute-based access control policies. Null is left out.
+     * @param array<array-key, mixed>|NotSet $attributes Arbitrary resource attributes that will be
+     *     used to enforce attribute-based access control policies.
      */
     public function __construct(
         public string $key,
         public string $resource,
         public string $tenant,
         #[\SensitiveParameter]
-        public ?array $attributes = null,
+        public array|NotSet $attributes = NotSet::Value,
     ) {}
 
     /** @internal */
     public function wire(): array
     {
         return [
-            'attributes' => Write::map('attributes', $this->attributes) ?? NotSet::Value,
+            'attributes' => Write::map('attributes', $this->attributes),
             'key' => $this->key,
             'resource' => $this->resource,
             'tenant' => $this->tenant,

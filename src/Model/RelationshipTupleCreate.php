@@ -21,7 +21,7 @@ final readonly class RelationshipTupleCreate extends Model
      * @param string $relation The relation to assign between the subject and object.
      * @param string $objectKey The resource instance on which the new relation is assigned (accepts
      *     either the resource instance id or resource_key:resource_instance_key).
-     * @param string|null $tenant The tenant of the subject and the object, which must be in the
+     * @param string|NotSet $tenant The tenant of the subject and the object, which must be in the
      *     same tenant. It is required if neither exists, and both are then created in it. If both
      *     exist, it is not used. If only one exists, the other is created in the tenant of that
      *     one, so give that tenant or none. The API creates only an instance that you name by its
@@ -29,13 +29,13 @@ final readonly class RelationshipTupleCreate extends Model
      *     key or an ID, but {@see \Permit\Service\RelationshipTuplesService::bulkCreate()} takes
      *     only a key if neither exists. The tuple that
      *     {@see \Permit\Service\RelationshipTuplesService::create()} returns names the tenant that
-     *     both are in. Null is left out.
+     *     both are in.
      */
     public function __construct(
         public string $subject,
         public string $relation,
         public string $objectKey,
-        public ?string $tenant = null,
+        public string|NotSet $tenant = NotSet::Value,
     ) {}
 
     /** @internal */
@@ -45,7 +45,7 @@ final readonly class RelationshipTupleCreate extends Model
             'object' => $this->objectKey,
             'relation' => $this->relation,
             'subject' => $this->subject,
-            'tenant' => $this->tenant ?? NotSet::Value,
+            'tenant' => $this->tenant,
         ];
     }
 }

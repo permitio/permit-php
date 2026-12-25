@@ -53,7 +53,7 @@ final class GeneratedModelsTest extends TestCase
             '{"attributes":{}}',
         ];
         yield 'null is left out in a create' => [
-            new UserCreate('ann', email: null, roleAssignments: null),
+            new UserCreate('ann', email: null, firstName: null, lastName: null),
             '{"key":"ann"}',
         ];
         yield 'null means that it has none' => [
@@ -91,13 +91,35 @@ final class GeneratedModelsTest extends TestCase
         self::assertSame($json, Write::encode($model, 'body'));
     }
 
+    /** @return iterable<string, array{string, string, string}> */
+    public static function refusedNulls(): iterable
+    {
+        yield 'an update that does not clear it' => ['ResourceUpdate', '{"name":null}', 'name'];
+        yield 'the object of a role' => [
+            'UserRoleCreate',
+            '{"role":"editor","resource_instance":null}',
+            'resourceInstance',
+        ];
+        yield 'the tenant of a role' => [
+            'RoleAssignmentCreate',
+            '{"role":"editor","user":"ann","tenant":null}',
+            'tenant',
+        ];
+        yield 'the access of an API key' => [
+            'ApiKeyCreate',
+            '{"organization_id":"o","access_level":null}',
+            'accessLevel',
+        ];
+    }
+
     #[Test]
-    public function refusesNullWhereItDoesNotClear(): void
+    #[DataProvider('refusedNulls')]
+    public function refusesNullWhereItSaysNothing(string $model, string $json, string $name): void
     {
         $this->expectException(\TypeError::class);
-        $this->expectExceptionMessage('Argument #4 ($name) must be of type');
+        $this->expectExceptionMessage("(\${$name}) must be of type");
 
-        RequestModels::read('ResourceUpdate', Decode::body('{"name":null}'), 'body');
+        RequestModels::read($model, Decode::body($json), 'body');
     }
 
     #[Test]

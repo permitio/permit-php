@@ -21,43 +21,40 @@ final readonly class UserCreate extends Model
 
     /**
      * @param string $key A unique id by which Permit will identify the user for permission checks.
-     * @param array<array-key, mixed>|null $attributes Arbitrary user attributes that will be used
-     *     to enforce attribute-based access control policies. Null is left out.
+     * @param array<array-key, mixed>|NotSet $attributes Arbitrary user attributes that will be used
+     *     to enforce attribute-based access control policies.
      * @param string|null $email The email of the user. If synced, will be unique inside the
      *     environment. Null is left out.
      * @param string|null $firstName First name of the user. Null is left out.
      * @param string|null $lastName Last name of the user. Null is left out.
-     * @param list<UserRoleCreate>|null $roleAssignments An assignment on a resource instance that
+     * @param list<UserRoleCreate>|NotSet $roleAssignments An assignment on a resource instance that
      *     does not exist needs the key of a tenant. The API does not take an ID of the tenant here,
      *     and answers with status 400 if there is no tenant. List of roles to assign to the user in
-     *     the environment. Null is left out.
+     *     the environment.
      */
     public function __construct(
         public string $key,
         #[\SensitiveParameter]
-        public ?array $attributes = null,
+        public array|NotSet $attributes = NotSet::Value,
         #[\SensitiveParameter]
         public ?string $email = null,
         #[\SensitiveParameter]
         public ?string $firstName = null,
         #[\SensitiveParameter]
         public ?string $lastName = null,
-        public ?array $roleAssignments = null,
+        public array|NotSet $roleAssignments = NotSet::Value,
     ) {}
 
     /** @internal */
     public function wire(): array
     {
         return [
-            'attributes' => Write::map('attributes', $this->attributes) ?? NotSet::Value,
+            'attributes' => Write::map('attributes', $this->attributes),
             'email' => $this->email ?? NotSet::Value,
             'first_name' => $this->firstName ?? NotSet::Value,
             'key' => $this->key,
             'last_name' => $this->lastName ?? NotSet::Value,
-            'role_assignments' => Write::list(
-                'roleAssignments',
-                $this->roleAssignments,
-            ) ?? NotSet::Value,
+            'role_assignments' => Write::list('roleAssignments', $this->roleAssignments),
         ];
     }
 }

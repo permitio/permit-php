@@ -19,24 +19,23 @@ final readonly class AccessRequestCreateDetails extends Model
     /**
      * @param string $tenant Tenant id or key that the user is requesting access to.
      * @param string $role Role id or key that the user is requesting access to.
-     * @param string|null $resource Resource id or key that the user is requesting access to. Null
-     *     is left out.
-     * @param string|null $resourceInstance Resource instance id or key that the user is requesting
-     *     access to. Null is left out.
+     * @param string|NotSet $resource Resource id or key that the user is requesting access to.
+     * @param string|NotSet $resourceInstance Resource instance id or key that the user is
+     *     requesting access to.
      */
     public function __construct(
         public string $tenant,
         public string $role,
-        public ?string $resource = null,
-        public ?string $resourceInstance = null,
+        public string|NotSet $resource = NotSet::Value,
+        public string|NotSet $resourceInstance = NotSet::Value,
     ) {}
 
     /** @internal */
     public function wire(): array
     {
         return [
-            'resource' => $this->resource ?? NotSet::Value,
-            'resource_instance' => $this->resourceInstance ?? NotSet::Value,
+            'resource' => $this->resource,
+            'resource_instance' => $this->resourceInstance,
             'role' => $this->role,
             'tenant' => $this->tenant,
         ];

@@ -18,42 +18,41 @@ final readonly class ConditionSetCreate extends Model
      *     be used as the generated rego rule name.
      * @param string $name A descriptive name for the set, i.e: 'US based employees' or 'Users
      *     behind VPN'.
-     * @param array<array-key, mixed>|null $conditions For example `{"allOf": [{"user.age":
+     * @param array<array-key, mixed>|NotSet $conditions For example `{"allOf": [{"user.age":
      *     {"greater-than": 18}}]}`. The API refuses a new set that leaves them out. An empty
      *     `anyOf` or `allOf` is no condition, and excludes nothing: a resource set that has no
      *     other condition holds every resource of its type. Check a list that can be empty before
      *     you build an `anyOf` from it. A boolean expression that consists of multiple conditions,
-     *     with and/or logic. Null is left out. The API uses `{}` if it is left out.
+     *     with and/or logic. The API uses `{}` if it is left out.
      * @param string|null $description An optional longer description of the set. Null is left out.
-     * @param string|null $parentId The ID of the parent, not its key. The parent has the same type,
-     *     and is for the same resource. Parent Condition Set. Null is left out.
-     * @param string|null $resourceId The key or ID of the resource. A resource set needs it. For
-     *     ResourceSets, the id of the base resource. Null is left out.
-     * @param ConditionSetType|string|null $type If you leave it out, the set is a user set. The
-     *     type of the set: UserSet or ResourceSet. Null is left out. The API uses `userset` if it
-     *     is left out.
+     * @param string|NotSet $parentId The ID of the parent, not its key. The parent has the same
+     *     type, and is for the same resource. Parent Condition Set.
+     * @param string|NotSet $resourceId The key or ID of the resource. A resource set needs it. For
+     *     ResourceSets, the id of the base resource.
+     * @param ConditionSetType|string|NotSet $type If you leave it out, the set is a user set. The
+     *     type of the set: UserSet or ResourceSet. The API uses `userset` if it is left out.
      */
     public function __construct(
         public string $key,
         public string $name,
-        public ?array $conditions = null,
+        public array|NotSet $conditions = NotSet::Value,
         public ?string $description = null,
-        public ?string $parentId = null,
-        public ?string $resourceId = null,
-        public ConditionSetType|string|null $type = null,
+        public string|NotSet $parentId = NotSet::Value,
+        public string|NotSet $resourceId = NotSet::Value,
+        public ConditionSetType|string|NotSet $type = NotSet::Value,
     ) {}
 
     /** @internal */
     public function wire(): array
     {
         return [
-            'conditions' => Write::map('conditions', $this->conditions) ?? NotSet::Value,
+            'conditions' => Write::map('conditions', $this->conditions),
             'description' => $this->description ?? NotSet::Value,
             'key' => $this->key,
             'name' => $this->name,
-            'parent_id' => $this->parentId ?? NotSet::Value,
-            'resource_id' => $this->resourceId ?? NotSet::Value,
-            'type' => $this->type ?? NotSet::Value,
+            'parent_id' => $this->parentId,
+            'resource_id' => $this->resourceId,
+            'type' => $this->type,
         ];
     }
 }

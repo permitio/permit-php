@@ -15,26 +15,26 @@ final readonly class UserRoleCreate extends Model
     /**
      * @param string $role The role that will be assigned (accepts either the role id or the role
      *     key).
-     * @param string|null $resourceInstance The resource instance the role is associated with
+     * @param string|NotSet $resourceInstance The resource instance the role is associated with
      *     (accepts either the resource instance id or key using this format
      *     resource_type:resource_instance)The resource instance will be implicitly created if the
-     *     tenant parameter is specified and the resource instance does not exist. Null is left out.
-     * @param string|null $tenant The tenant the role is associated with (accepts either the tenant
-     *     id or the tenant key). Null is left out.
+     *     tenant parameter is specified and the resource instance does not exist.
+     * @param string|NotSet $tenant The tenant the role is associated with (accepts either the
+     *     tenant id or the tenant key).
      */
     public function __construct(
         public string $role,
-        public ?string $resourceInstance = null,
-        public ?string $tenant = null,
+        public string|NotSet $resourceInstance = NotSet::Value,
+        public string|NotSet $tenant = NotSet::Value,
     ) {}
 
     /** @internal */
     public function wire(): array
     {
         return [
-            'resource_instance' => $this->resourceInstance ?? NotSet::Value,
+            'resource_instance' => $this->resourceInstance,
             'role' => $this->role,
-            'tenant' => $this->tenant ?? NotSet::Value,
+            'tenant' => $this->tenant,
         ];
     }
 }

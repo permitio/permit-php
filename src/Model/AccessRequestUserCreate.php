@@ -20,12 +20,12 @@ final readonly class AccessRequestUserCreate extends Model
     /**
      * @param AccessRequestCreateDetails $details Details of the access request, including the
      *     resource and tenant.
-     * @param string|null $reason Optional business justification provided by the user requesting
-     *     access. Null is left out.
+     * @param string|NotSet $reason Optional business justification provided by the user requesting
+     *     access.
      */
     public function __construct(
         public AccessRequestCreateDetails $details,
-        public ?string $reason = null,
+        public string|NotSet $reason = NotSet::Value,
     ) {}
 
     /** @internal */
@@ -33,7 +33,7 @@ final readonly class AccessRequestUserCreate extends Model
     {
         return [
             'access_request_details' => $this->details,
-            'reason' => $this->reason ?? NotSet::Value,
+            'reason' => $this->reason,
         ];
     }
 }

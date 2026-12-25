@@ -22,9 +22,9 @@ final readonly class TenantCreate extends Model
      * @param string $key A unique id by which Permit will identify the tenant. The tenant key must
      *     be url-friendly (slugified).
      * @param string $name A descriptive name for the tenant.
-     * @param array<array-key, mixed>|null $attributes Arbitrary tenant attributes that will be used
-     *     to enforce attribute-based access control policies. Null is left out. The API uses `{}`
-     *     if it is left out.
+     * @param array<array-key, mixed>|NotSet $attributes Arbitrary tenant attributes that will be
+     *     used to enforce attribute-based access control policies. The API uses `{}` if it is left
+     *     out.
      * @param string|null $description An optional longer description of the tenant. Null is left
      *     out.
      */
@@ -32,7 +32,7 @@ final readonly class TenantCreate extends Model
         public string $key,
         public string $name,
         #[\SensitiveParameter]
-        public ?array $attributes = null,
+        public array|NotSet $attributes = NotSet::Value,
         public ?string $description = null,
     ) {}
 
@@ -40,7 +40,7 @@ final readonly class TenantCreate extends Model
     public function wire(): array
     {
         return [
-            'attributes' => Write::map('attributes', $this->attributes) ?? NotSet::Value,
+            'attributes' => Write::map('attributes', $this->attributes),
             'description' => $this->description ?? NotSet::Value,
             'key' => $this->key,
             'name' => $this->name,

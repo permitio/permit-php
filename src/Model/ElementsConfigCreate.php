@@ -30,9 +30,8 @@ final readonly class ElementsConfigCreate extends Model
      * @param array<array-key, list<string>> $rolesToLevels The keys are the levels `LEVEL_1`,
      *     `LEVEL_2`, `LEVEL_3`, `LEVEL_4`, `HIDDEN` and `UNCONFIGURED`. The values are the keys or
      *     IDs of the roles that have the level. Obj with levels as keys and role ids as values.
-     * @param bool|null $emailNotifications Whether to send email notifications to users using your
-     *     Email Provider you set. Null is left out. The API uses `false` if it is left out.
-     * @param WebhookCreateWithElements|null $webhook Null is left out.
+     * @param bool|NotSet $emailNotifications Whether to send email notifications to users using
+     *     your Email Provider you set. The API uses `false` if it is left out.
      */
     public function __construct(
         public string $key,
@@ -41,8 +40,8 @@ final readonly class ElementsConfigCreate extends Model
         #[\SensitiveParameter]
         public array $settings,
         public array $rolesToLevels,
-        public ?bool $emailNotifications = null,
-        public ?WebhookCreateWithElements $webhook = null,
+        public bool|NotSet $emailNotifications = NotSet::Value,
+        public WebhookCreateWithElements|NotSet $webhook = NotSet::Value,
     ) {}
 
     /** @internal */
@@ -50,12 +49,12 @@ final readonly class ElementsConfigCreate extends Model
     {
         return [
             'elements_type' => $this->elementsType,
-            'email_notifications' => $this->emailNotifications ?? NotSet::Value,
+            'email_notifications' => $this->emailNotifications,
             'key' => $this->key,
             'name' => $this->name,
             'roles_to_levels' => Write::map('rolesToLevels', $this->rolesToLevels),
             'settings' => Write::map('settings', $this->settings),
-            'webhook' => $this->webhook ?? NotSet::Value,
+            'webhook' => $this->webhook,
         ];
     }
 }

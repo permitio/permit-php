@@ -11,7 +11,10 @@ use Permit\Internal\Json\Write;
 use Permit\Model;
 use Permit\NotSet;
 
-/** A part of {@see ProxyConfigCreate} or {@see ProxyConfigRead}. */
+/**
+ * A part of {@see ProxyConfigCreate} or {@see ProxyConfigRead}. In a reply, a field without a value
+ * is `NotSet::Value`.
+ */
 final readonly class MappingRule extends Model
 {
     protected const array HIDDEN = ['headers'];
@@ -21,23 +24,23 @@ final readonly class MappingRule extends Model
      *     method.
      * @param string $url The URL to match against the request URL.
      * @param string $resource The resource to match against the request resource.
-     * @param string|null $action The action to match against the request action. Null is left out.
-     * @param array<array-key, string>|null $headers The headers to match against the request
-     *     headers. Null is left out. The API uses `{}` if it is left out.
-     * @param int|null $priority The priority of the mapping rule. The higher the priority, the
-     *     higher the precedence. Null is left out.
-     * @param MappingRuleUrlType|string|null $urlType The URL type to match against the request URL
-     *     can be, 'regex' or none. Null is left out.
+     * @param string|NotSet $action The action to match against the request action.
+     * @param array<array-key, string>|NotSet $headers The headers to match against the request
+     *     headers. The API uses `{}` if it is left out.
+     * @param int|NotSet $priority The priority of the mapping rule. The higher the priority, the
+     *     higher the precedence.
+     * @param MappingRuleUrlType|string|NotSet $urlType The URL type to match against the request
+     *     URL can be, 'regex' or none.
      */
     public function __construct(
         public MappingRuleHttpMethod|string $httpMethod,
         public string $url,
         public string $resource,
-        public ?string $action = null,
+        public string|NotSet $action = NotSet::Value,
         #[\SensitiveParameter]
-        public ?array $headers = null,
-        public ?int $priority = null,
-        public MappingRuleUrlType|string|null $urlType = null,
+        public array|NotSet $headers = NotSet::Value,
+        public int|NotSet $priority = NotSet::Value,
+        public MappingRuleUrlType|string|NotSet $urlType = NotSet::Value,
     ) {}
 
     /** @internal */
@@ -49,10 +52,10 @@ final readonly class MappingRule extends Model
             httpMethod: $in->required('http_method', Read::string(...)),
             url: $in->required('url', Read::string(...)),
             resource: $in->required('resource', Read::string(...)),
-            action: $in->optional('action', Read::string(...)),
-            headers: $in->optional('headers', Read::mapOf(Read::string(...))),
-            priority: $in->optional('priority', Read::integer(...)),
-            urlType: $in->optional('url_type', Read::string(...)),
+            action: $in->optional('action', Read::string(...)) ?? NotSet::Value,
+            headers: $in->optional('headers', Read::mapOf(Read::string(...))) ?? NotSet::Value,
+            priority: $in->optional('priority', Read::integer(...)) ?? NotSet::Value,
+            urlType: $in->optional('url_type', Read::string(...)) ?? NotSet::Value,
         );
     }
 
@@ -60,13 +63,13 @@ final readonly class MappingRule extends Model
     public function wire(): array
     {
         return [
-            'action' => $this->action ?? NotSet::Value,
-            'headers' => Write::map('headers', $this->headers) ?? NotSet::Value,
+            'action' => $this->action,
+            'headers' => Write::map('headers', $this->headers),
             'http_method' => $this->httpMethod,
-            'priority' => $this->priority ?? NotSet::Value,
+            'priority' => $this->priority,
             'resource' => $this->resource,
             'url' => $this->url,
-            'url_type' => $this->urlType ?? NotSet::Value,
+            'url_type' => $this->urlType,
         ];
     }
 }

@@ -18,10 +18,10 @@ final readonly class EnvironmentCopy extends Model
     /**
      * @param EnvironmentCopyTarget $targetEnvironment If copying a new environment, the environment
      *     configuration. If copying to an existing environment, the environment identifier.
-     * @param EnvironmentCopyConflictStrategy|string|null $conflictStrategy Action to take when
+     * @param EnvironmentCopyConflictStrategy|string|NotSet $conflictStrategy Action to take when
      *     detecting a conflict when copying. Only applies to copying into an existing environment.
-     *     Null is left out. The API uses `fail` if it is left out.
-     * @param bool|null $deleteTargetOnlyConditionSets Only applies to copying into an existing
+     *     The API uses `fail` if it is left out.
+     * @param bool|NotSet $deleteTargetOnlyConditionSets Only applies to copying into an existing
      *     environment. Delete the target environment's condition sets whose key the source
      *     environment does not have and that `scope` selects (with the same matching as the copy),
      *     together with their rules; a resource set is selected only when its resource is copied.
@@ -30,25 +30,23 @@ final readonly class EnvironmentCopy extends Model
      *     Requires permission to delete condition sets in the target; in a policy-guarded target a
      *     guarded condition set is not deleted (the copy fails with 403, or 503 if the guard cannot
      *     be reached). Off by default: without it, neither conflict strategy deletes condition
-     *     sets. Null is left out. The API uses `false` if it is left out.
-     * @param EnvironmentCopyScope|null $scope Filters to include and exclude copied objects. Null
-     *     is left out.
+     *     sets. The API uses `false` if it is left out.
+     * @param EnvironmentCopyScope|NotSet $scope Filters to include and exclude copied objects.
      */
     public function __construct(
         public EnvironmentCopyTarget $targetEnvironment,
-        public EnvironmentCopyConflictStrategy|string|null $conflictStrategy = null,
-        public ?bool $deleteTargetOnlyConditionSets = null,
-        public ?EnvironmentCopyScope $scope = null,
+        public EnvironmentCopyConflictStrategy|string|NotSet $conflictStrategy = NotSet::Value,
+        public bool|NotSet $deleteTargetOnlyConditionSets = NotSet::Value,
+        public EnvironmentCopyScope|NotSet $scope = NotSet::Value,
     ) {}
 
     /** @internal */
     public function wire(): array
     {
         return [
-            'conflict_strategy' => $this->conflictStrategy ?? NotSet::Value,
-            'delete_target_only_condition_sets' => $this->deleteTargetOnlyConditionSets
-                ?? NotSet::Value,
-            'scope' => $this->scope ?? NotSet::Value,
+            'conflict_strategy' => $this->conflictStrategy,
+            'delete_target_only_condition_sets' => $this->deleteTargetOnlyConditionSets,
+            'scope' => $this->scope,
             'target_env' => $this->targetEnvironment,
         ];
     }

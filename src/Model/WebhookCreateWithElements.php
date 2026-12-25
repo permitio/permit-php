@@ -21,21 +21,21 @@ final readonly class WebhookCreateWithElements extends Model
 
     /**
      * @param string $url The url to POST the webhook to.
-     * @param Secret|null $bearerToken An optional bearer token to use to authenticate the request.
-     *     Null is left out.
+     * @param Secret|NotSet $bearerToken An optional bearer token to use to authenticate the
+     *     request.
      */
     public function __construct(
         #[\SensitiveParameter]
         public string $url,
         #[\SensitiveParameter]
-        public ?Secret $bearerToken = null,
+        public Secret|NotSet $bearerToken = NotSet::Value,
     ) {}
 
     /** @internal */
     public function wire(): array
     {
         return [
-            'bearer_token' => $this->bearerToken ?? NotSet::Value,
+            'bearer_token' => $this->bearerToken,
             'url' => $this->url,
         ];
     }

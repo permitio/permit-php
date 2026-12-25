@@ -21,25 +21,25 @@ final readonly class ConditionSetRuleCreate extends Model
      * @param string $resourceSet The resourceset that represents the resources that are granted for
      *     access, i.e: all the resources matching this rule can be accessed by the userset to
      *     perform the granted *permission*.
-     * @param bool|null $isResource If True, will set the condition set rule to the resource's
-     *     autogen resource-set. Null is left out. The API uses `false` if it is left out.
-     * @param bool|null $isRole If True, will set the condition set rule to the role's autogen
-     *     user-set. Null is left out. The API uses `false` if it is left out.
+     * @param bool|NotSet $isResource If True, will set the condition set rule to the resource's
+     *     autogen resource-set. The API uses `false` if it is left out.
+     * @param bool|NotSet $isRole If True, will set the condition set rule to the role's autogen
+     *     user-set. The API uses `false` if it is left out.
      */
     public function __construct(
         public string $userSet,
         public string $permission,
         public string $resourceSet,
-        public ?bool $isResource = null,
-        public ?bool $isRole = null,
+        public bool|NotSet $isResource = NotSet::Value,
+        public bool|NotSet $isRole = NotSet::Value,
     ) {}
 
     /** @internal */
     public function wire(): array
     {
         return [
-            'is_resource' => $this->isResource ?? NotSet::Value,
-            'is_role' => $this->isRole ?? NotSet::Value,
+            'is_resource' => $this->isResource,
+            'is_role' => $this->isRole,
             'permission' => $this->permission,
             'resource_set' => $this->resourceSet,
             'user_set' => $this->userSet,

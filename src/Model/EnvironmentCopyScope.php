@@ -13,32 +13,31 @@ use Permit\NotSet;
 final readonly class EnvironmentCopyScope extends Model
 {
     /**
-     * @param EnvironmentCopyScopeFilters|null $customPolicies Custom policies to copy. These
+     * @param EnvironmentCopyScopeFilters|NotSet $customPolicies Custom policies to copy. These
      *     patterns match the policy files' paths with Unix shell-style wildcards (`*`, `?`,
-     *     `[...]`). Null is left out.
-     * @param EnvironmentCopyScopeFilters|null $resourceSets Resource sets to copy. Null is left
-     *     out.
-     * @param EnvironmentCopyScopeFilters|null $resources Resources to copy. Null is left out.
-     * @param EnvironmentCopyScopeFilters|null $roles Roles to copy. Null is left out.
-     * @param EnvironmentCopyScopeFilters|null $userSets User sets to copy. Null is left out.
+     *     `[...]`).
+     * @param EnvironmentCopyScopeFilters|NotSet $resourceSets Resource sets to copy.
+     * @param EnvironmentCopyScopeFilters|NotSet $resources Resources to copy.
+     * @param EnvironmentCopyScopeFilters|NotSet $roles Roles to copy.
+     * @param EnvironmentCopyScopeFilters|NotSet $userSets User sets to copy.
      */
     public function __construct(
-        public ?EnvironmentCopyScopeFilters $customPolicies = null,
-        public ?EnvironmentCopyScopeFilters $resourceSets = null,
-        public ?EnvironmentCopyScopeFilters $resources = null,
-        public ?EnvironmentCopyScopeFilters $roles = null,
-        public ?EnvironmentCopyScopeFilters $userSets = null,
+        public EnvironmentCopyScopeFilters|NotSet $customPolicies = NotSet::Value,
+        public EnvironmentCopyScopeFilters|NotSet $resourceSets = NotSet::Value,
+        public EnvironmentCopyScopeFilters|NotSet $resources = NotSet::Value,
+        public EnvironmentCopyScopeFilters|NotSet $roles = NotSet::Value,
+        public EnvironmentCopyScopeFilters|NotSet $userSets = NotSet::Value,
     ) {}
 
     /** @internal */
     public function wire(): array
     {
         return [
-            'custom_policies' => $this->customPolicies ?? NotSet::Value,
-            'resource_sets' => $this->resourceSets ?? NotSet::Value,
-            'resources' => $this->resources ?? NotSet::Value,
-            'roles' => $this->roles ?? NotSet::Value,
-            'user_sets' => $this->userSets ?? NotSet::Value,
+            'custom_policies' => $this->customPolicies,
+            'resource_sets' => $this->resourceSets,
+            'resources' => $this->resources,
+            'roles' => $this->roles,
+            'user_sets' => $this->userSets,
         ];
     }
 }

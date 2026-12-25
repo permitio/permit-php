@@ -198,17 +198,6 @@ class BothDirectionsTest(unittest.TestCase):
             "            url: $in->optional('url', Read::string(...)) ?? NotSet::Value,",
         )
 
-    def test_a_missing_field_of_a_reply_is_null_in_a_create(self) -> None:
-        part = model("Part", "both", field("headers", map_of("string"), default={}, nullable=True))
-        text = code(part, operations=(sends("POST", "Part"),))
-        self._holds(
-            text,
-            "/** A model. */",
-            "        public ?array $headers = null,",
-            "            headers: $in->optional('headers', Read::mapOf(Read::string(...))),",
-            "            'headers' => Write::map('headers', $this->headers) ?? NotSet::Value,",
-        )
-
     def test_a_default_that_a_reply_means_is_sent_too(self) -> None:
         part = model("Part", "both", field("exact", "boolean", default=False))
         text = code(part, operations=(sends("PUT", "Part"),))

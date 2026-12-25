@@ -186,8 +186,8 @@ final class RequestModels
         return new AccessRequestCreateDetails(
             tenant: $in->required('tenant', Read::string(...)),
             role: $in->required('role', Read::string(...)),
-            resource: $in->leftOut('resource', Read::string(...)),
-            resourceInstance: $in->leftOut('resource_instance', Read::string(...)),
+            resource: $in->orNotSet('resource', Read::string(...)),
+            resourceInstance: $in->orNotSet('resource_instance', Read::string(...)),
         );
     }
 
@@ -220,7 +220,7 @@ final class RequestModels
 
         return new AccessRequestUserCreate(
             details: $in->required('access_request_details', self::accessRequestCreateDetails(...)),
-            reason: $in->leftOut('reason', Read::string(...)),
+            reason: $in->orNotSet('reason', Read::string(...)),
         );
     }
 
@@ -241,12 +241,12 @@ final class RequestModels
 
         return new ApiKeyCreate(
             organizationId: $in->required('organization_id', Read::string(...)),
-            accessLevel: $in->leftOut('access_level', Read::string(...)),
-            environmentId: $in->leftOut('environment_id', Read::string(...)),
-            name: $in->leftOut('name', Read::string(...)),
-            objectType: $in->leftOut('object_type', Read::string(...)),
-            ownerType: $in->leftOut('owner_type', Read::string(...)),
-            projectId: $in->leftOut('project_id', Read::string(...)),
+            accessLevel: $in->orNotSet('access_level', Read::string(...)),
+            environmentId: $in->orNotSet('environment_id', Read::string(...)),
+            name: $in->orNotSet('name', Read::string(...)),
+            objectType: $in->orNotSet('object_type', Read::string(...)),
+            ownerType: $in->orNotSet('owner_type', Read::string(...)),
+            projectId: $in->orNotSet('project_id', Read::string(...)),
         );
     }
 
@@ -269,11 +269,11 @@ final class RequestModels
         return new ConditionSetCreate(
             key: $in->required('key', Read::string(...)),
             name: $in->required('name', Read::string(...)),
-            conditions: $in->leftOut('conditions', Read::object(...)),
+            conditions: $in->orNotSet('conditions', Read::object(...)),
             description: $in->leftOut('description', Read::string(...)),
-            parentId: $in->leftOut('parent_id', Read::string(...)),
-            resourceId: $in->leftOut('resource_id', Read::string(...)),
-            type: $in->leftOut('type', Read::string(...)),
+            parentId: $in->orNotSet('parent_id', Read::string(...)),
+            resourceId: $in->orNotSet('resource_id', Read::string(...)),
+            type: $in->orNotSet('type', Read::string(...)),
         );
     }
 
@@ -287,8 +287,8 @@ final class RequestModels
             userSet: $in->required('user_set', Read::string(...)),
             permission: $in->required('permission', Read::string(...)),
             resourceSet: $in->required('resource_set', Read::string(...)),
-            isResource: $in->leftOut('is_resource', Read::boolean(...)),
-            isRole: $in->leftOut('is_role', Read::boolean(...)),
+            isResource: $in->orNotSet('is_resource', Read::boolean(...)),
+            isRole: $in->orNotSet('is_role', Read::boolean(...)),
         );
     }
 
@@ -369,8 +369,8 @@ final class RequestModels
                 'roles_to_levels',
                 Read::mapOf(Read::listOf(Read::string(...))),
             ),
-            emailNotifications: $in->leftOut('email_notifications', Read::boolean(...)),
-            webhook: $in->leftOut('webhook', self::webhookCreateWithElements(...)),
+            emailNotifications: $in->orNotSet('email_notifications', Read::boolean(...)),
+            webhook: $in->orNotSet('webhook', self::webhookCreateWithElements(...)),
         );
     }
 
@@ -397,12 +397,12 @@ final class RequestModels
 
         return new EnvironmentCopy(
             targetEnvironment: $in->required('target_env', self::environmentCopyTarget(...)),
-            conflictStrategy: $in->leftOut('conflict_strategy', Read::string(...)),
-            deleteTargetOnlyConditionSets: $in->leftOut(
+            conflictStrategy: $in->orNotSet('conflict_strategy', Read::string(...)),
+            deleteTargetOnlyConditionSets: $in->orNotSet(
                 'delete_target_only_condition_sets',
                 Read::boolean(...),
             ),
-            scope: $in->leftOut('scope', self::environmentCopyScope(...)),
+            scope: $in->orNotSet('scope', self::environmentCopyScope(...)),
         );
     }
 
@@ -411,11 +411,14 @@ final class RequestModels
         $in = Given::of($value, $path);
 
         return new EnvironmentCopyScope(
-            customPolicies: $in->leftOut('custom_policies', self::environmentCopyScopeFilters(...)),
-            resourceSets: $in->leftOut('resource_sets', self::environmentCopyScopeFilters(...)),
-            resources: $in->leftOut('resources', self::environmentCopyScopeFilters(...)),
-            roles: $in->leftOut('roles', self::environmentCopyScopeFilters(...)),
-            userSets: $in->leftOut('user_sets', self::environmentCopyScopeFilters(...)),
+            customPolicies: $in->orNotSet(
+                'custom_policies',
+                self::environmentCopyScopeFilters(...),
+            ),
+            resourceSets: $in->orNotSet('resource_sets', self::environmentCopyScopeFilters(...)),
+            resources: $in->orNotSet('resources', self::environmentCopyScopeFilters(...)),
+            roles: $in->orNotSet('roles', self::environmentCopyScopeFilters(...)),
+            userSets: $in->orNotSet('user_sets', self::environmentCopyScopeFilters(...)),
         );
     }
 
@@ -426,8 +429,8 @@ final class RequestModels
         $in = Given::of($value, $path);
 
         return new EnvironmentCopyScopeFilters(
-            exclude: $in->leftOut('exclude', Read::listOf(Read::string(...))),
-            include: $in->leftOut('include', Read::listOf(Read::string(...))),
+            exclude: $in->orNotSet('exclude', Read::listOf(Read::string(...))),
+            include: $in->orNotSet('include', Read::listOf(Read::string(...))),
         );
     }
 
@@ -436,8 +439,8 @@ final class RequestModels
         $in = Given::of($value, $path);
 
         return new EnvironmentCopyTarget(
-            existing: $in->leftOut('existing', Read::string(...)),
-            newEnvironment: $in->leftOut('new', self::environmentCreate(...)),
+            existing: $in->orNotSet('existing', Read::string(...)),
+            newEnvironment: $in->orNotSet('new', self::environmentCreate(...)),
         );
     }
 
@@ -448,10 +451,10 @@ final class RequestModels
         return new EnvironmentCreate(
             key: $in->required('key', Read::string(...)),
             name: $in->required('name', Read::string(...)),
-            customBranchName: $in->leftOut('custom_branch_name', Read::string(...)),
+            customBranchName: $in->orNotSet('custom_branch_name', Read::string(...)),
             description: $in->leftOut('description', Read::string(...)),
-            jwks: $in->leftOut('jwks', self::jwksConfig(...)),
-            settings: $in->leftOut('settings', Read::object(...)),
+            jwks: $in->orNotSet('jwks', self::jwksConfig(...)),
+            settings: $in->orNotSet('settings', Read::object(...)),
         );
     }
 
@@ -505,7 +508,7 @@ final class RequestModels
         return new GroupCreate(
             groupInstanceKey: $in->required('group_instance_key', Read::string(...)),
             groupTenant: $in->required('group_tenant', Read::string(...)),
-            groupResourceTypeKey: $in->leftOut('group_resource_type_key', Read::string(...)),
+            groupResourceTypeKey: $in->orNotSet('group_resource_type_key', Read::string(...)),
         );
     }
 
@@ -540,10 +543,10 @@ final class RequestModels
             httpMethod: $in->required('http_method', Read::string(...)),
             url: $in->required('url', Read::string(...)),
             resource: $in->required('resource', Read::string(...)),
-            action: $in->leftOut('action', Read::string(...)),
-            headers: $in->leftOut('headers', Read::mapOf(Read::string(...))),
-            priority: $in->leftOut('priority', Read::integer(...)),
-            urlType: $in->leftOut('url_type', Read::string(...)),
+            action: $in->orNotSet('action', Read::string(...)),
+            headers: $in->orNotSet('headers', Read::mapOf(Read::string(...))),
+            priority: $in->orNotSet('priority', Read::integer(...)),
+            urlType: $in->orNotSet('url_type', Read::string(...)),
         );
     }
 
@@ -572,7 +575,7 @@ final class RequestModels
         return new OperationApprovalCreateDetails(
             tenant: $in->required('tenant', Read::string(...)),
             resource: $in->required('resource', Read::string(...)),
-            resourceInstance: $in->leftOut('resource_instance', Read::string(...)),
+            resourceInstance: $in->orNotSet('resource_instance', Read::string(...)),
         );
     }
 
@@ -598,7 +601,7 @@ final class RequestModels
                 'access_request_details',
                 self::operationApprovalCreateDetails(...),
             ),
-            reason: $in->leftOut('reason', Read::string(...)),
+            reason: $in->orNotSet('reason', Read::string(...)),
         );
     }
 
@@ -607,8 +610,8 @@ final class RequestModels
         $in = Given::of($value, $path);
 
         return new PdpDataRefreshRequest(
-            reason: $in->leftOut('reason', Read::string(...)),
-            shardId: $in->leftOut('shard_id', Read::integer(...)),
+            reason: $in->orNotSet('reason', Read::string(...)),
+            shardId: $in->orNotSet('shard_id', Read::integer(...)),
         );
     }
 
@@ -634,9 +637,9 @@ final class RequestModels
             resourceKey: $in->required('resource_key', Read::string(...)),
             actionKey: $in->required('action_key', Read::string(...)),
             isAllowed: $in->required('is_allowed', Read::boolean(...)),
-            resourceSet: $in->leftOut('resource_set', self::policyGuardConditionSet(...)),
-            roleKey: $in->leftOut('role_key', Read::string(...)),
-            userSet: $in->leftOut('user_set', self::policyGuardConditionSet(...)),
+            resourceSet: $in->orNotSet('resource_set', self::policyGuardConditionSet(...)),
+            roleKey: $in->orNotSet('role_key', Read::string(...)),
+            userSet: $in->orNotSet('user_set', self::policyGuardConditionSet(...)),
         );
     }
 
@@ -672,7 +675,7 @@ final class RequestModels
 
         return new PolicyGuardScopeCreate(
             key: $in->required('key', Read::string(...)),
-            policyGuardScopeDetails: $in->leftOut(
+            policyGuardScopeDetails: $in->orNotSet(
                 'policy_guard_scope_details',
                 Read::listOf(self::policyGuardScopeDetailCreate(...)),
             ),
@@ -697,14 +700,14 @@ final class RequestModels
         return new ProjectCreate(
             key: $in->required('key', Read::string(...)),
             name: $in->required('name', Read::string(...)),
-            activePolicyRepoId: $in->leftOut('active_policy_repo_id', Read::string(...)),
+            activePolicyRepoId: $in->orNotSet('active_policy_repo_id', Read::string(...)),
             description: $in->leftOut('description', Read::string(...)),
-            initialEnvironments: $in->leftOut(
+            initialEnvironments: $in->orNotSet(
                 'initial_environments',
                 Read::listOf(self::environmentCreate(...)),
             ),
-            settings: $in->leftOut('settings', Read::object(...)),
-            urnNamespace: $in->leftOut('urn_namespace', Read::string(...)),
+            settings: $in->orNotSet('settings', Read::object(...)),
+            urnNamespace: $in->orNotSet('urn_namespace', Read::string(...)),
         );
     }
 
@@ -728,7 +731,7 @@ final class RequestModels
             key: $in->required('key', Read::string(...)),
             name: $in->required('name', Read::string(...)),
             authMechanism: $in->orNotSet('auth_mechanism', Read::string(...)),
-            mappingRules: $in->leftOut('mapping_rules', Read::listOf(self::mappingRule(...))),
+            mappingRules: $in->orNotSet('mapping_rules', Read::listOf(self::mappingRule(...))),
             secret: $in->orNotSet('secret', ProxyConfigSecret::read(...)),
         );
     }
@@ -770,7 +773,7 @@ final class RequestModels
             subject: $in->required('subject', Read::string(...)),
             relation: $in->required('relation', Read::string(...)),
             objectKey: $in->required('object', Read::string(...)),
-            tenant: $in->leftOut('tenant', Read::string(...)),
+            tenant: $in->orNotSet('tenant', Read::string(...)),
         );
     }
 
@@ -794,7 +797,7 @@ final class RequestModels
         return new ResourceActionCreate(
             key: $in->required('key', Read::string(...)),
             name: $in->required('name', Read::string(...)),
-            attributes: $in->leftOut('attributes', Read::object(...)),
+            attributes: $in->orNotSet('attributes', Read::object(...)),
             description: $in->leftOut('description', Read::string(...)),
         );
     }
@@ -808,8 +811,8 @@ final class RequestModels
         return new ResourceActionGroupCreate(
             key: $in->required('key', Read::string(...)),
             name: $in->required('name', Read::string(...)),
-            actions: $in->leftOut('actions', Read::listOf(Read::string(...))),
-            attributes: $in->leftOut('attributes', Read::object(...)),
+            actions: $in->orNotSet('actions', Read::listOf(Read::string(...))),
+            attributes: $in->orNotSet('attributes', Read::object(...)),
             description: $in->leftOut('description', Read::string(...)),
         );
     }
@@ -872,12 +875,12 @@ final class RequestModels
             key: $in->required('key', Read::string(...)),
             name: $in->required('name', Read::string(...)),
             actions: $in->required('actions', Read::mapOf(self::actionBlockEditable(...))),
-            attributes: $in->leftOut('attributes', Read::mapOf(self::attributeBlockEditable(...))),
+            attributes: $in->orNotSet('attributes', Read::mapOf(self::attributeBlockEditable(...))),
             description: $in->leftOut('description', Read::string(...)),
-            relations: $in->leftOut('relations', Read::mapOf(Read::string(...))),
-            roles: $in->leftOut('roles', Read::mapOf(self::roleBlockEditable(...))),
-            typeAttributes: $in->leftOut('type_attributes', Read::object(...)),
-            urn: $in->leftOut('urn', Read::string(...)),
+            relations: $in->orNotSet('relations', Read::mapOf(Read::string(...))),
+            roles: $in->orNotSet('roles', Read::mapOf(self::roleBlockEditable(...))),
+            typeAttributes: $in->orNotSet('type_attributes', Read::object(...)),
+            urn: $in->orNotSet('urn', Read::string(...)),
         );
     }
 
@@ -891,7 +894,7 @@ final class RequestModels
             key: $in->required('key', Read::string(...)),
             resource: $in->required('resource', Read::string(...)),
             tenant: $in->required('tenant', Read::string(...)),
-            attributes: $in->leftOut('attributes', Read::object(...)),
+            attributes: $in->orNotSet('attributes', Read::object(...)),
         );
     }
 
@@ -929,11 +932,11 @@ final class RequestModels
         return new ResourceRoleCreate(
             key: $in->required('key', Read::string(...)),
             name: $in->required('name', Read::string(...)),
-            attributes: $in->leftOut('attributes', Read::object(...)),
+            attributes: $in->orNotSet('attributes', Read::object(...)),
             description: $in->leftOut('description', Read::string(...)),
-            extendedRoles: $in->leftOut('extends', Read::listOf(Read::string(...))),
-            grantedTo: $in->leftOut('granted_to', self::derivedRoleBlockEdit(...)),
-            permissions: $in->leftOut('permissions', Read::listOf(Read::string(...))),
+            extendedRoles: $in->orNotSet('extends', Read::listOf(Read::string(...))),
+            grantedTo: $in->orNotSet('granted_to', self::derivedRoleBlockEdit(...)),
+            permissions: $in->orNotSet('permissions', Read::listOf(Read::string(...))),
         );
     }
 
@@ -974,8 +977,8 @@ final class RequestModels
         return new RoleAssignmentCreate(
             role: $in->required('role', Read::string(...)),
             user: $in->required('user', Read::string(...)),
-            resourceInstance: $in->leftOut('resource_instance', Read::string(...)),
-            tenant: $in->leftOut('tenant', Read::string(...)),
+            resourceInstance: $in->orNotSet('resource_instance', Read::string(...)),
+            tenant: $in->orNotSet('tenant', Read::string(...)),
         );
     }
 
@@ -1012,11 +1015,11 @@ final class RequestModels
         return new RoleCreate(
             key: $in->required('key', Read::string(...)),
             name: $in->required('name', Read::string(...)),
-            attributes: $in->leftOut('attributes', Read::object(...)),
+            attributes: $in->orNotSet('attributes', Read::object(...)),
             description: $in->leftOut('description', Read::string(...)),
-            extendedRoles: $in->leftOut('extends', Read::listOf(Read::string(...))),
-            grantedTo: $in->leftOut('granted_to', self::derivedRoleBlockEdit(...)),
-            permissions: $in->leftOut('permissions', Read::listOf(Read::string(...))),
+            extendedRoles: $in->orNotSet('extends', Read::listOf(Read::string(...))),
+            grantedTo: $in->orNotSet('granted_to', self::derivedRoleBlockEdit(...)),
+            permissions: $in->orNotSet('permissions', Read::listOf(Read::string(...))),
         );
     }
 
@@ -1072,7 +1075,7 @@ final class RequestModels
         return new TenantCreate(
             key: $in->required('key', Read::string(...)),
             name: $in->required('name', Read::string(...)),
-            attributes: $in->leftOut('attributes', Read::object(...)),
+            attributes: $in->orNotSet('attributes', Read::object(...)),
             description: $in->leftOut('description', Read::string(...)),
         );
     }
@@ -1094,11 +1097,11 @@ final class RequestModels
 
         return new UserCreate(
             key: $in->required('key', Read::string(...)),
-            attributes: $in->leftOut('attributes', Read::object(...)),
+            attributes: $in->orNotSet('attributes', Read::object(...)),
             email: $in->leftOut('email', Read::string(...)),
             firstName: $in->leftOut('first_name', Read::string(...)),
             lastName: $in->leftOut('last_name', Read::string(...)),
-            roleAssignments: $in->leftOut(
+            roleAssignments: $in->orNotSet(
                 'role_assignments',
                 Read::listOf(self::userRoleCreate(...)),
             ),
@@ -1154,8 +1157,8 @@ final class RequestModels
 
         return new UserRoleCreate(
             role: $in->required('role', Read::string(...)),
-            resourceInstance: $in->leftOut('resource_instance', Read::string(...)),
-            tenant: $in->leftOut('tenant', Read::string(...)),
+            resourceInstance: $in->orNotSet('resource_instance', Read::string(...)),
+            tenant: $in->orNotSet('tenant', Read::string(...)),
         );
     }
 
@@ -1190,7 +1193,7 @@ final class RequestModels
 
         return new WebhookCreateWithElements(
             url: $in->required('url', Read::string(...)),
-            bearerToken: $in->leftOut('bearer_token', Read::secret(...)),
+            bearerToken: $in->orNotSet('bearer_token', Read::secret(...)),
         );
     }
 

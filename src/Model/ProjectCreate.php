@@ -19,44 +19,42 @@ final readonly class ProjectCreate extends Model
      * @param string $key A URL-friendly name of the project (i.e: slug). You will be able to query
      *     later using this key instead of the id (UUID) of the project.
      * @param string $name The name of the project.
-     * @param string|null $activePolicyRepoId The id of the policy repo to use for this project.
-     *     Null is left out.
+     * @param string|NotSet $activePolicyRepoId The id of the policy repo to use for this project.
      * @param string|null $description A longer description outlining the project objectives. Null
      *     is left out.
-     * @param list<EnvironmentCreate>|null $initialEnvironments The initial environments to create
+     * @param list<EnvironmentCreate>|NotSet $initialEnvironments The initial environments to create
      *     for this project. By default, 'Development' and 'Production' are created, specify []
-     *     (empty list) to skip that. Null is left out. The API uses `[{"key": "dev", "name":
-     *     "Development"}, {"key": "production", "name": "Production"}]` if it is left out.
-     * @param array<array-key, mixed>|null $settings The settings for this project. Null is left
-     *     out.
-     * @param string|null $urnNamespace Optional namespace for URNs. If empty, URNs will be
-     *     generated from project key. Null is left out.
+     *     (empty list) to skip that. The API uses `[{"key": "dev", "name": "Development"}, {"key":
+     *     "production", "name": "Production"}]` if it is left out.
+     * @param array<array-key, mixed>|NotSet $settings The settings for this project.
+     * @param string|NotSet $urnNamespace Optional namespace for URNs. If empty, URNs will be
+     *     generated from project key.
      */
     public function __construct(
         public string $key,
         public string $name,
-        public ?string $activePolicyRepoId = null,
+        public string|NotSet $activePolicyRepoId = NotSet::Value,
         public ?string $description = null,
-        public ?array $initialEnvironments = null,
+        public array|NotSet $initialEnvironments = NotSet::Value,
         #[\SensitiveParameter]
-        public ?array $settings = null,
-        public ?string $urnNamespace = null,
+        public array|NotSet $settings = NotSet::Value,
+        public string|NotSet $urnNamespace = NotSet::Value,
     ) {}
 
     /** @internal */
     public function wire(): array
     {
         return [
-            'active_policy_repo_id' => $this->activePolicyRepoId ?? NotSet::Value,
+            'active_policy_repo_id' => $this->activePolicyRepoId,
             'description' => $this->description ?? NotSet::Value,
             'initial_environments' => Write::list(
                 'initialEnvironments',
                 $this->initialEnvironments,
-            ) ?? NotSet::Value,
+            ),
             'key' => $this->key,
             'name' => $this->name,
-            'settings' => Write::map('settings', $this->settings) ?? NotSet::Value,
-            'urn_namespace' => $this->urnNamespace ?? NotSet::Value,
+            'settings' => Write::map('settings', $this->settings),
+            'urn_namespace' => $this->urnNamespace,
         ];
     }
 }

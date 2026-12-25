@@ -16,13 +16,13 @@ final readonly class GroupCreate extends Model
      * @param string $groupInstanceKey The key of the new group without its resource type, such as
      *     `support`, not `team:support`.
      * @param string $groupTenant The tenant key or id that the group belongs to.
-     * @param string|null $groupResourceTypeKey The key of the resource type that the group belongs
-     *     to. Null is left out. The API uses `group` if it is left out.
+     * @param string|NotSet $groupResourceTypeKey The key of the resource type that the group
+     *     belongs to. The API uses `group` if it is left out.
      */
     public function __construct(
         public string $groupInstanceKey,
         public string $groupTenant,
-        public ?string $groupResourceTypeKey = null,
+        public string|NotSet $groupResourceTypeKey = NotSet::Value,
     ) {}
 
     /** @internal */
@@ -30,7 +30,7 @@ final readonly class GroupCreate extends Model
     {
         return [
             'group_instance_key' => $this->groupInstanceKey,
-            'group_resource_type_key' => $this->groupResourceTypeKey ?? NotSet::Value,
+            'group_resource_type_key' => $this->groupResourceTypeKey,
             'group_tenant' => $this->groupTenant,
         ];
     }

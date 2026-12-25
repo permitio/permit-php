@@ -21,31 +21,31 @@ final readonly class ResourceCreate extends Model
      *     such as `read`, and its definition. A actions definition block, typically contained
      *     within a resource type definition block. The actions represents the ways you can interact
      *     with a protected resource.
-     * @param array<array-key, AttributeBlockEditable>|null $attributes Attributes that each
-     *     resource of this type defines, and can be used in your ABAC policies. Null is left out.
+     * @param array<array-key, AttributeBlockEditable>|NotSet $attributes Attributes that each
+     *     resource of this type defines, and can be used in your ABAC policies.
      * @param string|null $description An optional longer description of what this resource
      *     represents in your system. Null is left out.
-     * @param array<array-key, string>|null $relations Relations to other resources. The key is the
-     *     relation key, and the value is the related resource. Null is left out.
-     * @param array<array-key, RoleBlockEditable>|null $roles Roles defined on this resource. The
+     * @param array<array-key, string>|NotSet $relations Relations to other resources. The key is
+     *     the relation key, and the value is the related resource.
+     * @param array<array-key, RoleBlockEditable>|NotSet $roles Roles defined on this resource. The
      *     key is the role name, and the value contains the role properties such as granted
-     *     permissions, base roles, etc. Null is left out.
-     * @param array<array-key, mixed>|null $typeAttributes Optional dictionary of key-value pairs
+     *     permissions, base roles, etc.
+     * @param array<array-key, mixed>|NotSet $typeAttributes Optional dictionary of key-value pairs
      *     that can be used to store arbitrary metadata about this resource. To filter a list by
-     *     them, see {@see \Permit\Service\ResourcesService::list()}. Null is left out.
-     * @param string|null $urn The [URN](https://en.wikipedia.org/wiki/Uniform_Resource_Name)
-     *     (Uniform Resource Name) of the resource. Null is left out.
+     *     them, see {@see \Permit\Service\ResourcesService::list()}.
+     * @param string|NotSet $urn The [URN](https://en.wikipedia.org/wiki/Uniform_Resource_Name)
+     *     (Uniform Resource Name) of the resource.
      */
     public function __construct(
         public string $key,
         public string $name,
         public array $actions,
-        public ?array $attributes = null,
+        public array|NotSet $attributes = NotSet::Value,
         public ?string $description = null,
-        public ?array $relations = null,
-        public ?array $roles = null,
-        public ?array $typeAttributes = null,
-        public ?string $urn = null,
+        public array|NotSet $relations = NotSet::Value,
+        public array|NotSet $roles = NotSet::Value,
+        public array|NotSet $typeAttributes = NotSet::Value,
+        public string|NotSet $urn = NotSet::Value,
     ) {}
 
     /** @internal */
@@ -53,17 +53,14 @@ final readonly class ResourceCreate extends Model
     {
         return [
             'actions' => Write::map('actions', $this->actions),
-            'attributes' => Write::map('attributes', $this->attributes) ?? NotSet::Value,
+            'attributes' => Write::map('attributes', $this->attributes),
             'description' => $this->description ?? NotSet::Value,
             'key' => $this->key,
             'name' => $this->name,
-            'relations' => Write::map('relations', $this->relations) ?? NotSet::Value,
-            'roles' => Write::map('roles', $this->roles) ?? NotSet::Value,
-            'type_attributes' => Write::map(
-                'typeAttributes',
-                $this->typeAttributes,
-            ) ?? NotSet::Value,
-            'urn' => $this->urn ?? NotSet::Value,
+            'relations' => Write::map('relations', $this->relations),
+            'roles' => Write::map('roles', $this->roles),
+            'type_attributes' => Write::map('typeAttributes', $this->typeAttributes),
+            'urn' => $this->urn,
         ];
     }
 }

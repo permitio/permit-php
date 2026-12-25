@@ -13,38 +13,35 @@ use Permit\NotSet;
 final readonly class ApiKeyCreate extends Model
 {
     /**
-     * @param MemberAccessLevel|string|null $accessLevel If you leave it out, the key gets `admin`
-     *     access. Null is left out. The API uses `admin` if it is left out.
-     * @param string|null $environmentId Null is left out.
-     * @param string|null $name Null is left out.
-     * @param ApiKeyObjectType|string|null $objectType If you leave it out, the key is for one
-     *     environment, and needs the ID of the project and of the environment. Null is left out.
-     *     The API uses `env` if it is left out.
-     * @param ApiKeyOwnerType|string|null $ownerType If you leave it out, it is `member`. Null is
-     *     left out. The API uses `member` if it is left out.
-     * @param string|null $projectId Null is left out.
+     * @param MemberAccessLevel|string|NotSet $accessLevel If you leave it out, the key gets `admin`
+     *     access. The API uses `admin` if it is left out.
+     * @param ApiKeyObjectType|string|NotSet $objectType If you leave it out, the key is for one
+     *     environment, and needs the ID of the project and of the environment. The API uses `env`
+     *     if it is left out.
+     * @param ApiKeyOwnerType|string|NotSet $ownerType If you leave it out, it is `member`. The API
+     *     uses `member` if it is left out.
      */
     public function __construct(
         public string $organizationId,
-        public MemberAccessLevel|string|null $accessLevel = null,
-        public ?string $environmentId = null,
-        public ?string $name = null,
-        public ApiKeyObjectType|string|null $objectType = null,
-        public ApiKeyOwnerType|string|null $ownerType = null,
-        public ?string $projectId = null,
+        public MemberAccessLevel|string|NotSet $accessLevel = NotSet::Value,
+        public string|NotSet $environmentId = NotSet::Value,
+        public string|NotSet $name = NotSet::Value,
+        public ApiKeyObjectType|string|NotSet $objectType = NotSet::Value,
+        public ApiKeyOwnerType|string|NotSet $ownerType = NotSet::Value,
+        public string|NotSet $projectId = NotSet::Value,
     ) {}
 
     /** @internal */
     public function wire(): array
     {
         return [
-            'access_level' => $this->accessLevel ?? NotSet::Value,
-            'environment_id' => $this->environmentId ?? NotSet::Value,
-            'name' => $this->name ?? NotSet::Value,
-            'object_type' => $this->objectType ?? NotSet::Value,
+            'access_level' => $this->accessLevel,
+            'environment_id' => $this->environmentId,
+            'name' => $this->name,
+            'object_type' => $this->objectType,
             'organization_id' => $this->organizationId,
-            'owner_type' => $this->ownerType ?? NotSet::Value,
-            'project_id' => $this->projectId ?? NotSet::Value,
+            'owner_type' => $this->ownerType,
+            'project_id' => $this->projectId,
         ];
     }
 }

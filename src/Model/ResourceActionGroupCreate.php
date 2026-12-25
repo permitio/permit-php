@@ -19,19 +19,19 @@ final readonly class ResourceActionGroupCreate extends Model
      * @param string $key A URL-friendly name of the action group (i.e: slug). You will be able to
      *     query later using this key instead of the id (UUID) of the action group.
      * @param string $name The name of the action group.
-     * @param list<string>|null $actions Null is left out. The API uses `[]` if it is left out.
-     * @param array<array-key, mixed>|null $attributes Optional dictionary of key-value pairs that
+     * @param list<string>|NotSet $actions The API uses `[]` if it is left out.
+     * @param array<array-key, mixed>|NotSet $attributes Optional dictionary of key-value pairs that
      *     can be used to store arbitrary metadata about this action group. To filter a list by
-     *     them, see {@see \Permit\Service\ResourceActionGroupsService::list()}. Null is left out.
+     *     them, see {@see \Permit\Service\ResourceActionGroupsService::list()}.
      * @param string|null $description An optional longer description of what this action group
      *     represents in your system. Null is left out.
      */
     public function __construct(
         public string $key,
         public string $name,
-        public ?array $actions = null,
+        public array|NotSet $actions = NotSet::Value,
         #[\SensitiveParameter]
-        public ?array $attributes = null,
+        public array|NotSet $attributes = NotSet::Value,
         public ?string $description = null,
     ) {}
 
@@ -39,8 +39,8 @@ final readonly class ResourceActionGroupCreate extends Model
     public function wire(): array
     {
         return [
-            'actions' => Write::list('actions', $this->actions) ?? NotSet::Value,
-            'attributes' => Write::map('attributes', $this->attributes) ?? NotSet::Value,
+            'actions' => Write::list('actions', $this->actions),
+            'attributes' => Write::map('attributes', $this->attributes),
             'description' => $this->description ?? NotSet::Value,
             'key' => $this->key,
             'name' => $this->name,

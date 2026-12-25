@@ -19,34 +19,33 @@ final readonly class EnvironmentCreate extends Model
      * @param string $key A URL-friendly name of the environment (i.e: slug). You will be able to
      *     query later using this key instead of the id (UUID) of the environment.
      * @param string $name The name of the environment.
-     * @param string|null $customBranchName When using gitops feature, an optional branch name for
-     *     the environment. Null is left out.
+     * @param string|NotSet $customBranchName When using gitops feature, an optional branch name for
+     *     the environment.
      * @param string|null $description An optional longer description of the environment. Null is
      *     left out.
-     * @param JwksConfig|null $jwks Jwks for element frontend only login. Null is left out.
-     * @param array<array-key, mixed>|null $settings The settings for this environment. Null is left
-     *     out.
+     * @param JwksConfig|NotSet $jwks Jwks for element frontend only login.
+     * @param array<array-key, mixed>|NotSet $settings The settings for this environment.
      */
     public function __construct(
         public string $key,
         public string $name,
-        public ?string $customBranchName = null,
+        public string|NotSet $customBranchName = NotSet::Value,
         public ?string $description = null,
-        public ?JwksConfig $jwks = null,
+        public JwksConfig|NotSet $jwks = NotSet::Value,
         #[\SensitiveParameter]
-        public ?array $settings = null,
+        public array|NotSet $settings = NotSet::Value,
     ) {}
 
     /** @internal */
     public function wire(): array
     {
         return [
-            'custom_branch_name' => $this->customBranchName ?? NotSet::Value,
+            'custom_branch_name' => $this->customBranchName,
             'description' => $this->description ?? NotSet::Value,
-            'jwks' => $this->jwks ?? NotSet::Value,
+            'jwks' => $this->jwks,
             'key' => $this->key,
             'name' => $this->name,
-            'settings' => Write::map('settings', $this->settings) ?? NotSet::Value,
+            'settings' => Write::map('settings', $this->settings),
         ];
     }
 }

@@ -105,16 +105,27 @@ class RequestTest(unittest.TestCase):
             "            'last_name' => $this->lastName,",
         )
 
-    def test_null_is_left_out_in_a_create(self) -> None:
+    def test_null_is_left_out_for_the_details_of_a_new_user(self) -> None:
+        user = model("UserCreate", "request", field("email", nullable=True), field("tenant"))
+        text = code(user, operations=(sends("POST", "UserCreate"),))
+        self._holds(
+            text,
+            "    /** @param string|null $email Null is left out. */",
+            "        public ?string $email = null,",
+            "        public string|NotSet $tenant = NotSet::Value,",
+            "            'email' => $this->email ?? NotSet::Value,",
+            "            'tenant' => $this->tenant,",
+        )
+
+    def test_null_is_refused_in_any_other_field_of_a_create(self) -> None:
         text = _created(field("name", nullable=True), field("tags", list_of("string")))
         self._holds(
             text,
-            "     * @param string|null $name Null is left out.",
-            "     * @param list<string>|null $tags Null is left out.",
-            "        public ?string $name = null,",
-            "        public ?array $tags = null,",
-            "            'name' => $this->name ?? NotSet::Value,",
-            "            'tags' => Write::list('tags', $this->tags) ?? NotSet::Value,",
+            "    /** @param list<string>|NotSet $tags */",
+            "        public string|NotSet $name = NotSet::Value,",
+            "        public array|NotSet $tags = NotSet::Value,",
+            "            'name' => $this->name,",
+            "            'tags' => Write::list('tags', $this->tags),",
         )
 
     def test_null_is_refused_where_an_update_does_not_clear(self) -> None:
@@ -124,25 +135,6 @@ class RequestTest(unittest.TestCase):
             "        public string|NotSet $name = NotSet::Value,",
             "            'name' => $this->name,",
         )
-
-    def test_a_model_is_one_of_a_create_only_if_no_change_sends_it(self) -> None:
-        part = model("Part", "request", field("name"))
-        for methods, left_out in {
-            ("POST",): True,
-            ("POST", "PUT"): True,
-            ("PUT",): False,
-            ("DELETE",): False,
-            ("POST", "PATCH"): False,
-            ("POST", "DELETE"): False,
-        }.items():
-            with self.subTest(methods):
-                around = [
-                    model(f"Whole{m}", "request", needed("parts", map_of(named("model", "Part"))))
-                    for m in methods
-                ]
-                text = code(part, *around, operations=tuple(sends(m, f"Whole{m}") for m in methods))
-                line = "?string $name = null" if left_out else "string|NotSet $name = NotSet::Value"
-                self._holds(text, f"        public {line},")
 
     def test_a_field_that_null_clears_and_the_api_needs_has_to_be_decided(self) -> None:
         text = _updated(
@@ -173,11 +165,6 @@ class RequestTest(unittest.TestCase):
             "        public Kind|string $kind,",
             "        public Size|string|NotSet $size = NotSet::Value,",
             "            'kind' => $this->kind,",
-        )
-        self._holds(
-            _created(field("kind", named("enum", "Kind"))),
-            "    /** @param Kind|string|null $kind Null is left out. */",
-            "        public Kind|string|null $kind = null,",
         )
 
     def test_types(self) -> None:
@@ -228,19 +215,13 @@ class RequestTest(unittest.TestCase):
         names = [f"a_field_with_a_long_name_{n}" for n in range(4)]
         text = _created(*(field(name, map_of("any"), redacted=True) for name in names))
         self.assertLessEqual(max(len(line) for line in text.split("\n")), 100)
-        flag = "a_field_with_a_name_that_is_too_long"
-        self._holds(
-            _created(field(flag, "boolean")),
-            f"            '{flag}' => $this->aFieldWithANameThatIsTooLong\n"
-            "                ?? NotSet::Value,",
-        )
         self._holds(
             text,
             "    protected const array HIDDEN = [\n        'aFieldWithALongName0',",
             "            'a_field_with_a_long_name_0' => Write::map(\n"
             "                'aFieldWithALongName0',\n"
             "                $this->aFieldWithALongName0,\n"
-            "            ) ?? NotSet::Value,",
+            "            ),",
         )
 
     def test_stops_at_what_it_does_not_know(self) -> None:
@@ -271,6 +252,7 @@ class RequestModelsTest(unittest.TestCase):
                 field("parts", list_of(named("model", "Part"))),
             ),
             model("PetUpdate", "request", field("name", clears=True), field("rank", "integer")),
+            model("UserCreate", "request", field("email")),
             PART,
             model("PetRead", "reply", needed("key")),
             operations=(sends("POST", "PetCreate"), sends("PATCH", "PetUpdate")),
@@ -289,8 +271,9 @@ class RequestModelsTest(unittest.TestCase):
         for line in (
             "key: $in->required('key', Read::string(...)),",
             "lastName: $in->optional('last_name', Read::string(...)),",
-            "kind: $in->leftOut('kind', Read::string(...)),",
-            "parts: $in->leftOut('parts', Read::listOf(self::part(...))),",
+            "email: $in->leftOut('email', Read::string(...)),",
+            "kind: $in->orNotSet('kind', Read::string(...)),",
+            "parts: $in->orNotSet('parts', Read::listOf(self::part(...))),",
             "name: $in->orNotSet('name', Read::string(...)),",
             "rank: $in->orNotSet('rank', Read::integer(...)),",
             "exact: $in->orDefault('exact', Read::boolean(...), false),",

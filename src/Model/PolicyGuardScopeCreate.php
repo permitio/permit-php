@@ -19,12 +19,12 @@ final readonly class PolicyGuardScopeCreate extends Model
 {
     /**
      * @param string $key The unique key of the policy guard scope.
-     * @param list<PolicyGuardScopeDetailCreate>|null $policyGuardScopeDetails List of projects that
-     *     this policy guard is assigned to. Null is left out. The API uses `[]` if it is left out.
+     * @param list<PolicyGuardScopeDetailCreate>|NotSet $policyGuardScopeDetails List of projects
+     *     that this policy guard is assigned to. The API uses `[]` if it is left out.
      */
     public function __construct(
         public string $key,
-        public ?array $policyGuardScopeDetails = null,
+        public array|NotSet $policyGuardScopeDetails = NotSet::Value,
     ) {}
 
     /** @internal */
@@ -35,7 +35,7 @@ final readonly class PolicyGuardScopeCreate extends Model
             'policy_guard_scope_details' => Write::list(
                 'policyGuardScopeDetails',
                 $this->policyGuardScopeDetails,
-            ) ?? NotSet::Value,
+            ),
         ];
     }
 }

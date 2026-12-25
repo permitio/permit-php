@@ -403,15 +403,17 @@ What null does depends on where it is, and the doc of each parameter says it:
 
 | Null in | Does |
 | --- | --- |
-| A create, such as `new UserCreate('alice', email: null)` | It is left out, so you can pass a value that may be missing. |
+| The email or a name in `new UserCreate('alice', email: null)`, or a description in a create | It is left out, so you can pass a value that may be missing. |
+| Another field of a create, such as the tenant of a `UserRoleCreate` | It throws a `\TypeError`. |
 | A field of an update that can be cleared | It clears the stored value. |
 | A field of an update that can't be cleared | It throws a `\TypeError`. |
 | A filter, or the key or tenant of a `CheckResource` | It throws a `\TypeError`. |
 
-The last row protects you from a lookup that found nothing. Without it, `new UserFilter(role: null)`
-would list every user. To leave out a value on purpose, use the default of the parameter,
-`Permit\NotSet::Value`. An empty text is a value too: `role: ''` lists the users without a role. So
-this sample leaves out the empty choice of a form:
+The `\TypeError` protects you from a lookup that found nothing. Without it,
+`new UserFilter(role: null)` would list every user, and a role that is meant for one resource
+instance would count in the whole tenant. To leave out a value on purpose, use the default of the
+parameter, `Permit\NotSet::Value`. An empty text is a value too: `role: ''` lists the users without
+a role. So this sample leaves out the empty choice of a form:
 
 ```php
 use Permit\Filter\UserFilter;
@@ -420,10 +422,6 @@ use Permit\NotSet;
 $role = $_GET['role'] ?? '';
 $users = $permit->users()->list(new UserFilter(role: $role === '' ? NotSet::Value : $role));
 ```
-
-A role assignment without a resource instance gives the role in the whole tenant. If you mean one
-object, make sure that its key is not null before you pass it to a `UserRoleCreate` or a
-`RoleAssignmentCreate`.
 
 ### Attributes
 

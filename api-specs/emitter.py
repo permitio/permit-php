@@ -19,6 +19,24 @@ Json = dict[str, Any]
 DIRECTORIES = ("src/Model", "tests/Generated")
 """The folders that hold only generated files, from the root of the repository."""
 
+LEFT_OUT = {
+    "ConditionSetCreate.description",
+    "EnvironmentCreate.description",
+    "ProjectCreate.description",
+    "RelationCreate.description",
+    "ResourceActionCreate.description",
+    "ResourceActionGroupCreate.description",
+    "ResourceAttributeCreate.description",
+    "ResourceCreate.description",
+    "ResourceRoleCreate.description",
+    "RoleCreate.description",
+    "TenantCreate.description",
+    "UserCreate.email",
+    "UserCreate.first_name",
+    "UserCreate.last_name",
+}
+"""The fields that null leaves out: applications often have no value for them, and pass null."""
+
 _FORMAT = 1
 _WIDTH = 100
 _HEAD = """<?php
@@ -189,9 +207,8 @@ class Emitter:
         if model["direction"] == "both" and field["default"] is not None and not field["nullable"]:
             # A reply without the field means the default, so the object has it and sends it.
             return _Rule("", _literal(field["default"]), "orDefault")
-        methods = self._methods[model["name"]]
-        creates = "POST" in methods and not methods & {"PATCH", "DELETE"}
-        return _NOT_SET_BY_NULL if creates else _NEVER_NULL
+        left_out = f"{model['name']}.{field['name']}" in LEFT_OUT
+        return _NOT_SET_BY_NULL if left_out else _NEVER_NULL
 
     def _says(self, model: Json, field: Json, rule: _Rule) -> Iterator[str]:
         """Says what null and a field that is left out do."""
@@ -537,18 +554,16 @@ def _request_models(requests: dict[str, list[_Field]]) -> str:
 
 
 def _lines(lines: Iterator[str]) -> Iterator[str]:
-    """Breaks each line that is too long: between the arguments of its call, or before `??`."""
+    """Breaks each line that is too long between the arguments of its call."""
     for line in lines:
         indent = line[: len(line) - len(line.lstrip())]
         call = re.fullmatch(r"(.*?\()('.*)(\).*)", line)
-        if len(line) <= _WIDTH:
-            yield line
-        elif call:
+        if call and len(line) > _WIDTH:
             yield call[1]
             yield from (f"{indent}    {argument}," for argument in call[2].split(", "))
             yield f"{indent}{call[3]}"
         else:
-            yield line.replace(" ?? ", f"\n{indent}    ?? ")
+            yield line
 
 
 # Names

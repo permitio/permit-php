@@ -14,28 +14,27 @@ use Permit\NotSet;
 final readonly class EnvironmentCopyScopeFilters extends Model
 {
     /**
-     * @param list<string>|null $exclude Objects to exclude: an object whose key matches any of
+     * @param list<string>|NotSet $exclude Objects to exclude: an object whose key matches any of
      *     these patterns is not copied, even when an include pattern matches it. Patterns match
      *     object keys case-sensitively; `*` is the only wildcard, and `_`, `%` and `\` match
-     *     themselves. `custom_policies` patterns match file paths instead. Null is left out. The
-     *     API uses `[]` if it is left out.
-     * @param list<string>|null $include Objects to include: an object is included when its key
+     *     themselves. `custom_policies` patterns match file paths instead. The API uses `[]` if it
+     *     is left out.
+     * @param list<string>|NotSet $include Objects to include: an object is included when its key
      *     matches any of these patterns, or when none is given. Patterns match object keys
      *     case-sensitively; `*` is the only wildcard, and `_`, `%` and `\` match themselves.
-     *     `custom_policies` patterns match file paths instead. Null is left out. The API uses `[]`
-     *     if it is left out.
+     *     `custom_policies` patterns match file paths instead. The API uses `[]` if it is left out.
      */
     public function __construct(
-        public ?array $exclude = null,
-        public ?array $include = null,
+        public array|NotSet $exclude = NotSet::Value,
+        public array|NotSet $include = NotSet::Value,
     ) {}
 
     /** @internal */
     public function wire(): array
     {
         return [
-            'exclude' => Write::list('exclude', $this->exclude) ?? NotSet::Value,
-            'include' => Write::list('include', $this->include) ?? NotSet::Value,
+            'exclude' => Write::list('exclude', $this->exclude),
+            'include' => Write::list('include', $this->include),
         ];
     }
 }

@@ -25,9 +25,9 @@ final readonly class ProxyConfigCreate extends Model
      *     injects the secret into the Authorization header as a Bearer token, Basic injects the
      *     secret into the Authorization header as a Basic user:password, Headers injects plain
      *     headers into the request. Null clears it. The API uses `Bearer` if it is left out.
-     * @param list<MappingRule>|null $mappingRules Proxy config mapping rules will include the rules
-     *     that will be used to map the request to the backend service by a URL and a http method.
-     *     Null is left out. The API uses `[]` if it is left out.
+     * @param list<MappingRule>|NotSet $mappingRules Proxy config mapping rules will include the
+     *     rules that will be used to map the request to the backend service by a URL and a http
+     *     method. The API uses `[]` if it is left out.
      * @param ProxyConfigSecret|NotSet|null $secret Proxy config secret is set to enable the Permit
      *     Proxy to make proxied requests to the backend service. Responses carry it to a caller who
      *     may update the proxy config, and as `********` to any other; sending `********` back in
@@ -39,7 +39,7 @@ final readonly class ProxyConfigCreate extends Model
         public string $key,
         public string $name,
         public AuthMechanism|string|NotSet|null $authMechanism = NotSet::Value,
-        public ?array $mappingRules = null,
+        public array|NotSet $mappingRules = NotSet::Value,
         #[\SensitiveParameter]
         public ProxyConfigSecret|NotSet|null $secret = NotSet::Value,
     ) {
@@ -52,7 +52,7 @@ final readonly class ProxyConfigCreate extends Model
         return [
             'auth_mechanism' => $this->authMechanism,
             'key' => $this->key,
-            'mapping_rules' => Write::list('mappingRules', $this->mappingRules) ?? NotSet::Value,
+            'mapping_rules' => Write::list('mappingRules', $this->mappingRules),
             'name' => $this->name,
             'secret' => $this->secret,
         ];

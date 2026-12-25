@@ -33,7 +33,7 @@ $reports = $permit->proxyConfigs()->create(new ProxyConfigCreate(
 try {
     echo "{$reports->name} sends a {$reports->authMechanism} token\n";
     foreach ($reports->mappingRules as $mapped) {
-        echo "{$mapped->url} needs {$mapped->action} on {$mapped->resource}\n";
+        echo "{$mapped->url} is checked as a {$mapped->resource}\n";
     }
 } finally {
     $permit->proxyConfigs()->delete('reports');
@@ -41,4 +41,4 @@ try {
 
 // Output:
 // Reports sends a Bearer token
-// https://reports.example.com/documents needs read on document
+// https://reports.example.com/documents is checked as a document

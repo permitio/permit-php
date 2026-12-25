@@ -288,8 +288,12 @@ In 1.0 an update tells three things apart:
 | Nothing, or `email: NotSet::Value` | Keeps the email |
 
 So a variable that is null when there is nothing to change now clears the stored value. Pass
-`NotSet::Value` in its place. Null for a field that can't be cleared throws a `\TypeError`. In a
-create, null is left out, as before.
+`NotSet::Value` in its place. Null for a field that can't be cleared throws a `\TypeError`.
+
+In a create, null is left out for `email`, `firstName` and `lastName` of a `UserCreate`, and for each
+`description`. Null in any other optional field of a create throws a `\TypeError`. Without a value,
+pass `NotSet::Value`, as in `new UserRoleCreate('editor', tenant: $tenant ?? NotSet::Value)`. A role
+without a resource instance counts in the whole tenant, so check first that this is what you mean.
 
 Before:
 
@@ -492,7 +496,7 @@ In 1.0 these values throw before anything is sent:
 | Value | Throws |
 | --- | --- |
 | A blank key of a user, a resource or a tenant, and a blank action | `\InvalidArgumentException` |
-| Null as `key` or `tenant` of a `CheckResource`, or in a filter | `\TypeError` |
+| Null as `key` or `tenant` of a `CheckResource`, in a filter, or in most fields of a create | `\TypeError` |
 | An empty list in `getUserPermissions`, or in a `RoleAssignmentFilter` | `\InvalidArgumentException` |
 | A key in a URL that has a slash or a control character, or is `.` or `..` | `\InvalidArgumentException` |
 | An empty API key, and a URL with a user, a password, a query or a fragment | `\InvalidArgumentException`, when you create the client |

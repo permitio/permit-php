@@ -22,19 +22,19 @@ final readonly class PolicyGuardRuleCreate extends Model
      * @param bool $isAllowed If True, the permission will be allowed for the role in the policy
      *     guard across all projectswithin the policy scope, and the permission will be locked from
      *     further editing.
-     * @param PolicyGuardConditionSet|null $resourceSet The resource set that the permission will be
-     *     applied to. Null is left out.
-     * @param string|null $roleKey The key of the role. Null is left out.
-     * @param PolicyGuardConditionSet|null $userSet The user set that the permission will be applied
-     *     to. Null is left out.
+     * @param PolicyGuardConditionSet|NotSet $resourceSet The resource set that the permission will
+     *     be applied to.
+     * @param string|NotSet $roleKey The key of the role.
+     * @param PolicyGuardConditionSet|NotSet $userSet The user set that the permission will be
+     *     applied to.
      */
     public function __construct(
         public string $resourceKey,
         public string $actionKey,
         public bool $isAllowed,
-        public ?PolicyGuardConditionSet $resourceSet = null,
-        public ?string $roleKey = null,
-        public ?PolicyGuardConditionSet $userSet = null,
+        public PolicyGuardConditionSet|NotSet $resourceSet = NotSet::Value,
+        public string|NotSet $roleKey = NotSet::Value,
+        public PolicyGuardConditionSet|NotSet $userSet = NotSet::Value,
     ) {}
 
     /** @internal */
@@ -44,9 +44,9 @@ final readonly class PolicyGuardRuleCreate extends Model
             'action_key' => $this->actionKey,
             'is_allowed' => $this->isAllowed,
             'resource_key' => $this->resourceKey,
-            'resource_set' => $this->resourceSet ?? NotSet::Value,
-            'role_key' => $this->roleKey ?? NotSet::Value,
-            'user_set' => $this->userSet ?? NotSet::Value,
+            'resource_set' => $this->resourceSet,
+            'role_key' => $this->roleKey,
+            'user_set' => $this->userSet,
         ];
     }
 }
