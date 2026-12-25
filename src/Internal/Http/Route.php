@@ -81,11 +81,6 @@ final readonly class Route
         return $this->with(waits: true);
     }
 
-    public function withResend(Resend $resend): self
-    {
-        return $this->with(resend: $resend);
-    }
-
     /**
      * Returns the route of the PDP container for the same operation. The container acts on the
      * environment of its own API key, so the path has no project and no environment.
@@ -112,7 +107,6 @@ final readonly class Route
 
     private function with(
         ?string $template = null,
-        ?Resend $resend = null,
         ?bool $containerOnly = null,
         ?bool $waits = null,
     ): self {
@@ -120,7 +114,7 @@ final readonly class Route
             $this->operation,
             $this->method,
             $template ?? $this->template,
-            $resend ?? $this->resend,
+            $this->resend,
             $this->reads,
             $containerOnly ?? $this->containerOnly,
             $waits ?? $this->waits,

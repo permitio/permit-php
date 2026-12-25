@@ -57,12 +57,12 @@ final class RouteTest extends TestCase
     {
         $route = Route::decision('x', '/v2/x');
 
-        $changed = $route->onlyInContainer()->thatWaits()->withResend(Resend::Never);
+        $changed = $route->onlyInContainer()->thatWaits();
 
         self::assertTrue($changed->containerOnly);
         self::assertTrue($changed->waits);
         self::assertTrue($changed->reads);
-        self::assertSame(Resend::Never, $changed->resend);
+        self::assertSame(Resend::IfFailed, $changed->resend);
         self::assertSame(['x', 'POST', '/v2/x'], [
             $changed->operation,
             $changed->method,
@@ -95,9 +95,11 @@ final class RouteTest extends TestCase
     #[Test]
     public function goesThroughTheContainer(): void
     {
-        $route = Route::put('replace_user', '/v2/facts/{proj_id}/{env_id}/users/{user_id}')
-            ->thatWaits()
-            ->withResend(Resend::IfFailedOrConflict);
+        $route = Route::put(
+            'replace_user',
+            '/v2/facts/{proj_id}/{env_id}/users/{user_id}',
+            Resend::IfFailedOrConflict,
+        )->thatWaits();
 
         $changed = $route->throughContainer();
 

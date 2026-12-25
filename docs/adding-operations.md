@@ -142,10 +142,11 @@ operations:
 After a failure other than 429, `IfFailed` also repeats a 409, because the server can still be at
 work on the first request. A call that ran out of time is never sent again.
 
-Name a rule only if `ir.json` has another one than the factory. An entry can also have `exceptions`,
-for one value of a field of the body: use `withResend()` for them. The rules in `ir.json` come from
-what the API does with the same request twice. If you are not sure about a new operation, use
-`if_refused`.
+Name a rule only if `ir.json` has another one than the factory: it is the last argument of
+`Route::post()` and `Route::put()`. An entry can also have `exceptions`, for one value of a field of
+the body. Then choose the rule by that value, as `RoleAssignmentsService::assigning()` does. The
+rules in `ir.json` come from what the API does with the same request twice. If you are not sure
+about a new operation, use `if_refused`.
 
 A DELETE without a body can answer 404 with the error code `NOT_FOUND` after an unclear failure. An
 earlier attempt of the call then deleted the object, so the method returns. A 404 to the first
