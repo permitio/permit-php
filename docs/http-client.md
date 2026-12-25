@@ -86,7 +86,11 @@ you need to be sure. A removal with a body, such as `users()->unassignRole`, thr
   request, so use the methods that start with `bulk` for many objects.
 - From PHP 8.4 on, the client also stops libcurl from repeating a read. On PHP 8.3, a read or a
   check can reach the server once more than the rules above say. It changes nothing there.
-- After `pcntl_fork()`, the child process opens connections of its own.
+- After `pcntl_fork()`, the child process opens connections of its own. **When the child ends, PHP
+  also ends the `https:` connections that it has from its parent**, and the parent can lose a read or
+  a check that is on its way. The client sends it again if `retry` allows that. To keep the processes
+  apart, create the client after the fork, or call `close()` before it and create a new one in each
+  process.
 
 You don't have to close a client. PHP closes the connections when no object uses them any more: the
 client, a service such as `$permit->users()`, or a list from `all()`. To end them earlier, call

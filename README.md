@@ -645,7 +645,8 @@ constructor argument, and the framework passes the client.
   Later calls use its open connections, and it replaces one that the server closed.
 - **Laravel Octane** forgets what a web request made. To keep the client, add `Permit::class` to the
   list `warm` in `config/octane.php`.
-- **Fork:** after `pcntl_fork()`, the child process opens its own connections.
+- **Fork:** create the client after `pcntl_fork()`, in each process. A child opens its own
+  connections, but when it ends, PHP also ends the `https:` connections that its parent had open.
 - **Queued jobs:** a client can't be serialized. Get it where the job runs, and don't put it into
   the data of the job.
 

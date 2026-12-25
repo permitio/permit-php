@@ -14,6 +14,7 @@ use Permit\Permit;
 use Permit\Scope;
 use Permit\Tests\Support\Certificate;
 use Permit\Tests\Support\StubServer;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
@@ -85,6 +86,56 @@ final class TlsTest extends TestCase
     public function refusesAFileWithoutACertificate(): void
     {
         $this->assertRefused($this->send($this->server->url, __FILE__));
+    }
+
+    /** @return iterable<string, array{\Closure(CurlTransport, Request): mixed, int}> */
+    public static function usesInAChild(): iterable
+    {
+        yield 'a call' => [
+            static fn(CurlTransport $transport, Request $request): Reply
+                => $transport->send($request, Deadline::after(5.0)),
+            2,
+        ];
+        yield 'closing the client' => [
+            static function (CurlTransport $transport): void {
+                $transport->close();
+            },
+            1,
+        ];
+    }
+
+    /**
+     * The end of a TLS connection is a message to the server, and a child has the same connection.
+     *
+     * @param \Closure(CurlTransport, Request): mixed $use
+     */
+    #[Test]
+    #[DataProvider('usesInAChild')]
+    public function keepsTheConnectionOfTheParentInAForkedProcess(
+        \Closure $use,
+        int $connections,
+    ): void {
+        $this->server->then(...array_fill(0, 3, StubServer::reply(200)));
+        $transport = new CurlTransport($this->path);
+        $request = new Request('GET', "{$this->server->url}/", direct: true);
+        $transport->send($request, Deadline::after(5.0));
+
+        $child = pcntl_fork();
+        if ($child === 0) {
+            try {
+                $use($transport, $request);
+            } finally {
+                // Ends the child without the rest of the test run, and without the end of PHP.
+                pcntl_exec('/bin/sh', ['-c', ':']);
+            }
+        }
+        pcntl_waitpid($child, $status);
+        $transport->send($request, Deadline::after(5.0));
+
+        $used = array_column($this->server->requests(), 'connection');
+        self::assertCount($connections + 1, $used);
+        self::assertSame(1, end($used));
+        self::assertSame($connections, $this->server->connections());
     }
 
     private function assertRefused(Reply|NoReply $result): void

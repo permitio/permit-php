@@ -16,8 +16,11 @@ final class CurlTransport implements Transport
     /** The longest time that libcurl takes on every platform. */
     private const float MAX_SECONDS = 2_000_000.0;
 
-    /** @var list<\CurlHandle> Handles without a transfer. Each keeps its connections. */
+    /** @var list<\CurlHandle> Handles without a transfer. Each keeps its connection. */
     private array $idle = [];
+
+    /** @var list<\CurlHandle> Those that a forked process has from its parent. It uses none. */
+    private array $inherited = [];
 
     private int $process;
 
@@ -65,21 +68,31 @@ final class CurlTransport implements Transport
     public function close(): void
     {
         $this->closed = true;
+        $this->leaveToTheParent();
         $this->idle = [];
     }
 
     private function take(): \CurlHandle|false
     {
-        // After a fork both processes would write to the same connections.
-        if (getmypid() !== $this->process) {
-            $this->process = (int) getmypid();
-            $this->idle = [];
-        }
+        $this->leaveToTheParent();
 
         return array_pop($this->idle) ?? curl_init();
     }
 
-    /** Keeps the connections for later calls, unless the handler of a signal closed the client. */
+    /**
+     * After a fork, both processes have the same connections. So the child must not write to them,
+     * and also not end them: the end of a TLS connection is a message to the server.
+     */
+    private function leaveToTheParent(): void
+    {
+        if (getmypid() !== $this->process) {
+            $this->process = (int) getmypid();
+            $this->inherited = [...$this->inherited, ...$this->idle];
+            $this->idle = [];
+        }
+    }
+
+    /** Keeps the connection for later calls, unless the handler of a signal closed the client. */
     private function keep(\CurlHandle $handle): void
     {
         curl_reset($handle);
