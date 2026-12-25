@@ -309,18 +309,33 @@ final class SenderTest extends TestCase
     }
 
     #[Test]
-    public function sleepsBetweenTheAttempts(): void
+    public function sleepsTheWholeTimeAlsoIfASignalArrives(): void
     {
         $refused = StubServer::reply(429, '', ['Retry-After' => '1']);
         $this->server->then($refused, StubServer::reply(200));
         $sender = new Sender(new CurlTransport(), new RetryPolicy(), new Log(null));
         $request = new Request('GET', $this->server->url, direct: true);
+        $signals = 0;
+        pcntl_async_signals(true);
+        pcntl_signal(SIGUSR1, static function () use (&$signals): void {
+            ++$signals;
+        });
+        $pipes = [];
         $start = hrtime(true);
-
-        $reply = $sender->send($request, Route::get('get_x', '/x'), Deadline::after(5.0));
+        $other = proc_open(['/bin/sh', '-c', 'sleep 0.4; kill -USR1 ' . getmypid()], [], $pipes);
+        self::assertIsResource($other);
+        try {
+            $reply = $sender->send($request, Route::get('get_x', '/x'), Deadline::after(5.0));
+            $seconds = (hrtime(true) - $start) / 1e9;
+        } finally {
+            proc_close($other);
+            pcntl_signal(SIGUSR1, SIG_DFL);
+            pcntl_async_signals(false);
+        }
 
         self::assertSame(200, $reply->status);
-        self::assertGreaterThanOrEqual(1.0, (hrtime(true) - $start) / 1e9);
+        self::assertSame(1, $signals);
+        self::assertGreaterThanOrEqual(1.0, $seconds);
     }
 
     #[Test]
