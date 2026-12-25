@@ -45,13 +45,16 @@ final class ConformanceTest extends TestCase
 
         $problems = $stub->verdict($result);
         $reason = $result['unsupported'] ?? null;
+        $expected = Cases::skipped()[$id] ?? null;
         $what = match (true) {
-            $problems !== [] => 'failed',
-            \is_string($reason) => "skipped as {$reason}",
+            $problems !== [] || $reason !== $expected => 'failed',
+            $expected !== null => "skipped as {$expected}",
             default => 'passed',
         };
         self::$counts[$what] = (self::$counts[$what] ?? 0) + 1;
         self::assertSame([], $problems);
+        self::assertSame($expected, $reason, "tests/Conformance/skipped.txt says why {$id} is "
+            . 'skipped, or does not have it if PHP can play it.');
     }
 
     /** @return array<string, mixed> The result, the error, or why PHP cannot make the call */

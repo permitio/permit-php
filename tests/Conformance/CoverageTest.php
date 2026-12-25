@@ -9,34 +9,72 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
-/** Compares the methods of the services with the operations in api-specs/ir.json. */
+/** Each operation in api-specs/ir.json has a method, a unit test and wire cases. */
 final class CoverageTest extends TestCase
 {
+    /** How many operations every Permit SDK covers. The spec kit has the same number. */
+    private const int OPERATIONS = 216;
+
     /** The method of a service that is no operation, apart from those that are @internal. */
     private const string HELPER = 'waitForSync';
 
-    /** @return iterable<string, array{string}> The operations that the SDK has */
-    public static function operations(): iterable
+    /** @return iterable<string, array{string}> The name of each method, as the cases have it */
+    public static function methods(): iterable
+    {
+        foreach (array_keys(Operations::all()) as $do) {
+            yield $do => [$do];
+        }
+    }
+
+    /** @return iterable<string, array{string}> Those that have an iterator */
+    public static function lists(): iterable
     {
         foreach (Operations::all() as $do => $operation) {
-            if ($operation->reflect() !== null) {
+            if ($operation->iterator !== null) {
                 yield $do => [$do];
             }
         }
     }
 
-    /** @return iterable<string, array{string}> Those of them that have an iterator */
-    public static function lists(): iterable
+    /** ConformanceTest plays every case that is not in skipped.txt. */
+    #[Test]
+    public function playsACaseThatSucceedsForEachOperation(): void
     {
-        foreach (self::operations() as $do => $row) {
-            if (Operations::get($do)->iterator !== null) {
-                yield $do => $row;
-            }
+        $operations = array_unique(Operations::ids());
+
+        self::assertCount(self::OPERATIONS, $operations);
+        self::assertSame([], array_values(array_diff($operations, Cases::operations())));
+    }
+
+    #[Test]
+    public function skipsOnlyCasesThatExist(): void
+    {
+        $ids = array_keys(iterator_to_array(Cases::ids()));
+
+        self::assertSame([], array_values(array_diff(array_keys(Cases::skipped()), $ids)));
+    }
+
+    #[Test]
+    #[DataProvider('methods')]
+    public function isCalledInAUnitTest(string $do): void
+    {
+        $operation = Operations::get($do);
+        $files = $operation->service === 'permit'
+            ? ['Unit/DecisionsTest', 'Unit/PermitTest']
+            : ['Service/' . ucfirst($operation->service) . 'ServiceTest'];
+        $code = '';
+        foreach ($files as $file) {
+            $code .= file_get_contents(\dirname(__DIR__) . "/{$file}.php");
+        }
+
+        self::assertStringContainsString("->{$operation->method}(", $code);
+        if ($operation->iterator !== null) {
+            self::assertStringContainsString("->{$operation->iterator}(", $code);
         }
     }
 
     #[Test]
-    #[DataProvider('operations')]
+    #[DataProvider('methods')]
     public function takesTheArgumentsOfTheApi(string $do): void
     {
         $operation = Operations::get($do);
@@ -63,12 +101,12 @@ final class CoverageTest extends TestCase
     }
 
     #[Test]
-    #[DataProvider('operations')]
+    #[DataProvider('methods')]
     public function hasEachFilterOfTheApiAndNoOther(string $do): void
     {
         $operation = Operations::get($do);
         $class = null;
-        foreach ($operation->reflect()?->getParameters() ?? [] as $parameter) {
+        foreach ($operation->reflect()->getParameters() as $parameter) {
             $type = $parameter->getType();
             if ($parameter->name === 'filter' && $type instanceof \ReflectionNamedType) {
                 $class = $type->getName();
@@ -94,10 +132,8 @@ final class CoverageTest extends TestCase
     public function hasNoPublicMethodWithoutAnOperation(): void
     {
         $known = $found = [];
-        $missing = 0;
         foreach (Operations::all() as $do => $operation) {
             array_push($known, $do, "{$operation->service}.{$operation->iterator}");
-            $missing += $operation->reflect() === null ? 1 : 0;
             if ($operation->service === 'permit') {
                 continue;
             }
@@ -108,17 +144,16 @@ final class CoverageTest extends TestCase
                 }
             }
         }
-        fprintf(STDERR, "\nOperations without a method: %d\n", $missing);
 
         self::assertSame([], array_values(array_unique(array_diff($found, $known))));
     }
 
     /** @return list<string> */
-    private static function names(?\ReflectionMethod $method): array
+    private static function names(\ReflectionMethod $method): array
     {
         return array_map(
             static fn(\ReflectionParameter $parameter): string => $parameter->name,
-            $method?->getParameters() ?? [],
+            $method->getParameters(),
         );
     }
 }

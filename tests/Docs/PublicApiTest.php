@@ -46,13 +46,9 @@ final class PublicApiTest extends TestCase
     public static function calls(): iterable
     {
         foreach (Operations::all() as $do => $operation) {
-            $method = $operation->reflect();
-            if ($method !== null) {
-                yield $do => [$method];
-            }
-            $iterator = $operation->reflect(iterator: true);
-            if ($iterator !== null) {
-                yield "{$do}, all pages" => [$iterator];
+            yield $do => [$operation->reflect()];
+            if ($operation->iterator !== null) {
+                yield "{$do}, all pages" => [$operation->reflect(iterator: true)];
             }
         }
     }

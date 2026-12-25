@@ -31,15 +31,18 @@ final readonly class Operation
         public ?string $iterator,
     ) {}
 
-    /** Returns the method, or null if the SDK does not have it yet. */
-    public function reflect(bool $iterator = false): ?\ReflectionMethod
+    /** Returns the method, or the one that returns all items of a list. */
+    public function reflect(bool $iterator = false): \ReflectionMethod
     {
         $class = self::classOf($this->service);
         $method = $iterator ? $this->iterator : $this->method;
+        if ($method === null || !method_exists($class, $method)) {
+            $what = $iterator ? 'iterator' : 'method';
 
-        return $method !== null && method_exists($class, $method)
-            ? new \ReflectionMethod($class, $method)
-            : null;
+            throw new BadCase("The SDK has no {$what} for {$this->service}.{$this->method}.");
+        }
+
+        return new \ReflectionMethod($class, $method);
     }
 
     /** @return list<string> The names of the parameters that the method has to have */

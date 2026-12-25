@@ -10,12 +10,15 @@ namespace Permit\Tests\Conformance;
  * @phpstan-type File array{
  *     format: int,
  *     secrets: array<string, string>,
- *     cases: list<array{id: string, do: string}>,
+ *     cases: list<array{id: string, operation: string, ok?: mixed}>,
  * }
  */
 final class Cases
 {
     private const string FILES = __DIR__ . '/../../api-specs/conformance/*.json';
+
+    /** Has a line with the ID and the reason of each case that PHP cannot play. */
+    private const string SKIPPED = __DIR__ . '/skipped.txt';
 
     /** A case is deeper than the 512 levels that json_decode() reads by default. */
     public const int LEVELS = 4096;
@@ -23,22 +26,51 @@ final class Cases
     /** @var array<string, string>|null */
     private static ?array $secrets = null;
 
-    /**
-     * Returns the ID of each case whose method the SDK has. CoverageTest counts the methods that
-     * are missing.
-     *
-     * @return iterable<string, array{string}>
-     */
+    /** @var array<string, string>|null */
+    private static ?array $skipped = null;
+
+    /** @return iterable<string, array{string}> The ID of each case */
     public static function ids(): iterable
     {
         foreach (self::files() as $file) {
             foreach ($file['cases'] as $case) {
-                $operation = Operations::get($case['do']);
-                if ($operation->reflect(iterator: \array_key_exists('take', $case)) !== null) {
-                    yield $case['id'] => [$case['id']];
+                yield $case['id'] => [$case['id']];
+            }
+        }
+    }
+
+    /** @return list<string> The ID of each operation with a case that is played and succeeds */
+    public static function operations(): array
+    {
+        $operations = [];
+        foreach (self::files() as $file) {
+            foreach ($file['cases'] as $case) {
+                $succeeds = \array_key_exists('ok', $case);
+                if ($succeeds && !\array_key_exists($case['id'], self::skipped())) {
+                    $operations[$case['operation']] = true;
                 }
             }
         }
+
+        return array_keys($operations);
+    }
+
+    /** @return array<string, string> The reason for each case that PHP cannot play, by its ID */
+    public static function skipped(): array
+    {
+        if (self::$skipped === null) {
+            $lines = file(self::SKIPPED, FILE_IGNORE_NEW_LINES);
+            if ($lines === false) {
+                throw new \RuntimeException('tests/Conformance/skipped.txt cannot be read.');
+            }
+            self::$skipped = [];
+            foreach ($lines as $line) {
+                [$id, $reason] = explode(' ', $line) + [1 => ''];
+                self::$skipped[$id] = $reason;
+            }
+        }
+
+        return self::$skipped;
     }
 
     /** @return array<string, string> The made-up texts that the mark `$secret` names */

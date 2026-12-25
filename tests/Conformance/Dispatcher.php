@@ -133,8 +133,7 @@ final class Dispatcher
         bool $iterator = false,
     ): mixed {
         $operation = Operations::get($do);
-        $method = $operation->reflect($iterator)
-            ?? throw new BadCase("The SDK has no method for {$do}.");
+        $method = $operation->reflect($iterator);
         $target = $operation->service === 'permit'
             ? $client
             : self::invoke($client, $operation->service);

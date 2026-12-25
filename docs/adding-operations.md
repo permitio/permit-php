@@ -170,9 +170,10 @@ public function readsAUser(): void
 ```
 
 The wire cases in `api-specs/conformance` check the request, the reply and the error of every
-operation, with the same data for each Permit SDK. `ConformanceTest` plays the cases of a method as
-soon as the method exists. So the test of the service only needs what they cannot check: arguments
-that are refused, a resend rule of its own, `waitForSync()`, and credentials that a reply repeats.
+operation, with the same data for each Permit SDK. `ConformanceTest` plays all of them. So the test
+of the service only needs what they cannot check: arguments that are refused, a resend rule of its
+own, `waitForSync()`, and credentials that a reply repeats. `CoverageTest` fails if an operation has
+no method, no call in the test of its service, or no wire case that is played.
 
 ```sh
 vendor/bin/phpunit --filter 'plays@users\..*' tests/Conformance
@@ -186,7 +187,9 @@ case fails, read it in the file of the service, or search the folder for its ID.
 to make it pass: all SDKs have the same ones.
 
 A case can be skipped only for a reason that the case itself allows, such as `typed` for a call that
-the types of PHP refuse. The runner prints how many it skipped.
+the types of PHP refuse. `tests/Conformance/skipped.txt` has the ID and the reason of each such
+case, sorted by ID. A case fails if it is skipped and not in this file, and also if it is there and
+PHP can play it.
 
 ## Before you commit
 

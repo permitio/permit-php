@@ -65,6 +65,20 @@ final class Operations
         return self::$all ??= self::read(self::OWN) + self::read(self::ofTheKit());
     }
 
+    /**
+     * Returns the ID of each operation, and of each route of the PDP container that serves one of
+     * them when facts go through the PDP. The spec kit counts these.
+     *
+     * @return list<string>
+     */
+    public static function ids(): array
+    {
+        /** @var array<'operations'|'container_routes', list<array{id: string}>> $found */
+        $found = json_decode(self::ofTheKit(), true, 512, JSON_THROW_ON_ERROR);
+
+        return array_column([...$found['operations'], ...$found['container_routes']], 'id');
+    }
+
     private static function ofTheKit(): string
     {
         $text = file_get_contents(self::FILE);
