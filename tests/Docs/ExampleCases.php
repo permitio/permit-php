@@ -466,7 +466,7 @@ final class ExampleCases
                 self::scope(),
                 Exchange::of(
                     'GET /v2/pdps/p/e/audit_logs?users=bob&decision=false&timestamp_from={time}'
-                        . '&page=1',
+                        . '&timestamp_to=253402300799&page=1',
                     [
                         ['user_key' => 'bobby', 'action' => 'read', 'resource_type' => 'folder'],
                         ['user_key' => 'bob', 'action' => 'write', 'resource_type' => 'document'],

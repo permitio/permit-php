@@ -85,11 +85,11 @@ final class AuditLogsServiceTest extends ServiceTestCase
         ];
         yield 'only a start' => [
             new AuditLogFilter(from: new \DateTimeImmutable('2026-01-01T00:00:00Z')),
-            'timestamp_from=1767225600&',
+            'timestamp_from=1767225600&timestamp_to=253402300799&',
         ];
         yield 'only an end' => [
             new AuditLogFilter(to: new \DateTimeImmutable('2026-01-01T00:00:00Z')),
-            'timestamp_to=1767225600&',
+            'timestamp_from=1&timestamp_to=1767225600&',
         ];
     }
 

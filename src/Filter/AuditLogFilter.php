@@ -15,6 +15,10 @@ use Permit\NotSet;
  */
 final readonly class AuditLogFilter
 {
+    private const string FIRST_SECOND = '1';
+    /** The end of the year 9999. */
+    private const string LAST_SECOND = '253402300799';
+
     /**
      * @param string|NotSet $pdpId Lists only the decisions of the PDP whose configuration has this
      *     ID
@@ -78,10 +82,31 @@ final readonly class AuditLogFilter
             'resources' => self::texts('resources', $this->resources),
             'tenant' => $this->tenant,
             'action' => $this->action,
-            'timestamp_from' => self::seconds($this->from, roundUp: false),
-            'timestamp_to' => self::seconds($this->to, roundUp: true),
+            ...$this->times(),
             'query' => $this->queryType,
         ]);
+    }
+
+    /**
+     * Returns both times or none. The API ignores one time without the other, so an open side gets
+     * the first or the last second.
+     *
+     * @return array<string, string>
+     */
+    private function times(): array
+    {
+        if ($this->from === NotSet::Value && $this->to === NotSet::Value) {
+            return [];
+        }
+
+        return [
+            'timestamp_from' => $this->from instanceof \DateTimeInterface
+                ? self::seconds($this->from, roundUp: false)
+                : self::FIRST_SECOND,
+            'timestamp_to' => $this->to instanceof \DateTimeInterface
+                ? self::seconds($this->to, roundUp: true)
+                : self::LAST_SECOND,
+        ];
     }
 
     /**
@@ -97,13 +122,8 @@ final readonly class AuditLogFilter
      * Returns the seconds since 1970, but at least 1, because the API ignores both times if one of
      * them is 0.
      */
-    private static function seconds(
-        \DateTimeInterface|NotSet $time,
-        bool $roundUp,
-    ): string|NotSet {
-        if ($time === NotSet::Value) {
-            return $time;
-        }
+    private static function seconds(\DateTimeInterface $time, bool $roundUp): string
+    {
         $isWhole = $time->format('u') === '000000';
 
         return (string) max(1, $time->getTimestamp() + ($roundUp && !$isWhole ? 1 : 0));
