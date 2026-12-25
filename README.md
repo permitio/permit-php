@@ -581,9 +581,10 @@ echo "Read {$alice}\n"; // Read UserRead{"createdAt":"...","email":"[REDACTED]",
 ```
 
 It still has the keys, so use keys that say nothing about a person. `var_dump` and `print_r` hide
-the same fields. **`json_encode`, `var_export` and an array cast show everything**, and so do
-Monolog and the functions `dump()` and `dd()`, which use these forms. Pass them the text form, or
-single fields.
+the same fields. They also hide the context of a client, and in a filter the attributes, the users
+of audit logs, and the search text for users, invites and groups. **`json_encode`, `var_export` and
+an array cast show everything**, and so do Monolog and the functions `dump()` and `dd()`, which use
+these forms. Pass them the text form, or single fields.
 
 A credential in a reply, such as the secret of an API key, is a `Permit\Secret`. No form shows it,
 and `reveal()` returns it.

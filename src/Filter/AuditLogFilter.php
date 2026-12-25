@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Permit\Filter;
 
 use Permit\Internal\Arguments;
+use Permit\Internal\Dump;
 use Permit\Internal\Http\Query;
 use Permit\Model\AuditLogQueryType;
 use Permit\NotSet;
@@ -49,6 +50,7 @@ final readonly class AuditLogFilter
      */
     public function __construct(
         public string|NotSet $pdpId = NotSet::Value,
+        #[\SensitiveParameter]
         public array|NotSet $users = NotSet::Value,
         public bool|NotSet $decision = NotSet::Value,
         public array|NotSet $resources = NotSet::Value,
@@ -58,6 +60,16 @@ final readonly class AuditLogFilter
         public \DateTimeInterface|NotSet $to = NotSet::Value,
         public AuditLogQueryType|string|NotSet $queryType = NotSet::Value,
     ) {}
+
+    /**
+     * Returns what var_dump() and print_r() show: "[REDACTED]" in place of the users.
+     *
+     * @return array<array-key, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return Dump::of(get_object_vars($this), 'users');
+    }
 
     /**
      * @internal

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Permit\Internal\Http;
 
+use Permit\Internal\Dump;
 use Permit\NotSet;
 
 /** @internal The query of one request. */
@@ -11,6 +12,12 @@ final readonly class Query
 {
     /** @param list<string> $pairs Encoded, such as "page=2" */
     private function __construct(private array $pairs) {}
+
+    /** @return array<array-key, mixed> */
+    public function __debugInfo(): array
+    {
+        return Dump::of(get_object_vars($this), 'pairs');
+    }
 
     /**
      * NotSet and null are left out, true and false are sent as texts, a list repeats the name, and

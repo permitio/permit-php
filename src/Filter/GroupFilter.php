@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Permit\Filter;
 
 use Permit\Internal\Arguments;
+use Permit\Internal\Dump;
 use Permit\Internal\Http\Query;
 use Permit\NotSet;
 
@@ -21,8 +22,19 @@ final readonly class GroupFilter
     public function __construct(
         public string|NotSet $tenant = NotSet::Value,
         public string|NotSet $resource = NotSet::Value,
+        #[\SensitiveParameter]
         public string|NotSet $search = NotSet::Value,
     ) {}
+
+    /**
+     * Returns what var_dump() and print_r() show: "[REDACTED]" in place of the search text.
+     *
+     * @return array<array-key, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return Dump::of(get_object_vars($this), 'search');
+    }
 
     /**
      * @internal

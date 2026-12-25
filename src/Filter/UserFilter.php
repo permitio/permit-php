@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Permit\Filter;
 
+use Permit\Internal\Dump;
 use Permit\Internal\Http\Query;
 use Permit\Model\SearchOperator;
 use Permit\NotSet;
@@ -23,11 +24,22 @@ final readonly class UserFilter
      *     roles of the user on resource instances
      */
     public function __construct(
+        #[\SensitiveParameter]
         public string|NotSet $search = NotSet::Value,
         public SearchOperator|string|NotSet $searchOperator = NotSet::Value,
         public string|NotSet $role = NotSet::Value,
         public bool $includeResourceInstanceRoles = false,
     ) {}
+
+    /**
+     * Returns what var_dump() and print_r() show: "[REDACTED]" in place of the search text.
+     *
+     * @return array<array-key, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return Dump::of(get_object_vars($this), 'search');
+    }
 
     /**
      * @internal

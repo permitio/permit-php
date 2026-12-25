@@ -224,6 +224,7 @@ final readonly class Permit\Filter\AuditLogFilter
     DateTimeInterface|Permit\NotSet $to = Permit\NotSet::Value,
     Permit\Model\AuditLogQueryType|Permit\NotSet|string $queryType = Permit\NotSet::Value,
   )
+  function __debugInfo(): array
 
 final readonly class Permit\Filter\ConditionSetFilter
   readonly Permit\Model\ConditionSetType|Permit\NotSet|string $type
@@ -266,6 +267,7 @@ final readonly class Permit\Filter\GroupFilter
     Permit\NotSet|string $resource = Permit\NotSet::Value,
     Permit\NotSet|string $search = Permit\NotSet::Value,
   )
+  function __debugInfo(): array
 
 final readonly class Permit\Filter\LocalRoleAssignmentFilter
   readonly Permit\NotSet|string $resource
@@ -310,10 +312,12 @@ final readonly class Permit\Filter\RelationshipTupleFilter
 final readonly class Permit\Filter\ResourceActionFilter
   readonly Permit\NotSet|array $attributes
   function __construct(Permit\NotSet|array $attributes = Permit\NotSet::Value)
+  function __debugInfo(): array
 
 final readonly class Permit\Filter\ResourceActionGroupFilter
   readonly Permit\NotSet|array $attributes
   function __construct(Permit\NotSet|array $attributes = Permit\NotSet::Value)
+  function __debugInfo(): array
 
 final readonly class Permit\Filter\ResourceFilter
   readonly Permit\NotSet|array $attributes
@@ -324,6 +328,7 @@ final readonly class Permit\Filter\ResourceFilter
     bool $includeBuiltIn = false,
     Permit\NotSet|array $attributes = Permit\NotSet::Value,
   )
+  function __debugInfo(): array
 
 final readonly class Permit\Filter\ResourceInstanceFilter
   readonly Permit\NotSet|array $search
@@ -356,6 +361,7 @@ final readonly class Permit\Filter\RoleFilter
     Permit\NotSet|string $search = Permit\NotSet::Value,
     Permit\NotSet|array $attributes = Permit\NotSet::Value,
   )
+  function __debugInfo(): array
 
 final readonly class Permit\Filter\TenantFilter
   readonly Permit\NotSet|array $attributes
@@ -364,6 +370,7 @@ final readonly class Permit\Filter\TenantFilter
     Permit\NotSet|string $search = Permit\NotSet::Value,
     Permit\NotSet|array $attributes = Permit\NotSet::Value,
   )
+  function __debugInfo(): array
 
 final readonly class Permit\Filter\TenantUserFilter
   readonly Permit\NotSet|string $role
@@ -374,6 +381,7 @@ final readonly class Permit\Filter\TenantUserFilter
     Permit\NotSet|string $role = Permit\NotSet::Value,
     bool $includeResourceInstanceRoles = false,
   )
+  function __debugInfo(): array
 
 final readonly class Permit\Filter\UserFilter
   readonly Permit\Model\SearchOperator|Permit\NotSet|string $searchOperator
@@ -386,6 +394,7 @@ final readonly class Permit\Filter\UserFilter
     Permit\NotSet|string $role = Permit\NotSet::Value,
     bool $includeResourceInstanceRoles = false,
   )
+  function __debugInfo(): array
 
 final readonly class Permit\Filter\UserInviteFilter
   readonly Permit\NotSet|string $role
@@ -396,6 +405,7 @@ final readonly class Permit\Filter\UserInviteFilter
     Permit\NotSet|string $tenant = Permit\NotSet::Value,
     Permit\NotSet|string $search = Permit\NotSet::Value,
   )
+  function __debugInfo(): array
 
 final readonly class Permit\LogEvent
   readonly array $context
