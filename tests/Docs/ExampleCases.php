@@ -278,7 +278,10 @@ final class ExampleCases
                     $share,
                     '{"attributes":{"risk":"high"},"key":"share","name":"Share"}',
                 ),
-                Exchange::of("GET {$document}/actions?attr_risk=high&page=1&per_page=100", [$share]),
+                Exchange::of(
+                    "GET {$document}/actions?attr_risk=high&page=1&per_page=100",
+                    [$share],
+                ),
                 Exchange::of("GET {$document}/actions?attr_risk=high&page=2&per_page=100"),
                 Exchange::of("DELETE {$document}/actions/share"),
             ],
