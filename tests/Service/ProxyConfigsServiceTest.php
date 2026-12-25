@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Permit\Tests\Service;
 
+use Permit\CheckUser;
 use Permit\Exception\ApiException;
 use Permit\Exception\UnexpectedResponseException;
 use Permit\Exception\ValidationException;
@@ -290,6 +291,23 @@ final class ProxyConfigsServiceTest extends ServiceTestCase
             self::assertSame(
                 'update.secret has the text form of a Secret. '
                     . 'Pass what its method reveal() returns.',
+                $e->getMessage(),
+            );
+        }
+        $this->assertNothingSent();
+    }
+
+    #[Test]
+    public function refusesAModelInPlaceOfAKey(): void
+    {
+        $config = new ProxyConfigCreate((string) new CheckUser('ann'), 'Payments', secret: null);
+
+        try {
+            $this->permit->proxyConfigs()->create($config);
+            self::fail('The text form of a model was sent.');
+        } catch (\InvalidArgumentException $e) {
+            self::assertSame(
+                'proxyConfig.key is the text form of a model. Pass the key that the model has.',
                 $e->getMessage(),
             );
         }

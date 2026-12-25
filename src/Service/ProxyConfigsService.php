@@ -13,6 +13,7 @@ use Permit\Internal\Arguments;
 use Permit\Internal\Caller;
 use Permit\Internal\Http\Call;
 use Permit\Internal\Http\Route;
+use Permit\Internal\Json\Write;
 use Permit\Model\AuthMechanism;
 use Permit\Model\MappingRule;
 use Permit\Model\MappingRuleUpdate;
@@ -167,7 +168,7 @@ final readonly class ProxyConfigsService
         string $name,
         ProxyConfigCreate|ProxyConfigUpdate $config,
     ): Call {
-        $fields = $config->jsonSerialize();
+        $fields = Write::named($config, $name);
         $mechanism = self::mechanism($config->authMechanism, $config->secret);
         if ($mechanism !== NotSet::Value) {
             $fields->auth_mechanism = $mechanism;

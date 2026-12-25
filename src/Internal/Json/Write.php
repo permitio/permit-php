@@ -121,6 +121,27 @@ final class Write
     }
 
     /**
+     * Returns the fields of a model. Refuses one with a model in place of its key, because a bulk
+     * call skips a key that does not exist. Attributes keep any text.
+     *
+     * @throws \InvalidArgumentException If a field is the text form of a model
+     */
+    public static function named(Model $model, string $path): \stdClass
+    {
+        $fields = $model->jsonSerialize();
+        foreach ((array) $fields as $name => $value) {
+            if (\is_string($value) && Arguments::isModel($value)) {
+                throw self::refused(
+                    self::place($path, $name),
+                    'is the text form of a model. Pass the key that the model has',
+                );
+            }
+        }
+
+        return $fields;
+    }
+
+    /**
      * Returns a text that JSON and a URL can hold.
      *
      * @throws \InvalidArgumentException If it is not valid UTF-8
@@ -200,25 +221,6 @@ final class Write
                 'has the text form of a Secret. Pass what its method reveal() returns',
             )
             : $text;
-    }
-
-    /**
-     * Returns the fields of a model. Refuses one with a model in place of its key, because a bulk
-     * call skips a key that does not exist. Attributes keep any text.
-     */
-    private static function named(Model $model, string $path): \stdClass
-    {
-        $fields = $model->jsonSerialize();
-        foreach ((array) $fields as $name => $value) {
-            if (\is_string($value) && Arguments::isModel($value)) {
-                throw self::refused(
-                    self::place($path, $name),
-                    'is the text form of a model. Pass the key that the model has',
-                );
-            }
-        }
-
-        return $fields;
     }
 
     private static function number(
