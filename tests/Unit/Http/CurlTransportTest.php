@@ -452,6 +452,35 @@ final class CurlTransportTest extends TestCase
         self::assertStringNotContainsString(Values::SECRET, print_r($requests, true));
     }
 
+    /** @return iterable<string, array{string}> Settings that libcurl quotes in its error */
+    public static function unusableProxies(): iterable
+    {
+        yield 'a # in the password' => ['http://CANARY-user:CANARY#1@127.0.0.1:1'];
+        yield 'a slash in the password' => ['http://CANARY-user:CANARY/1@127.0.0.1:1'];
+        yield 'an @ in the password' => ['http://CANARY-user:CANARY@1@127.0.0.1:1'];
+        yield 'a port that does not exist' => ['http://CANARY-user:CANARY@127.0.0.1:99999'];
+        yield 'a space in the host' => ['http://CANARY-user:CANARY@127 .0.0.1:1'];
+        yield 'an unknown scheme' => ['ftp://CANARY-user:CANARY@127.0.0.1:1'];
+        yield 'a long password' => ['http://CANARY-user:' . str_repeat('CANARY', 99) . '#@a:1'];
+    }
+
+    #[Test]
+    #[DataProvider('unusableProxies')]
+    public function doesNotQuoteAProxyThatItCannotUse(string $proxy): void
+    {
+        putenv("https_proxy={$proxy}");
+
+        $result = $this->attempt(new Request('GET', 'https://api.example.invalid/x'));
+
+        self::assertInstanceOf(NoReply::class, $result);
+        self::assertSame(
+            'libcurl cannot use the proxy that https_proxy or all_proxy names',
+            $result->getMessage(),
+        );
+        self::assertFalse($result->maybeSent);
+        self::assertFalse($result->timedOut);
+    }
+
     #[Test]
     public function sendsNothingToAServerWithoutTls(): void
     {

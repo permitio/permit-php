@@ -68,6 +68,11 @@ final class CurlTransport implements Transport
                 maybeSent: false,
             ),
             $error === CURLE_OPERATION_TIMEDOUT => new NoReply($why, timedOut: true),
+            // This text of curl quotes the setting, which can have a password.
+            str_starts_with($why, 'Unsupported proxy') => new NoReply(
+                'libcurl cannot use the proxy that https_proxy or all_proxy names',
+                maybeSent: false,
+            ),
             default => new NoReply(
                 $why === '' ? (string) curl_strerror($error) : $why,
                 maybeSent: !\in_array($error, self::NOT_SENT, true),

@@ -112,7 +112,9 @@ export no_proxy=pdp.internal.example.com
 PHP-FPM clears the environment by default, so set the variables in the pool, as in
 `env[https_proxy] = http://proxy.example.com:8080`. The proxy opens a tunnel, and sees the name of
 the server but neither the API key nor a request. If it refuses, the call throws a
-`ConnectionException`, such as "the proxy answered 407 to CONNECT".
+`ConnectionException`, such as "the proxy answered 407 to CONNECT". If libcurl cannot use the
+setting, the message names the variables and does not quote them. In a user or a password, write a
+character such as `#`, `/` or `@` as `%23`, `%2F` or `%40`.
 
 **An `http:` URL never uses a proxy**, because the proxy would see the API key and every request.
 Neither do `localhost`, the addresses `127.x.x.x` and `[::1]`. There is no setting in the client for
