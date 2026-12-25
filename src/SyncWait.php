@@ -8,7 +8,8 @@ namespace Permit;
 final readonly class SyncWait
 {
     /**
-     * @param float $seconds The longest wait. 0 asks for none.
+     * @param float $seconds The longest wait. 0 asks for none. By default, the container ends a
+     *     call after 60 seconds with status 502, also if Permit made the change.
      * @param SyncPolicy|null $policy What the container does after the wait. Null leaves that to
      *     the container, which ignores it by default.
      * @throws \InvalidArgumentException If the wait is below 0 or no finite number

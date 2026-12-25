@@ -22,8 +22,9 @@ final readonly class ClientOptions
      *     uses only the last value of a filter with several values, and gives no error.
      * @param SyncWait|null $waitForSync How long the container holds its answer to a write until
      *     the change reaches it, so that a check right after the write sees the change. Needs
-     *     $factsViaPdp. Null leaves it to the container. The wait is added to the time limit of the
-     *     call. Calls that cannot wait ignore this setting.
+     *     $factsViaPdp. The wait is added to the time limit of the call. With null, the container
+     *     waits up to 10 seconds by default, and the time limit stays the same. Calls that cannot
+     *     wait ignore this setting.
      * @param string|null $defaultTenant The tenant of a resource that names none. With null, a
      *     check of such a resource is refused.
      * @param array<string, mixed> $context What each decision sends to the policy. The client

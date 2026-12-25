@@ -482,7 +482,10 @@ $allowed = $permit->check('alice', 'read', 'document'); // The PDP knows the rol
   waits. For a user with role assignments, the wait is for the user, and a role can come later. To
   wait for a role, assign it by itself.
 - **How long:** the wait is added to the time limit of the call. For another wait in one place, use
-  `$permit->users()->waitForSync(10.0)`, which returns a copy of the service.
+  `$permit->users()->waitForSync(10.0)`, which returns a copy of the service. Without
+  `waitForSync`, the container waits up to 10 seconds by default, and the time limit stays the same.
+  Keep the wait well below 60 seconds: by default, the container then ends the call with status 502,
+  also if Permit made the change.
 - **If the change takes longer:** with `SyncPolicy::Fail` the call throws an `ApiException` with
   status 424, although Permit has made the change. With `SyncPolicy::Ignore` it returns as usual.
   Without a policy, the settings of the container decide. By default that is `Ignore`.
