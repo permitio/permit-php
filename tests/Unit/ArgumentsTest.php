@@ -8,6 +8,7 @@ use Permit\Internal\Arguments;
 use Permit\Model;
 use Permit\Model\UserUpdate;
 use Permit\NotSet;
+use Permit\Secret;
 use Permit\Tests\Support\Values;
 use Permit\Tests\Unit\Json\Sample;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -242,6 +243,17 @@ final class ArgumentsTest extends TestCase
     public function returnsATokenAsASecret(): void
     {
         self::assertSame('!abc~', Arguments::token('elementsToken', '!abc~')->reveal());
+    }
+
+    /** PHP makes this text of a Secret if the file of the caller has no strict types. */
+    #[Test]
+    public function refusesTheTextFormOfASecretAsAToken(): void
+    {
+        $this->expectExceptionObject(new \InvalidArgumentException(
+            'apiKey is the text form of a Secret. Pass what its method reveal() returns.',
+        ));
+
+        Arguments::token('apiKey', (string) new Secret(Values::SECRET));
     }
 
     /** @return iterable<string, array{string}> */

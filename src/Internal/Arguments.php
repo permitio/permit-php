@@ -156,16 +156,24 @@ final class Arguments
     /**
      * Returns a credential that is sent in a header.
      *
-     * @throws \InvalidArgumentException If it is empty, or a header can't hold it
+     * @throws \InvalidArgumentException If it is empty, a header can't hold it, or it is the text
+     *     form of a Secret
      */
     public static function token(string $name, #[\SensitiveParameter] string $token): Secret
     {
-        return preg_match('/\A[!-~]+\z/', $token) === 1
-            ? new Secret($token)
-            : throw new \InvalidArgumentException(
+        if (preg_match('/\A[!-~]+\z/', $token) !== 1) {
+            throw new \InvalidArgumentException(
                 "{$name} is empty, or has a character that a header cannot hold, such as a space or"
                     . ' a line break.',
             );
+        }
+        $secret = new Secret($token);
+
+        return $token === (string) $secret
+            ? throw new \InvalidArgumentException(
+                "{$name} is the text form of a Secret. Pass what its method reveal() returns.",
+            )
+            : $secret;
     }
 
     private static function isNot(
