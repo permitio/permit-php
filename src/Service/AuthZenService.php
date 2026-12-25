@@ -259,6 +259,7 @@ final readonly class AuthZenService
         array $question,
         callable $result,
     ): array {
+        $this->pdp->requireOpen();
         $pdp = $this->pdp->until($this->pdp->deadline());
         $pages = [];
         $tokens = [];

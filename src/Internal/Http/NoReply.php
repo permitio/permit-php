@@ -10,14 +10,30 @@ final class NoReply extends \RuntimeException
     /**
      * @param bool $maybeSent Whether the server may have got the request
      * @param bool $loginRefused Whether a proxy did not take the user and password, or got none
+     * @param bool $closed Whether the client was closed during the call
      */
     public function __construct(
         string $why,
         public readonly bool $timedOut = false,
         public readonly bool $maybeSent = true,
         public readonly bool $loginRefused = false,
+        public readonly bool $closed = false,
     ) {
         parent::__construct($why);
+    }
+
+    /**
+     * Returns the end of a call whose client was closed before it could send.
+     *
+     * @param bool $maybeSent Whether the server may have got an earlier attempt
+     */
+    public static function closed(bool $maybeSent): self
+    {
+        return new self(
+            'the client was closed during the call',
+            maybeSent: $maybeSent,
+            closed: true,
+        );
     }
 
     /**

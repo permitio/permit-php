@@ -148,7 +148,7 @@ final readonly class Caller
     }
 
     /**
-     * Checks the client for a call that has nothing to send.
+     * Checks the client for a call that has nothing to send, or that sends several requests.
      *
      * @throws \LogicException If the client is closed
      */
@@ -164,13 +164,14 @@ final readonly class Caller
      */
     private function send(Call $call): Reply
     {
-        $this->shared->requireOpen();
+        // With a deadline, this request belongs to a call that has started.
+        if ($this->deadline === null) {
+            $this->requireOpen();
+        }
         $deadline = $this->deadline
             ?? Deadline::after(min($this->timeout + $call->wait, Config::LONGEST));
         $this->endpoint->check($call);
         $scope = $call->inScope ? $this->shared->scope($deadline) : null;
-        // The handler of a signal can close the client during the lookup.
-        $this->shared->requireOpen();
         $request = $this->endpoint->request($call, $scope);
         try {
             return $this->sender->send($request, $call->route, $deadline);

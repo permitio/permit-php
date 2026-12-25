@@ -109,6 +109,9 @@ final readonly class Failures
         NoReply $end,
         Deadline $deadline,
     ): ConnectionException {
+        if ($end->closed) {
+            return new ConnectionException($this->route->operation, $end->getMessage());
+        }
         if ($end->timedOut) {
             $limit = (int) round($deadline->seconds * 1000);
 

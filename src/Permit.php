@@ -587,7 +587,8 @@ final class Permit
     }
 
     /**
-     * Closes the client. A later call throws a \LogicException. For a client from
+     * Closes the client. A later call throws a \LogicException. A call that still has a request to
+     * send throws a {@see Exception\ConnectionException}. For a client from
      * {@see Permit::withScope()} or {@see Permit::withTimeout()}, this ends only its own calls. For
      * the first client, it closes the connections, and ends the calls of all clients that came from
      * it. A second call does nothing.

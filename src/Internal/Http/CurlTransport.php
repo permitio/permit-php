@@ -37,7 +37,7 @@ final class CurlTransport implements Transport
     public function send(#[\SensitiveParameter] Request $request, Deadline $deadline): Reply
     {
         if ($this->closed) {
-            throw new \LogicException('The Permit client is closed.');
+            throw NoReply::closed(maybeSent: false);
         }
         $left = $deadline->left();
         if ($left <= 0.0) {

@@ -40,7 +40,8 @@ final readonly class Sender
      * Returns the last reply, with any status.
      *
      * @param Route $route Says whether the request can be sent again
-     * @throws NoReply If the last attempt had no complete reply
+     * @throws NoReply If the last attempt had no complete reply, or the client is closed before an
+     *     attempt
      */
     public function send(
         #[\SensitiveParameter]
@@ -50,6 +51,9 @@ final readonly class Sender
     ): Reply {
         $unclear = false;
         for ($attempt = 1; ; ++$attempt) {
+            if (($this->isClosed)()) {
+                throw NoReply::closed($unclear);
+            }
             $result = $this->attempt($request, $route, $deadline, $attempt);
             $wait = $attempt > $this->retry->retries || !$route->resend->allows($result, $unclear)
                 ? null
@@ -58,9 +62,6 @@ final readonly class Sender
                 return self::finish($result, $unclear);
             }
             ($this->sleep)($wait, $this->isClosed);
-            if (($this->isClosed)()) {
-                return self::finish($result, $unclear);
-            }
             $unclear = $unclear
                 || ($result instanceof Reply ? $result->status >= 500 : $result->maybeSent);
         }

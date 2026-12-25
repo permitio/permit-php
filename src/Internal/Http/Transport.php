@@ -14,6 +14,6 @@ interface Transport
      */
     public function send(#[\SensitiveParameter] Request $request, Deadline $deadline): Reply;
 
-    /** Ends the connections. A later send() throws a \LogicException. */
+    /** Ends the connections. A later send() throws a NoReply. */
     public function close(): void;
 }

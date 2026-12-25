@@ -367,9 +367,11 @@ final class CurlTransportTest extends TestCase
         $this->transport->close();
         $this->transport->close();
 
-        $this->expectExceptionObject(new \LogicException('The Permit client is closed.'));
+        $end = $this->send('GET', '/');
 
-        $this->send('GET', '/');
+        self::assertInstanceOf(NoReply::class, $end);
+        self::assertTrue($end->closed);
+        self::assertFalse($end->maybeSent);
     }
 
     #[Test]

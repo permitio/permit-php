@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Permit\Tests\Unit;
 
+use Permit\AuthZen\AuthZenResource;
+use Permit\AuthZen\AuthZenSubject;
 use Permit\ClientOptions;
+use Permit\Exception\ConnectionException;
 use Permit\Exception\NotFoundException;
-use Permit\Exception\ServerException;
 use Permit\Exception\TimeoutException;
 use Permit\LogEvent;
 use Permit\Permit;
@@ -264,9 +266,28 @@ final class PermitTest extends TestCase
         $this->server->then(StubServer::reply(200, $scope), StubServer::reply(204));
         $client = $this->closedByItsFirstRequest($copy, null);
 
-        self::assertClosed(static fn() => $client->users()->delete('ann'));
+        self::assertEnded('delete_user', static fn() => $client->users()->delete('ann'));
 
         self::assertSame(['/v2/api-key/scope'], $this->targets());
+        self::assertClosed(static fn() => $client->users()->delete('ann'));
+    }
+
+    #[Test]
+    #[DataProvider('clientsToClose')]
+    public function readsNoFurtherPageAfterItIsClosed(bool $copy): void
+    {
+        $page = '{"results":[{"name":"read"}],"page":{"next_token":"n"}}';
+        $this->server->then(StubServer::reply(200, $page), StubServer::reply(200, $page));
+        $client = $this->closedByItsFirstRequest($copy, new Scope('p', 'e'));
+        $search = static fn() => $client->authZen()->searchActions(
+            new AuthZenSubject('user', 'ann'),
+            new AuthZenResource('document', 'budget'),
+        );
+
+        self::assertEnded('authzen_search_actions', $search);
+
+        self::assertSame(['/access/v1/search/action'], $this->targets());
+        self::assertClosed($search);
     }
 
     #[Test]
@@ -278,12 +299,7 @@ final class PermitTest extends TestCase
         $client = $this->closedByItsFirstRequest($copy, new Scope('p', 'e'));
         $start = hrtime(true);
 
-        try {
-            $client->users()->delete('ann');
-            self::fail('The call was sent again.');
-        } catch (ServerException $e) {
-            self::assertSame(503, $e->status);
-        }
+        self::assertEnded('delete_user', static fn() => $client->users()->delete('ann'));
 
         self::assertLessThan(10.0, (hrtime(true) - $start) / 1e9);
         self::assertCount(1, $this->targets());
@@ -515,6 +531,20 @@ final class PermitTest extends TestCase
             self::fail('The client is not closed.');
         } catch (\LogicException $e) {
             self::assertSame('The Permit client is closed.', $e->getMessage());
+        }
+    }
+
+    /** @param \Closure(): mixed $call One that the client is closed in */
+    private static function assertEnded(string $operation, \Closure $call): void
+    {
+        try {
+            $call();
+            self::fail('The call went on.');
+        } catch (ConnectionException $e) {
+            self::assertSame(
+                "{$operation}: the client was closed during the call",
+                $e->getMessage(),
+            );
         }
     }
 

@@ -373,12 +373,17 @@ final class SenderTest extends TestCase
             },
         );
 
-        [$reply, $seconds] = $this->interrupt($sender, static function () use (&$closed): void {
-            $closed = true;
-        });
+        $start = hrtime(true);
+        try {
+            $this->interrupt($sender, static function () use (&$closed): void {
+                $closed = true;
+            });
+            self::fail('The call was sent again.');
+        } catch (NoReply $e) {
+            self::assertTrue($e->closed);
+        }
 
-        self::assertSame(429, $reply->status);
-        self::assertLessThan(10.0, $seconds);
+        self::assertLessThan(10.0, (hrtime(true) - $start) / 1e9);
         self::assertCount(1, $this->server->requests());
     }
 
