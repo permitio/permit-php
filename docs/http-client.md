@@ -118,7 +118,7 @@ For an `https:` URL, libcurl uses the proxy that the environment of the PHP proc
 
 ```sh
 export https_proxy=http://proxy.example.com:8080
-export no_proxy=pdp.internal.example.com
+export no_proxy=pdp.example.com
 ```
 
 PHP-FPM clears the environment by default, so set the variables in the pool, as in
