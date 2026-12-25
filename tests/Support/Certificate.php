@@ -19,6 +19,8 @@ final class Certificate
         $options = [
             'config' => stream_get_meta_data($config)['uri'] ?? '',
             'private_key_type' => OPENSSL_KEYTYPE_EC,
+            // PHP 8.3 refuses to make any key without a length. The curve decides the real one.
+            'private_key_bits' => 384,
             'curve_name' => 'prime256v1',
             'digest_alg' => 'sha256',
             'x509_extensions' => 'extensions',
