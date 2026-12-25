@@ -21,6 +21,7 @@ use Permit\Exception\NotFoundException;
 use Permit\Exception\PermitException;
 use Permit\Exception\RateLimitedException;
 use Permit\Exception\ServerException;
+use Permit\Exception\TimeoutException;
 use Permit\Exception\UnauthorizedException;
 use Permit\Exception\UnexpectedResponseException;
 use Permit\Exception\ValidationException;
@@ -973,6 +974,22 @@ final class DecisionsTest extends ServiceTestCase
             $permit = $this->client(retry: new RetryPolicy(1, 0.0));
             $this->server->then($step, $step);
             self::assertSame(ConnectionException::class, self::failure($permit, $call)::class);
+        }
+    }
+
+    #[Test]
+    public function endsAtTheTimeLimitOfThePdp(): void
+    {
+        $permit = $this->with(new ClientOptions(apiTimeout: 3.0, pdpTimeout: 0.4));
+        $calls = [
+            static fn(Permit $permit): mixed => $permit->check('ann', 'read', 'document'),
+            static fn(Permit $permit): mixed => $permit->authZen()->metadata(),
+        ];
+        foreach ($calls as $call) {
+            $this->server->then(StubServer::stall());
+            $failure = self::failure($permit, $call);
+            self::assertInstanceOf(TimeoutException::class, $failure);
+            self::assertStringContainsString(' within 400 ms.', $failure->getMessage());
         }
     }
 
