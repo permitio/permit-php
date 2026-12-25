@@ -969,6 +969,8 @@ final class DecisionsTest extends ServiceTestCase
             self::assertSame($class, self::failure($permit, $call)::class, "status {$status}");
         }
         foreach ([StubServer::drop(), StubServer::cut()] as $step) {
+            // On PHP 8.3, libcurl repeats a decision by itself if an open connection is lost.
+            $permit = $this->client(retry: new RetryPolicy(1, 0.0));
             $this->server->then($step, $step);
             self::assertSame(ConnectionException::class, self::failure($permit, $call)::class);
         }
