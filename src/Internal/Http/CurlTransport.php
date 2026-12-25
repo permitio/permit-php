@@ -73,6 +73,11 @@ final class CurlTransport implements Transport
                 'libcurl cannot use the proxy that https_proxy or all_proxy names',
                 maybeSent: false,
             ),
+            // This one names the host. With an "@" and a slash in it, that is a part of a password.
+            $error === CURLE_COULDNT_RESOLVE_PROXY => new NoReply(
+                'libcurl cannot find the host of the proxy that https_proxy or all_proxy names',
+                maybeSent: false,
+            ),
             default => new NoReply(
                 $why === '' ? (string) curl_strerror($error) : $why,
                 maybeSent: !\in_array($error, self::NOT_SENT, true),

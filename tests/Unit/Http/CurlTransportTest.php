@@ -482,6 +482,24 @@ final class CurlTransportTest extends TestCase
     }
 
     #[Test]
+    public function doesNotNameTheHostOfAProxyThatIsNotFound(): void
+    {
+        // The host is what stands between the "@" and the slash. No server knows one of this length.
+        $password = 'CANARY@' . str_repeat('CANARY', 15) . '/1';
+        putenv("https_proxy=http://CANARY-user:{$password}@127.0.0.1:1");
+
+        $result = $this->attempt(new Request('GET', 'https://api.example.invalid/x'));
+
+        self::assertInstanceOf(NoReply::class, $result);
+        self::assertSame(
+            'libcurl cannot find the host of the proxy that https_proxy or all_proxy names',
+            $result->getMessage(),
+        );
+        self::assertFalse($result->maybeSent);
+        self::assertFalse($result->timedOut);
+    }
+
+    #[Test]
     public function sendsNothingToAServerWithoutTls(): void
     {
         $url = str_replace('http:', 'https:', $this->server->url);
