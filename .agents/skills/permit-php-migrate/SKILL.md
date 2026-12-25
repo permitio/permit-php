@@ -48,7 +48,7 @@ results with their IDs.
    | `404` after a delete or an unassign, and jobs that try a removal again | PHP-1-12 |
    | `(string)`, `echo`, `print_r(`, `var_dump(`, `json_encode(` and `sprintf(` with a model, also in tests | PHP-1-13 |
    | `getSecret()`, `getToken()` and `getRedirectUrl()` | PHP-1-13 |
-   | `->delete` and `->get` with a project and an environment as first arguments | PHP-1-14 |
+   | `->delete` and `->get` with a project and an environment as first arguments, and `->listTenantUsers(` | PHP-1-14 |
    | Keys, actions and filter lists that can be blank, null or empty, and keys with a slash | PHP-1-15 |
    | `getCreatedAt()`, `getUpdatedAt()`, `getTimestamp()` and `getLastUsedAt()` followed by `modify(`, `add(`, `sub(` or `setTime`, and `\DateTime` as a type | PHP-1-16 |
    | `isset(`, `??` and `[` on a model. The old name of a field finds nothing and is not reported | PHP-1-25 |
@@ -57,7 +57,8 @@ results with their IDs.
    - the client: PHP-1-21, PHP-1-22 and PHP-1-28
    - permission checks: PHP-1-23. A fourth argument of `->check(` is the tenant in the old code.
    - calls to the Permit API: PHP-1-24, PHP-1-25 and PHP-1-26. Take the project and the environment
-     out of each call when you change its name.
+     out of each call when you change its name. They are the first two arguments, but not in
+     `listTenantUsers`, `deleteElementsConfig` and `updateElementsConfig`.
    - `Async(`, `WithHttpInfo(` and names that end with `Request(`: PHP-1-27
    - calls that 1.0 does not have: PHP-1-29. Ask the owner before you remove what they did.
    - requests with an HTTP library: PHP-1-30

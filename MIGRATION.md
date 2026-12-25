@@ -465,6 +465,11 @@ Take both arguments out in the same step in which you change the name of the met
 the methods that take only keys: `get`, `delete` and `tenants()->removeUser`. The others throw a
 `\TypeError`.
 
+The project and the environment are not always the first two arguments. The old
+`listTenantUsers($project, 'acme', $environment)` has the tenant between them. If you keep the
+environment and take out the tenant, PHP does not report it, and the list is empty when there is no
+tenant with that key.
+
 Before:
 
 ```php
@@ -828,6 +833,7 @@ These arguments and results are not the same as before:
 | --- | --- |
 | The first arguments `$proj_id` and `$env_id` | None. In `environments()` the first argument is the project, and the second one the environment. |
 | `deleteElementsConfig($config, $proj_id, $env_id)`, and `updateElementsConfig`, which have the ID first | `elementsConfigs()->delete($config)` and `elementsConfigs()->update($config, $update)` |
+| `listTenantUsers($proj_id, $tenant_id, $env_id, $search)`, which has the tenant between them | `tenants()->listTenantUsers($tenant, $filter)`. Take out the first and the third argument. |
 | `replaceUser($proj_id, $env_id, 'alice', $user)` | `users()->sync($user)`, which takes the key from the `UserCreate`. It returns a `UserSyncResult` with `user` and `created`. |
 | `unassignRoleFromUser(...)` returns the user | `users()->unassignRole($user, $role)` returns nothing |
 | `assignSetPermissions(...)` returns an array of rules | `conditionSetRules()->create($rule)` also returns a list. It can be empty. |
