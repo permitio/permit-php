@@ -29,32 +29,32 @@ final class CheckCoverageTest extends TestCase
     public static function reports(): iterable
     {
         yield 'enough' => [
-            self::clover(['src/Permit.php' => [2_000, 1_900]]),
+            self::clover(['src/Permit.php' => [2_600, 2_470]]),
             0,
-            '95.00% of 2000 lines',
+            '95.00% of 2600 lines',
         ];
         yield 'one line too few' => [
-            self::clover(['src/Permit.php' => [2_000, 1_899], 'src/Page.php' => [10, 10]]),
+            self::clover(['src/Permit.php' => [2_600, 2_469], 'src/Page.php' => [10, 10]]),
             1,
             'less than 95%',
         ];
         yield 'enough only with the generated models' => [
             self::clover([
-                'src/Permit.php' => [2_000, 1_000],
+                'src/Permit.php' => [2_600, 1_000],
                 'src/Model/UserRead.php' => [90_000, 90_000],
             ]),
             1,
-            'src/Permit.php: 1000 of 2000 lines are not covered',
+            'src/Permit.php: 1600 of 2600 lines are not covered',
         ];
         yield 'the base class of the models is not generated' => [
-            self::clover(['src/Permit.php' => [1_999, 1_999], 'src/Model.php' => [1, 1]]),
+            self::clover(['src/Permit.php' => [2_599, 2_599], 'src/Model.php' => [1, 1]]),
             0,
-            '100.00% of 2000 lines',
+            '100.00% of 2600 lines',
         ];
         yield 'a report of a part of the SDK' => [
-            self::clover(['src/Permit.php' => [1_999, 1_999]]),
+            self::clover(['src/Permit.php' => [2_599, 2_599]]),
             1,
-            'has only 1999 lines',
+            'has only 2599 lines',
         ];
         yield 'an empty report' => [self::clover([]), 1, 'has only 0 lines'];
         yield 'no report' => ['no XML', 1, 'is no Clover report'];

@@ -8,7 +8,7 @@ declare(strict_types=1);
 const LEAST_PERCENT = 95;
 
 // A report with fewer lines is not one of the whole SDK, so its percentage says nothing.
-const LEAST_LINES = 2_000;
+const LEAST_LINES = 2_600;
 
 $arguments = array_slice($argv ?? [], 1);
 if (count($arguments) !== 1) {
