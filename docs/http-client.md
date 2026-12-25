@@ -158,6 +158,7 @@ server or a proxy could take them for another path:
 - a blank key, `.` and `..`, a key with a slash, and one with a control character
 - for the PDP, for the project and for the environment also a key with a backslash, `?`, `#`, a `%`
   before two hex digits, or a semicolon at the end
+- `scope` in `apiKeys()->get()`, and `detailed` without its resource in `resourceInstances()->get()`
 
 For such an object, use its ID, which almost every method takes in place of the key. Permission
 checks send keys in the body, so they have none of these limits.

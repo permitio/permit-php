@@ -25,7 +25,8 @@ code that was in this repository before, and from your own HTTP calls.
 - A list comes as one `Page`, and `all()` reads the pages as a loop needs them. Models have typed,
   readonly properties. An update tells null from a value that you leave out.
 - Every call that fails throws a `PermitException`, also when a reply is not what the SDK expects.
-  Common statuses have a class of their own, such as `NotFoundException`.
+  Common statuses have a class of their own, such as `NotFoundException`. A blank key, tenant or
+  filter throws an `\InvalidArgumentException`, and the SDK sends nothing.
 - Each call has one time limit for all its attempts, 30 seconds by default. The SDK sends a request
   again only where this cannot do the same thing twice. See [the HTTP
   client](https://github.com/permitio/permit-php/blob/main/docs/http-client.md).

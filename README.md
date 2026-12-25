@@ -269,8 +269,8 @@ try {
 }
 ```
 
-A mistake in the call itself throws a class of PHP: an `\InvalidArgumentException` for a blank key,
-a `\LogicException` for a call on a closed client, or a `\TypeError`. These are not a
+A mistake in the call itself throws a class of PHP: an `\InvalidArgumentException` for a blank key
+or filter, a `\LogicException` for a call on a closed client, or a `\TypeError`. These are not a
 `PermitException`, so a `catch` for failed calls does not hide them. No exception has the API key in
 its message or its trace.
 
@@ -403,8 +403,8 @@ What null does depends on where it is, and the doc of each parameter says it:
 
 | Null in | Does |
 | --- | --- |
-| The email or a name in `new UserCreate('alice', email: null)`, or a description in a create | It is left out, so you can pass a value that may be missing. |
-| Another field of a create, such as the tenant of a `UserRoleCreate` | It throws a `\TypeError`. |
+| The email or a name in `new UserCreate('alice', email: null)`, or the description in a create of one object, such as a `RoleCreate` | It is left out, so you can pass a value that may be missing. |
+| Another field of a create, such as the tenant of a `UserRoleCreate`, the resource instance of a `UserInviteCreate` or the description of a `RoleCreateBulk` | It throws a `\TypeError`. |
 | A field of an update that can be cleared | It clears the stored value. |
 | A field of an update that can't be cleared | It throws a `\TypeError`. |
 | A filter, or the key or tenant of a `CheckResource` | It throws a `\TypeError`. |
@@ -412,8 +412,11 @@ What null does depends on where it is, and the doc of each parameter says it:
 The `\TypeError` protects you from a lookup that found nothing. Without it,
 `new UserFilter(role: null)` would list every user, and a role that is meant for one resource
 instance would count in the whole tenant. To leave out a value on purpose, use the default of the
-parameter, `Permit\NotSet::Value`. An empty text is a value too: `role: ''` lists the users without
-a role. So this sample leaves out the empty choice of a form:
+parameter, `Permit\NotSet::Value`.
+
+A blank text in a filter throws an `\InvalidArgumentException`. Only the `role` of a `UserFilter`
+and of a `TenantUserFilter` can be empty: `role: ''` lists the users without a role. So this sample
+leaves out the empty choice of a form:
 
 ```php
 use Permit\Filter\UserFilter;
@@ -583,6 +586,10 @@ the same fields. They also hide the context of a client, and in a filter the att
 of audit logs, and the search text for users, invites and groups. **`json_encode`, `var_export` and
 an array cast show everything**, and so do Monolog and the functions `dump()` and `dd()`, which use
 these forms. Pass them the text form, or single fields.
+
+If the API refuses to approve an invite with status 400, `$detail` and `$additionalInfo` of the
+`ApiException` can have personal data. Its message, its trace and `var_dump` do not show them, so
+log the message there.
 
 A credential in a reply, such as the secret of an API key, is a `Permit\Secret`. No form shows it,
 and `reveal()` returns it. That of a proxy config is a `Permit\ProxyConfigSecret`, and has

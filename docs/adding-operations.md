@@ -72,7 +72,9 @@ A new service also needs its accessor on `Permit`.
   `answer()` gives the status too. `run()` ignores the body, for a method that returns nothing.
 - **Query.** A list with filters has a class in `src/Filter`. A parameter of such a class has the
   default `NotSet::Value`, or `false` for a switch. None takes null: a filter that is null by
-  accident would otherwise return everything. An empty list is refused for the same reason.
+  accident would otherwise return everything. An empty list and a blank text are refused for the
+  same reason, by `Arguments::filterTexts()` and `Arguments::filterText()`. Only the filter `role`
+  of users can be empty, which lists those without a role.
 - **Lists.** Offer `list`, which returns one `Page`, and `all`, which returns a `Paged`. Both take
   `(<keys>, ?XFilter $filter = null, int $page = 1, ?int $perPage = null)`. If the query has
   `include_total_count`, `list` ends with `bool $includeTotalCount = false`. Give `all()` the
@@ -109,10 +111,14 @@ composer models
 The emitter decides what null does in a field of a request. It clears the value if `ir.json` says
 so. It is left out for the few fields that `LEFT_OUT` in `api-specs/emitter.py` names, such as a
 description. Everywhere else it throws a `\TypeError`, because a null for the tenant or the resource
-instance of a role would make the role wider. If a field gets or loses one of these rules, null does
-something else in the code of customers. That is a break, so it needs an entry with an ID in
-[MIGRATION.md](../MIGRATION.md). The snapshot of the public API shows it, because the type or the
-default of the parameter changes.
+instance of a role would make the role wider. `NULL_REFUSED` names the fields that do so although
+the API requires them: the SDK sends null only if the caller leaves the field out. If a field gets
+or loses one of these rules, null does something else in the code of customers. That is a break, so
+it needs an entry with an ID in [MIGRATION.md](../MIGRATION.md). The snapshot of the public API
+shows it, because the type or the default of the parameter changes.
+
+If `refuses` of a field has `blank`, the model refuses a blank text before the SDK sends it. The
+emitter stops at any other rule that it does not know.
 
 ## Facts
 
@@ -192,7 +198,8 @@ to make it pass: all SDKs have the same ones.
 A case can be skipped only for a reason that the case itself allows, such as `typed` for a call that
 the types of PHP refuse. `tests/Conformance/skipped.txt` has the ID and the reason of each such
 case, sorted by ID. A case fails if it is skipped and not in this file, and also if it is there and
-PHP can play it.
+PHP can play it. For the reason `null_left_out`, the test makes the call, and compares the request
+with the body of the case without its null.
 
 ## Before you commit
 
