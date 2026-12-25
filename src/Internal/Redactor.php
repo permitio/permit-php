@@ -17,6 +17,14 @@ final readonly class Redactor
     private const string FAILED = '[message removed]';
     private const int MAX_BYTES = 16_384;
 
+    /** What a server can leave as it is in JSON. */
+    private const array JSON_FORMS = [
+        0,
+        JSON_UNESCAPED_SLASHES,
+        JSON_UNESCAPED_UNICODE,
+        JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE,
+    ];
+
     /** Each control character and line separator, as bytes: the text can be invalid UTF-8. */
     private const string BREAK = '/[\x00-\x1F\x7F]|\xC2[\x80-\x9F]|\xE2\x80[\xA8\xA9]/';
 
@@ -87,17 +95,13 @@ final readonly class Redactor
      */
     private static function formsOf(#[\SensitiveParameter] array $secrets): array
     {
-        $escaped = JSON_INVALID_UTF8_SUBSTITUTE;
-        $plain = $escaped | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE;
         $forms = [];
         foreach ($secrets as $secret) {
-            array_push(
-                $forms,
-                $secret,
-                substr((string) json_encode($secret, $escaped), 1, -1),
-                substr((string) json_encode($secret, $plain), 1, -1),
-                rawurlencode($secret),
-            );
+            array_push($forms, $secret, rawurlencode($secret));
+            foreach (self::JSON_FORMS as $flags) {
+                $json = (string) json_encode($secret, $flags | JSON_INVALID_UTF8_SUBSTITUTE);
+                $forms[] = substr($json, 1, -1);
+            }
         }
         $marks = [];
         foreach ($forms as $form) {

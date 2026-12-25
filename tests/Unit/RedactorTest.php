@@ -52,8 +52,13 @@ final class RedactorTest extends TestCase
     public static function forms(): iterable
     {
         yield 'as it is' => ['pass word/é"1', 'pass word/é"1'];
-        yield 'in JSON' => ['pass word/é"1', 'pass word\/\u00e9\"1'];
-        yield 'in JSON with other rules' => ['pass word/é"1', 'pass word/é\"1'];
+        yield 'in JSON' => ['pass word/é"1', 'pass word/é\"1'];
+        yield 'in JSON of ASCII' => ['pass word/é"1', 'pass word/\u00e9\"1'];
+        yield 'in JSON with escaped slashes' => ['pass word/é"1', 'pass word\/é\"1'];
+        yield 'in JSON of ASCII with escaped slashes' => [
+            'pass word/é"1',
+            'pass word\/\u00e9\"1',
+        ];
         yield 'in a URL' => ['pass word/é"1', 'pass%20word%2F%C3%A9%221'];
         yield 'with a line break' => ["pass\nword", "pass\nword"];
         yield 'with a line break in JSON' => ["pass\nword", 'pass\nword'];
