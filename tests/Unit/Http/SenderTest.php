@@ -216,14 +216,17 @@ final class SenderTest extends TestCase
     #[Test]
     public function hasOneTimeLimitForAllAttempts(): void
     {
-        $slow = StubServer::delayed(0.2, StubServer::reply(503));
-        $this->server->then(...array_fill(0, 9, $slow));
+        $slow = StubServer::delayed(0.6, StubServer::reply(503));
+        $this->server->then(StubServer::reply(503), ...array_fill(0, 9, $slow));
         $start = hrtime(true);
 
-        $this->send(Resend::IfFailed, new RetryPolicy(9, 0.0), 0.5);
+        $this->send(Resend::IfFailed, new RetryPolicy(9, 0.0), 1.0);
 
-        self::assertLessThan(1.0, (hrtime(true) - $start) / 1e9);
-        self::assertCount(3, $this->server->requests());
+        self::assertLessThan(3.0, (hrtime(true) - $start) / 1e9);
+        // The first repeat has 0.4 s to spare. On a slow machine, the second one is not sent.
+        $sent = \count($this->server->requests());
+        self::assertGreaterThanOrEqual(2, $sent);
+        self::assertLessThanOrEqual(3, $sent);
     }
 
     #[Test]

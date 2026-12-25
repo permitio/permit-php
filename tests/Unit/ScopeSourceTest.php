@@ -201,13 +201,13 @@ final class ScopeSourceTest extends TestCase
     {
         $this->server->then(
             StubServer::delayed(0.3, StubServer::reply(200, self::SCOPE)),
-            StubServer::delayed(0.3, StubServer::reply(204)),
+            StubServer::delayed(0.8, StubServer::reply(204)),
         );
 
         $this->expectException(TimeoutException::class);
         $this->expectExceptionMessage('delete_user: no complete reply from the Permit API');
 
-        $this->permit(new ClientOptions(timeout: 0.5))->users()->delete('a');
+        $this->permit(new ClientOptions(timeout: 1.0))->users()->delete('a');
     }
 
     #[Test]

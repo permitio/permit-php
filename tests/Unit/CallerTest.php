@@ -275,15 +275,15 @@ final class CallerTest extends TestCase
     public function endsSeveralCallsAtOneTime(): void
     {
         $this->server->then(
-            StubServer::delayed(0.2, StubServer::reply(204)),
-            StubServer::delayed(0.2, StubServer::reply(204)),
+            StubServer::delayed(0.3, StubServer::reply(204)),
+            StubServer::delayed(0.8, StubServer::reply(204)),
         );
-        $first = $this->caller(new ClientOptions(timeout: 0.3));
+        $first = $this->caller(new ClientOptions(timeout: 1.0));
         $caller = $first->until($first->deadline());
         $caller->run(self::get());
 
         $this->expectException(TimeoutException::class);
-        $this->expectExceptionMessage('within 300 ms.');
+        $this->expectExceptionMessage('within 1000 ms.');
 
         $caller->run(self::get());
     }
