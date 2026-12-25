@@ -96,32 +96,33 @@ reports an error, a class has no page, or a doc names something that is not ther
 
 ## Maintainer setup
 
-An administrator does these steps once, in this order. `validate` stops until steps 1 and 2 are
+An administrator does these steps once, in this order. `validate` stops until steps 2 and 3 are
 done.
 
-1. **Environment `release`.** In **Settings**, **Environments**, create `release`:
+1. **Packagist.** Before the pull request of 1.0.0 is opened, submit
+   <https://github.com/permitio/permit-php> on [Packagist][submit], because the guides of 1.0.0 name
+   the package there. Until the first tag it has no stable version. Turn on the update through
+   GitHub, so that Packagist sees a tag at once. Add a second maintainer, so that the package never
+   depends on one account. Both accounts belong to named people and sign in with a security key.
+2. **Environment `release`.** In **Settings**, **Environments**, create `release`:
    - Required reviewers: the team of the maintainers. Leave **Prevent self-review** off, because the
      team is small.
    - Turn **Allow administrators to bypass** off.
    - Deployment branches: **Selected branches**, with `main` only.
-2. **App and tag rule.** Create a private GitHub App in the organization, without a webhook, with
+3. **App and tag rule.** Create a private GitHub App in the organization, without a webhook, with
    these repository permissions: **Contents** read and write, **Administration** read. Install it on
    this repository only. Then create a ruleset for tags with the target **All tags** that restricts
    creations, updates and deletions, and with this app as the only one on its bypass list.
-3. **Key of the app.** Create a private key, and store it in the environment `release` and nowhere
+4. **Key of the app.** Create a private key, and store it in the environment `release` and nowhere
    else: the variable `RELEASE_APP_CLIENT_ID` and the secret `RELEASE_APP_PRIVATE_KEY`. Delete the
    downloaded file. If the key is lost, create a new one and delete the old one in the app.
-4. **Immutable releases.** Turn them on in the general settings of the repository. They count for
+5. **Immutable releases.** Turn them on in the general settings of the repository. They count for
    later releases only.
-5. **Pages.** In **Settings**, **Pages**, choose **GitHub Actions** as the source. Allow the
+6. **Pages.** In **Settings**, **Pages**, choose **GitHub Actions** as the source. Allow the
    environment `github-pages` for `main` only.
-6. **The code from before 1.0.0.** Before the pull request of 1.0.0 is merged, create the branch
+7. **The code from before 1.0.0.** Before the pull request of 1.0.0 is merged, create the branch
    `legacy` from the last commit of `main`. It must not be a tag, because Packagist would publish
    it. Protect the branch against changes.
-7. **Packagist.** After the merge, submit <https://github.com/permitio/permit-php> on
-   [Packagist][submit]. Turn on the update through GitHub, so that Packagist sees a tag at once. Add
-   a second maintainer, so that the package never depends on one account. Both accounts belong to
-   named people and sign in with a security key.
 8. **Old secrets.** Delete the repository secrets that no workflow reads. The workflows read
    `PERMITIO_RND_SLACK_WEBHOOK_URL` and `PERMITIO_SECURITY_ALERTS_SLACK_WEBHOOK_URL`, which the
    organization shares with this repository.
