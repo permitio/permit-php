@@ -269,10 +269,10 @@ try {
 }
 ```
 
-A mistake in the call itself throws a class of PHP: an `\InvalidArgumentException` for a blank key
-or filter, a `\LogicException` for a call on a closed client, or a `\TypeError`. These are not a
-`PermitException`, so a `catch` for failed calls does not hide them. No exception has the API key in
-its message or its trace.
+A mistake in the call itself throws a class of PHP: an `\InvalidArgumentException`, such as for a
+blank filter or a blank key in a check, a `\LogicException` for a call on a closed client, or a
+`\TypeError`. These are not a `PermitException`, so a `catch` for failed calls does not hide them.
+No exception has the API key in its message or its trace.
 
 Start your files with `declare(strict_types=1);`. Without it, PHP throws no `\TypeError` if you pass
 a whole user in place of its key. It passes the text form of the object.

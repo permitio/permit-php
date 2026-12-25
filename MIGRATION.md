@@ -497,7 +497,8 @@ In 1.0 these values throw before anything is sent:
 
 | Value | Throws |
 | --- | --- |
-| A blank key of a user, a resource or a tenant, and a blank action | `\InvalidArgumentException` |
+| A blank key of a user, a resource or a tenant in a check, and a blank action | `\InvalidArgumentException` |
+| A blank key as an argument of a method, such as in `users()->get('')` | `\InvalidArgumentException` |
 | A blank tenant or resource instance of a role or an invite | `\InvalidArgumentException` |
 | A blank text in a filter. Only the `role` of a `UserFilter` and of a `TenantUserFilter` can be empty. | `\InvalidArgumentException` |
 | A `resourceId` in a `ConditionSetCreate` without the type `resourceset` | `\InvalidArgumentException` |
