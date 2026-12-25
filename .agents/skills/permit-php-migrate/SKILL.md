@@ -49,7 +49,7 @@ results with their IDs.
    | `(string)`, `echo`, `print_r(`, `var_dump(`, `json_encode(` and `sprintf(` with a model, also in tests | PHP-1-13 |
    | `getSecret()`, `getToken()` and `getRedirectUrl()` | PHP-1-13 |
    | `->delete` and `->get` with a project and an environment as first arguments, and `->listTenantUsers(` | PHP-1-14 |
-   | Keys, actions and filter lists that can be blank, null or empty, and keys with a slash | PHP-1-15 |
+   | Keys, actions, tenants and filters that can be blank, null or empty, and keys with a slash | PHP-1-15 |
    | `getCreatedAt()`, `getUpdatedAt()`, `getTimestamp()` and `getLastUsedAt()` followed by `modify(`, `add(`, `sub(` or `setTime`, and `\DateTime` as a type | PHP-1-16 |
    | `isset(`, `??` and `[` on a model. The old name of a field finds nothing and is not reported | PHP-1-25 |
 
