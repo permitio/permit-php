@@ -68,6 +68,37 @@ final class TlsTest extends TestCase
         );
     }
 
+    /**
+     * Many builds of libcurl trust a folder of the system, and then each new handle has it. Here the
+     * handle gets a folder that trusts the server. OpenSSL finds a certificate there by its name, so
+     * the file needs one with another name.
+     */
+    #[Test]
+    public function trustsTheFileInPlaceOfTheFolderOfTheSystem(): void
+    {
+        $folder = sys_get_temp_dir() . '/permit-php-' . bin2hex(random_bytes(8));
+        $certificate = openssl_x509_parse((string) file_get_contents($this->path));
+        self::assertIsArray($certificate);
+        self::assertIsString($certificate['hash']);
+        $trusted = "{$folder}/{$certificate['hash']}.0";
+        mkdir($folder);
+        copy($this->path, $trusted);
+        [$file, $other] = self::file(Certificate::create('other'));
+        try {
+            $this->server->then(StubServer::reply(200, '"safe"'));
+            $withFolder = $this->send($this->server->url, null, $folder);
+            $withFile = $this->send($this->server->url, $other, $folder);
+        } finally {
+            fclose($file);
+            unlink($trusted);
+            rmdir($folder);
+        }
+
+        self::assertInstanceOf(Reply::class, $withFolder);
+        self::assertInstanceOf(NoReply::class, $withFile);
+        self::assertCount(1, $this->server->requests());
+    }
+
     #[Test]
     public function refusesACertificateThatNobodyTrusts(): void
     {
@@ -147,11 +178,18 @@ final class TlsTest extends TestCase
         self::assertSame([], $this->server->requests());
     }
 
-    private function send(string $url, ?string $caFile): Reply|NoReply
+    /** @param non-empty-string|null $folder A folder that the handle of the transport trusts */
+    private function send(string $url, ?string $caFile, ?string $folder = null): Reply|NoReply
     {
         $request = new Request('GET', "{$url}/", direct: true);
+        $transport = new CurlTransport($caFile);
+        if ($folder !== null) {
+            $handle = curl_init();
+            curl_setopt($handle, CURLOPT_CAPATH, $folder);
+            (new \ReflectionProperty($transport, 'idle'))->setValue($transport, [$handle]);
+        }
         try {
-            return (new CurlTransport($caFile))->send($request, Deadline::after(5.0));
+            return $transport->send($request, Deadline::after(5.0));
         } catch (NoReply $e) {
             return $e;
         }

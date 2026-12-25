@@ -7,8 +7,8 @@ namespace Permit\Tests\Support;
 /** A certificate for 127.0.0.1 that signs itself, so that no system trusts it. */
 final class Certificate
 {
-    /** Returns a new certificate and its key, in the PEM format. */
-    public static function create(): string
+    /** Returns a new certificate with this name and its key, in the PEM format. */
+    public static function create(string $name = 'stub'): string
     {
         $config = tmpfile();
         if ($config === false) {
@@ -26,7 +26,7 @@ final class Certificate
         $key = openssl_pkey_new($options);
         $request = $key === false
             ? false
-            : openssl_csr_new(['commonName' => 'stub'], $key, $options);
+            : openssl_csr_new(['commonName' => $name], $key, $options);
         if (
             !$key instanceof \OpenSSLAsymmetricKey
             || !$request instanceof \OpenSSLCertificateSigningRequest

@@ -132,6 +132,10 @@ final class CurlTransport implements Transport
         }
         if ($this->caFile !== null) {
             $options[CURLOPT_CAINFO] = $this->caFile;
+            // Many builds of libcurl also trust a folder of the system. This replaces it with a
+            // path that has nothing below it. Null does not work here: PHP passes an empty text,
+            // and many versions of libcurl then fail before they send a request.
+            $options[CURLOPT_CAPATH] = $this->caFile;
         }
         if (\defined('CURLOPT_PREREQFUNCTION')) {
             // libcurl sends a request again if a reused connection dies before the first byte of
