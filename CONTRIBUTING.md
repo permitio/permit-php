@@ -58,9 +58,9 @@ an API key, a whole reply or an exception that is not cleaned, and use synthetic
 - `bash tools/reference.sh` builds the API reference in `build/reference`. It fails for a doc that
   names something that is not there.
 
-`CI` runs the tests on PHP 8.3, 8.4, 8.5 and 8.6, and once more on PHP 8.3 with libcurl 7.88 from
-Debian 12. The tests have to cover 95% of the code that is not generated. The first failure of a
-long job stops the others.
+`CI` runs the tests on PHP 8.3, 8.4, 8.5 and 8.6, and once more with libcurl 7.88 from Debian 12 and
+with libcurl 8.23 from Alpine 3.23. The tests have to cover 95% of the code that is not generated.
+The first failure of a long job stops the others.
 
 ## Dependencies
 
@@ -70,8 +70,8 @@ change of the development tools. A weekly scan checks both lockfiles and the Git
 Dependabot opens pull requests for Composer, npm, GitHub Actions and the Git hooks. It does not know
 these versions, so update them by hand, with the hash or the digest beside each:
 
-- the image of the job `old-curl` in [ci.yml](.github/workflows/ci.yml). It has to stay on Debian
-  12, because of its old libcurl.
+- the images of the job `libcurl` in [ci.yml](.github/workflows/ci.yml). They have to stay on Debian
+  12 and Alpine 3.23, because of their versions of libcurl.
 - Composer in the workflows and in this file
 - phpDocumentor in [reference.sh](tools/reference.sh)
 - Gitleaks in [install-gitleaks.sh](.github/scripts/install-gitleaks.sh), and Trivy and zizmor in

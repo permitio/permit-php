@@ -18,7 +18,10 @@ interface Job {
   if?: string;
   needs: string | string[];
   permissions?: Record<string, string>;
-  strategy?: { 'fail-fast'?: boolean; matrix: { php?: string[] } };
+  strategy?: {
+    'fail-fast'?: boolean;
+    matrix: { php?: string[]; include?: { image: string }[] };
+  };
   container?: string;
   'runs-on': string;
   'timeout-minutes': number;
@@ -94,7 +97,7 @@ test('the first failure of a long job stops the whole run', () => {
   }
   assert.deepEqual(
     stops.map(([, { needs }]) => needs),
-    ['check', 'test', 'old-curl', 'package'],
+    ['check', 'test', 'libcurl', 'package'],
   );
   for (const [name, { strategy }] of Object.entries(ci.jobs)) {
     assert.equal(strategy?.['fail-fast'], undefined, name);
@@ -161,7 +164,9 @@ test('every action and image is pinned, and no checkout keeps its token', () => 
       }
       assert.equal(job['runs-on'], 'ubuntu-24.04', where);
       assert.ok(job['timeout-minutes'] > 0, where);
-      assert.match(job.container ?? '@sha256:', /@sha256:(?:[a-f0-9]{64})?$/u, where);
+      const images = job.strategy?.matrix.include?.map(({ image }) => image);
+      assert.equal(job.container, images && '${{ matrix.image }}', where);
+      for (const image of images ?? []) assert.match(image, /@sha256:[a-f0-9]{64}$/u, where);
       for (const { uses = '', with: inputs } of job.steps) {
         assert.match(uses, /^$|@[a-f0-9]{40}$/u, where);
         if (uses.startsWith('actions/checkout@')) {
@@ -185,7 +190,7 @@ test('only these jobs can write', () => {
     'ci.yml codeql security-events',
     'ci.yml dependency-review pull-requests',
     'ci.yml stop-after-check actions',
-    'ci.yml stop-after-old-curl actions',
+    'ci.yml stop-after-libcurl actions',
     'ci.yml stop-after-package actions',
     'ci.yml stop-after-test actions',
     'reference.yml deploy id-token',
