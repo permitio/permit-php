@@ -393,6 +393,21 @@ final class FailuresTest extends TestCase
             '{"authorization_url":"https://a.example","authorizations":["a"],"12":"b"}',
             ['authorization_url' => 'https://a.example', 'authorizations' => ['a'], 12 => 'b'],
         ];
+        yield 'a secret as a number' => [
+            '{"input":12345678901,"in":[{"n":-12345678901}]}',
+            ['input' => '[REDACTED]', 'in' => [['n' => '-[REDACTED]']]],
+        ];
+        yield 'a secret as a decimal' => [
+            '{"a":12345678901.0,"b":1.2345678901e10,"c":12345678901.5}',
+            ['a' => '[REDACTED]', 'b' => '[REDACTED]', 'c' => '[REDACTED].5'],
+        ];
+        yield 'a secret with a fraction' => ['{"a":0.12345678901}', ['a' => '0.[REDACTED]']];
+        yield 'a secret as a name' => ['{"12345678901":"a"}', ['[REDACTED]' => 'a']];
+        yield 'other numbers' => [
+            '{"a":[0,-1,1234567890,2.5,-0.1,1e300],"b":true,"c":null}',
+            ['a' => [0, -1, 1_234_567_890, 2.5, -0.1, 1e300], 'b' => true, 'c' => null],
+        ];
+        yield 'a number that PHP cannot hold' => ['{"a":1e999}', null];
     }
 
     /** @param array<array-key, mixed>|null $expected */
@@ -400,7 +415,9 @@ final class FailuresTest extends TestCase
     #[DataProvider('details')]
     public function cleansTheDetails(string $json, ?array $expected): void
     {
-        $failure = self::api()->refused(new Reply(400, [], "{\"additional_info\":{$json}}"));
+        $call = Call::inScope(self::route(), 'ann')->withSecrets(['12345678901']);
+        $failure = self::failures(self::API, $call)
+            ->refused(new Reply(400, [], "{\"additional_info\":{$json}}"));
 
         self::assertInstanceOf(ApiException::class, $failure);
         self::assertSame($expected, $failure->additionalInfo);

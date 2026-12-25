@@ -20,6 +20,7 @@ use Permit\Internal\Http\Call;
 use Permit\Internal\Http\Deadline;
 use Permit\Internal\Http\Endpoint;
 use Permit\Internal\Http\NoReply;
+use Permit\Internal\Http\Query;
 use Permit\Internal\Http\Reply;
 use Permit\Internal\Http\RetryAfter;
 use Permit\Internal\Http\Route;
@@ -222,13 +223,16 @@ final readonly class Failures
     private function cleanItems(#[\SensitiveParameter] array $items): array
     {
         $cleaned = [];
+        // Any other integer is a name such as "12", which PHP turned into one.
+        $isList = array_is_list($items);
         foreach ($items as $name => $item) {
             // In a text the name and the value are together, and the redactor finds this itself.
             $isCredential = preg_match(self::CREDENTIAL_NAME, (string) $name) !== 0;
-            $name = \is_string($name) ? $this->redactor->clean($name) : $name;
+            $name = $isList ? $name : $this->redactor->clean((string) $name);
             $cleaned[$name] = match (true) {
                 $isCredential => Redactor::HIDDEN,
                 \is_string($item) => $this->redactor->clean($item),
+                \is_int($item), \is_float($item) => $this->cleanNumber($item),
                 \is_array($item) => $this->cleanItems($item),
                 $item instanceof \stdClass => (object) $this->cleanItems((array) $item),
                 default => $item,
@@ -236,5 +240,14 @@ final readonly class Failures
         }
 
         return $cleaned;
+    }
+
+    /** Returns the number, or a text if its digits hold a credential. */
+    private function cleanNumber(#[\SensitiveParameter] int|float $number): int|float|string
+    {
+        $text = Query::decimal($number);
+        $cleaned = $this->redactor->clean($text);
+
+        return $cleaned === $text ? $number : $cleaned;
     }
 }
