@@ -124,6 +124,42 @@ final class ProxyConfigSecretTest extends TestCase
         ProxyConfigSecret::headers(['X-Key' => 1]);
     }
 
+    /** @return iterable<string, array{\Closure(): ProxyConfigSecret, string}> */
+    public static function emptyCredentials(): iterable
+    {
+        yield 'a token' => [static fn() => ProxyConfigSecret::bearer(''), 'token is'];
+        yield 'a user and a password' => [
+            static fn() => ProxyConfigSecret::basic('', ''),
+            'user and password are',
+        ];
+        yield 'no headers' => [static fn() => ProxyConfigSecret::headers([]), 'headers is'];
+        yield 'a header' => [
+            static fn() => ProxyConfigSecret::headers(['X-Region' => 'eu', 'X-Key' => '']),
+            'A value of headers is',
+        ];
+    }
+
+    /** @param \Closure(): ProxyConfigSecret $create */
+    #[Test]
+    #[DataProvider('emptyCredentials')]
+    public function refusesAnEmptyCredential(\Closure $create, string $what): void
+    {
+        $this->expectExceptionObject(new \InvalidArgumentException(
+            "{$what} empty. For a proxy config without a credential, clear secret and"
+                . ' authMechanism with null.',
+        ));
+
+        $create();
+    }
+
+    /** Some services take a key as the user, and others take it as the password. */
+    #[Test]
+    public function takesAUserOrAPasswordAlone(): void
+    {
+        self::assertSame('"key:"', Write::encode(ProxyConfigSecret::basic('key', ''), 'secret'));
+        self::assertSame('":key"', Write::encode(ProxyConfigSecret::basic('', 'key'), 'secret'));
+    }
+
     /** @return iterable<string, array{string, string}> */
     public static function brokenReplies(): iterable
     {
@@ -147,7 +183,7 @@ final class ProxyConfigSecretTest extends TestCase
         yield 'a token' => [ProxyConfigSecret::bearer(Values::SECRET)];
         yield 'a password' => [ProxyConfigSecret::basic('ann', Values::SECRET)];
         yield 'headers' => [ProxyConfigSecret::headers(['X-Key' => Values::SECRET])];
-        yield 'no headers' => [ProxyConfigSecret::headers([])];
+        yield 'no headers' => [ProxyConfigSecret::read(new \stdClass(), 'reply')];
     }
 
     #[Test]

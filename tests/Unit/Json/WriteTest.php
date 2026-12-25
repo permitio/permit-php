@@ -43,7 +43,10 @@ final class WriteTest extends TestCase
             ['secret' => ProxyConfigSecret::headers(['X-Key' => 'k'])],
             '{"secret":{"X-Key":"k"}}',
         ];
-        yield 'a credential without headers' => [ProxyConfigSecret::headers([]), '{}'];
+        yield 'a credential without headers' => [
+            ProxyConfigSecret::read(new \stdClass(), 'reply'),
+            '{}',
+        ];
     }
 
     #[Test]

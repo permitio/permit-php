@@ -24,16 +24,22 @@ final readonly class ProxyConfigSecret implements \JsonSerializable, \Stringable
         private ?AuthMechanism $mechanism,
     ) {}
 
-    /** Returns a bearer token. */
+    /**
+     * Returns a bearer token.
+     *
+     * @throws \InvalidArgumentException If the token is empty
+     */
     public static function bearer(#[\SensitiveParameter] string $token): self
     {
-        return new self(new Secret($token), AuthMechanism::Bearer);
+        return $token === ''
+            ? throw self::isEmpty('token is')
+            : new self(new Secret($token), AuthMechanism::Bearer);
     }
 
     /**
-     * Returns the name of a user and a password.
+     * Returns the name of a user and a password. One of the two can be empty.
      *
-     * @throws \InvalidArgumentException If the name has a colon
+     * @throws \InvalidArgumentException If the name has a colon, or both are empty
      */
     public static function basic(string $user, #[\SensitiveParameter] string $password): self
     {
@@ -41,6 +47,9 @@ final readonly class ProxyConfigSecret implements \JsonSerializable, \Stringable
             throw new \InvalidArgumentException(
                 'user has a colon, which would start the password.',
             );
+        }
+        if ($user === '' && $password === '') {
+            throw self::isEmpty('user and password are');
         }
 
         return new self(new Secret("{$user}:{$password}"), AuthMechanism::Basic);
@@ -50,10 +59,14 @@ final readonly class ProxyConfigSecret implements \JsonSerializable, \Stringable
      * Returns headers that hold the credential.
      *
      * @param array<array-key, string> $headers The values by the names of the headers
-     * @throws \InvalidArgumentException If a header has no name, or its value is no text
+     * @throws \InvalidArgumentException If there is no header, one has no name, or its value is
+     *     empty or no text
      */
     public static function headers(#[\SensitiveParameter] array $headers): self
     {
+        if ($headers === []) {
+            throw self::isEmpty('headers is');
+        }
         Write::map('headers', $headers);
         $values = [];
         foreach ($headers as $name => $value) {
@@ -62,6 +75,9 @@ final readonly class ProxyConfigSecret implements \JsonSerializable, \Stringable
                 throw new \InvalidArgumentException(
                     "headers has a value of the type {$type}. Each value has to be a text.",
                 );
+            }
+            if ($value === '') {
+                throw self::isEmpty('A value of headers is');
             }
             $values[$name] = new Secret($value);
         }
@@ -170,5 +186,13 @@ final readonly class ProxyConfigSecret implements \JsonSerializable, \Stringable
     public function __unserialize(array $data): never
     {
         throw new \LogicException('A ProxyConfigSecret cannot be unserialized.');
+    }
+
+    private static function isEmpty(string $what): \InvalidArgumentException
+    {
+        return new \InvalidArgumentException(
+            "{$what} empty. For a proxy config without a credential, clear secret and"
+                . ' authMechanism with null.',
+        );
     }
 }
