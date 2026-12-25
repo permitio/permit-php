@@ -492,7 +492,9 @@ $allowed = $permit->check('alice', 'read', 'document'); // The PDP knows the rol
   have such PDPs, leave `factsViaPdp` off.
 - **Which environment:** always that of the API key that the container has. The scope of the client
   does not apply.
-- **Which PDP:** only the container. The cloud PDP does not serve these calls.
+- **Which PDP:** only the container. The cloud PDP does not serve these calls. A container before
+  version 0.9.17 uses only the last value of a filter with several values, such as `users` of a
+  `RoleAssignmentFilter`, and gives no error. With such a container, make one call for each value.
 
 ### Another project or environment
 

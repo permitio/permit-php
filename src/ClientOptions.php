@@ -18,7 +18,8 @@ final readonly class ClientOptions
      * @param bool $factsViaPdp Whether facts go through the PDP container: users, tenants, role
      *     assignments, resource instances and relationship tuples. The cloud PDP does not serve
      *     them. The container acts on the environment of its own API key, so the scope has to name
-     *     that one. The time limit is that of the Permit API.
+     *     that one. The time limit is that of the Permit API. A container before version 0.9.17
+     *     uses only the last value of a filter with several values, and gives no error.
      * @param SyncWait|null $waitForSync How long the container holds its answer to a write until
      *     the change reaches it, so that a check right after the write sees the change. Needs
      *     $factsViaPdp. Null leaves it to the container. The wait is added to the time limit of the
