@@ -14,17 +14,26 @@ final readonly class Sender
     /** The longest wait that a server can ask for. */
     private const float LONGEST_WAIT = 60.0;
 
-    /** @var \Closure(float): void */
+    /** @var \Closure(float, \Closure(): bool): void */
     private \Closure $sleep;
 
-    /** @param (\Closure(float): void)|null $sleep Waits for these seconds. Tests replace it. */
+    /** @var \Closure(): bool */
+    private \Closure $isClosed;
+
+    /**
+     * @param (\Closure(float): void)|null $sleep Waits for these seconds. Tests replace it.
+     * @param (\Closure(): bool)|null $isClosed Returns whether the client is closed, which the
+     *     handler of a signal can do during a call
+     */
     public function __construct(
         private Transport $transport,
         private RetryPolicy $retry,
         private Log $log,
         ?\Closure $sleep = null,
+        ?\Closure $isClosed = null,
     ) {
         $this->sleep = $sleep ?? self::sleep(...);
+        $this->isClosed = $isClosed ?? static fn(): bool => false;
     }
 
     /**
@@ -48,9 +57,12 @@ final readonly class Sender
             if ($wait === null || $wait >= $deadline->left()) {
                 return self::finish($result, $unclear);
             }
+            ($this->sleep)($wait, $this->isClosed);
+            if (($this->isClosed)()) {
+                return self::finish($result, $unclear);
+            }
             $unclear = $unclear
                 || ($result instanceof Reply ? $result->status >= 500 : $result->maybeSent);
-            ($this->sleep)($wait);
         }
     }
 
@@ -93,11 +105,15 @@ final readonly class Sender
             : new Reply($result->status, $result->headers, $result->body, $result->cut, $unclear);
     }
 
-    /** Sleeps the whole time, also if signals arrive. */
-    private static function sleep(float $seconds): void
+    /**
+     * Sleeps the whole time, also if signals arrive, unless one of them closes the client.
+     *
+     * @param \Closure(): bool $isClosed
+     */
+    private static function sleep(float $seconds, \Closure $isClosed): void
     {
         $end = Deadline::after($seconds);
-        while (($left = $end->left()) > 0.0) {
+        while (($left = $end->left()) > 0.0 && !$isClosed()) {
             usleep((int) ceil($left * 1e6));
         }
     }

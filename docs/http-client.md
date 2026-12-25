@@ -105,6 +105,10 @@ first one:
 
 A call on a closed client throws a `\LogicException`.
 
+The handler of a signal can close a client while one of its calls runs. The call then reads the
+reply that it waits for, and sends nothing more. If it would send the request again, it ends at once
+with the last failure.
+
 ## Proxies
 
 For an `https:` URL, libcurl uses the proxy that the environment of the PHP process names:

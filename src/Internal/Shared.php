@@ -112,7 +112,7 @@ final class Shared
     /** @throws \LogicException If this client or the first one is closed */
     public function requireOpen(): void
     {
-        if ($this->closed || $this->first?->closed === true) {
+        if ($this->isClosed()) {
             throw new \LogicException('The Permit client is closed.');
         }
     }
@@ -125,6 +125,11 @@ final class Shared
             $this->apiTransport->close();
             $this->pdpTransport->close();
         }
+    }
+
+    private function isClosed(): bool
+    {
+        return $this->closed || $this->first?->closed === true;
     }
 
     private function with(Config $config, ScopeSource $scope): self
@@ -143,7 +148,12 @@ final class Shared
 
     private function caller(Endpoint $endpoint, Transport $transport, float $timeout): Caller
     {
-        $sender = new Sender($transport, $this->config->options->retry, $this->log);
+        $sender = new Sender(
+            $transport,
+            $this->config->options->retry,
+            $this->log,
+            isClosed: $this->isClosed(...),
+        );
 
         return new Caller($this, $endpoint, $sender, $timeout);
     }

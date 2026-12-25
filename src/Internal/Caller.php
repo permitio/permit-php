@@ -169,6 +169,8 @@ final readonly class Caller
             ?? Deadline::after(min($this->timeout + $call->wait, Config::LONGEST));
         $this->endpoint->check($call);
         $scope = $call->inScope ? $this->shared->scope($deadline) : null;
+        // The handler of a signal can close the client during the lookup.
+        $this->shared->requireOpen();
         $request = $this->endpoint->request($call, $scope);
         try {
             return $this->sender->send($request, $call->route, $deadline);

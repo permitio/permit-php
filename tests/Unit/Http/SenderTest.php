@@ -344,28 +344,39 @@ final class SenderTest extends TestCase
         $refused = StubServer::reply(429, '', ['Retry-After' => '1']);
         $this->server->then($refused, StubServer::reply(200));
         $sender = new Sender(new CurlTransport(), new RetryPolicy(), new Log(null));
-        $request = new Request('GET', $this->server->url, direct: true);
         $signals = 0;
-        pcntl_async_signals(true);
-        pcntl_signal(SIGUSR1, static function () use (&$signals): void {
+
+        [$reply, $seconds] = $this->interrupt($sender, static function () use (&$signals): void {
             ++$signals;
         });
-        $pipes = [];
-        $start = hrtime(true);
-        $other = proc_open(['/bin/sh', '-c', 'sleep 0.4; kill -USR1 ' . getmypid()], [], $pipes);
-        self::assertIsResource($other);
-        try {
-            $reply = $sender->send($request, Route::get('get_x', '/x'), Deadline::after(5.0));
-            $seconds = (hrtime(true) - $start) / 1e9;
-        } finally {
-            proc_close($other);
-            pcntl_signal(SIGUSR1, SIG_DFL);
-            pcntl_async_signals(false);
-        }
 
         self::assertSame(200, $reply->status);
         self::assertSame(1, $signals);
         self::assertGreaterThanOrEqual(1.0, $seconds);
+    }
+
+    #[Test]
+    public function endsTheWaitWhenASignalClosesTheClient(): void
+    {
+        $refused = StubServer::reply(429, '', ['Retry-After' => '20']);
+        $this->server->then($refused, StubServer::reply(200));
+        $closed = false;
+        $sender = new Sender(
+            new CurlTransport(),
+            new RetryPolicy(),
+            new Log(null),
+            isClosed: static function () use (&$closed): bool {
+                return $closed;
+            },
+        );
+
+        [$reply, $seconds] = $this->interrupt($sender, static function () use (&$closed): void {
+            $closed = true;
+        });
+
+        self::assertSame(429, $reply->status);
+        self::assertLessThan(10.0, $seconds);
+        self::assertCount(1, $this->server->requests());
     }
 
     #[Test]
@@ -416,6 +427,32 @@ final class SenderTest extends TestCase
         self::assertStringNotContainsString(Values::SECRET, $shown);
         self::assertStringNotContainsString(Values::SECRET, print_r($events, true));
         self::assertStringContainsString(Values::SECRET, print_r($this->server->requests(), true));
+    }
+
+    /**
+     * Sends a call to the server, and runs the handler of a signal after 0.4 seconds.
+     *
+     * @return array{Reply, float} The reply, and the seconds of the call
+     */
+    private function interrupt(Sender $sender, \Closure $handler): array
+    {
+        $request = new Request('GET', $this->server->url, direct: true);
+        pcntl_async_signals(true);
+        pcntl_signal(SIGUSR1, static fn() => $handler());
+        $pipes = [];
+        $start = hrtime(true);
+        $other = proc_open(['/bin/sh', '-c', 'sleep 0.4; kill -USR1 ' . getmypid()], [], $pipes);
+        self::assertIsResource($other);
+        try {
+            $reply = $sender->send($request, Route::get('get_x', '/x'), Deadline::after(30.0));
+
+            return [$reply, (hrtime(true) - $start) / 1e9];
+        } finally {
+            // Without its handler, a signal that comes late would end the whole test run.
+            proc_close($other);
+            pcntl_signal(SIGUSR1, SIG_DFL);
+            pcntl_async_signals(false);
+        }
     }
 
     /** Sends a call to the server, without the time of the waits. */

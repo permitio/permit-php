@@ -6,6 +6,7 @@ namespace Permit\Tests\Unit;
 
 use Permit\ClientOptions;
 use Permit\Exception\NotFoundException;
+use Permit\Exception\ServerException;
 use Permit\Exception\TimeoutException;
 use Permit\LogEvent;
 use Permit\Permit;
@@ -248,6 +249,47 @@ final class PermitTest extends TestCase
         );
     }
 
+    /** @return iterable<string, array{bool}> Whether to close a copy, or the first client */
+    public static function clientsToClose(): iterable
+    {
+        yield 'the first client' => [false];
+        yield 'a copy' => [true];
+    }
+
+    #[Test]
+    #[DataProvider('clientsToClose')]
+    public function sendsNoCallIfItIsClosedDuringTheLookupOfTheScope(bool $copy): void
+    {
+        $scope = '{"organization_id":"o","project_id":"p","environment_id":"e"}';
+        $this->server->then(StubServer::reply(200, $scope), StubServer::reply(204));
+        $client = $this->closedByItsFirstRequest($copy, null);
+
+        self::assertClosed(static fn() => $client->users()->delete('ann'));
+
+        self::assertSame(['/v2/api-key/scope'], $this->targets());
+    }
+
+    #[Test]
+    #[DataProvider('clientsToClose')]
+    public function sendsNothingAgainAfterItIsClosed(bool $copy): void
+    {
+        $busy = StubServer::reply(503, '', ['Retry-After' => '20']);
+        $this->server->then($busy, StubServer::reply(204));
+        $client = $this->closedByItsFirstRequest($copy, new Scope('p', 'e'));
+        $start = hrtime(true);
+
+        try {
+            $client->users()->delete('ann');
+            self::fail('The call was sent again.');
+        } catch (ServerException $e) {
+            self::assertSame(503, $e->status);
+        }
+
+        self::assertLessThan(10.0, (hrtime(true) - $start) / 1e9);
+        self::assertCount(1, $this->targets());
+        self::assertClosed(static fn() => $client->users()->delete('ann'));
+    }
+
     #[Test]
     public function worksAfterTheVariableOfTheClientIsGone(): void
     {
@@ -447,6 +489,22 @@ final class PermitTest extends TestCase
             $this->server->url,
             $options ?? new ClientOptions(retry: RetryPolicy::none(), scope: new Scope('p', 'e')),
         );
+    }
+
+    /** Returns a client that its logger closes, as the handler of a signal can do during a call. */
+    private function closedByItsFirstRequest(bool $copy, ?Scope $scope): Permit
+    {
+        /** @var Permit|null $client */
+        $client = null;
+        $first = $this->permit(new ClientOptions(
+            scope: $scope,
+            logger: static function () use (&$client): void {
+                $client?->close();
+            },
+        ));
+        $client = $copy ? $first->withTimeout(30.0) : $first;
+
+        return $client;
     }
 
     /** @param \Closure(): mixed $call */
