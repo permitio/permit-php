@@ -579,7 +579,9 @@ Before:
    for `guzzlehttp/psr7`.
 
 With `dev-main` or `*@dev`, `composer install` keeps the commit of your `composer.lock`, and
-`composer update` takes the newest one. So an update also brings the new API.
+`composer update` takes the newest one. So an update also brings the new API. If you can't migrate
+yet, keep the entry in `repositories` and run `composer require permitio/permit-php:dev-legacy`. The
+branch `legacy` has the old code and gets no changes.
 
 ### PHP-1-21 · One client
 
