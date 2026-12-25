@@ -206,6 +206,27 @@ final class PermitTest extends TestCase
     }
 
     #[Test]
+    public function endsTheConnectionsToBothServersWithClose(): void
+    {
+        $this->server->then(
+            StubServer::reply(200, self::USER),
+            StubServer::reply(200, '{"allow":true}'),
+        );
+        $permit = $this->permit();
+        $permit->users()->get('ann');
+        $permit->check('ann', 'read', 'document');
+        self::assertSame(2, $this->server->open());
+
+        $permit->close();
+
+        // The server sees the end of a connection a moment later.
+        for ($try = 0; $try < 100 && $this->server->open() > 0; ++$try) {
+            usleep(10_000);
+        }
+        self::assertSame(0, $this->server->open());
+    }
+
+    #[Test]
     public function endsOnlyItsOwnCallsWithACopy(): void
     {
         $this->server->then(StubServer::reply(204), StubServer::reply(204), StubServer::reply(204));

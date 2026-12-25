@@ -82,7 +82,11 @@ final class StubServer
         return $this->ask(['do' => 'count'])['connections'];
     }
 
-    /** Returns how many connections are open now. */
+    /**
+     * Returns how many connections are open now.
+     *
+     * @phpstan-impure
+     */
     public function open(): int
     {
         return $this->ask(['do' => 'count'])['open'];
