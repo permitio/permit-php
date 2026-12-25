@@ -637,7 +637,10 @@ constructor argument, and the framework passes the client.
 
 - **PHP-FPM** starts each web request without objects, so a client and its connections live for one
   web request. Run the PDP close to the application. If a web request calls the Permit API, set the
-  option `scope` to save the question for the project and environment.
+  option `scope` to save the question for the project and environment. By default, PHP-FPM hides the
+  environment variables of its container or shell from your code. If the client has to read them,
+  name them in the settings of the pool, as in `env[PERMIT_PDP_URL] = $PERMIT_PDP_URL`. A client
+  that does not get this one uses `http://localhost:7766`.
 - **Workers**, such as RoadRunner, FrankenPHP in worker mode or a queue worker, keep the client.
   Later calls use its open connections, and it replaces one that the server closed.
 - **Laravel Octane** forgets what a web request made. To keep the client, add `Permit::class` to the
