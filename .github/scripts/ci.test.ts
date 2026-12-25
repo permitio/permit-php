@@ -18,7 +18,7 @@ interface Job {
   if?: string;
   needs: string | string[];
   permissions?: Record<string, string>;
-  strategy?: { matrix: { php?: string[] } };
+  strategy?: { 'fail-fast'?: boolean; matrix: { php?: string[] } };
   container?: string;
   'runs-on': string;
   'timeout-minutes': number;
@@ -73,11 +73,42 @@ test('Dependabot updates the private workflow package from the repository root',
 test('CI runs on all PRs and checks every job that can run on them', () => {
   assert.equal(ci.on.pull_request, null);
   assert.deepEqual(ci.on.push.branches, ['main']);
-  const { gate, alert, ...jobs } = ci.jobs;
+  const { gate, alert, ...others } = ci.jobs;
+  const jobs = Object.keys(others).filter((name) => !name.startsWith('stop-after-'));
   assert.equal(gate.name, 'CI');
   assert.equal(gate.if, 'always()');
   assert.equal(alert.needs, 'gate');
-  assert.deepEqual(gate.needs.toSorted(), Object.keys(jobs).toSorted());
+  assert.deepEqual(gate.needs.toSorted(), jobs.toSorted());
+});
+
+test('the first failure of a long job stops the whole run', () => {
+  const stops = Object.entries(ci.jobs).filter(([name]) => name.startsWith('stop-after-'));
+  for (const [name, { needs, if: condition, permissions, steps }] of stops) {
+    assert.equal(name, `stop-after-${String(needs)}`);
+    // It runs only after a failure, so that it never cancels a good run.
+    assert.match(condition ?? '', /^failure\(\) && /u);
+    assert.deepEqual(permissions, { actions: 'write' });
+    // Nothing else runs next to this permission.
+    assert.equal(steps.length, 1);
+    assert.match(steps[0]?.run ?? '', /^gh run cancel "\$GITHUB_RUN_ID" [^\n]*$/u);
+  }
+  assert.deepEqual(
+    stops.map(([, { needs }]) => needs),
+    ['check', 'test', 'old-curl', 'package'],
+  );
+  for (const [name, { strategy }] of Object.entries(ci.jobs)) {
+    assert.equal(strategy?.['fail-fast'], undefined, name);
+  }
+  const steps = Object.values(ci.jobs).flatMap((job) => job.steps);
+  const runs = steps.map(({ run = '' }) => run).join('\n');
+  for (const [runner, flag, times] of [
+    [/vendor\/bin\/phpunit.*/gu, ' --stop-on-defect', 3],
+    [/-m unittest .*/gu, ' --failfast ', 2],
+  ] as const) {
+    const commands = [...runs.matchAll(runner)].map(([command]) => command);
+    assert.equal(commands.length, times);
+    for (const command of commands) assert.ok(command.includes(flag), command);
+  }
 });
 
 test('CI rejects failures, cancellations and unexpected skips', () => {
@@ -153,6 +184,10 @@ test('only these jobs can write', () => {
   assert.deepEqual(writes.toSorted(), [
     'ci.yml codeql security-events',
     'ci.yml dependency-review pull-requests',
+    'ci.yml stop-after-check actions',
+    'ci.yml stop-after-old-curl actions',
+    'ci.yml stop-after-package actions',
+    'ci.yml stop-after-test actions',
     'reference.yml deploy id-token',
     'reference.yml deploy pages',
     'release.yml announce contents',

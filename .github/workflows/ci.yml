@@ -73,15 +73,14 @@ jobs:
       - name: Test the spec kit and the emitter of the models
         run: |
           python3 -B api-specs/kit.py cases --check
-          python3 -B -m unittest discover -s api-specs/tests -t api-specs
-          python3 -B -m unittest discover -s api-specs/emitter_tests -t api-specs
+          python3 -B -m unittest discover --failfast -s api-specs/tests -t api-specs
+          python3 -B -m unittest discover --failfast -s api-specs/emitter_tests -t api-specs
 
   test:
     name: PHP ${{ matrix.php }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
-      fail-fast: false
       matrix:
         php: ['8.3', '8.4', '8.5', '8.6']
     env:
@@ -101,11 +100,11 @@ jobs:
       - run: composer install --no-interaction --prefer-dist --no-progress --no-plugins --no-scripts
       - run: composer check-platform-reqs --no-plugins
       - if: matrix.php != '8.3'
-        run: vendor/bin/phpunit
+        run: vendor/bin/phpunit --stop-on-defect
       - name: Test and measure the coverage
         if: matrix.php == '8.3'
         run: |
-          vendor/bin/phpunit --coverage-clover "$RUNNER_TEMP/coverage.xml"
+          vendor/bin/phpunit --stop-on-defect --coverage-clover "$RUNNER_TEMP/coverage.xml"
           php tools/check-coverage.php "$RUNNER_TEMP/coverage.xml"
 
   # The client depends on libcurl more than on PHP, and Debian 12 is an old one that many images have.
@@ -143,14 +142,13 @@ jobs:
         env:
           COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ github.token }}"}}'
       - run: composer check-platform-reqs --no-plugins
-      - run: vendor/bin/phpunit
+      - run: vendor/bin/phpunit --stop-on-defect
 
   package:
     name: Install the package on PHP ${{ matrix.php }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
-      fail-fast: false
       matrix:
         php: ['8.3', '8.6']
     steps:
@@ -186,7 +184,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
-      fail-fast: false
       matrix:
         language: [actions, javascript-typescript]
     permissions:
@@ -232,6 +229,64 @@ jobs:
           SCAN_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
           SCAN_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: bash .github/scripts/scan-commits.sh
+
+  # The first failure of a long job stops the run, and CI fails at once. A job can wait only for
+  # whole jobs, so each long one has its own. The token of a fork cannot stop a run.
+  stop-after-check:
+    name: Stop after a failure
+    needs: check
+    if: failure() && github.event.pull_request.head.repo.fork != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Cancel the other jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run cancel "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY"
+
+  stop-after-test:
+    name: Stop after a failure
+    needs: test
+    if: failure() && github.event.pull_request.head.repo.fork != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Cancel the other jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run cancel "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY"
+
+  stop-after-old-curl:
+    name: Stop after a failure
+    needs: old-curl
+    if: failure() && github.event.pull_request.head.repo.fork != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Cancel the other jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run cancel "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY"
+
+  stop-after-package:
+    name: Stop after a failure
+    needs: package
+    if: failure() && github.event.pull_request.head.repo.fork != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Cancel the other jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run cancel "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY"
 
   gate:
     name: CI

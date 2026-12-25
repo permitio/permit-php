@@ -59,7 +59,8 @@ an API key, a whole reply or an exception that is not cleaned, and use synthetic
   names something that is not there.
 
 `CI` runs the tests on PHP 8.3, 8.4, 8.5 and 8.6, and once more on PHP 8.3 with libcurl 7.88 from
-Debian 12. The tests have to cover 95% of the code that is not generated.
+Debian 12. The tests have to cover 95% of the code that is not generated. The first failure of a
+long job stops the others.
 
 ## Dependencies
 
