@@ -18,19 +18,29 @@ final class CurlTransport implements Transport
     private const int SEND = 0;
     private const int ABORT = 1;
 
+    /** Versions of libcurl, in the form of `curl_version()`. */
+    private const int CURL_8_21 = 0x081500;
+    private const int CURL_8_24 = 0x081800;
+
     /** @var list<\CurlHandle> Handles without a transfer. Each keeps its connection. */
     private array $idle = [];
 
     /** @var list<\CurlHandle> Those that a forked process has from its parent. It uses none. */
     private array $inherited = [];
 
+    private readonly int $curl;
+
     private int $process;
 
     private bool $closed = false;
 
-    /** @param string|null $caFile A PEM file with the certificates to trust */
-    public function __construct(private readonly ?string $caFile = null)
+    /**
+     * @param string|null $caFile A PEM file with the certificates to trust
+     * @param int|null $curl The version of libcurl. Tests replace it.
+     */
+    public function __construct(private readonly ?string $caFile = null, ?int $curl = null)
     {
+        $this->curl = $curl ?? self::version();
         $this->process = (int) getmypid();
     }
 
@@ -53,8 +63,11 @@ final class CurlTransport implements Transport
         $done = curl_exec($handle);
         $status = curl_getinfo($handle, CURLINFO_RESPONSE_CODE);
         $tunnel = curl_getinfo($handle, CURLINFO_HTTP_CONNECTCODE);
-        // curl sets this time when it has sent the request, on a new connection or an open one.
-        $sent = curl_getinfo($handle, CURLINFO_PRETRANSFER_TIME) > 0.0;
+        // curl sets this time when it has sent the request, on a new connection or an open one. But
+        // 8.21 to 8.23 set it without a request too. Not every other version counts the bytes.
+        $sent = $this->curl >= self::CURL_8_21 && $this->curl < self::CURL_8_24
+            ? curl_getinfo($handle, CURLINFO_REQUEST_SIZE) > 0
+            : curl_getinfo($handle, CURLINFO_PRETRANSFER_TIME) > 0.0;
         $error = curl_errno($handle);
         $why = curl_error($handle);
         $this->keep($handle);
@@ -78,6 +91,15 @@ final class CurlTransport implements Transport
         $this->closed = true;
         $this->leaveToTheParent();
         $this->idle = [];
+    }
+
+    /** Returns the version of libcurl, or 0 if PHP does not tell it. */
+    private static function version(): int
+    {
+        $version = curl_version();
+        $number = $version === false ? null : $version['version_number'] ?? null;
+
+        return \is_int($number) ? $number : 0;
     }
 
     private function take(): \CurlHandle|false
