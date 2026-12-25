@@ -20,12 +20,19 @@ final class CurlTransport implements Transport
 
     /** Versions of libcurl, in the form of `curl_version()`. */
     private const int CURL_8_21 = 0x081500;
+    private const int CURL_8_22 = 0x081600;
     private const int CURL_8_24 = 0x081800;
 
-    /** @var list<\CurlHandle> Handles without a transfer. Each keeps its connection. */
+    /** One second in nanoseconds, and a tenth more because libcurl reads another clock. */
+    private const int A_SECOND_AGO = 1_100_000_000;
+
+    /**
+     * @var list<array{\CurlHandle, int}> Handles without a transfer, and the time of the last one.
+     *     Each keeps its connection.
+     */
     private array $idle = [];
 
-    /** @var list<\CurlHandle> Those that a forked process has from its parent. It uses none. */
+    /** @var list<array{\CurlHandle, int}> Those that a forked process has from its parent. */
     private array $inherited = [];
 
     private readonly int $curl;
@@ -55,7 +62,10 @@ final class CurlTransport implements Transport
         }
         $reply = new ReplyReader();
         $options = $this->options($request, $left) + $reply->options();
-        $handle = $this->take();
+        [$handle, $unchecked] = $this->take();
+        if ($unchecked) {
+            $options[CURLOPT_FRESH_CONNECT] = true;
+        }
         // Without this check, a request could go out without the options after the refused one.
         if ($handle === false || !curl_setopt_array($handle, $options)) {
             throw new NoReply('curl cannot send the request', maybeSent: false);
@@ -102,11 +112,23 @@ final class CurlTransport implements Transport
         return \is_int($number) ? $number : 0;
     }
 
-    private function take(): \CurlHandle|false
+    /**
+     * Before curl uses a connection again, it looks whether the server has closed it. But 8.22 and
+     * 8.23 do not look if the connection was used less than a second ago.
+     *
+     * @return array{\CurlHandle|false, bool} A handle, and whether curl would not look
+     */
+    private function take(): array
     {
         $this->leaveToTheParent();
+        $last = array_pop($this->idle);
+        if ($last === null) {
+            return [curl_init(), false];
+        }
+        [$handle, $used] = $last;
+        $looksLate = $this->curl >= self::CURL_8_22 && $this->curl < self::CURL_8_24;
 
-        return array_pop($this->idle) ?? curl_init();
+        return [$handle, $looksLate && hrtime(true) - $used < self::A_SECOND_AGO];
     }
 
     /**
@@ -127,7 +149,7 @@ final class CurlTransport implements Transport
     {
         curl_reset($handle);
         if (!$this->closed) {
-            $this->idle[] = $handle;
+            $this->idle[] = [$handle, hrtime(true)];
         }
     }
 

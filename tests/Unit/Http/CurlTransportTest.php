@@ -21,6 +21,9 @@ use PHPUnit\Framework\TestCase;
  */
 final class CurlTransportTest extends TestCase
 {
+    /** The first version of libcurl after 8.22 and 8.23, which can need a new connection. */
+    private const int CURL_8_24 = 0x081800;
+
     private StubServer $server;
     private CurlTransport $transport;
 
@@ -220,6 +223,8 @@ final class CurlTransportTest extends TestCase
     #[Test]
     public function reusesAConnectionForAReadAndNeverForAWrite(): void
     {
+        // This test is about an open connection, so it needs one with every version of libcurl.
+        $this->transport = new CurlTransport(curl: self::CURL_8_24);
         $this->server->then(...array_fill(0, 5, StubServer::reply(200)));
 
         $this->send('GET', '/');
@@ -237,6 +242,47 @@ final class CurlTransportTest extends TestCase
         self::assertSame(3, $this->server->connections());
         self::assertContains($last, [$get, $post, $delete]);
         $this->assertOpenConnections(1);
+    }
+
+    /** @return iterable<string, array{int, int}> A libcurl, and the connections for two requests */
+    public static function versionsOfLibcurl(): iterable
+    {
+        yield '8.21' => [0x081500, 1];
+        yield '8.22' => [0x081600, 2];
+        yield '8.23' => [0x081700, 2];
+        yield '8.24' => [self::CURL_8_24, 1];
+    }
+
+    #[Test]
+    #[DataProvider('versionsOfLibcurl')]
+    public function opensANewConnectionIfLibcurlDoesNotLookAtTheOpenOne(
+        int $version,
+        int $connections,
+    ): void {
+        $this->server->then(StubServer::reply(200), StubServer::reply(200));
+        $this->transport = new CurlTransport(curl: $version);
+
+        $this->send('GET', '/');
+        $this->send('POST', '/allowed', '{}', new: false);
+
+        self::assertCount(2, $this->server->requests());
+        self::assertSame($connections, $this->server->connections());
+        $this->assertOpenConnections(1);
+    }
+
+    #[Test]
+    public function reusesAConnectionThatEveryLibcurlLooksAt(): void
+    {
+        $this->server->then(StubServer::reply(200), StubServer::reply(200));
+        $this->transport = new CurlTransport(curl: 0x081700);
+
+        $this->send('GET', '/');
+        // libcurl 8.23 looks at a connection that nobody used for a second.
+        usleep(1_200_000);
+        $this->send('GET', '/');
+
+        self::assertCount(2, $this->server->requests());
+        self::assertSame(1, $this->server->connections());
     }
 
     #[Test]
@@ -268,6 +314,8 @@ final class CurlTransportTest extends TestCase
     #[DataProvider('requestsOnADeadConnection')]
     public function sendsOneRequestWhenAConnectionDies(string $method, ?string $body, bool $new): void
     {
+        // This test is about an open connection, so it needs one with every version of libcurl.
+        $this->transport = new CurlTransport(curl: self::CURL_8_24);
         // The server takes the second request on the same connection, and closes it.
         $this->server->then(StubServer::reply(200), StubServer::drop());
         $this->send('GET', '/first');
@@ -344,6 +392,8 @@ final class CurlTransportTest extends TestCase
     #[Test]
     public function opensANewConnectionInAForkedProcess(): void
     {
+        // This test is about an open connection, so it needs one with every version of libcurl.
+        $this->transport = new CurlTransport(curl: self::CURL_8_24);
         $this->server->then(...array_fill(0, 3, StubServer::reply(200)));
         $this->send('GET', '/parent');
 
@@ -594,13 +644,9 @@ final class CurlTransportTest extends TestCase
         }
     }
 
-    /** The server sees the end of a connection a moment later. */
     private function assertOpenConnections(int $expected): void
     {
-        for ($try = 0; $try < 100 && $this->server->open() !== $expected; ++$try) {
-            usleep(10_000);
-        }
-        self::assertSame($expected, $this->server->open());
+        self::assertSame($expected, $this->server->openSoon($expected));
     }
 
     private function send(

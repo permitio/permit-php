@@ -85,6 +85,8 @@ you need to be sure. A removal with a body, such as `users()->unassignRole`, thr
   one.** When an open connection closes at the wrong moment, libcurl sends the request again by
   itself, also a POST. On a new connection it does not. The cost is one TLS handshake for each such
   request, so use the methods that start with `bulk` for many objects.
+- libcurl 8.22 and 8.23 do not look whether the server has closed a connection that was used less
+  than a second ago, so with them the client opens a new one for such a read or check too.
 - From PHP 8.4 on, the client also stops libcurl from repeating a read. On PHP 8.3, a read or a
   check can reach the server once more than the rules above say. It changes nothing there.
 - After `pcntl_fork()`, the child process opens connections of its own. **When the child ends, PHP

@@ -19,7 +19,8 @@ final class StubServerTest extends TestCase
         $server = new StubServer();
         $server->then(StubServer::reply(201, '{"a":1}', ['X-One' => '1']), StubServer::reply(204));
         $server->then(StubServer::reply(404));
-        $transport = new CurlTransport();
+        // libcurl 8.22 and 8.23 could need a second connection.
+        $transport = new CurlTransport(curl: 0x081800);
         $statuses = [];
         for ($number = 0; $number < 2; ++$number) {
             $request = new Request('PUT', "{$server->url}/{$number}", ['A' => 'b'], "\xFF{$number}");

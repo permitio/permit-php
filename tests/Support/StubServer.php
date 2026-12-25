@@ -92,6 +92,19 @@ final class StubServer
         return $this->ask(['do' => 'count'])['open'];
     }
 
+    /**
+     * Returns how many connections are open, and waits up to a second for the expected number. The
+     * server sees the end of a connection a moment later.
+     */
+    public function openSoon(int $expected): int
+    {
+        for ($try = 0; $try < 100 && $this->open() !== $expected; ++$try) {
+            usleep(10_000);
+        }
+
+        return $this->open();
+    }
+
     /** Returns how many planned steps no request has used. */
     public function unused(): int
     {

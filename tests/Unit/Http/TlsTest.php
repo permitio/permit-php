@@ -147,7 +147,8 @@ final class TlsTest extends TestCase
         int $connections,
     ): void {
         $this->server->then(...array_fill(0, 3, StubServer::reply(200)));
-        $transport = new CurlTransport($this->path);
+        // The parent has to use its connection again, with every version of libcurl.
+        $transport = new CurlTransport($this->path, curl: 0x081800);
         $request = new Request('GET', "{$this->server->url}/", direct: true);
         $transport->send($request, Deadline::after(5.0));
 
@@ -186,7 +187,7 @@ final class TlsTest extends TestCase
         if ($folder !== null) {
             $handle = curl_init();
             curl_setopt($handle, CURLOPT_CAPATH, $folder);
-            (new \ReflectionProperty($transport, 'idle'))->setValue($transport, [$handle]);
+            (new \ReflectionProperty($transport, 'idle'))->setValue($transport, [[$handle, 0]]);
         }
         try {
             return $transport->send($request, Deadline::after(5.0));

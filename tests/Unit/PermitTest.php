@@ -167,11 +167,13 @@ final class PermitTest extends TestCase
         $this->server->then($user, $user, $user);
         $permit = $this->permit();
 
-        $permit->users()->get('ann');
-        $permit->withScope('q', 'f')->users()->get('ann');
-        $permit->withTimeout(5.0)->users()->get('ann');
+        $clients = [$permit, $permit->withScope('q', 'f'), $permit->withTimeout(5.0)];
+        foreach ($clients as $client) {
+            $client->users()->get('ann');
+        }
 
-        self::assertSame(1, $this->server->connections());
+        // With libcurl 8.22 and 8.23, each call has a new connection in place of the last one.
+        self::assertSame(1, $this->server->openSoon(1));
     }
 
     #[Test]
@@ -222,11 +224,7 @@ final class PermitTest extends TestCase
 
         $permit->close();
 
-        // The server sees the end of a connection a moment later.
-        for ($try = 0; $try < 100 && $this->server->open() > 0; ++$try) {
-            usleep(10_000);
-        }
-        self::assertSame(0, $this->server->open());
+        self::assertSame(0, $this->server->openSoon(0));
     }
 
     #[Test]
