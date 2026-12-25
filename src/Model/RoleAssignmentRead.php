@@ -11,8 +11,8 @@ use Permit\Model;
 
 /**
  * Returned by {@see \Permit\Service\RoleAssignmentsService::assign()},
- * {@see \Permit\Service\RoleAssignmentsService::list()},
- * {@see \Permit\Service\RoleAssignmentsService::unassign()} and 2 more.
+ * {@see \Permit\Service\RoleAssignmentsService::list()} or
+ * {@see \Permit\Service\UsersService::assignRole()}.
  */
 final readonly class RoleAssignmentRead extends Model
 {

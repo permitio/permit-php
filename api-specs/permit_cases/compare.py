@@ -55,7 +55,8 @@ def result_problems(content: Json, case: Json, result: Json) -> list[str]:
         return _reason_problems(case, result["unsupported"])
     if ("ok" in result) == ("fail" in result):
         return [f"The result needs ok, fail or unsupported, and is {result}."]
-    problems = _hidden_problems(content, case, result.get("texts", []))
+    message = result.get("fail", {}).get("message") or ""
+    problems = _hidden_problems(content, case, [*result.get("texts", []), message])
     secrets = content["secrets"]
     if "ok" in case:
         if "ok" not in result:

@@ -37,6 +37,10 @@ LEFT_OUT = {
 }
 """The fields that null leaves out: applications often have no value for them, and pass null."""
 
+NULL_REFUSED = {"UserInviteCreate.resource_instance_id"}
+"""The fields that are sent as null if they are left out, and refuse null: a lookup that found
+nothing gives null too, and says nothing about what the caller wants."""
+
 _FORMAT = 1
 _WIDTH = 100
 _HEAD = """<?php
@@ -84,13 +88,16 @@ class _Rule:
     says: str = ""
     """What the comment says about null."""
     leaves_null_out: bool = False
+    sends_null: bool = False
+    """Whether a field that the caller leaves out is sent as null."""
 
 
 _NEEDED = _Rule("", "", "required")
 _CLEARED_BY_NULL = _Rule("|NotSet|null", _NOT_SET, "orNotSet", "Null clears it.")
 _NONE_BY_NULL = _Rule("|null", "null", "optional", "Null means that it has none.")
-_NOT_SET_BY_NULL = _Rule("|null", "null", "leftOut", "Null is left out.", leaves_null_out=True)
+_NOT_SET_BY_NULL = _Rule("|null", "null", "optional", "Null is left out.", leaves_null_out=True)
 _NEVER_NULL = _Rule("|NotSet", _NOT_SET, "orNotSet")
+_NULL_IF_NOT_SET = _Rule("|NotSet", _NOT_SET, "orNotSet", sends_null=True)
 
 _TIME = _Type("\\DateTimeImmutable", "\\DateTimeImmutable", "Read::time(...)")
 _SIMPLE = {
@@ -175,8 +182,6 @@ class Emitter:
 
     def _requested(self, model: Json, field: Json) -> _Field:
         """Returns a field of a request, which a reply can have too."""
-        if field["refuses"]:
-            raise ValueError("this emitter does not know `refuses`.")
         kind, name = _type_of(field, request=True), _camel(field["sdk_name"])
         if kind.native == "mixed":
             raise ValueError("this emitter does not know a field of the kind any in a request.")
@@ -184,6 +189,13 @@ class Emitter:
         written = f"$this->{name}"
         if kind.native == "array":
             method = "map" if field["type"]["kind"] == "map" else "list"
+            written = f"Write::{method}('{name}', {written})"
+        if field["refuses"] or rule.sends_null:
+            if field["refuses"] != ["blank"] or kind.native != "string":
+                raise ValueError(
+                    f"this emitter does not know `refuses` {json.dumps(field['refuses'])} here."
+                )
+            method = "filledOrNull" if rule.sends_null else "filled"
             written = f"Write::{method}('{name}', {written})"
         return _Field(
             json=field["name"],
@@ -200,15 +212,17 @@ class Emitter:
         )
 
     def _rule(self, model: Json, field: Json) -> _Rule:
+        name = f"{model['name']}.{field['name']}"
         if field["clears"]:
             return _CLEARED_BY_NULL
+        if name in NULL_REFUSED:
+            return _NULL_IF_NOT_SET
         if field["required"]:
             return _NONE_BY_NULL if field["nullable"] else _NEEDED
         if model["direction"] == "both" and field["default"] is not None and not field["nullable"]:
             # A reply without the field means the default, so the object has it and sends it.
             return _Rule("", _literal(field["default"]), "orDefault")
-        left_out = f"{model['name']}.{field['name']}" in LEFT_OUT
-        return _NOT_SET_BY_NULL if left_out else _NEVER_NULL
+        return _NOT_SET_BY_NULL if name in LEFT_OUT else _NEVER_NULL
 
     def _says(self, model: Json, field: Json, rule: _Rule) -> Iterator[str]:
         """Says what null and a field that is left out do."""

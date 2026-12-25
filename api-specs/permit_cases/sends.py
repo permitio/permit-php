@@ -17,6 +17,8 @@ _VISIBLE = re.compile(r"[!-~]+")
 _FIRST_WITHOUT_FRACTION = 10**16
 # The spec has seconds here, and a case has a moment, as an SDK takes one.
 MOMENTS = ("timestamp_from", "timestamp_to")
+# The API needs both, so the SDK sends the first or the last second for the one that is missing.
+_OPEN_ENDS = {"timestamp_from": "1970-01-01T00:00:01Z", "timestamp_to": "9999-12-31T23:59:59Z"}
 _FREE_OBJECTS = ("attributes", "context", "properties")
 
 
@@ -38,6 +40,8 @@ def query(case: Json, op: Json, page: int | None = None) -> dict[str, list[str]]
     given = marks.resolve(case["args"].get("query", {}))
     if case["do"] == "users.getAssignedRoles":
         given = {name: [value] for name, value in given.items()}
+    if given.keys() & _OPEN_ENDS.keys():
+        given = {**_OPEN_ENDS, **given}
     if page is not None:
         largest = op["paging"]["max_size"]
         given = {**given, "page": page, "per_page": min(given.get("per_page", largest), largest)}
@@ -70,6 +74,28 @@ def refused_filters(case: Json, op: Json, models: dict[str, Json]) -> list[str]:
         if row["name"] == ("attr_*" if name.startswith("attr_") else name)
         and (value is None or (value == [] and "empty" in row["refuses"]))
     ]
+
+
+def refused_body(case: Json) -> str | None:
+    """Returns why a body is refused, apart from what `refuses` of its fields says."""
+    body = case["args"].get("body")
+    match case["do"]:
+        case "conditionSets.create":
+            is_user_set = body.get("type", "userset") == "userset"
+            if is_user_set and body.get("resource_id") is not None:
+                return "the user set has a resource_id"
+        case "proxyConfigs.create" | "proxyConfigs.update":
+            if _has_no_credential(body.get("secret"), body.get("auth_mechanism")):
+                return "the secret has no credential"
+    return None
+
+
+def _has_no_credential(secret: Any, mechanism: str | None) -> bool:
+    if secret is None:
+        return False
+    if isinstance(secret, dict):
+        return not secret or not all(value.strip() for value in secret.values())
+    return not (secret.replace(":", "", 1) if mechanism == "Basic" else secret).strip()
 
 
 def headers(case: Json, op: Json, body: Any, *, waits: bool) -> dict[str, str]:

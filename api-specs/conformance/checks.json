@@ -5789,6 +5789,26 @@
       "request": {"server": "pdp", "method": "POST", "target": "/allowed", "headers": {"X-Tenant-ID": "a!~%,b"}, "body": {"user": {"key": "john"}, "action": "read", "resource": {"type": "document", "key": "budget", "tenant": "a!~%,b", "context": {"tenant": "a!~%,b"}}}},
       "reply": {"status": 200, "body": {"allow": true}},
       "ok": true
+    },
+    {
+      "id": "permit.check/timeout-of-the-pdp",
+      "operation": "is_allowed_allowed_post",
+      "do": "permit.check",
+      "client": {"pdp_timeout_ms": 300},
+      "args": {"body": {"user": "john", "action": "read", "resource": "document:budget"}},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed", "headers": {"X-Tenant-ID": "default"}, "body": {"user": {"key": "john"}, "action": "read", "resource": {"type": "document", "key": "budget", "tenant": "default", "context": {"tenant": "default"}}}},
+      "reply": {"stall_ms": 5000},
+      "fail": {"kind": "timeout"}
+    },
+    {
+      "id": "permit.check/no-timeout-of-the-api",
+      "operation": "is_allowed_allowed_post",
+      "do": "permit.check",
+      "client": {"api_timeout_ms": 300, "retry": false},
+      "args": {"body": {"user": "john", "action": "read", "resource": "document:budget"}},
+      "request": {"server": "pdp", "method": "POST", "target": "/allowed", "headers": {"X-Tenant-ID": "default"}, "body": {"user": {"key": "john"}, "action": "read", "resource": {"type": "document", "key": "budget", "tenant": "default", "context": {"tenant": "default"}}}},
+      "reply": {"stall_ms": 1000},
+      "fail": {"kind": "connection"}
     }
   ]
 }

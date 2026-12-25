@@ -23,14 +23,20 @@ from permit_specs.value_types import (
 
 
 class ModelPlan:
-    """The models of one spec. Read them only if the rules have no problem."""
+    """The models of one spec. Read them only if the rules have no problem.
 
-    def __init__(self, part: SpecPart, rules: ModelRules) -> None:
+    Args:
+        part: the part of the spec that the SDKs cover.
+        rules: what models.json says.
+        only: the one model that a call returns, for each call whose reply has several forms.
+    """
+
+    def __init__(self, part: SpecPart, rules: ModelRules, only: dict[str, str]) -> None:
         self.models: list[Json] = []
         self._part = part
         self._rules = rules
         self._view = SpecView(part, rules)
-        self._uses = Uses(self._view)
+        self._uses = Uses(self._view, only)
         self.types = ValueTypes(self._view)
         for schema in sorted(self._uses.of):
             self._add(schema, self._uses.of[schema])
@@ -140,6 +146,7 @@ class ModelPlan:
             self._field(schema, name, value, use)
             for name, value in self._view.shown(schema).items()
         ]
+        self._check_sdk_names(key, fields)
         if use.request:
             missing = set(definition.get("required", [])) - self._view.shown(schema).keys()
             if missing:
@@ -188,6 +195,16 @@ class ModelPlan:
             self._rules.problem(
                 f"{self._view.key(schema)} is not a request body with one list that it needs."
             )
+
+    def _check_sdk_names(self, key: str, fields: list[Json]) -> None:
+        """Reports a name of a field that the API uses for another field of the same model."""
+        names = {field["name"] for field in fields}
+        for field in fields:
+            if field["sdk_name"] != field["name"] and field["sdk_name"] in names:
+                self._rules.problem(
+                    f"models.json: {key}.{field['name']} has the name {field['sdk_name']} in an"
+                    " SDK, which is another field of the API. Give it a name that no field has."
+                )
 
     def _check_required(self, key: str, rule: Json, fields: list[Json]) -> None:
         expected = sorted(f["name"] for f in fields if f["required"] and not f["nullable"])

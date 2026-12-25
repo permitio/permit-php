@@ -129,7 +129,7 @@ class BehaviourTest(unittest.TestCase):
         self.data = small_kit.data()
         source = {"how": "measured", "what": "The API.", "date": "2026-12-22"}
         self.document: Json = {
-            "sources": {"api": source, "docs": {**source, "how": "read"}},
+            "sources": {"api": source, "docs": {**source, "how": "unmeasured"}},
             "facts": [{"id": "one", "finding": "It answers.", "sources": ["api"]}],
             "nulls": self.data.behaviour["nulls"],
         }

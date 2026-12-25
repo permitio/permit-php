@@ -14,7 +14,7 @@ from permit_specs.operations import operations
 _SOURCE_KEYS = {"how", "what", "date"}
 _FACT_KEYS = {"id", "finding", "sources", "liveCheck", "correction"}
 _NULL_KEYS = {"field", "null", "source"}
-_HOW = {"measured", "reported", "read"}
+_HOW = {"measured", "reported", "unmeasured"}
 _CLEARS = "clears"
 _NULL_EFFECTS = {_CLEARS, "ignored", "rejected"}
 
@@ -57,7 +57,7 @@ def _check_sources(sources: Json, problems: list[str]) -> None:
             problems.append(f"Source {key} must have exactly the keys date, how and what.")
             continue
         if source["how"] not in _HOW:
-            problems.append(f"Source {key}: how must be measured, reported or read.")
+            problems.append(f"Source {key}: how must be measured, reported or unmeasured.")
         if not source["what"].strip():
             problems.append(f"Source {key} needs what it is.")
         try:

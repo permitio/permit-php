@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Permit\Model;
 
+use Permit\Internal\Json\Write;
 use Permit\Model;
 
 /**
@@ -34,9 +35,9 @@ final readonly class GroupAddRole extends Model
     {
         return [
             'resource' => $this->resource,
-            'resource_instance' => $this->resourceInstance,
+            'resource_instance' => Write::filled('resourceInstance', $this->resourceInstance),
             'role' => $this->role,
-            'tenant' => $this->tenant,
+            'tenant' => Write::filled('tenant', $this->tenant),
         ];
     }
 }

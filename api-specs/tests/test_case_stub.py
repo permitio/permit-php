@@ -238,6 +238,8 @@ class StubTest(unittest.TestCase):
         self.assertEqual(self._verdict(ok={"key": "é"}, texts=["nothing"]), [])
         found = self._verdict(ok={"key": "é"}, texts=["it is hidden-text", f"key={_KEY}"])
         self.assertEqual(len(found), 2)
+        message = {"kind": "server", "message": "it is hidden-text"}
+        self.assertIn("The SDK shows 'hidden-text'.", self._verdict(fail=message))
 
     def test_takes_only_a_listed_reason_to_skip(self) -> None:
         self._load("nothing")

@@ -342,7 +342,117 @@
       "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
       "args": {"path": {"user_id": "ann"}},
       "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
-      "reply": {"status": 400, "body": {"detail": {"errors": {"error-0": {"message": "Field required", "location": ["conditions", 0, "a"]}}}}},
+      "reply": {"status": 400, "body": {"detail": {"errors": {"error-0": {"location": ["conditions", 0, "a"], "message": "Field required"}}}}},
+      "fail": {"status": 400, "kind": "api", "says": ["get_user", "conditions.0.a", "Field required"]}
+    },
+    {
+      "id": "users.get/body-errors-in-detail-as-list",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "body": {"detail": {"errors": [{"location": ["conditions", 0, "a"], "message": "Field required"}]}}},
+      "fail": {"status": 400, "kind": "api", "says": ["get_user", "conditions.0.a", "Field required"]}
+    },
+    {
+      "id": "users.get/body-error-entries-in-detail",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "body": {"detail": {"error": {"error-0": {"loc": ["conditions", 0, "a"], "msg": "Field required"}}}}},
+      "fail": {"status": 400, "kind": "api", "says": ["get_user", "conditions.0.a", "Field required"]}
+    },
+    {
+      "id": "users.get/body-error-entries-in-detail-as-list",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "body": {"detail": {"error": [{"loc": ["conditions", 0, "a"], "msg": "Field required"}]}}},
+      "fail": {"status": 400, "kind": "api", "says": ["get_user", "conditions.0.a", "Field required"]}
+    },
+    {
+      "id": "users.get/body-reports-in-detail",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "body": {"detail": {"reports": {"error-0": {"reference": "conditions.0.a", "message": "Field required"}}}}},
+      "fail": {"status": 400, "kind": "api", "says": ["get_user", "conditions.0.a", "Field required"]}
+    },
+    {
+      "id": "users.get/body-reports-in-detail-as-list",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "body": {"detail": {"reports": [{"reference": "conditions.0.a", "message": "Field required"}]}}},
+      "fail": {"status": 400, "kind": "api", "says": ["get_user", "conditions.0.a", "Field required"]}
+    },
+    {
+      "id": "users.get/body-errors-in-information",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "body": {"additional_info": {"errors": {"error-0": {"location": ["conditions", 0, "a"], "message": "Field required"}}}}},
+      "fail": {"status": 400, "kind": "api", "says": ["get_user", "conditions.0.a", "Field required"]}
+    },
+    {
+      "id": "users.get/body-errors-in-information-as-list",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "body": {"additional_info": {"errors": [{"location": ["conditions", 0, "a"], "message": "Field required"}]}}},
+      "fail": {"status": 400, "kind": "api", "says": ["get_user", "conditions.0.a", "Field required"]}
+    },
+    {
+      "id": "users.get/body-error-entries-in-information",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "body": {"additional_info": {"error": {"error-0": {"loc": ["conditions", 0, "a"], "msg": "Field required"}}}}},
+      "fail": {"status": 400, "kind": "api", "says": ["get_user", "conditions.0.a", "Field required"]}
+    },
+    {
+      "id": "users.get/body-error-entries-in-information-as-list",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "body": {"additional_info": {"error": [{"loc": ["conditions", 0, "a"], "msg": "Field required"}]}}},
+      "fail": {"status": 400, "kind": "api", "says": ["get_user", "conditions.0.a", "Field required"]}
+    },
+    {
+      "id": "users.get/body-reports-in-information",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "body": {"additional_info": {"reports": {"error-0": {"reference": "conditions.0.a", "message": "Field required"}}}}},
+      "fail": {"status": 400, "kind": "api", "says": ["get_user", "conditions.0.a", "Field required"]}
+    },
+    {
+      "id": "users.get/body-reports-in-information-as-list",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"status": 400, "body": {"additional_info": {"reports": [{"reference": "conditions.0.a", "message": "Field required"}]}}},
       "fail": {"status": 400, "kind": "api", "says": ["get_user", "conditions.0.a", "Field required"]}
     },
     {

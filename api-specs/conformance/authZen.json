@@ -2546,7 +2546,7 @@
       "id": "authZen.searchResources/empty-properties-and-context",
       "operation": "search_resource_handler",
       "do": "authZen.searchResources",
-      "args": {"body": {"subject": {"type": "user", "id": "john", "properties": {}}, "action": {"name": "read"}, "resource": {"type": "document", "properties": {}}, "context": {}}},
+      "args": {"body": {"subject": {"type": "user", "id": "john", "properties": {}}, "action": {"name": "read"}, "resource": {"type": "document"}, "context": {}}},
       "request": {"server": "pdp", "method": "POST", "target": "/access/v1/search/resource", "body": {"subject": {"type": "user", "id": "john"}, "action": {"name": "read"}, "resource": {"type": "document"}}},
       "reply": {"status": 200, "body": {"results": []}},
       "ok": []
@@ -2606,6 +2606,15 @@
       "request": {"server": "pdp", "method": "POST", "target": "/access/v1/search/resource", "body": {"subject": {"type": "user", "id": "john"}, "action": {"name": "read"}, "resource": {"type": "document"}}},
       "reply": {"status": 200, "body": {"results": [{"type": "document", "id": "a", "properties": {"tenant": {"key": "acme"}, "Tenant": "b", "size": 1}}]}},
       "ok": [{"type": "document", "id": "a", "properties": {"Tenant": "b", "size": 1}}]
+    },
+    {
+      "id": "authZen.searchSubjects/property-tenant",
+      "operation": "search_subject_handler",
+      "do": "authZen.searchSubjects",
+      "args": {"body": {"subject": {"type": "user"}, "action": {"name": "read"}, "resource": {"type": "document"}}},
+      "request": {"server": "pdp", "method": "POST", "target": "/access/v1/search/subject", "body": {"subject": {"type": "user"}, "action": {"name": "read"}, "resource": {"type": "document"}}},
+      "reply": {"status": 200, "body": {"results": [{"type": "user", "id": "ann", "properties": {"tenant": "acme", "level": 3}}]}},
+      "ok": [{"type": "user", "id": "ann", "properties": {"tenant": "acme", "level": 3}}]
     },
     {
       "id": "authZen.evaluation/blank-subject-type",

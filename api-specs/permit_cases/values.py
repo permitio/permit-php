@@ -70,6 +70,11 @@ _NUMBERS = {
 _WIDE = {"largest-without-a-sign": {"$int": str(2**64 - 1)}, "2-to-63": {"$int": str(2**63)}}
 _TOO_LARGE = {"2-to-64": {"$int": str(2**64)}, "below-64-bits": {"$int": str(-(2**63) - 1)}}
 _NO_NUMBERS = {"nan": "nan", "infinity": "inf", "minus-infinity": "-inf", "1e20": "1e20"}
+# The API needs these, and the SDK sends null if the caller sets nothing. A caller who gives null
+# may have looked for an object and found none, and the role would then be for the whole tenant.
+_ONLY_LEFT_OUT = {("UserInviteCreate", "resource_instance_id")}
+_BLANK = {"empty": "", "spaces": "  "}
+_FIRST_SECOND, _LAST_SECOND = "1", "253402300799"
 _ATTRIBUTE_TEXTS: dict[str, tuple[Any, str]] = {
     "text": ("Gold & more", "Gold & more"),
     "empty": ("", ""),
@@ -96,7 +101,13 @@ def nulls(maker: Calls) -> list[Json]:
     for name, model in models.items():
         fields = [f for f in model.get("fields", []) if model["direction"] != "reply"]
         cleared = [field for field in fields if field["clears"]]
-        kept = [f for f in fields if f["nullable"] and not f["clears"] and not f["required"]]
+        kept = [
+            field
+            for field in fields
+            if field["nullable"]
+            and not field["clears"]
+            and (not field["required"] or (name, field["name"]) in _ONLY_LEFT_OUT)
+        ]
         holder = _holder(maker, name)
         if not holder:
             continue
@@ -105,14 +116,45 @@ def nulls(maker: Calls) -> list[Json]:
             found.append(_with_field(maker, holder, name, {field["name"]: None}, what))
         if cleared:
             found.append(_with_field(maker, holder, name, {}, f"unset-{name}"))
-        reasons = ["typed", "null_left_out"] if _only_creates(maker, name) else ["typed"]
         for field in kept:
+            strict = field["required"] or field["refuses"] or not _only_creates(maker, name)
+            reasons = ["typed"] if strict else ["typed", "null_left_out"]
             what = f"refuses-null-{name}.{field['name']}"
             case = _with_field(maker, holder, name, {field["name"]: None}, what)
             found.append(vary(case, what, **REFUSED, may_skip=reasons))
         for field in cleared:
             if field["required"]:
                 found.append(_without(maker, holder, name, field["name"]))
+    return [*found, *_empty_settings(maker)]
+
+
+def _empty_settings(maker: Calls) -> list[Json]:
+    """The API needs the only setting of a role derivation, so the SDK sends its default."""
+    found = []
+    for name, body in {
+        "resourceRoles.updateRoleDerivationConditions": {},
+        "resourceRoles.createRoleDerivation": {"when": {}},
+    }.items():
+        case = maker.case(name, REQUIRED)
+        given = {**case["args"]["body"], **body} if body else {}
+        args = {**case["args"], "body": given}
+        request = maker.request(name, args)
+        found.append(vary(case, "empty-settings", args=args, request=request))
+    return found
+
+
+def blank_fields(maker: Calls) -> list[Json]:
+    """Returns a blank text for each field that refuses one, in every method that sends it."""
+    found = []
+    for model in maker.models:
+        name = model["name"]
+        fields = [f for f in model.get("fields", []) if "blank" in f["refuses"]]
+        for holder in _holders(maker, name) if fields else []:
+            for field in fields:
+                for how, blank in _BLANK.items():
+                    what = f"refuses-{how}-{name}.{field['name']}"
+                    case = _with_field(maker, holder, name, {field["name"]: blank}, what)
+                    found.append(vary(case, what, **REFUSED))
     return found
 
 
@@ -209,7 +251,7 @@ def _queries(maker: Calls) -> list[Json]:
     texts = {
         **_KEYS,
         **_KEYS_FOR_THE_API,
-        **_TEXTS,
+        **{name: text for name, text in _TEXTS.items() if text},
         "slash": "a/b",
         "other-parameter": "a&b=c d+e#%2F",
     }
@@ -290,16 +332,26 @@ def _moments(maker: Calls) -> list[Json]:
         ),
         "of-the-year-1970": (["1970-01-01T00:00:00Z", "1970-01-01T00:00:00Z"], [1, 1]),
     }
+    path = maker.operations["auditLogs.list"]["path"]
+    ids = {"proj_id": SCOPE["project"], "env_id": SCOPE["environment"]}
     found = []
     for name, (moments, seconds) in table.items():
         pairs = [(key, str(second)) for key, second in zip(names, seconds, strict=True)]
-        path = maker.operations["auditLogs.list"]["path"]
-        ids = {"proj_id": SCOPE["project"], "env_id": SCOPE["environment"]}
         request = {**listed["request"], "target": target(path, ids, [*pairs, ("page", "1")])}
         args = {"query": dict(zip(names, moments, strict=True))}
         # An SDK can take whole seconds.
         skip = {"may_skip": ["typed"]} if name == "within-a-second" else {}
         found.append(vary(listed, f"times-{name}", args=args, request=request, **skip))
+    # The API ignores a time that comes alone, and lists everything.
+    alone = {
+        "timestamp_from": ("2026-01-01T00:00:00Z", ["1767225600", _LAST_SECOND]),
+        "timestamp_to": ("2026-01-01T00:01:00Z", [_FIRST_SECOND, "1767225660"]),
+    }
+    for name, (moment, both) in alone.items():
+        pairs = [*zip(names, both, strict=True), ("page", "1")]
+        request = {**listed["request"], "target": target(path, ids, pairs)}
+        args = {"query": {name: moment}}
+        found.append(vary(listed, f"only-{name}", args=args, request=request))
     late = {"timestamp_from": "2026-01-01T00:01:00Z", "timestamp_to": "2026-01-01T00:00:00Z"}
     found.append(vary(listed, "refuses-an-end-before-the-start", args={"query": late}, **REFUSED))
     return found
@@ -421,6 +473,9 @@ def _kept(maker: Calls) -> list[Json]:
     }.items():
         body = {**case["ok"], "created_at": text}
         found.append(vary(case, f"time-{name}", reply={"status": 200, "body": body}, ok=body))
+    never = {"status": 200, "body": {**case["ok"], "created_at": "2026-02-30T00:00:00Z"}}
+    fails = {"kind": "unexpected_response", "status": 200}
+    found.append(vary(case, "day-that-does-not-exist", reply=never, fail=fails))
     attribute = maker.case("resourceAttributes.get", REQUIRED)
     body = {**attribute["ok"], "type": "a_type_of_a_later_api"}
     found.append(vary(attribute, "later-type", reply={"status": 200, "body": body}, ok=body))

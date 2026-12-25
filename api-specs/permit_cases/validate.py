@@ -5,7 +5,7 @@ from typing import Any
 from permit_cases import files, marks, sends, targets
 from permit_cases.catalogue import reply_defaults
 from permit_cases.examples import Examples
-from permit_cases.kinds import Kinds
+from permit_cases.kinds import Kinds, refused
 from permit_cases.outcomes import LOOKUP, Failure, Outcome, Step, WrongSteps
 from permit_specs.jsontext import Json
 
@@ -71,9 +71,12 @@ class Validator:
         found = self._names(case, op)
         if "take" in case and not (op["paging"] and op["paging"]["iterator"]):
             return [*found, "the method has no iterator."]
-        refused = sends.refused_filters(case, op, self._kinds.models)
-        if refused:
-            return found + _refusal(case, refused)
+        filters = sends.refused_filters(case, op, self._kinds.models)
+        reasons = [f"the filter {name} is null or empty" for name in filters]
+        if reason := sends.refused_body(case):
+            reasons.append(reason)
+        if reasons:
+            return found + _refusal(case, reasons)
         if case["request"] == []:
             return found + _silent(case)
         arguments = self._arguments(op, case)
@@ -156,6 +159,10 @@ class Validator:
         if keys is None:
             return [*found, f"the path {path} is not the one of the operation."]
         found += [
+            f"the path {path} is the one of {other}, so the call is refused."
+            for other in self._other_routes(op, path, through=through)
+        ]
+        found += [
             f"the key {name} is {keys[name]!r}, and not {key!r}."
             for name, key in _keys(case, op).items()
             if keys.get(name, key) != key
@@ -168,6 +175,18 @@ class Validator:
         if request.get("headers", {}) != headers:
             found.append(f"the headers are {headers}.")
         return found + (self._body(case, op, step) if op["body"] else [])
+
+    def _other_routes(self, op: Json, path: str, *, through: bool) -> list[str]:
+        """Returns the methods whose path has a fixed word where this one has a key."""
+        where = "container_path" if through else "path"
+        return [
+            name
+            for name, other in self.operations.items()
+            if other["http_method"] == op["http_method"]
+            and other[where] is not None
+            and other[where].count("{") < op[where].count("{")
+            and targets.keys_in(path, other[where]) is not None
+        ]
 
     def _body(self, case: Json, op: Json, step: Step) -> list[str]:
         body, kind = step.request["body"], op["body"]["type"]
@@ -206,6 +225,7 @@ class Validator:
             if row is None:
                 found.append(f"there is no filter {name}.")
                 continue
+            found += refused(row, value, f"the filter {name}")
             for one in value if row["repeated"] and isinstance(value, list) else [value]:
                 kind = {"kind": "date-time"} if name in sends.MOMENTS else row["type"]
                 if row["name"] != "attr_*":
@@ -279,11 +299,11 @@ def _is_reply(reply: Any) -> bool:
     return known and not {"body", "text"} <= reply.keys()
 
 
-def _refusal(case: Json, filters: list[str]) -> list[str]:
-    """Checks a call with a filter that is null or empty: it fails, and sends nothing."""
+def _refusal(case: Json, reasons: list[str]) -> list[str]:
+    """Checks a call that the SDK refuses for these reasons: it fails, and sends nothing."""
     if case["request"] == [] and case.get("fail") == {"kind": "invalid_argument"}:
         return []
-    return [f"the filter {name} is null or empty, so the call is refused." for name in filters]
+    return [f"{reason}, so the call is refused." for reason in reasons]
 
 
 def _silent(case: Json) -> list[str]:

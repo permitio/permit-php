@@ -164,6 +164,25 @@ class ModelTest(SmallIrTest):
         self.assertEqual(self._model("Color")["part_of"], ["PetCreate"])
         self.assertTrue(self._model("CheckResult")["internal"])
 
+    def test_names_no_call_that_returns_another_model(self) -> None:
+        self.schemas["PetDetails"] = model({"key": TEXT}, "key")
+        self.data.models["models"].append({"schema": "PetDetails", "name": "PetDetails"})
+        paths = self.data.specs["control-plane"]["paths"]
+        either = {"anyOf": [ref("PetRead"), ref("PetDetails")]}
+        paths[f"{small_kit.SCOPE}/pets"]["post"]["responses"] = small_kit.reply(either, "201")
+        self.data.calls["calls"][0]["reads"] = {"only": "PetRead"}
+        self.assertEqual(self._model("PetRead")["returned_by"], ["pets.create", "pets.list"])
+        self.assertEqual(self._model("PetDetails")["returned_by"], [])
+
+    def test_names_no_call_that_can_return_nothing(self) -> None:
+        pet = self.data.specs["control-plane"]["paths"][f"{small_kit.SCOPE}/pets/{{pet_id}}"]
+        pet["delete"]["responses"] |= small_kit.reply(ref("PetRead"))
+        self.assertEqual(self._model("PetRead")["returned_by"], ["pets.create", "pets.list"])
+
+    def test_reports_a_name_that_is_another_field(self) -> None:
+        self.data.models["names"]["born_at"] = "key"
+        self._assert_problem("PetRead.born_at has the name key in an SDK, which is another")
+
     def test_describes_fields(self) -> None:
         key = self._field("PetCreate", "key")
         self.assertEqual((key["required"], key["nullable"]), (True, False))

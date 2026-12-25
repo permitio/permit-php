@@ -71,7 +71,7 @@ def cases(maker: Decisions) -> list[Json]:
             sent = {"evaluations": [{**one.sent, "context": region}]}
         changed = Decision(row.do, row.path, row.body, sent, row.answer, row.ok)
         found.append(maker.case(changed, "context-of-the-client", client={"context": region}))
-    return [*found, *_contexts(maker), *_nulls(maker), *_refused(maker)]
+    return [*found, *_contexts(maker), *_nulls(maker), _subject(maker), *_refused(maker)]
 
 
 def _contexts(maker: Decisions) -> list[Json]:
@@ -84,8 +84,11 @@ def _contexts(maker: Decisions) -> list[Json]:
         body, sent = {**row.body, "context": own}, {**row.sent, **both}
         bare = {**row.body, "context": {}, "subject": {**row.body.get("subject", {}), **empty}}
         bare["resource"] = {**row.body.get("resource", {}), **empty}
+        # A search has no properties for what it looks for.
         if name == "searchSubjects":
             bare["subject"] = row.body["subject"]
+        if name == "searchResources":
+            bare["resource"] = row.body["resource"]
         if name == "evaluations":
             one = row.body["evaluations"][0]
             body, sent = (
@@ -122,6 +125,13 @@ def _nulls(maker: Decisions) -> list[Json]:
         maker.case(_CALLS[name], what, reply={"status": 200, "body": body}, ok=ok)
         for name, (what, body, ok) in table.items()
     ]
+
+
+def _subject(maker: Decisions) -> Json:
+    """Only a resource has its tenant among the properties. Of a subject, it is one of them."""
+    found = [{**_FOUND["searchSubjects"][0], "properties": {"tenant": "acme", "level": 3}}]
+    reply = {"status": 200, "body": {"results": found}}
+    return maker.case(_CALLS["searchSubjects"], "property-tenant", reply=reply, ok=found)
 
 
 def _pages(maker: Decisions, name: str) -> list[Json]:

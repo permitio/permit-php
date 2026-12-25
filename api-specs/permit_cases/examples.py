@@ -97,9 +97,8 @@ _FIELDS: dict[tuple[str, str], Any] = {
     ("ResourceReplace", "relations"): {"parent": "folder"},
     ("ResourceUpdate", "relations"): {"parent": "folder"},
 }
-# The only setting of its model. The Java SDK sends false for it if the caller sets nothing, which
-# is what the API takes then.
-_ALWAYS_GIVEN = {("RoleDerivationSettings", "no_direct_roles_on_object")}
+# The only setting of its model. The SDK sends false for it if the caller sets nothing.
+_ALWAYS_SENT = {("RoleDerivationSettings", "no_direct_roles_on_object")}
 
 _LONG = 6
 
@@ -116,7 +115,7 @@ class Examples:
         found: Json = {}
         for field in model["fields"]:
             given = field["required"] and not field["nullable"]
-            if full or given or (name, field["name"]) in _ALWAYS_GIVEN:
+            if full or given or (name, field["name"]) in _ALWAYS_SENT:
                 found[field["name"]] = self._field(name, field, full=full, text=text)
             elif field["required"] and (model["direction"] == "reply" or field["clears"]):
                 found[field["name"]] = None
@@ -126,19 +125,24 @@ class Examples:
         """Returns what a client sends for the value of a caller.
 
         A field that the API requires and that null does not clear is sent as null if it is not
-        set.
+        set, and a setting that the API needs is sent as false.
         """
-        if kind["kind"] == "list":
+        if kind["kind"] == "list" and isinstance(value, list):
             return [self.sent(kind["items"], item) for item in value]
-        if kind["kind"] != "model":
+        if kind["kind"] == "map" and isinstance(value, dict):
+            return {name: self.sent(kind["values"], item) for name, item in value.items()}
+        if kind["kind"] != "model" or not isinstance(value, dict):
             return value
-        fields = self._models[kind["name"]]["fields"]
-        as_null = {f["name"] for f in fields if f["required"] and f["nullable"] and not f["clears"]}
-        return {
-            field["name"]: value.get(field["name"])
-            for field in fields
-            if field["name"] in value or field["name"] in as_null
-        }
+        found: Json = {}
+        for field in self._models[kind["name"]]["fields"]:
+            name = field["name"]
+            if name in value:
+                found[name] = self.sent(field["type"], value[name])
+            elif (kind["name"], name) in _ALWAYS_SENT:
+                found[name] = False
+            elif field["required"] and field["nullable"] and not field["clears"]:
+                found[name] = None
+        return found
 
     def way_to(self, kind: Json, model: str) -> list[str] | None:
         """Returns the names from a type to a model in it, or None. A list has no name."""

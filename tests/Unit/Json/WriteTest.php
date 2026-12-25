@@ -49,10 +49,6 @@ final class WriteTest extends TestCase
             ['secret' => ProxyConfigSecret::headers(['X-Key' => 'k'])],
             '{"secret":{"X-Key":"k"}}',
         ];
-        yield 'a credential without headers' => [
-            ProxyConfigSecret::read(new \stdClass(), 'reply'),
-            '{}',
-        ];
     }
 
     #[Test]
@@ -360,6 +356,39 @@ final class WriteTest extends TestCase
         ));
 
         Write::list('users', [1 => 'a']);
+    }
+
+    #[Test]
+    public function returnsAKeyThatSaysSomething(): void
+    {
+        self::assertSame('acme', Write::filled('tenant', 'acme'));
+        self::assertNull(Write::filled('tenant', null));
+        self::assertSame(NotSet::Value, Write::filled('tenant', NotSet::Value));
+        self::assertSame('doc-1', Write::filledOrNull('resourceInstanceId', 'doc-1'));
+        self::assertNull(Write::filledOrNull('resourceInstanceId', NotSet::Value));
+    }
+
+    /** @return iterable<string, array{string, string}> */
+    public static function keysOfNothing(): iterable
+    {
+        yield 'an empty text' => ['', 'tenant is blank. Give its key or ID.'];
+        yield 'spaces' => ["\t \n", 'tenant is blank. Give its key or ID.'];
+        yield 'a no-break space' => ["\u{A0}", 'tenant is blank. Give its key or ID.'];
+        yield 'a text that is not valid' => ["\xFF", 'tenant is not valid UTF-8.'];
+    }
+
+    #[Test]
+    #[DataProvider('keysOfNothing')]
+    public function refusesAKeyThatNamesNothing(string $key, string $message): void
+    {
+        foreach ([Write::filled(...), Write::filledOrNull(...)] as $write) {
+            try {
+                $write('tenant', $key);
+                self::fail('The key was not refused.');
+            } catch (\InvalidArgumentException $e) {
+                self::assertSame($message, $e->getMessage());
+            }
+        }
     }
 
     #[Test]

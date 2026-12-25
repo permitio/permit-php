@@ -27,8 +27,8 @@ final readonly class ConditionSetCreate extends Model
      * @param string|null $description An optional longer description of the set. Null is left out.
      * @param string|NotSet $parentId The ID of the parent, not its key. The parent has the same
      *     type, and is for the same resource. Parent Condition Set.
-     * @param string|NotSet $resourceId The key or ID of the resource. A resource set needs it. For
-     *     ResourceSets, the id of the base resource.
+     * @param string|NotSet $resourceId The key or ID of the resource. A resource set needs it, and
+     *     also the type `resourceset`. For ResourceSets, the id of the base resource.
      * @param ConditionSetType|string|NotSet $type If you leave it out, the set is a user set. The
      *     type of the set: UserSet or ResourceSet. The API uses `userset` if it is left out.
      */

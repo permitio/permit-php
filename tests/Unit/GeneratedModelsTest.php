@@ -21,13 +21,13 @@ use Permit\Model\UserInviteCreate;
 use Permit\Model\UserInviteStatus;
 use Permit\Model\UserInviteUpdate;
 use Permit\Model\UserRead;
+use Permit\Model\UserRoleCreate;
 use Permit\Model\UserUpdate;
 use Permit\Model\WebhookUpdate;
 use Permit\NotSet;
 use Permit\ProxyConfigSecret;
 use Permit\Secret;
 use Permit\Tests\Generated\RequestModels;
-use Permit\Tests\Support\Unsupported;
 use Permit\Tests\Support\Values;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
@@ -60,6 +60,11 @@ final class GeneratedModelsTest extends TestCase
             new UserInviteCreate('a@example.com', 'r', 't', UserInviteStatus::Pending),
             '{"email":"a@example.com","first_name":null,"key":null,"last_name":null,'
                 . '"resource_instance_id":null,"role_id":"r","status":"pending","tenant_id":"t"}',
+        ];
+        yield 'the object of an invite' => [
+            new UserInviteCreate('a@example.com', 'r', 't', 'pending', resourceInstanceId: 'i'),
+            '{"email":"a@example.com","first_name":null,"key":null,"last_name":null,'
+                . '"resource_instance_id":"i","role_id":"r","status":"pending","tenant_id":"t"}',
         ];
         yield 'the caller decides to clear' => [
             new UserInviteUpdate('a@example.com', 'r', 't', 'later', 'Ann', null, null, null),
@@ -105,6 +110,12 @@ final class GeneratedModelsTest extends TestCase
             '{"role":"editor","user":"ann","tenant":null}',
             'tenant',
         ];
+        yield 'the object of an invite' => [
+            'UserInviteCreate',
+            '{"email":"a@example.com","role_id":"r","tenant_id":"t","status":"pending",'
+                . '"resource_instance_id":null}',
+            'resourceInstanceId',
+        ];
         yield 'the access of an API key' => [
             'ApiKeyCreate',
             '{"organization_id":"o","access_level":null}',
@@ -120,6 +131,41 @@ final class GeneratedModelsTest extends TestCase
         $this->expectExceptionMessage("(\${$name}) must be of type");
 
         RequestModels::read($model, Decode::body($json), 'body');
+    }
+
+    /** @return iterable<string, array{Model, string}> */
+    public static function blankKeys(): iterable
+    {
+        yield 'the tenant of a role' => [new UserRoleCreate('editor', tenant: ' '), 'tenant'];
+        yield 'the object of a role' => [
+            new UserRoleCreate('editor', resourceInstance: ''),
+            'resourceInstance',
+        ];
+        yield 'the role of a new user' => [
+            new UserCreate('ann', roleAssignments: [new UserRoleCreate('editor', tenant: '')]),
+            'tenant',
+        ];
+        yield 'the object of an invite' => [
+            new UserInviteCreate('a@example.com', 'r', 't', 'pending', resourceInstanceId: ''),
+            'resourceInstanceId',
+        ];
+        yield 'the object of an invite that changes' => [
+            new UserInviteUpdate('a@example.com', 'r', 't', 'pending', null, null, null, ' '),
+            'resourceInstanceId',
+        ];
+    }
+
+    #[Test]
+    #[DataProvider('blankKeys')]
+    public function refusesABlankKeyThatSaysWhereARoleApplies(Model $model, string $name): void
+    {
+        self::assertStringNotContainsString('a@example.com', (string) $model);
+
+        $this->expectExceptionObject(new \InvalidArgumentException(
+            "{$name} is blank. Give its key or ID.",
+        ));
+
+        Write::encode($model, 'body');
     }
 
     #[Test]
@@ -259,11 +305,16 @@ final class GeneratedModelsTest extends TestCase
     }
 
     #[Test]
-    public function saysThatTheSdkLeavesANullOut(): void
+    public function buildsAModelWithANullThatIsLeftOut(): void
     {
-        $this->expectExceptionObject(new Unsupported('null_left_out'));
+        $user = RequestModels::read(
+            'UserCreate',
+            Decode::body('{"key":"ann","email":null}'),
+            'body',
+        );
 
-        RequestModels::read('UserCreate', Decode::body('{"key":"ann","email":null}'), 'body');
+        self::assertTrue($user->equals(new UserCreate('ann', email: null)));
+        self::assertSame('{"key":"ann"}', Write::encode($user, 'body'));
     }
 
     /** @return iterable<string, array{\ReflectionClass<Model>}> */

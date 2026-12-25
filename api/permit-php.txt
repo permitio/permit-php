@@ -150,6 +150,7 @@ class Permit\Exception\ApiException extends Permit\Exception\PermitException
   readonly ?string $errorCode
   readonly ?string $requestId
   readonly int $status
+  function __debugInfo(): array
 
 final class Permit\Exception\ConflictException extends Permit\Exception\ApiException
 
@@ -2086,8 +2087,8 @@ final readonly class Permit\Model\UserInviteCreate extends Permit\Model
   readonly ?string $firstName
   readonly ?string $key
   readonly ?string $lastName
-  readonly ?string $resourceInstanceId
   readonly Permit\Model\UserInviteStatus|string $status
+  readonly Permit\NotSet|string $resourceInstanceId
   readonly string $email
   readonly string $roleId
   readonly string $tenantId
@@ -2099,7 +2100,7 @@ final readonly class Permit\Model\UserInviteCreate extends Permit\Model
     ?string $firstName = null,
     ?string $key = null,
     ?string $lastName = null,
-    ?string $resourceInstanceId = null,
+    Permit\NotSet|string $resourceInstanceId = Permit\NotSet::Value,
   )
 
 final readonly class Permit\Model\UserInviteRead extends Permit\Model

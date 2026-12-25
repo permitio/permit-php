@@ -35,13 +35,15 @@ def _operation(maker: Calls, name: str) -> list[Json]:
     left_out = ("page", "per_page", "include_total_count")
     given = {name: v for name, v in full["args"]["query"].items() if name not in left_out}
     filtered = {**full["args"], "query": given}
+    later = {**required["args"], "query": {"page": 2}}
     found = [
         _read(maker, required, "all-pages", pages, args=required["args"], per_page=largest),
+        _read(maker, required, "starts-at-a-page", pages, args=later, per_page=largest),
         _read(
             maker, full, "all-pages-with-filters", [[items[0]], []], args=filtered, per_page=largest
         ),
     ]
-    return found if given else found[:1]
+    return found if given else found[:-1]
 
 
 def _read(
@@ -87,7 +89,6 @@ def _ends(maker: Calls) -> list[Json]:
     return [
         read("no-pages", [[]]),
         read("reads-past-a-short-page-and-the-total", [[a, b], [c], []]),
-        read("starts-at-a-page", [[b], [c], []], {"page": 2}),
         read("largest-page", [[]], {"per_page": 500}),
         read("smaller-pages", [[a], []], {"per_page": 7}),
         read("ends-if-a-page-comes-three-times", [[a, b], [a, b], [a, b]], ok=[a, b]),
@@ -184,5 +185,10 @@ def _assigned(maker: Calls) -> list[Json]:
         found.append(
             {**vary(case, f"refuses-{name}", args={"query": query}, **REFUSED), "take": None}
         )
-    null = {"args": {"query": {"user": "ann", "tenant": None}}, "take": None}
-    return [*found, vary(case, "refuses-null-tenant", **null, **REFUSED, may_skip=["typed"])]
+    for name, query in {
+        "null-user": {"user": None},
+        "null-tenant": {"user": "ann", "tenant": None},
+    }.items():
+        null = {"args": {"query": query}, "take": None, "may_skip": ["typed"]}
+        found.append(vary(case, f"refuses-{name}", **null, **REFUSED))
+    return found

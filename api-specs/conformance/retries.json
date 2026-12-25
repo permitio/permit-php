@@ -4046,6 +4046,16 @@
       "fail": {"kind": "server", "status": 503}
     },
     {
+      "id": "resources.replace/conflicts-after-503",
+      "operation": "replace_resource",
+      "do": "resources.replace",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": {"attempts": 4, "backoff_ms": 1}},
+      "args": {"path": {"resource_id": "document"}, "body": {"actions": {}, "name": "The name"}},
+      "request": [{"server": "api", "method": "PUT", "target": "/v2/schema/p/e/resources/document", "body": {"actions": {}, "name": "The name"}}, {"server": "api", "method": "PUT", "target": "/v2/schema/p/e/resources/document", "body": {"actions": {}, "name": "The name"}}, {"server": "api", "method": "PUT", "target": "/v2/schema/p/e/resources/document", "body": {"actions": {}, "name": "The name"}}, {"server": "api", "method": "PUT", "target": "/v2/schema/p/e/resources/document", "body": {"actions": {}, "name": "The name"}}],
+      "reply": [{"status": 503, "body": {}}, {"status": 409, "body": {}}, {"status": 409, "body": {}}, {"status": 409, "body": {}}],
+      "fail": {"kind": "conflict", "status": 409}
+    },
+    {
       "id": "users.assignRole/conflict-after-503",
       "operation": "assign_role_to_user",
       "do": "users.assignRole",
@@ -4076,13 +4086,33 @@
       "fail": {"kind": "conflict", "status": 409}
     },
     {
-      "id": "resources.replace/conflicts-after-503",
-      "operation": "replace_resource",
-      "do": "resources.replace",
+      "id": "roleAssignments.assign/conflict-after-503",
+      "operation": "assign_role",
+      "do": "roleAssignments.assign",
       "client": {"scope": {"project": "p", "environment": "e"}, "retry": {"attempts": 4, "backoff_ms": 1}},
-      "args": {"path": {"resource_id": "document"}, "body": {"actions": {}, "name": "The name"}},
-      "request": [{"server": "api", "method": "PUT", "target": "/v2/schema/p/e/resources/document", "body": {"actions": {}, "name": "The name"}}, {"server": "api", "method": "PUT", "target": "/v2/schema/p/e/resources/document", "body": {"actions": {}, "name": "The name"}}, {"server": "api", "method": "PUT", "target": "/v2/schema/p/e/resources/document", "body": {"actions": {}, "name": "The name"}}, {"server": "api", "method": "PUT", "target": "/v2/schema/p/e/resources/document", "body": {"actions": {}, "name": "The name"}}],
-      "reply": [{"status": 503, "body": {}}, {"status": 409, "body": {}}, {"status": 409, "body": {}}, {"status": 409, "body": {}}],
+      "args": {"body": {"role": "editor", "user": "ann"}},
+      "request": [{"server": "api", "method": "POST", "target": "/v2/facts/p/e/role_assignments", "body": {"role": "editor", "user": "ann"}}, {"server": "api", "method": "POST", "target": "/v2/facts/p/e/role_assignments", "body": {"role": "editor", "user": "ann"}}, {"server": "api", "method": "POST", "target": "/v2/facts/p/e/role_assignments", "body": {"role": "editor", "user": "ann"}}],
+      "reply": [{"status": 503, "body": {}}, {"status": 409, "body": {}}, {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "tenant_id": "9033212a-0000-4000-8000-000000000001", "user": "ann", "user_id": "a76ed395-0000-4000-8000-000000000001"}}],
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "tenant_id": "9033212a-0000-4000-8000-000000000001", "user": "ann", "user_id": "a76ed395-0000-4000-8000-000000000001"}
+    },
+    {
+      "id": "roleAssignments.assign/conflict-after-429",
+      "operation": "assign_role",
+      "do": "roleAssignments.assign",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": {"attempts": 4, "backoff_ms": 1}},
+      "args": {"body": {"role": "editor", "user": "ann"}},
+      "request": [{"server": "api", "method": "POST", "target": "/v2/facts/p/e/role_assignments", "body": {"role": "editor", "user": "ann"}}, {"server": "api", "method": "POST", "target": "/v2/facts/p/e/role_assignments", "body": {"role": "editor", "user": "ann"}}],
+      "reply": [{"status": 429, "body": {}}, {"status": 409, "body": {}}],
+      "fail": {"kind": "conflict", "status": 409}
+    },
+    {
+      "id": "roleAssignments.assign/conflict-first",
+      "operation": "assign_role",
+      "do": "roleAssignments.assign",
+      "client": {"scope": {"project": "p", "environment": "e"}, "retry": {"attempts": 4, "backoff_ms": 1}},
+      "args": {"body": {"role": "editor", "user": "ann"}},
+      "request": [{"server": "api", "method": "POST", "target": "/v2/facts/p/e/role_assignments", "body": {"role": "editor", "user": "ann"}}],
+      "reply": [{"status": 409, "body": {}}],
       "fail": {"kind": "conflict", "status": 409}
     },
     {
@@ -4715,6 +4745,36 @@
       "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
       "reply": {"stall_ms": 5000},
       "fail": {"kind": "timeout"}
+    },
+    {
+      "id": "users.get/no-timeout-of-the-pdp",
+      "operation": "get_user",
+      "do": "users.get",
+      "client": {"scope": {"project": "p", "environment": "e"}, "pdp_timeout_ms": 300, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users/ann"},
+      "reply": {"stall_ms": 1000},
+      "fail": {"kind": "connection"}
+    },
+    {
+      "id": "users.get/pdp-timeout-of-the-api",
+      "operation": "forward_remaining_requests",
+      "do": "users.get",
+      "client": {"facts_via_pdp": true, "api_timeout_ms": 300},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "pdp", "method": "GET", "target": "/facts/users/ann"},
+      "reply": {"stall_ms": 5000},
+      "fail": {"kind": "timeout"}
+    },
+    {
+      "id": "users.get/pdp-no-timeout-of-the-pdp",
+      "operation": "forward_remaining_requests",
+      "do": "users.get",
+      "client": {"facts_via_pdp": true, "pdp_timeout_ms": 300, "retry": false},
+      "args": {"path": {"user_id": "ann"}},
+      "request": {"server": "pdp", "method": "GET", "target": "/facts/users/ann"},
+      "reply": {"stall_ms": 1000},
+      "fail": {"kind": "connection"}
     }
   ]
 }

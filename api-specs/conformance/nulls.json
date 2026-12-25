@@ -148,7 +148,7 @@
       "do": "resources.create",
       "client": {"scope": {"project": "p", "environment": "e"}},
       "args": {"body": {"actions": {}, "key": "item-1", "name": "The name", "attributes": {"first": {"type": "bool", "description": null}}}},
-      "request": {"server": "api", "method": "POST", "target": "/v2/schema/p/e/resources", "body": {"actions": {}, "attributes": {"first": {"type": "bool", "description": null}}, "key": "item-1", "name": "The name"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/p/e/resources", "body": {"actions": {}, "attributes": {"first": {"description": null, "type": "bool"}}, "key": "item-1", "name": "The name"}},
       "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
       "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
     },
@@ -368,7 +368,7 @@
       "operation": "copy_environment",
       "do": "environments.copy",
       "args": {"path": {"proj_id": "project-1", "env_id": "environment-1"}, "body": {"target_env": {"new": {"key": "item-1", "name": "The name", "jwks": {"audience": null}}}}},
-      "request": {"server": "api", "method": "POST", "target": "/v2/projects/project-1/envs/environment-1/copy", "body": {"target_env": {"new": {"key": "item-1", "name": "The name", "jwks": {"audience": null}}}}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/projects/project-1/envs/environment-1/copy", "body": {"target_env": {"new": {"jwks": {"audience": null}, "key": "item-1", "name": "The name"}}}},
       "reply": {"status": 201, "body": {"created_at": "2026-01-02T03:04:05Z", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
       "ok": {"created_at": "2026-01-02T03:04:05Z", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
     },
@@ -377,7 +377,7 @@
       "operation": "copy_environment",
       "do": "environments.copy",
       "args": {"path": {"proj_id": "project-1", "env_id": "environment-1"}, "body": {"target_env": {"new": {"key": "item-1", "name": "The name", "jwks": {"issuer": null}}}}},
-      "request": {"server": "api", "method": "POST", "target": "/v2/projects/project-1/envs/environment-1/copy", "body": {"target_env": {"new": {"key": "item-1", "name": "The name", "jwks": {"issuer": null}}}}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/projects/project-1/envs/environment-1/copy", "body": {"target_env": {"new": {"jwks": {"issuer": null}, "key": "item-1", "name": "The name"}}}},
       "reply": {"status": 201, "body": {"created_at": "2026-01-02T03:04:05Z", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
       "ok": {"created_at": "2026-01-02T03:04:05Z", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
     },
@@ -386,7 +386,7 @@
       "operation": "copy_environment",
       "do": "environments.copy",
       "args": {"path": {"proj_id": "project-1", "env_id": "environment-1"}, "body": {"target_env": {"new": {"key": "item-1", "name": "The name", "jwks": {"ttl": null}}}}},
-      "request": {"server": "api", "method": "POST", "target": "/v2/projects/project-1/envs/environment-1/copy", "body": {"target_env": {"new": {"key": "item-1", "name": "The name", "jwks": {"ttl": null}}}}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/projects/project-1/envs/environment-1/copy", "body": {"target_env": {"new": {"jwks": {"ttl": null}, "key": "item-1", "name": "The name"}}}},
       "reply": {"status": 201, "body": {"created_at": "2026-01-02T03:04:05Z", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
       "ok": {"created_at": "2026-01-02T03:04:05Z", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
     },
@@ -395,7 +395,7 @@
       "operation": "copy_environment",
       "do": "environments.copy",
       "args": {"path": {"proj_id": "project-1", "env_id": "environment-1"}, "body": {"target_env": {"new": {"key": "item-1", "name": "The name", "jwks": {"user_key_claim": null}}}}},
-      "request": {"server": "api", "method": "POST", "target": "/v2/projects/project-1/envs/environment-1/copy", "body": {"target_env": {"new": {"key": "item-1", "name": "The name", "jwks": {"user_key_claim": null}}}}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/projects/project-1/envs/environment-1/copy", "body": {"target_env": {"new": {"jwks": {"user_key_claim": null}, "key": "item-1", "name": "The name"}}}},
       "reply": {"status": 201, "body": {"created_at": "2026-01-02T03:04:05Z", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
       "ok": {"created_at": "2026-01-02T03:04:05Z", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
     },
@@ -404,7 +404,7 @@
       "operation": "copy_environment",
       "do": "environments.copy",
       "args": {"path": {"proj_id": "project-1", "env_id": "environment-1"}, "body": {"target_env": {"new": {"key": "item-1", "name": "The name", "jwks": {}}}}},
-      "request": {"server": "api", "method": "POST", "target": "/v2/projects/project-1/envs/environment-1/copy", "body": {"target_env": {"new": {"key": "item-1", "name": "The name", "jwks": {}}}}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/projects/project-1/envs/environment-1/copy", "body": {"target_env": {"new": {"jwks": {}, "key": "item-1", "name": "The name"}}}},
       "reply": {"status": 201, "body": {"created_at": "2026-01-02T03:04:05Z", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
       "ok": {"created_at": "2026-01-02T03:04:05Z", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
     },
@@ -1316,7 +1316,7 @@
       "request": [],
       "reply": [],
       "fail": {"kind": "invalid_argument"},
-      "may_skip": ["typed", "null_left_out"]
+      "may_skip": ["typed"]
     },
     {
       "id": "roleAssignments.assign/refuses-null-RoleAssignmentCreate.tenant",
@@ -1327,7 +1327,7 @@
       "request": [],
       "reply": [],
       "fail": {"kind": "invalid_argument"},
-      "may_skip": ["typed", "null_left_out"]
+      "may_skip": ["typed"]
     },
     {
       "id": "roleAssignments.bulkUnassign/refuses-null-RoleAssignmentRemove.resource_instance",
@@ -1346,7 +1346,7 @@
       "do": "resources.create",
       "client": {"scope": {"project": "p", "environment": "e"}},
       "args": {"body": {"actions": {}, "key": "item-1", "name": "The name", "roles": {"first": {"name": "The name", "attributes": null}}}},
-      "request": {"server": "api", "method": "POST", "target": "/v2/schema/p/e/resources", "body": {"actions": {}, "key": "item-1", "name": "The name", "roles": {"first": {"name": "The name", "attributes": null}}}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/p/e/resources", "body": {"actions": {}, "key": "item-1", "name": "The name", "roles": {"first": {"attributes": null, "name": "The name"}}}},
       "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
       "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
     },
@@ -1356,7 +1356,7 @@
       "do": "resources.create",
       "client": {"scope": {"project": "p", "environment": "e"}},
       "args": {"body": {"actions": {}, "key": "item-1", "name": "The name", "roles": {"first": {"name": "The name", "description": null}}}},
-      "request": {"server": "api", "method": "POST", "target": "/v2/schema/p/e/resources", "body": {"actions": {}, "key": "item-1", "name": "The name", "roles": {"first": {"name": "The name", "description": null}}}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/p/e/resources", "body": {"actions": {}, "key": "item-1", "name": "The name", "roles": {"first": {"description": null, "name": "The name"}}}},
       "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
       "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
     },
@@ -1366,7 +1366,7 @@
       "do": "resources.create",
       "client": {"scope": {"project": "p", "environment": "e"}},
       "args": {"body": {"actions": {}, "key": "item-1", "name": "The name", "roles": {"first": {"name": "The name", "granted_to": null}}}},
-      "request": {"server": "api", "method": "POST", "target": "/v2/schema/p/e/resources", "body": {"actions": {}, "key": "item-1", "name": "The name", "roles": {"first": {"name": "The name", "granted_to": null}}}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/p/e/resources", "body": {"actions": {}, "key": "item-1", "name": "The name", "roles": {"first": {"granted_to": null, "name": "The name"}}}},
       "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
       "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
     },
@@ -1693,6 +1693,17 @@
       "may_skip": ["typed", "null_left_out"]
     },
     {
+      "id": "userInvites.create/refuses-null-UserInviteCreate.resource_instance_id",
+      "operation": "create_user_invite",
+      "do": "userInvites.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"email": "ann@example.com", "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001", "resource_instance_id": null}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"},
+      "may_skip": ["typed"]
+    },
+    {
       "id": "userInvites.update/clears-UserInviteUpdate.first_name",
       "operation": "update_user_invite",
       "do": "userInvites.update",
@@ -1795,7 +1806,7 @@
       "request": [],
       "reply": [],
       "fail": {"kind": "invalid_argument"},
-      "may_skip": ["typed", "null_left_out"]
+      "may_skip": ["typed"]
     },
     {
       "id": "tenants.addUser/refuses-null-UserRoleCreate.tenant",
@@ -1806,7 +1817,7 @@
       "request": [],
       "reply": [],
       "fail": {"kind": "invalid_argument"},
-      "may_skip": ["typed", "null_left_out"]
+      "may_skip": ["typed"]
     },
     {
       "id": "users.unassignRole/refuses-null-UserRoleRemove.resource_instance",
@@ -1890,6 +1901,26 @@
       "reply": [],
       "fail": {"kind": "invalid_argument"},
       "may_skip": ["typed"]
+    },
+    {
+      "id": "resourceRoles.updateRoleDerivationConditions/empty-settings",
+      "operation": "update_implicit_grants_conditions",
+      "do": "resourceRoles.updateRoleDerivationConditions",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "editor"}, "body": {}},
+      "request": {"server": "api", "method": "PUT", "target": "/v2/schema/p/e/resources/document/roles/editor/implicit_grants/conditions", "body": {"no_direct_roles_on_object": false}},
+      "reply": {"status": 200, "body": {"no_direct_roles_on_object": true}},
+      "ok": {"no_direct_roles_on_object": true}
+    },
+    {
+      "id": "resourceRoles.createRoleDerivation/empty-settings",
+      "operation": "create_implicit_grant",
+      "do": "resourceRoles.createRoleDerivation",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "role_id": "editor"}, "body": {"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "role": "editor", "when": {}}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/p/e/resources/document/roles/editor/implicit_grants", "body": {"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "role": "editor", "when": {"no_direct_roles_on_object": false}}},
+      "reply": {"status": 200, "body": {"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001"}},
+      "ok": {"linked_by_relation": "linked-by-relation-1", "on_resource": "on-resource-1", "relation_id": "3256915b-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001"}
     }
   ]
 }

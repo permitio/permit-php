@@ -4,6 +4,7 @@ from typing import Any
 
 from permit_cases.calls import ALL, FACTS, REFUSED, REQUIRED, SCOPE, Calls, vary
 from permit_cases.files import SECRETS
+from permit_cases.values import blank_fields
 from permit_specs.jsontext import Json
 
 _LOOKUP = {"server": "api", "method": "GET", "target": "/v2/api-key/scope"}
@@ -24,6 +25,21 @@ _URLS = {
     "newline": "https://api.example.invalid\n",
 }
 _ECHO = "It cannot use <{}> here"
+# With this key, the path of the call is the one of another method.
+_OTHER_ROUTES = {
+    "apiKeys.get": ("api_key_id", "scope"),
+    "resourceInstances.get": ("instance_id", "detailed"),
+}
+# Secrets of a proxy config that have no credential in them.
+_NO_CREDENTIAL: dict[str, tuple[str, Any]] = {
+    "an-empty-token": ("Bearer", ""),
+    "a-blank-token": ("Bearer", "  "),
+    "an-empty-login": ("Basic", ":"),
+    "a-blank-login": ("Basic", "  :  "),
+    "no-headers": ("Headers", {}),
+    "an-empty-header": ("Headers", {"X-Region": "eu", "X-Key": ""}),
+    "a-blank-header": ("Headers", {"X-Key": "  "}),
+}
 
 
 def refusals(maker: Calls) -> list[Json]:
@@ -47,7 +63,18 @@ def refusals(maker: Calls) -> list[Json]:
                 path = {**case["args"]["path"], argument["key"]: " "}
                 what = f"refuses-blank-{argument['key']}"
                 found.append(vary(case, what, args={**case["args"], "path": path}, **REFUSED))
-    return [*found, *_null_filters(maker), *_reviews(maker), *_credentials(maker)]
+    return [
+        *found,
+        *_null_filters(maker),
+        *blank_fields(maker),
+        *_other_routes(maker),
+        *_no_role(maker),
+        *_reviews(maker),
+        *_credentials(maker),
+        *_no_credentials(maker),
+        *_rules(maker),
+        *_user_sets_with_a_resource(maker),
+    ]
 
 
 def _blank_filter(case: Json, row: Json) -> list[Json]:
@@ -55,7 +82,9 @@ def _blank_filter(case: Json, row: Json) -> list[Json]:
     for name, blank in _BLANK.items():
         value = ["a", blank] if row["repeated"] else blank
         args = {**case["args"], "query": {row["name"]: value}}
-        found.append(vary(case, f"refuses-{name}-{row['name']}", args=args, **REFUSED))
+        skip = {"may_skip": ["typed"]} if row["type"]["kind"] == "enum" else {}
+        what = f"refuses-{name}-{row['name']}"
+        found.append(vary(case, what, args=args, **REFUSED, **skip))
     return found
 
 
@@ -77,6 +106,39 @@ def _null_filters(maker: Calls) -> list[Json]:
 def _order_for_null(row: Json) -> tuple[bool, bool, bool]:
     """A filter with several keys comes first, then one with a key or a text, then attributes."""
     return not row["repeated"], row["type"]["kind"] != "string", row["name"] == "attr_*"
+
+
+def _other_routes(maker: Calls) -> list[Json]:
+    """A key that is a word of the API there. Where it names no other route, it is sent."""
+    found = []
+    for name, (argument, key) in _OTHER_ROUTES.items():
+        args = {"path": {argument: key}}
+        case = maker.case(name, REQUIRED)
+        found.append(vary(case, f"refuses-the-key-{key}", args=args, **REFUSED))
+    through = maker.container_case("resourceInstances.get", REQUIRED)
+    detailed = {"path": {"instance_id": "detailed"}}
+    found.append(vary(through, "pdp-refuses-the-key-detailed", args=detailed, **REFUSED))
+    sent = {
+        "resourceInstances.get": ("takes-detailed-with-its-resource", "document:detailed"),
+        "resourceInstances.update": ("takes-the-key-detailed", "detailed"),
+        "resourceInstances.delete": ("takes-the-key-detailed", "detailed"),
+    }
+    for name, (what, key) in sent.items():
+        case = maker.case(name, REQUIRED)
+        args = {**case["args"], "path": {"instance_id": key}}
+        found.append(vary(case, what, args=args, request=maker.request(name, args)))
+    return found
+
+
+def _no_role(maker: Calls) -> list[Json]:
+    """An empty text for the role has a meaning of its own here: users without any role."""
+    found = []
+    for name in ("tenants.listTenantUsers", "users.list"):
+        case = maker.case(name, REQUIRED)
+        args = {**case["args"], "query": {"role": ""}}
+        request = maker.request(name, args)
+        found.append(vary(case, "empty-role", args=args, request=request))
+    return found
 
 
 def _waits(maker: Calls, name: str) -> list[Json]:
@@ -127,6 +189,48 @@ def _credentials(maker: Calls) -> list[Json]:
     return found
 
 
+def _no_credentials(maker: Calls) -> list[Json]:
+    """A credential without content is refused. Some services take a user or a password alone."""
+    found = []
+    for name in ("proxyConfigs.create", "proxyConfigs.update"):
+        case = maker.case(name, REQUIRED)
+
+        def with_secret(mechanism: str, secret: Any, case: Json = case) -> Json:
+            body = {**case["args"]["body"], "auth_mechanism": mechanism, "secret": secret}
+            return {**case["args"], "body": body}
+
+        for what, (mechanism, secret) in _NO_CREDENTIAL.items():
+            args = with_secret(mechanism, secret)
+            found.append(vary(case, f"refuses-{what}", args=args, **REFUSED))
+        for what, secret in {"a-user-alone": "key:", "a-password-alone": ":key"}.items():
+            args = with_secret("Basic", secret)
+            request = maker.request(name, args)
+            found.append(vary(case, f"takes-{what}", args=args, request=request))
+    return found
+
+
+def _user_sets_with_a_resource(maker: Calls) -> list[Json]:
+    """A user set has no resource. Without a type, the API makes a user set."""
+    case = maker.case("conditionSets.create", REQUIRED)
+    body = {**case["args"]["body"], "resource_id": "document"}
+    named = {**body, "type": "userset"}
+    return [
+        vary(case, "refuses-a-resource-without-a-type", args={"body": body}, **REFUSED),
+        vary(case, "refuses-a-resource-of-a-user-set", args={"body": named}, **REFUSED),
+    ]
+
+
+def _rules(maker: Calls) -> list[Json]:
+    """A rule of a policy guard for a role. The cases with all options have a user set."""
+    found = []
+    for name in ("policyGuards.createRule", "policyGuards.deleteRule"):
+        case = maker.case(name, REQUIRED)
+        args = {**case["args"], "body": {**case["args"]["body"], "role_key": "editor"}}
+        request = maker.request(name, args)
+        found.append(vary(case, "rule-for-a-role", args=args, request=request))
+    return found
+
+
 def secrets(maker: Calls) -> list[Json]:
     """Returns the cases of the file secrets.json: texts that no print, error or log shows."""
     found = []
@@ -141,7 +245,7 @@ def secrets(maker: Calls) -> list[Json]:
             found.append(vary(case, "shows-no-secret", client=client, hides=hides))
         if echo := _echo(maker, case):
             found.append(echo)
-    return [*found, *_keys(maker)]
+    return [*found, _refused_approval(maker), *_keys(maker)]
 
 
 def _echo(maker: Calls, case: Json) -> Json | None:
@@ -159,6 +263,33 @@ def _echo(maker: Calls, case: Json) -> Json | None:
     client = {**case.get("client", {}), "log": True}
     changes = {"client": client, "reply": reply, "fail": failure, "hides": secrets}
     return vary(case, "hides-an-echo", **changes)
+
+
+def _refused_approval(maker: Calls) -> Json:
+    """The reply can have the address of the invite, which is not the one of the request."""
+    case = maker.case("userInvites.approve", REQUIRED)
+    asked, stored, name = case["args"]["body"]["email"], "bea.stone@example.org", "Bea Stone"
+    code = "INVITE_REFUSED"
+    body = {
+        "id": "request-1",
+        "title": "The title",
+        "error_code": code,
+        "message": f"The invite is for {name} <{stored}>, and not for {asked}",
+    }
+    return vary(
+        case,
+        "hides-the-text-of-the-reply",
+        client={**case["client"], "log": True},
+        reply={"status": 400, "body": body},
+        fail={
+            "kind": "api",
+            "status": 400,
+            "code": code,
+            "request_id": body["id"],
+            "says": ["approve_user_invite"],
+        },
+        hides=[asked, stored, name],
+    )
 
 
 def _keys(maker: Calls) -> list[Json]:

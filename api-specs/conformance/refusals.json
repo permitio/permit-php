@@ -256,6 +256,28 @@
       "fail": {"kind": "invalid_argument"}
     },
     {
+      "id": "accessRequests.list/refuses-empty-status",
+      "operation": "list_access_requests",
+      "do": "accessRequests.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "acme"}, "query": {"status": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"},
+      "may_skip": ["typed"]
+    },
+    {
+      "id": "accessRequests.list/refuses-spaces-status",
+      "operation": "list_access_requests",
+      "do": "accessRequests.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "acme"}, "query": {"status": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"},
+      "may_skip": ["typed"]
+    },
+    {
       "id": "accessRequests.list/refuses-blank-elements_config_id",
       "operation": "list_access_requests",
       "do": "accessRequests.list",
@@ -362,6 +384,44 @@
       "fail": {"kind": "invalid_argument"}
     },
     {
+      "id": "apiKeys.list/refuses-empty-object_type",
+      "operation": "list_api_keys",
+      "do": "apiKeys.list",
+      "args": {"query": {"object_type": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"},
+      "may_skip": ["typed"]
+    },
+    {
+      "id": "apiKeys.list/refuses-spaces-object_type",
+      "operation": "list_api_keys",
+      "do": "apiKeys.list",
+      "args": {"query": {"object_type": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"},
+      "may_skip": ["typed"]
+    },
+    {
+      "id": "apiKeys.list/refuses-empty-proj_id",
+      "operation": "list_api_keys",
+      "do": "apiKeys.list",
+      "args": {"query": {"proj_id": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "apiKeys.list/refuses-spaces-proj_id",
+      "operation": "list_api_keys",
+      "do": "apiKeys.list",
+      "args": {"query": {"proj_id": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
       "id": "apiKeys.rotateSecret/refuses-blank-api_key_id",
       "operation": "rotate_api_key",
       "do": "apiKeys.rotateSecret",
@@ -381,6 +441,88 @@
       "fail": {"kind": "invalid_argument"}
     },
     {
+      "id": "auditLogs.list/refuses-empty-action",
+      "operation": "list_audit_logs",
+      "do": "auditLogs.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"action": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "auditLogs.list/refuses-spaces-action",
+      "operation": "list_audit_logs",
+      "do": "auditLogs.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"action": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "auditLogs.list/refuses-empty-pdp_id",
+      "operation": "list_audit_logs",
+      "do": "auditLogs.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"pdp_id": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "auditLogs.list/refuses-spaces-pdp_id",
+      "operation": "list_audit_logs",
+      "do": "auditLogs.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"pdp_id": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "auditLogs.list/refuses-empty-query",
+      "operation": "list_audit_logs",
+      "do": "auditLogs.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"query": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"},
+      "may_skip": ["typed"]
+    },
+    {
+      "id": "auditLogs.list/refuses-spaces-query",
+      "operation": "list_audit_logs",
+      "do": "auditLogs.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"query": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"},
+      "may_skip": ["typed"]
+    },
+    {
+      "id": "auditLogs.list/refuses-empty-resources",
+      "operation": "list_audit_logs",
+      "do": "auditLogs.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"resources": ["a", ""]}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "auditLogs.list/refuses-spaces-resources",
+      "operation": "list_audit_logs",
+      "do": "auditLogs.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"resources": ["a", "  "]}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
       "id": "auditLogs.list/refuses-empty-list-in-resources",
       "operation": "list_audit_logs",
       "do": "auditLogs.list",
@@ -391,11 +533,111 @@
       "fail": {"kind": "invalid_argument"}
     },
     {
+      "id": "auditLogs.list/refuses-empty-tenant",
+      "operation": "list_audit_logs",
+      "do": "auditLogs.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"tenant": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "auditLogs.list/refuses-spaces-tenant",
+      "operation": "list_audit_logs",
+      "do": "auditLogs.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"tenant": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "auditLogs.list/refuses-empty-users",
+      "operation": "list_audit_logs",
+      "do": "auditLogs.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"users": ["a", ""]}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "auditLogs.list/refuses-spaces-users",
+      "operation": "list_audit_logs",
+      "do": "auditLogs.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"users": ["a", "  "]}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
       "id": "auditLogs.list/refuses-empty-list-in-users",
       "operation": "list_audit_logs",
       "do": "auditLogs.list",
       "client": {"scope": {"project": "p", "environment": "e"}},
       "args": {"query": {"users": []}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "conditionSetRules.list/refuses-empty-permission",
+      "operation": "list_set_permissions",
+      "do": "conditionSetRules.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"permission": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "conditionSetRules.list/refuses-spaces-permission",
+      "operation": "list_set_permissions",
+      "do": "conditionSetRules.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"permission": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "conditionSetRules.list/refuses-empty-resource_set",
+      "operation": "list_set_permissions",
+      "do": "conditionSetRules.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"resource_set": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "conditionSetRules.list/refuses-spaces-resource_set",
+      "operation": "list_set_permissions",
+      "do": "conditionSetRules.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"resource_set": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "conditionSetRules.list/refuses-empty-user_set",
+      "operation": "list_set_permissions",
+      "do": "conditionSetRules.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"user_set": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "conditionSetRules.list/refuses-spaces-user_set",
+      "operation": "list_set_permissions",
+      "do": "conditionSetRules.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"user_set": "  "}},
       "request": [],
       "reply": [],
       "fail": {"kind": "invalid_argument"}
@@ -439,6 +681,48 @@
       "request": [],
       "reply": [],
       "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "conditionSets.list/refuses-empty-search",
+      "operation": "list_condition_sets",
+      "do": "conditionSets.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"search": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "conditionSets.list/refuses-spaces-search",
+      "operation": "list_condition_sets",
+      "do": "conditionSets.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"search": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "conditionSets.list/refuses-empty-type",
+      "operation": "list_condition_sets",
+      "do": "conditionSets.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"type": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"},
+      "may_skip": ["typed"]
+    },
+    {
+      "id": "conditionSets.list/refuses-spaces-type",
+      "operation": "list_condition_sets",
+      "do": "conditionSets.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"type": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"},
+      "may_skip": ["typed"]
     },
     {
       "id": "conditionSets.update/refuses-blank-condition_set_id",
@@ -991,6 +1275,28 @@
       "fail": {"kind": "invalid_argument"}
     },
     {
+      "id": "elements.listAccessRequests/refuses-empty-status",
+      "operation": "list_access_requests_v2_elements__proj_id___env_id__config__elements_config_id__access_requests_get",
+      "do": "elements.listAccessRequests",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1"}, "token": {"$secret": "elements"}, "query": {"status": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"},
+      "may_skip": ["typed"]
+    },
+    {
+      "id": "elements.listAccessRequests/refuses-spaces-status",
+      "operation": "list_access_requests_v2_elements__proj_id___env_id__config__elements_config_id__access_requests_get",
+      "do": "elements.listAccessRequests",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1"}, "token": {"$secret": "elements"}, "query": {"status": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"},
+      "may_skip": ["typed"]
+    },
+    {
       "id": "elements.listAccessRequests/refuses-empty-tenant",
       "operation": "list_access_requests_v2_elements__proj_id___env_id__config__elements_config_id__access_requests_get",
       "do": "elements.listAccessRequests",
@@ -1089,6 +1395,28 @@
       "request": [],
       "reply": [],
       "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "elements.listOperationApprovals/refuses-empty-status",
+      "operation": "list_operation_approvals",
+      "do": "elements.listOperationApprovals",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1"}, "token": {"$secret": "elements"}, "query": {"status": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"},
+      "may_skip": ["typed"]
+    },
+    {
+      "id": "elements.listOperationApprovals/refuses-spaces-status",
+      "operation": "list_operation_approvals",
+      "do": "elements.listOperationApprovals",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1"}, "token": {"$secret": "elements"}, "query": {"status": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"},
+      "may_skip": ["typed"]
     },
     {
       "id": "elements.listOperationApprovals/refuses-token-empty",
@@ -1589,6 +1917,26 @@
       "do": "groups.list",
       "client": {"scope": {"project": "p", "environment": "e"}},
       "args": {"query": {"resource": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "groups.list/refuses-empty-search",
+      "operation": "list_direct_group",
+      "do": "groups.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"search": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "groups.list/refuses-spaces-search",
+      "operation": "list_direct_group",
+      "do": "groups.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"search": "  "}},
       "request": [],
       "reply": [],
       "fail": {"kind": "invalid_argument"}
@@ -2944,6 +3292,26 @@
       "fail": {"kind": "invalid_argument"}
     },
     {
+      "id": "resources.list/refuses-empty-search",
+      "operation": "list_resources",
+      "do": "resources.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"search": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resources.list/refuses-spaces-search",
+      "operation": "list_resources",
+      "do": "resources.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"search": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
       "id": "resources.replace/refuses-blank-resource_id",
       "operation": "replace_resource",
       "do": "resources.replace",
@@ -3274,6 +3642,26 @@
       "fail": {"kind": "invalid_argument"}
     },
     {
+      "id": "roles.list/refuses-empty-search",
+      "operation": "list_roles",
+      "do": "roles.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"search": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "roles.list/refuses-spaces-search",
+      "operation": "list_roles",
+      "do": "roles.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"search": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
       "id": "roles.removePermissions/refuses-blank-role_id",
       "operation": "remove_permissions_from_role",
       "do": "roles.removePermissions",
@@ -3319,6 +3707,46 @@
       "do": "tenants.get",
       "client": {"scope": {"project": "p", "environment": "e"}},
       "args": {"path": {"tenant_id": " "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "tenants.list/refuses-empty-search",
+      "operation": "list_tenants",
+      "do": "tenants.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"search": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "tenants.list/refuses-spaces-search",
+      "operation": "list_tenants",
+      "do": "tenants.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"search": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "tenants.listTenantUsers/refuses-empty-search",
+      "operation": "list_tenant_users",
+      "do": "tenants.listTenantUsers",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"tenant_id": "acme"}, "query": {"search": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "tenants.listTenantUsers/refuses-spaces-search",
+      "operation": "list_tenant_users",
+      "do": "tenants.listTenantUsers",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"tenant_id": "acme"}, "query": {"search": "  "}},
       "request": [],
       "reply": [],
       "fail": {"kind": "invalid_argument"}
@@ -3444,6 +3872,26 @@
       "fail": {"kind": "invalid_argument"}
     },
     {
+      "id": "userInvites.list/refuses-empty-search",
+      "operation": "list_user_invites",
+      "do": "userInvites.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"search": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "userInvites.list/refuses-spaces-search",
+      "operation": "list_user_invites",
+      "do": "userInvites.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"search": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
       "id": "userInvites.list/refuses-empty-tenant",
       "operation": "list_user_invites",
       "do": "userInvites.list",
@@ -3502,6 +3950,48 @@
       "request": [],
       "reply": [],
       "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "users.list/refuses-empty-search",
+      "operation": "list_users",
+      "do": "users.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"search": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "users.list/refuses-spaces-search",
+      "operation": "list_users",
+      "do": "users.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"search": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "users.list/refuses-empty-search_operator",
+      "operation": "list_users",
+      "do": "users.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"search_operator": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"},
+      "may_skip": ["typed"]
+    },
+    {
+      "id": "users.list/refuses-spaces-search_operator",
+      "operation": "list_users",
+      "do": "users.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"search_operator": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"},
+      "may_skip": ["typed"]
     },
     {
       "id": "users.unassignRole/refuses-blank-user_id",
@@ -3720,6 +4210,685 @@
       "may_skip": ["typed"]
     },
     {
+      "id": "groups.assignRoleToGroup/refuses-empty-GroupAddRole.resource_instance",
+      "operation": "assign_role_to_group",
+      "do": "groups.assignRoleToGroup",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "group-1"}, "body": {"resource": "document", "resource_instance": "", "role": "editor", "tenant": "acme"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "groups.assignRoleToGroup/refuses-spaces-GroupAddRole.resource_instance",
+      "operation": "assign_role_to_group",
+      "do": "groups.assignRoleToGroup",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "group-1"}, "body": {"resource": "document", "resource_instance": "  ", "role": "editor", "tenant": "acme"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "groups.assignRoleToGroup/refuses-empty-GroupAddRole.tenant",
+      "operation": "assign_role_to_group",
+      "do": "groups.assignRoleToGroup",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "group-1"}, "body": {"resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "groups.assignRoleToGroup/refuses-spaces-GroupAddRole.tenant",
+      "operation": "assign_role_to_group",
+      "do": "groups.assignRoleToGroup",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "group-1"}, "body": {"resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "groups.removeRoleFromGroup/refuses-empty-GroupAddRole.resource_instance",
+      "operation": "remove_role_from_group",
+      "do": "groups.removeRoleFromGroup",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "group-1"}, "body": {"resource": "document", "resource_instance": "", "role": "editor", "tenant": "acme"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "groups.removeRoleFromGroup/refuses-spaces-GroupAddRole.resource_instance",
+      "operation": "remove_role_from_group",
+      "do": "groups.removeRoleFromGroup",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "group-1"}, "body": {"resource": "document", "resource_instance": "  ", "role": "editor", "tenant": "acme"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "groups.removeRoleFromGroup/refuses-empty-GroupAddRole.tenant",
+      "operation": "remove_role_from_group",
+      "do": "groups.removeRoleFromGroup",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "group-1"}, "body": {"resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "groups.removeRoleFromGroup/refuses-spaces-GroupAddRole.tenant",
+      "operation": "remove_role_from_group",
+      "do": "groups.removeRoleFromGroup",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"group_instance_key": "group-1"}, "body": {"resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "roleAssignments.assign/refuses-empty-RoleAssignmentCreate.resource_instance",
+      "operation": "assign_role",
+      "do": "roleAssignments.assign",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"role": "editor", "user": "ann", "resource_instance": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "roleAssignments.assign/refuses-spaces-RoleAssignmentCreate.resource_instance",
+      "operation": "assign_role",
+      "do": "roleAssignments.assign",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"role": "editor", "user": "ann", "resource_instance": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "roleAssignments.assign/refuses-empty-RoleAssignmentCreate.tenant",
+      "operation": "assign_role",
+      "do": "roleAssignments.assign",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"role": "editor", "user": "ann", "tenant": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "roleAssignments.assign/refuses-spaces-RoleAssignmentCreate.tenant",
+      "operation": "assign_role",
+      "do": "roleAssignments.assign",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"role": "editor", "user": "ann", "tenant": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "roleAssignments.bulkAssign/refuses-empty-RoleAssignmentCreate.resource_instance",
+      "operation": "bulk_assign_role",
+      "do": "roleAssignments.bulkAssign",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": [{"role": "editor", "user": "ann", "resource_instance": ""}]},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "roleAssignments.bulkAssign/refuses-spaces-RoleAssignmentCreate.resource_instance",
+      "operation": "bulk_assign_role",
+      "do": "roleAssignments.bulkAssign",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": [{"role": "editor", "user": "ann", "resource_instance": "  "}]},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "roleAssignments.bulkAssign/refuses-empty-RoleAssignmentCreate.tenant",
+      "operation": "bulk_assign_role",
+      "do": "roleAssignments.bulkAssign",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": [{"role": "editor", "user": "ann", "tenant": ""}]},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "roleAssignments.bulkAssign/refuses-spaces-RoleAssignmentCreate.tenant",
+      "operation": "bulk_assign_role",
+      "do": "roleAssignments.bulkAssign",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": [{"role": "editor", "user": "ann", "tenant": "  "}]},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "roleAssignments.bulkUnassign/refuses-empty-RoleAssignmentRemove.resource_instance",
+      "operation": "bulk_unassign_role",
+      "do": "roleAssignments.bulkUnassign",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": [{"role": "editor", "tenant": "acme", "user": "ann", "resource_instance": ""}]},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "roleAssignments.bulkUnassign/refuses-spaces-RoleAssignmentRemove.resource_instance",
+      "operation": "bulk_unassign_role",
+      "do": "roleAssignments.bulkUnassign",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": [{"role": "editor", "tenant": "acme", "user": "ann", "resource_instance": "  "}]},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "roleAssignments.bulkUnassign/refuses-empty-RoleAssignmentRemove.tenant",
+      "operation": "bulk_unassign_role",
+      "do": "roleAssignments.bulkUnassign",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": [{"role": "editor", "tenant": "", "user": "ann"}]},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "roleAssignments.bulkUnassign/refuses-spaces-RoleAssignmentRemove.tenant",
+      "operation": "bulk_unassign_role",
+      "do": "roleAssignments.bulkUnassign",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": [{"role": "editor", "tenant": "  ", "user": "ann"}]},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "roleAssignments.unassign/refuses-empty-RoleAssignmentRemove.resource_instance",
+      "operation": "unassign_role",
+      "do": "roleAssignments.unassign",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"role": "editor", "tenant": "acme", "user": "ann", "resource_instance": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "roleAssignments.unassign/refuses-spaces-RoleAssignmentRemove.resource_instance",
+      "operation": "unassign_role",
+      "do": "roleAssignments.unassign",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"role": "editor", "tenant": "acme", "user": "ann", "resource_instance": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "roleAssignments.unassign/refuses-empty-RoleAssignmentRemove.tenant",
+      "operation": "unassign_role",
+      "do": "roleAssignments.unassign",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"role": "editor", "tenant": "", "user": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "roleAssignments.unassign/refuses-spaces-RoleAssignmentRemove.tenant",
+      "operation": "unassign_role",
+      "do": "roleAssignments.unassign",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"role": "editor", "tenant": "  ", "user": "ann"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "userInvites.create/refuses-empty-UserInviteCreate.resource_instance_id",
+      "operation": "create_user_invite",
+      "do": "userInvites.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"email": "ann@example.com", "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001", "resource_instance_id": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "userInvites.create/refuses-spaces-UserInviteCreate.resource_instance_id",
+      "operation": "create_user_invite",
+      "do": "userInvites.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"email": "ann@example.com", "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001", "resource_instance_id": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "userInvites.create/refuses-empty-UserInviteCreate.tenant_id",
+      "operation": "create_user_invite",
+      "do": "userInvites.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"email": "ann@example.com", "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "userInvites.create/refuses-spaces-UserInviteCreate.tenant_id",
+      "operation": "create_user_invite",
+      "do": "userInvites.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"email": "ann@example.com", "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "userInvites.update/refuses-empty-UserInviteUpdate.resource_instance_id",
+      "operation": "update_user_invite",
+      "do": "userInvites.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_invite_id": "invite-1"}, "body": {"email": "ann@example.com", "first_name": null, "key": null, "last_name": null, "resource_instance_id": "", "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "userInvites.update/refuses-spaces-UserInviteUpdate.resource_instance_id",
+      "operation": "update_user_invite",
+      "do": "userInvites.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_invite_id": "invite-1"}, "body": {"email": "ann@example.com", "first_name": null, "key": null, "last_name": null, "resource_instance_id": "  ", "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "userInvites.update/refuses-empty-UserInviteUpdate.tenant_id",
+      "operation": "update_user_invite",
+      "do": "userInvites.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_invite_id": "invite-1"}, "body": {"email": "ann@example.com", "first_name": null, "key": null, "last_name": null, "resource_instance_id": null, "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "userInvites.update/refuses-spaces-UserInviteUpdate.tenant_id",
+      "operation": "update_user_invite",
+      "do": "userInvites.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_invite_id": "invite-1"}, "body": {"email": "ann@example.com", "first_name": null, "key": null, "last_name": null, "resource_instance_id": null, "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "tenants.addUser/refuses-empty-UserRoleCreate.resource_instance",
+      "operation": "add_user_to_tenant",
+      "do": "tenants.addUser",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"tenant_id": "acme"}, "body": {"key": "item-1", "role_assignments": [{"role": "editor", "resource_instance": ""}]}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "tenants.addUser/refuses-spaces-UserRoleCreate.resource_instance",
+      "operation": "add_user_to_tenant",
+      "do": "tenants.addUser",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"tenant_id": "acme"}, "body": {"key": "item-1", "role_assignments": [{"role": "editor", "resource_instance": "  "}]}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "tenants.addUser/refuses-empty-UserRoleCreate.tenant",
+      "operation": "add_user_to_tenant",
+      "do": "tenants.addUser",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"tenant_id": "acme"}, "body": {"key": "item-1", "role_assignments": [{"role": "editor", "tenant": ""}]}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "tenants.addUser/refuses-spaces-UserRoleCreate.tenant",
+      "operation": "add_user_to_tenant",
+      "do": "tenants.addUser",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"tenant_id": "acme"}, "body": {"key": "item-1", "role_assignments": [{"role": "editor", "tenant": "  "}]}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "users.assignRole/refuses-empty-UserRoleCreate.resource_instance",
+      "operation": "assign_role_to_user",
+      "do": "users.assignRole",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_id": "ann"}, "body": {"role": "editor", "resource_instance": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "users.assignRole/refuses-spaces-UserRoleCreate.resource_instance",
+      "operation": "assign_role_to_user",
+      "do": "users.assignRole",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_id": "ann"}, "body": {"role": "editor", "resource_instance": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "users.assignRole/refuses-empty-UserRoleCreate.tenant",
+      "operation": "assign_role_to_user",
+      "do": "users.assignRole",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_id": "ann"}, "body": {"role": "editor", "tenant": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "users.assignRole/refuses-spaces-UserRoleCreate.tenant",
+      "operation": "assign_role_to_user",
+      "do": "users.assignRole",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_id": "ann"}, "body": {"role": "editor", "tenant": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "users.bulkCreate/refuses-empty-UserRoleCreate.resource_instance",
+      "operation": "bulk_create_users",
+      "do": "users.bulkCreate",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": [{"key": "item-1", "role_assignments": [{"role": "editor", "resource_instance": ""}]}]},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "users.bulkCreate/refuses-spaces-UserRoleCreate.resource_instance",
+      "operation": "bulk_create_users",
+      "do": "users.bulkCreate",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": [{"key": "item-1", "role_assignments": [{"role": "editor", "resource_instance": "  "}]}]},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "users.bulkCreate/refuses-empty-UserRoleCreate.tenant",
+      "operation": "bulk_create_users",
+      "do": "users.bulkCreate",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": [{"key": "item-1", "role_assignments": [{"role": "editor", "tenant": ""}]}]},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "users.bulkCreate/refuses-spaces-UserRoleCreate.tenant",
+      "operation": "bulk_create_users",
+      "do": "users.bulkCreate",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": [{"key": "item-1", "role_assignments": [{"role": "editor", "tenant": "  "}]}]},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "users.bulkReplace/refuses-empty-UserRoleCreate.resource_instance",
+      "operation": "bulk_replace_users",
+      "do": "users.bulkReplace",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": [{"key": "item-1", "role_assignments": [{"role": "editor", "resource_instance": ""}]}]},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "users.bulkReplace/refuses-spaces-UserRoleCreate.resource_instance",
+      "operation": "bulk_replace_users",
+      "do": "users.bulkReplace",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": [{"key": "item-1", "role_assignments": [{"role": "editor", "resource_instance": "  "}]}]},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "users.bulkReplace/refuses-empty-UserRoleCreate.tenant",
+      "operation": "bulk_replace_users",
+      "do": "users.bulkReplace",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": [{"key": "item-1", "role_assignments": [{"role": "editor", "tenant": ""}]}]},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "users.bulkReplace/refuses-spaces-UserRoleCreate.tenant",
+      "operation": "bulk_replace_users",
+      "do": "users.bulkReplace",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": [{"key": "item-1", "role_assignments": [{"role": "editor", "tenant": "  "}]}]},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "users.create/refuses-empty-UserRoleCreate.resource_instance",
+      "operation": "create_user",
+      "do": "users.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"key": "item-1", "role_assignments": [{"role": "editor", "resource_instance": ""}]}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "users.create/refuses-spaces-UserRoleCreate.resource_instance",
+      "operation": "create_user",
+      "do": "users.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"key": "item-1", "role_assignments": [{"role": "editor", "resource_instance": "  "}]}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "users.create/refuses-empty-UserRoleCreate.tenant",
+      "operation": "create_user",
+      "do": "users.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"key": "item-1", "role_assignments": [{"role": "editor", "tenant": ""}]}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "users.create/refuses-spaces-UserRoleCreate.tenant",
+      "operation": "create_user",
+      "do": "users.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"key": "item-1", "role_assignments": [{"role": "editor", "tenant": "  "}]}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "users.sync/refuses-empty-UserRoleCreate.resource_instance",
+      "operation": "replace_user",
+      "do": "users.sync",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"key": "item-1", "role_assignments": [{"role": "editor", "resource_instance": ""}]}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "users.sync/refuses-spaces-UserRoleCreate.resource_instance",
+      "operation": "replace_user",
+      "do": "users.sync",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"key": "item-1", "role_assignments": [{"role": "editor", "resource_instance": "  "}]}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "users.sync/refuses-empty-UserRoleCreate.tenant",
+      "operation": "replace_user",
+      "do": "users.sync",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"key": "item-1", "role_assignments": [{"role": "editor", "tenant": ""}]}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "users.sync/refuses-spaces-UserRoleCreate.tenant",
+      "operation": "replace_user",
+      "do": "users.sync",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"key": "item-1", "role_assignments": [{"role": "editor", "tenant": "  "}]}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "users.unassignRole/refuses-empty-UserRoleRemove.resource_instance",
+      "operation": "unassign_role_from_user",
+      "do": "users.unassignRole",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_id": "ann"}, "body": {"role": "editor", "tenant": "acme", "resource_instance": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "users.unassignRole/refuses-spaces-UserRoleRemove.resource_instance",
+      "operation": "unassign_role_from_user",
+      "do": "users.unassignRole",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_id": "ann"}, "body": {"role": "editor", "tenant": "acme", "resource_instance": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "users.unassignRole/refuses-empty-UserRoleRemove.tenant",
+      "operation": "unassign_role_from_user",
+      "do": "users.unassignRole",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_id": "ann"}, "body": {"role": "editor", "tenant": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "users.unassignRole/refuses-spaces-UserRoleRemove.tenant",
+      "operation": "unassign_role_from_user",
+      "do": "users.unassignRole",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_id": "ann"}, "body": {"role": "editor", "tenant": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "apiKeys.get/refuses-the-key-scope",
+      "operation": "get_api_key",
+      "do": "apiKeys.get",
+      "args": {"path": {"api_key_id": "scope"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resourceInstances.get/refuses-the-key-detailed",
+      "operation": "get_resource_instance",
+      "do": "resourceInstances.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"instance_id": "detailed"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resourceInstances.get/pdp-refuses-the-key-detailed",
+      "operation": "forward_remaining_requests",
+      "do": "resourceInstances.get",
+      "client": {"facts_via_pdp": true},
+      "args": {"path": {"instance_id": "detailed"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resourceInstances.get/takes-detailed-with-its-resource",
+      "operation": "get_resource_instance",
+      "do": "resourceInstances.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"instance_id": "document:detailed"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/resource_instances/document%3Adetailed"},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "tenant": "acme", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "tenant": "acme", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "resourceInstances.update/takes-the-key-detailed",
+      "operation": "update_resource_instance",
+      "do": "resourceInstances.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"instance_id": "detailed"}, "body": {}},
+      "request": {"server": "api", "method": "PATCH", "target": "/v2/facts/p/e/resource_instances/detailed", "body": {}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "tenant": "acme", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource": "document", "resource_id": "89329d25-0000-4000-8000-000000000001", "tenant": "acme", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "resourceInstances.delete/takes-the-key-detailed",
+      "operation": "delete_resource_instance",
+      "do": "resourceInstances.delete",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"instance_id": "detailed"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/facts/p/e/resource_instances/detailed"},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "tenants.listTenantUsers/empty-role",
+      "operation": "list_tenant_users",
+      "do": "tenants.listTenantUsers",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"tenant_id": "acme"}, "query": {"role": ""}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/tenants/acme/users?role=&page=1"},
+      "reply": {"status": 200, "body": {"data": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "users.list/empty-role",
+      "operation": "list_users",
+      "do": "users.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"role": ""}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users?role=&page=1"},
+      "reply": {"status": 200, "body": {"data": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}], "total_count": 7, "page_count": 4}
+    },
+    {
       "id": "accessRequests.approve/refuses-a-role",
       "operation": "approve_access_request",
       "do": "accessRequests.approve",
@@ -3768,6 +4937,224 @@
       "request": {"server": "api", "method": "POST", "target": "/v2/facts/p/e/proxy_configs", "body": {"key": "item-1", "name": "The name", "secret": {"X-Key": "opaque-credential"}, "auth_mechanism": "Headers"}},
       "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": null, "updated_at": "2026-02-03T04:05:06.123456Z"}},
       "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": null, "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "proxyConfigs.create/refuses-an-empty-token",
+      "operation": "create_proxy_config",
+      "do": "proxyConfigs.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"key": "item-1", "name": "The name", "secret": "", "auth_mechanism": "Bearer"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "proxyConfigs.create/refuses-a-blank-token",
+      "operation": "create_proxy_config",
+      "do": "proxyConfigs.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"key": "item-1", "name": "The name", "secret": "  ", "auth_mechanism": "Bearer"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "proxyConfigs.create/refuses-an-empty-login",
+      "operation": "create_proxy_config",
+      "do": "proxyConfigs.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"key": "item-1", "name": "The name", "secret": ":", "auth_mechanism": "Basic"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "proxyConfigs.create/refuses-a-blank-login",
+      "operation": "create_proxy_config",
+      "do": "proxyConfigs.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"key": "item-1", "name": "The name", "secret": "  :  ", "auth_mechanism": "Basic"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "proxyConfigs.create/refuses-no-headers",
+      "operation": "create_proxy_config",
+      "do": "proxyConfigs.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"key": "item-1", "name": "The name", "secret": {}, "auth_mechanism": "Headers"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "proxyConfigs.create/refuses-an-empty-header",
+      "operation": "create_proxy_config",
+      "do": "proxyConfigs.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"key": "item-1", "name": "The name", "secret": {"X-Region": "eu", "X-Key": ""}, "auth_mechanism": "Headers"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "proxyConfigs.create/refuses-a-blank-header",
+      "operation": "create_proxy_config",
+      "do": "proxyConfigs.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"key": "item-1", "name": "The name", "secret": {"X-Key": "  "}, "auth_mechanism": "Headers"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "proxyConfigs.create/takes-a-user-alone",
+      "operation": "create_proxy_config",
+      "do": "proxyConfigs.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"key": "item-1", "name": "The name", "secret": "key:", "auth_mechanism": "Basic"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/p/e/proxy_configs", "body": {"auth_mechanism": "Basic", "key": "item-1", "name": "The name", "secret": "key:"}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": null, "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": null, "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "proxyConfigs.create/takes-a-password-alone",
+      "operation": "create_proxy_config",
+      "do": "proxyConfigs.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"key": "item-1", "name": "The name", "secret": ":key", "auth_mechanism": "Basic"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/p/e/proxy_configs", "body": {"auth_mechanism": "Basic", "key": "item-1", "name": "The name", "secret": ":key"}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": null, "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": null, "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "proxyConfigs.update/refuses-an-empty-token",
+      "operation": "update_proxy_config",
+      "do": "proxyConfigs.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"proxy_config_id": "proxy-config-1"}, "body": {"auth_mechanism": "Bearer", "secret": ""}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "proxyConfigs.update/refuses-a-blank-token",
+      "operation": "update_proxy_config",
+      "do": "proxyConfigs.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"proxy_config_id": "proxy-config-1"}, "body": {"auth_mechanism": "Bearer", "secret": "  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "proxyConfigs.update/refuses-an-empty-login",
+      "operation": "update_proxy_config",
+      "do": "proxyConfigs.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"proxy_config_id": "proxy-config-1"}, "body": {"auth_mechanism": "Basic", "secret": ":"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "proxyConfigs.update/refuses-a-blank-login",
+      "operation": "update_proxy_config",
+      "do": "proxyConfigs.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"proxy_config_id": "proxy-config-1"}, "body": {"auth_mechanism": "Basic", "secret": "  :  "}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "proxyConfigs.update/refuses-no-headers",
+      "operation": "update_proxy_config",
+      "do": "proxyConfigs.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"proxy_config_id": "proxy-config-1"}, "body": {"auth_mechanism": "Headers", "secret": {}}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "proxyConfigs.update/refuses-an-empty-header",
+      "operation": "update_proxy_config",
+      "do": "proxyConfigs.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"proxy_config_id": "proxy-config-1"}, "body": {"auth_mechanism": "Headers", "secret": {"X-Region": "eu", "X-Key": ""}}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "proxyConfigs.update/refuses-a-blank-header",
+      "operation": "update_proxy_config",
+      "do": "proxyConfigs.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"proxy_config_id": "proxy-config-1"}, "body": {"auth_mechanism": "Headers", "secret": {"X-Key": "  "}}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "proxyConfigs.update/takes-a-user-alone",
+      "operation": "update_proxy_config",
+      "do": "proxyConfigs.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"proxy_config_id": "proxy-config-1"}, "body": {"auth_mechanism": "Basic", "secret": "key:"}},
+      "request": {"server": "api", "method": "PATCH", "target": "/v2/facts/p/e/proxy_configs/proxy-config-1", "body": {"auth_mechanism": "Basic", "secret": "key:"}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": null, "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": null, "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "proxyConfigs.update/takes-a-password-alone",
+      "operation": "update_proxy_config",
+      "do": "proxyConfigs.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"proxy_config_id": "proxy-config-1"}, "body": {"auth_mechanism": "Basic", "secret": ":key"}},
+      "request": {"server": "api", "method": "PATCH", "target": "/v2/facts/p/e/proxy_configs/proxy-config-1", "body": {"auth_mechanism": "Basic", "secret": ":key"}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": null, "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "secret": null, "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "policyGuards.createRule/rule-for-a-role",
+      "operation": "create_policy_guard_rule",
+      "do": "policyGuards.createRule",
+      "args": {"path": {"policy_guard_scope_id": "scope-1"}, "body": {"action_key": "read", "is_allowed": true, "resource_key": "document", "role_key": "editor"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/policy_guards/scopes/scope-1/rules", "body": {"action_key": "read", "is_allowed": true, "resource_key": "document", "role_key": "editor"}},
+      "reply": {"status": 200, "body": {"status": "processing", "task_id": "task-id-1"}},
+      "ok": {"status": "processing", "task_id": "task-id-1"}
+    },
+    {
+      "id": "policyGuards.deleteRule/rule-for-a-role",
+      "operation": "delete_policy_guard_rule",
+      "do": "policyGuards.deleteRule",
+      "args": {"path": {"policy_guard_scope_id": "scope-1"}, "body": {"action_key": "read", "resource_key": "document", "role_key": "editor"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/policy_guards/scopes/scope-1/rules", "body": {"action_key": "read", "resource_key": "document", "role_key": "editor"}},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "conditionSets.create/refuses-a-resource-without-a-type",
+      "operation": "create_condition_set",
+      "do": "conditionSets.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"key": "item-1", "name": "The name", "resource_id": "document"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "conditionSets.create/refuses-a-resource-of-a-user-set",
+      "operation": "create_condition_set",
+      "do": "conditionSets.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"key": "item-1", "name": "The name", "resource_id": "document", "type": "userset"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
     }
   ]
 }

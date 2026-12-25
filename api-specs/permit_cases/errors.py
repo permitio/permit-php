@@ -35,6 +35,10 @@ _REPORT = {
     "surface": None,
 }
 _SENT = "sent-by-the-caller"
+# Where the fields that the server refused can be: in one of two objects, under three names.
+_OBJECTS = {"detail": "detail", "information": "additional_info"}
+# By the name in the ID of the case.
+_LISTS = {"errors": "errors", "error-entries": "error", "reports": "reports"}
 # Bodies that hold no error of the API. The SDK must not show them.
 _UNKNOWN = {
     "html": "<html>private-text</html>",
@@ -61,6 +65,7 @@ def cases(maker: Calls) -> list[Json]:
         for status in (301, 302, 303, 307, 308)
     ]
     found += [_fails(get, f"body-{name}", *row) for name, row in _bodies().items()]
+    found += [_fails(get, f"body-{name}", *row) for name, row in _refused_fields().items()]
     found += [_unknown(get, name, text) for name, text in _UNKNOWN.items()]
     found += [{**_fails(get, f"body-{name}", *row), "hides": [_SENT]} for name, row in _echoes()]
     closed = {**get, "client": {**get["client"], "api_url": "http://127.0.0.1:1"}}
@@ -142,7 +147,6 @@ def _bodies() -> dict[str, tuple[Json, Json]]:
         {"loc": ["body", "key"], "msg": "too long", "type": "value_error"},
     ]
     detail = ["body.0.email", "not valid", "body.key", "too long"]
-    named = {"error-0": {"message": "Field required", "location": ["conditions", 0, "a"]}}
     header = {"X-Request-ID": "request-2"}
 
     def reply(status: int, body: Any, headers: Json | None = None) -> Json:
@@ -185,8 +189,27 @@ def _bodies() -> dict[str, tuple[Json, Json]]:
             reply(403, {"detail": {"error": "It is built in"}}),
             {"kind": "forbidden", "says": ["It is built in"]},
         ),
-        "errors-in-detail": (
-            reply(400, {"detail": {"errors": named}}),
-            {"kind": "api", "says": ["conditions.0.a", "Field required"]},
-        ),
     }
+
+
+def _refused_fields() -> dict[str, tuple[Json, Json]]:
+    """Returns each place of the refused fields, as an object with names and as a list.
+
+    Each place has another of the keys that an entry can have.
+    """
+    entries = {
+        "errors": {"location": ["conditions", 0, "a"], "message": "Field required"},
+        "error": {"loc": ["conditions", 0, "a"], "msg": "Field required"},
+        "reports": {"reference": "conditions.0.a", "message": "Field required"},
+    }
+    failure = {"kind": "api", "says": ["conditions.0.a", "Field required"]}
+    found = {}
+    for where, field in _OBJECTS.items():
+        for what, name in _LISTS.items():
+            for form, value in {
+                "": {"error-0": entries[name]},
+                "-as-list": [entries[name]],
+            }.items():
+                reply = {"status": 400, "body": {field: {name: value}}}
+                found[f"{what}-in-{where}{form}"] = (reply, failure)
+    return found

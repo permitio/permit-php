@@ -168,7 +168,7 @@ SDK. Do not take a setting from an environment variable.
 | --- | --- |
 | `api_key`, `api_url`, `pdp_url` | A text that replaces the one above |
 | `scope` | `{"project": "p", "environment": "e"}`. `environment` can be absent. Without `scope`, the client asks the API which scope the key has, and the case expects that request. |
-| `timeout_ms`, `api_timeout_ms`, `pdp_timeout_ms` | The timeout of a call in milliseconds: of every call, of calls to the API, of calls to the PDP |
+| `timeout_ms`, `api_timeout_ms`, `pdp_timeout_ms` | The timeout of a call in milliseconds: of every call, of calls to the API, of calls to the PDP. A call for facts has the one of the API, also through the PDP container. |
 | `retry` | `false`: never send a request again. Or `{"attempts": 4, "backoff_ms": 1}`: `attempts` counts the first request too, so this is 3 retries. |
 | `facts_via_pdp` | `true`: facts go through the PDP container |
 | `wait_for_sync` | `{"ms": 1500, "policy": "fail"}`: the wait for a change. `policy` is `ignore` or `fail`, and can be absent. |
@@ -189,7 +189,7 @@ If a setting has another unit in the SDK, such as seconds, the runner converts i
 | Part | Contents |
 | --- | --- |
 | `path` | The keys of the path, such as `{"user_id": "ann"}` |
-| `query` | The filters, `page`, `per_page`, and arguments such as `wait`. A parameter that takes several values is a list. `attr_tier` is the filter for the attribute `tier`. A filter that is `null` or `[]` was given by the caller, so the runner passes it on, and the SDK refuses it. |
+| `query` | The filters, `page`, `per_page`, and arguments such as `wait`. A parameter that takes several values is a list. `attr_tier` is the filter for the attribute `tier`. A filter that is `null`, `[]` or a blank text was given by the caller, so the runner passes it on, and the SDK refuses it. The filter `role` can be an empty text for the two methods that list users. |
 | `body` | The body. For an argument with a `key` it has the value under that name, and a point in the key leads into an object: `action.name` is `{"action": {"name": …}}`. For a body with the form `wrapped_list` it is the list that the caller gives. |
 | `token` | The credential of a call that does not use the API key |
 
@@ -369,7 +369,10 @@ place of a text. A runner may skip a case only if `may_skip` of the case has the
 - A method, a setting or an iterator that the SDK does not have is no reason. The case fails.
 - `typed` is also the reason for `null` as a filter if the language cannot tell it from a filter that was not
   given, such as C++ with an empty `std::optional`. If the language can, the SDK refuses it, and the runner
-  plays the case. No case with an empty list as a filter can be skipped.
+  plays the case. No case with an empty list as a filter can be skipped. A blank text can be skipped only
+  for a filter with the type `enum`, if the language has no way to give such a value.
+- `null_left_out` is no reason for a field that an SDK has to refuse as null, such as
+  `resource_instance_id` of `UserInviteCreate`, or as the tenant of a role.
 
 ## The reference stub server
 
@@ -453,7 +456,23 @@ played with it: it skips 121 for the reasons `typed` and `valid_text`, and diffe
 
 It also does not return `page_count` of a page, so that number was not compared.
 
-These cases are newer, and were not played with it: `refuses-empty-list-in-<filter>`,
-`refuses-null-in-<filter>`, `users.getAssignedRoles/refuses-null-tenant` and
-`permit.getUserPermissions/null-tenants`. In the Java SDK 3.0, an empty list does not filter a list call, so
-it differs in the ten cases with an empty list.
+These cases are newer, and were not played with it. The last column says what it does:
+
+| Cases | Java SDK 3.0 |
+| --- | --- |
+| `refuses-null-in-<filter>`, `users.getAssignedRoles/refuses-null-user` and `/refuses-null-tenant`, `permit.getUserPermissions/null-tenants` | Refuses them too |
+| `refuses-empty-list-in-<filter>` | Differs: an empty list does not filter a list call |
+| `refuses-empty-<filter>` and `refuses-spaces-<filter>` of `apiKeys.list`, `auditLogs.list` and `conditionSetRules.list`, and of the filters `search`, `search_operator`, `status` and `type` of the other lists | Differs: sends the text. It refuses a blank `search` of the resource instances, as in the older cases. |
+| `refuses-empty-<model>.<field>`, `refuses-spaces-<model>.<field>` | Differs: sends the text |
+| `userInvites.create/refuses-null-UserInviteCreate.resource_instance_id` | Refuses it too |
+| `auditLogs.list/only-timestamp_from`, `/only-timestamp_to` | Cannot be written: it takes both times or none |
+| `apiKeys.get/refuses-the-key-scope`, `resourceInstances.get/refuses-the-key-detailed`, `/pdp-refuses-the-key-detailed` | Differs: sends the request |
+| `takes-the-key-detailed`, `takes-detailed-with-its-resource`, `empty-role`, `rule-for-a-role`, `empty-settings`, `starts-at-a-page`, `property-tenant` | Does the same |
+| `timeout-of-the-pdp`, `no-timeout-of-the-api`, `no-timeout-of-the-pdp`, `pdp-timeout-of-the-api`, `pdp-no-timeout-of-the-pdp` | Does the same |
+| `users.get/body-…-in-detail`, `/body-…-in-information`, `/day-that-does-not-exist` | Does the same |
+| `conditionSets.create/refuses-a-resource-without-a-type`, `/refuses-a-resource-of-a-user-set` | Differs: sends the request |
+| `proxyConfigs.create/refuses-…` and `proxyConfigs.update/refuses-…` for a blank token, login or header, and for no headers | Differs: sends the request |
+| `takes-a-user-alone`, `takes-a-password-alone` | Does the same |
+| `userInvites.approve/hides-the-text-of-the-reply` | Not compared yet |
+| `roleAssignments.assign/conflict-first`, `/conflict-after-429`, `/conflict-after-503` | Does the same |
+

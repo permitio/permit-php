@@ -17,7 +17,7 @@ class Use:
         reply: whether a reply can hold it.
         released: whether a call that is not early access holds it.
         sent_by: the calls whose body it is.
-        returned_by: the calls whose reply it is.
+        returned_by: the calls that return it to the caller.
         parents: the schemas that hold it.
     """
 
@@ -36,12 +36,18 @@ class Use:
 
 
 class Uses:
-    """The schemas of one spec that the covered operations hold, each with its use."""
+    """The schemas of one spec that the covered operations hold, each with its use.
 
-    def __init__(self, view: SpecView) -> None:
+    Args:
+        view: the spec.
+        only: the one model that a call returns, for each call whose reply has several forms.
+    """
+
+    def __init__(self, view: SpecView, only: dict[str, str]) -> None:
         self.of: dict[str, Use] = {}
         self.roots: set[str] = set()
         self._view = view
+        self._only = only
         for call, definition in view.part.calls.items():
             self._find_uses(call, definition)
 
@@ -57,10 +63,15 @@ class Uses:
             self._visit(name, Use(request=True, released=released), set())
             for sent in self._seen_by_callers(name):
                 self.of[sent].sent_by.add(call)
-        for status, reply in definition["responses"].items():
-            for name in self._root_names(reply) if status.startswith("2") else ():
-                self.roots.add(name)
-                self._visit(name, Use(reply=True, released=released), set())
+        replies = [
+            reply for status, reply in definition["responses"].items() if status.startswith("2")
+        ]
+        # A call with a reply that can have no body returns nothing.
+        returns = all(contract.JSON in reply.get("content", {}) for reply in replies)
+        for name in [name for reply in replies for name in self._root_names(reply)]:
+            self.roots.add(name)
+            self._visit(name, Use(reply=True, released=released), set())
+            if returns and self._only.get(call) in (None, self._view.rule(name).get("name")):
                 for returned in self._seen_by_callers(name):
                     self.of[returned].returned_by.add(call)
 

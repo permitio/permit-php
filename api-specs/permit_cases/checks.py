@@ -7,6 +7,7 @@ from typing import Any
 
 from permit_cases import marks
 from permit_cases.decisions import SHORTEST, Decision, Decisions
+from permit_cases.retries import ENDS_LATER, STALLED
 from permit_specs.jsontext import Json
 
 _CHECKS = [row for row in SHORTEST if row.do.startswith("permit.")]
@@ -171,6 +172,7 @@ def cases(maker: Decisions) -> list[Json]:
         *_nulls(maker, calls),
         *_only_the_container(maker, calls),
         *_headers(maker, calls),
+        *_timeouts(maker, calls["check"]),
     ]
 
 
@@ -266,6 +268,15 @@ def _lost(maker: Decisions, row: Decision) -> list[Json]:
         maker.fails(row, "cut-body", {**client, "reply": ["cut", "cut"], **lost}),
         maker.fails(row, "stalled-body", {**late, "fail": {"kind": "timeout"}}),
         maker.case(row, "again-after-failures", **passing),
+    ]
+
+
+def _timeouts(maker: Decisions, check: Decision) -> list[Json]:
+    """A check has the timeout of the calls to the PDP, and not the one of those to the API."""
+    api = {"api_timeout_ms": 300, "retry": False}
+    return [
+        maker.fails(check, "timeout-of-the-pdp", {"client": {"pdp_timeout_ms": 300}, **STALLED}),
+        maker.fails(check, "no-timeout-of-the-api", {"client": api, **ENDS_LATER}),
     ]
 
 

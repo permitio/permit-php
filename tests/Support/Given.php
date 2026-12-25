@@ -31,7 +31,7 @@ final readonly class Given
     }
 
     /**
-     * Returns a field that is sent as null if it has no value.
+     * Returns a field that has null as its default.
      *
      * @template T
      * @param callable(mixed, string): T $read
@@ -69,23 +69,5 @@ final readonly class Given
         return \array_key_exists($name, $this->in->all())
             ? $this->in->optional($name, $read)
             : $default;
-    }
-
-    /**
-     * Returns a field for which null means that it is left out.
-     *
-     * @template T
-     * @param callable(mixed, string): T $read
-     * @return T|null
-     * @throws Unsupported If the case sends null
-     */
-    public function leftOut(string $name, callable $read): mixed
-    {
-        $value = $this->in->optional($name, $read);
-        if ($value === null && \array_key_exists($name, $this->in->all())) {
-            throw new Unsupported('null_left_out');
-        }
-
-        return $value;
     }
 }

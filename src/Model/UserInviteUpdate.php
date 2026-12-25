@@ -60,10 +60,13 @@ final readonly class UserInviteUpdate extends Model
             'first_name' => $this->firstName,
             'key' => $this->key,
             'last_name' => $this->lastName,
-            'resource_instance_id' => $this->resourceInstanceId,
+            'resource_instance_id' => Write::filled(
+                'resourceInstanceId',
+                $this->resourceInstanceId,
+            ),
             'role_id' => $this->roleId,
             'status' => $this->status,
-            'tenant_id' => $this->tenantId,
+            'tenant_id' => Write::filled('tenantId', $this->tenantId),
         ];
     }
 }

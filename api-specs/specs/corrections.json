@@ -4,7 +4,7 @@
       "id": "elements-login-missing",
       "spec": "control-plane",
       "ticket": "PER-16342",
-      "reason": "The spec leaves out the Elements login route, which every Permit SDK calls. Its two models were checked against the API by the Node SDK on 2026-12-15, and the null fields of the reply on 2026-12-22.",
+      "reason": "The spec leaves out the Elements login route, which every Permit SDK calls. In the reply to a refused login, the tokens are null.",
       "changes": [
         {
           "path": "/paths/~1v2~1auth~1elements_login_as",
@@ -364,7 +364,7 @@
       "id": "role-assignment-status",
       "spec": "control-plane",
       "ticket": "PER-16342",
-      "reason": "The API answers 201 when it assigns a role. The spec lists only 200. Measured on 2026-12-22.",
+      "reason": "The API answers 201 when it assigns a role. The spec lists only 200.",
       "changes": [
         {
           "path": "/paths/~1v2~1facts~1{proj_id}~1{env_id}~1role_assignments/post/responses/201",
@@ -398,7 +398,7 @@
       "id": "webhook-update-url",
       "spec": "control-plane",
       "ticket": "PER-16342",
-      "reason": "The spec calls the URL optional. The API replaces the whole webhook, so it needs the URL. Measured on 2026-12-22.",
+      "reason": "The spec calls the URL optional. The API replaces the whole webhook, so it needs the URL.",
       "changes": [
         {
           "path": "/components/schemas/WebhookUpdate/required",
@@ -548,7 +548,7 @@
       "id": "pdp-user-names",
       "spec": "pdp-container",
       "ticket": "PER-17117",
-      "reason": "The PDP reads first_name and last_name, and drops the names that the spec lists. Measured on 2026-12-22 with permitio/pdp-v2:0.9.17.",
+      "reason": "The PDP reads first_name and last_name, and drops the names that the spec lists.",
       "changes": [
         {
           "path": "/components/schemas/User/properties/firstName",
@@ -584,8 +584,12 @@
       "id": "pdp-user-permissions-required",
       "spec": "pdp-container",
       "ticket": "PER-21957",
-      "reason": "Every entry of a user permissions reply has permissions: the PDP fails when the policy leaves them out. Measured on 2026-12-22 with permitio/pdp-v2:0.9.17.",
+      "reason": "Every entry of a user permissions reply has permissions: the PDP fails when the policy leaves them out. An entry without roles has none, so an SDK gives an empty list.",
       "changes": [
+        {
+          "path": "/components/schemas/_UserPermissionsResult/properties/roles/default",
+          "value": []
+        },
         {
           "path": "/components/schemas/_UserPermissionsResult/required",
           "value": [
@@ -676,7 +680,7 @@
       "id": "resource-role-filter-text",
       "spec": "control-plane",
       "ticket": "PER-21965",
-      "reason": "The list of the roles of a resource has no filter by attribute. Read in the source of the API on 2026-12-23.",
+      "reason": "The list of the roles of a resource has no filter by attribute.",
       "changes": [
         {
           "path": "/components/schemas/ResourceRoleCreate/properties/attributes/description",
@@ -704,7 +708,7 @@
       "id": "guard-project-key",
       "spec": "control-plane",
       "ticket": "PER-21980",
-      "reason": "The API also takes the key of the project. Read in the source of the API on 2026-12-23.",
+      "reason": "The API also takes the key of the project.",
       "changes": [
         {
           "path": "/components/schemas/PolicyGuardScopeAssociate/properties/project_id/description",

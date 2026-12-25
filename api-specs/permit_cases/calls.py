@@ -14,8 +14,14 @@ SCOPE = {"project": "p", "environment": "e"}
 UNUSUAL_SCOPE = {"project": "my project", "environment": "été+%"}
 LATER = {"a_later_field": {"n": 1}}
 FACTS = {"facts_via_pdp": True}
-# Approving gives the role of the request, so a review with another one is refused.
-_REFUSED_FIELDS = {"accessRequests.approve": "role", "elements.approveAccessRequest": "role"}
+# The field that a call with all options leaves out. Approving gives the role of the request, so a
+# review with another one is refused. A rule of a policy guard has a role or a user set.
+_NOT_WITH_THE_OTHERS = {
+    "accessRequests.approve": "role",
+    "elements.approveAccessRequest": "role",
+    "policyGuards.createRule": "role_key",
+    "policyGuards.deleteRule": "role_key",
+}
 _RESULT_KEYS = {"ok", "fail"}
 REFUSED: Json = {"request": [], "reply": [], "fail": {"kind": "invalid_argument"}}
 _ONE = {"total_count": 1, "page_count": 1}
@@ -168,9 +174,9 @@ class Calls:
         value = self.examples.value("body", op["body"]["type"], full=shape.full, text=text)
         if text and text not in texts_in(value):
             value = self.examples.value("body", op["body"]["type"], full=True, text=text)
-        refused = _REFUSED_FIELDS.get(f"{op['service']}.{op['method']}")
-        if refused:
-            value.pop(refused, None)
+        left_out = _NOT_WITH_THE_OTHERS.get(f"{op['service']}.{op['method']}")
+        if left_out:
+            value.pop(left_out, None)
         for row in op["path_parameters"]:
             if row["source"] == "body" and shape.unusual:
                 value[row["field"]] = UNUSUAL_KEY

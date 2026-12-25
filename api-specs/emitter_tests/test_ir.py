@@ -31,6 +31,15 @@ class DecisionTest(unittest.TestCase):
     def test_the_api_reads_null_like_a_field_that_is_left_out(self) -> None:
         self.assertLessEqual(emitter.LEFT_OUT, _null_has_no_use())
 
+    def test_a_field_that_refuses_null_is_sent_as_null_if_it_is_left_out(self) -> None:
+        sent_as_null = {
+            f"{model['name']}.{field['name']}"
+            for model in IR["models"]
+            for field in model.get("fields", [])
+            if field["required"] and field["nullable"] and not field["clears"]
+        }
+        self.assertLessEqual(emitter.NULL_REFUSED, sent_as_null)
+
 
 if __name__ == "__main__":
     unittest.main()

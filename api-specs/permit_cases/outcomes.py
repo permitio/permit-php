@@ -179,7 +179,7 @@ class Outcome:
             left -= 1
             if not marks.same(request, first):
                 raise WrongSteps("the client sends the same request again after a failure.")
-            failure = _failure(reply)
+            failure = _failure(reply, self._timeout())
             if failure is None:
                 return reply
             if unclear and failure.status == 404 and _is_gone(request, reply):
@@ -193,15 +193,24 @@ class Outcome:
         text = reply.get("headers", {}).get("Retry-After", "") if isinstance(reply, dict) else ""
         if not re.fullmatch(r"\d{1,9}", text):
             return False
-        timeout = self._case.get("client", {}).get("timeout_ms", _DEFAULT_TIMEOUT)
-        return int(text) > _LONGEST_WAIT or int(text) * 1000 > timeout
+        return int(text) > _LONGEST_WAIT or int(text) * 1000 > self._timeout()
+
+    def _timeout(self) -> int:
+        """Returns the timeout of the call in milliseconds.
+
+        A fact has the one of the calls to the API, also on its way through the PDP.
+        """
+        derived = self._case.get("derive", {}).get("timeout_ms")
+        client = self._case.get("client", {})
+        own = client.get(f"{self._op['server']}_timeout_ms")
+        return derived or own or client.get("timeout_ms", _DEFAULT_TIMEOUT)
 
 
-def _failure(reply: Any) -> Failure | None:
+def _failure(reply: Any, timeout: int) -> Failure | None:
     if reply in LOST:
         return Failure("connection")
     if "stall_ms" in reply:
-        return Failure("timeout")
+        return Failure("timeout" if reply["stall_ms"] > timeout else "connection")
     status = reply["status"]
     if status < 300:
         return None

@@ -111,6 +111,11 @@ class Calls:
         """Returns the row of a call."""
         return self._rows[call]
 
+    def only_models(self) -> dict[str, str]:
+        """Returns the one model that a call gets, for each call that has it in `reads`."""
+        reads = {call: row.get("reads", {}) for call, row in self._rows.items()}
+        return {call: read["only"] for call, read in reads.items() if "only" in read}
+
     def filters(self, call: str) -> list[Json]:
         """Returns the filters that a list takes."""
         group = self._filters.get(self._rows[call].get("filters", ""), [])

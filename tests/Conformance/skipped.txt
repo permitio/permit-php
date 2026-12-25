@@ -124,10 +124,12 @@ tenants.create/number-largest-without-a-sign wide_integers
 tenants.create/refuses-2-to-64 wide_integers
 tenants.create/refuses-below-64-bits wide_integers
 tenants.list/refuses-null-in-search typed
+userInvites.create/refuses-null-UserInviteCreate.resource_instance_id typed
 userInvites.list/refuses-null-in-role typed
 users.get/number-2-to-63 wide_integers
 users.get/number-30-digits wide_integers
 users.get/number-largest-without-a-sign wide_integers
 users.getAssignedRoles/refuses-null-tenant typed
+users.getAssignedRoles/refuses-null-user typed
 users.list/refuses-null-in-role typed
 users.unassignRole/refuses-null-UserRoleRemove.resource_instance typed

@@ -15,6 +15,8 @@ from permit_specs.jsontext import Json
 LEFT_OUT = {
     ("accessRequests.approve", "body.role"): "Approving gives the role of the request.",
     ("elements.approveAccessRequest", "body.role"): "Approving gives the role of the request.",
+    ("policyGuards.createRule", "body.role_key"): "A rule has a role or a user set.",
+    ("policyGuards.deleteRule", "body.role_key"): "A rule has a role or a user set.",
     ("authZen.searchSubjects", "body.page"): "The SDK sets it for the next page.",
     ("authZen.searchResources", "body.page"): "The SDK sets it for the next page.",
     ("authZen.searchActions", "body.page"): "The SDK sets it for the next page.",

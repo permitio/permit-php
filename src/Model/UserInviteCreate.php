@@ -6,7 +6,9 @@ declare(strict_types=1);
 
 namespace Permit\Model;
 
+use Permit\Internal\Json\Write;
 use Permit\Model;
+use Permit\NotSet;
 
 /** Sent by {@see \Permit\Service\UserInvitesService::create()}. */
 final readonly class UserInviteCreate extends Model
@@ -26,8 +28,9 @@ final readonly class UserInviteCreate extends Model
      *     that it has none.
      * @param string|null $lastName The last name of the user that is being invited. Null means that
      *     it has none.
-     * @param string|null $resourceInstanceId The resource instance id of the user that is being
-     *     invited. Null means that it has none.
+     * @param string|NotSet $resourceInstanceId Leave it out for a role in the tenant. The SDK then
+     *     sends null, because the API requires the field. The resource instance id of the user that
+     *     is being invited.
      */
     public function __construct(
         #[\SensitiveParameter]
@@ -40,7 +43,7 @@ final readonly class UserInviteCreate extends Model
         public ?string $key = null,
         #[\SensitiveParameter]
         public ?string $lastName = null,
-        public ?string $resourceInstanceId = null,
+        public string|NotSet $resourceInstanceId = NotSet::Value,
     ) {}
 
     /** @internal */
@@ -51,10 +54,13 @@ final readonly class UserInviteCreate extends Model
             'first_name' => $this->firstName,
             'key' => $this->key,
             'last_name' => $this->lastName,
-            'resource_instance_id' => $this->resourceInstanceId,
+            'resource_instance_id' => Write::filledOrNull(
+                'resourceInstanceId',
+                $this->resourceInstanceId,
+            ),
             'role_id' => $this->roleId,
             'status' => $this->status,
-            'tenant_id' => $this->tenantId,
+            'tenant_id' => Write::filled('tenantId', $this->tenantId),
         ];
     }
 }

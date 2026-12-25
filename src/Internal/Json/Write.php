@@ -155,6 +155,30 @@ final class Write
     }
 
     /**
+     * Returns the key or ID of a field as it is. A blank one names nothing.
+     *
+     * @throws \InvalidArgumentException If it is blank, not valid UTF-8, or the text form of a
+     *     model
+     */
+    public static function filled(string $name, string|NotSet|null $key): string|NotSet|null
+    {
+        return \is_string($key) ? Arguments::text($name, $key, 'Give its key or ID.') : $key;
+    }
+
+    /**
+     * Does the same for a field that the API requires: it is null if the caller left it out.
+     *
+     * @throws \InvalidArgumentException If it is blank, not valid UTF-8, or the text form of a
+     *     model
+     */
+    public static function filledOrNull(string $name, string|NotSet $key): ?string
+    {
+        $key = self::filled($name, $key);
+
+        return $key === NotSet::Value ? null : $key;
+    }
+
+    /**
      * Refuses a field that was left out, although null clears it and the API asks for it.
      *
      * @throws \InvalidArgumentException If the value is not set

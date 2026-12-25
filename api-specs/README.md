@@ -158,7 +158,7 @@ for both.
 | `arguments` | In order. `to` says where each goes: `path user_id`, `body`, `body action`, `query wait` or `header Authorization`. |
 | `pathFromBody` | A path parameter that the body gives |
 | `iterator` | The name of the method that reads all pages |
-| `reads` | The one field of the reply that the method reads, and what it returns |
+| `reads` | The one field of the reply that the method reads, and what it returns. Or in `only`, the one model that it returns, of a route with several. |
 | `headers` | Headers that the SDK sets itself |
 | `secrets` | Where the body has a credential |
 | `elsewhere` | What to call with a PDP that does not serve the route |
@@ -174,7 +174,8 @@ for both.
   name writes an acronym as a word: `ApiKeyRead` for the schema `APIKeyRead`. `required` is the
   order in which a caller gives the required values.
 - `names`: the name of a field in an SDK, where its JSON name is not clear. `env_id` applies to
-  every model, and `APIKeyRead.env` to one schema.
+  every model, and `APIKeyRead.env` to one schema. The check fails for a name that is the JSON name
+  of another field of the same model.
 - `notes`: what the text of a schema or a field says before the text of the spec
 - `spelling`: spelling mistakes and internal names in the texts of the spec, with the right text
 - `refuses`: what the SDK refuses as the value of a field
@@ -209,8 +210,8 @@ comes first.
 
 `behaviour.json` has three parts, one entry on each line:
 
-- `sources`: where the evidence comes from, with its `date` and `how`: `measured` against a running
-  service, `reported` by another SDK, or `read` in the source code
+- `sources`: which service or SDK does it, with its `date` and `how`: `measured` against a running
+  service, `reported` by another SDK, or `unmeasured`
 - `facts`: a `finding` with its `sources`. `liveCheck` says what is still to be checked against the
   hosted service, and is required when no source is a measurement. `correction` names the
   correction that the fact led to.
@@ -371,6 +372,9 @@ them:
 - `.` or `..`, alone or as a part between backslashes
 - on the way through the PDP container also one with `\`, `?`, `#` or an escape such as `%2F`, and
   one that ends with `;`
+- a key that leads to the route of another method: `scope` for `apiKeys.get`, and `detailed` for
+  `resourceInstances.get`, also through the PDP container. Such a call would succeed or fail with the
+  answer of the other method. The other methods with these keys have no such route, and take them.
 
 An **argument** has:
 
@@ -515,7 +519,7 @@ there for every call that can go through the container.
 | `stage` | `early-access` if only early-access operations use it |
 | `internal` | True if only the methods make it or read it. It is not for callers. Where a field of another model has it, the `doc` of the field says what a caller gives. |
 | `direction` | `request`: an SDK only writes it. `reply`: it only reads it. `both`. |
-| `sent_by`, `returned_by` | The operations that send or return it themselves, as `users.create` |
+| `sent_by`, `returned_by` | The operations that send or return it themselves, as `users.create`. A method that returns nothing, or another model of the same route, is not there. |
 | `part_of` | The models that have it in a field |
 | `doc` | |
 | `values` | Only of an enum: the values that this version knows |
@@ -551,6 +555,10 @@ How to write a model of a request:
   - A field with `required` and `nullable`, but not `clears`, is sent as null if the caller did not set it.
     It is not in `required_arguments` of the model. These are `first_name`, `key`, `last_name` and
     `resource_instance_id` of `UserInviteCreate`, and `attributes` of `UserInviteApprove`.
+    A caller who gives null for `resource_instance_id` of `UserInviteCreate` is refused: a lookup that
+    found nothing would otherwise give the role in the whole tenant. For a role without an object, the
+    caller leaves the field out, or uses the value of the SDK that means "not set". For the others,
+    null can mean "not set" if the documentation of the SDK says so.
   - A field with `required`, `nullable` and `clears` has no value that is safe to assume, because null
     says that there is to be no value, and removes a stored one. The SDK refuses a model for which the
     caller gave neither a value nor null. These are `first_name`, `key`, `last_name` and
@@ -579,17 +587,38 @@ They are the same for every call, and there are [wire cases](conformance/README.
 `properties` of a call to the PDP, and in the filter `attr_*`, a number can have any size. NaN and the
 infinities are refused everywhere, because JSON does not have them.
 
-**Empty filters.** The SDK refuses null and an empty list as the value of a filter, and sends nothing. Such
-a value often comes from a lookup that found nothing, and without the filter the call would return
-everything.
+**Empty filters.** The SDK refuses null, an empty list and a blank text as the value of a filter, and sends
+nothing. Such a value often comes from a lookup that found nothing, and without the filter the call would
+return everything. A blank text is one that is empty or has only spaces, also as an entry of a list.
 
 - This holds for each query parameter with the `source` `filter`, for `tenants`, `resources` and
   `resource_types` of `permit.getUserPermissions`, and for the tenant of `users.getAssignedRoles`.
 - A filter counts as not given only if the caller did not name it. An object that holds all filters, and the
   size of a page, can be null, which is the same as not given.
+- An empty text is a value of its own in two places, and is sent there: `role` of `users.list` and of
+  `tenants.listTenantUsers`, which then list the users without a role, and the value of `attr_*`, because
+  an attribute can be an empty text. So `refuses` of these does not have `blank`.
 - Some languages cannot tell an empty value from one that was not given, such as C++ with an empty
   `std::optional`. It means "no filter" there, and the documentation of the SDK says so. An empty list is
   refused there too.
+
+**Blank keys.** The SDK refuses a blank tenant and a blank resource instance in the body that assigns a role,
+removes one, or invites a user. The keys come from the caller, so a blank one is a mistake, and the call
+could act on more than the caller meant. `refuses` of these fields has `blank`.
+
+**Condition sets.** The SDK refuses to create a user set with a `resource_id`: with the type `userset`, and
+without a `type`, because the API then makes a user set. A user set has no resource, so a caller who names
+one wants a resource set. If a user set that was read has a `resource_id`, a copy of it leaves the field out.
+
+**Proxy credentials.** The SDK refuses to send a secret of a proxy config that has no credential in it:
+
+- a blank token
+- a blank user name with a blank password. One of the two can be blank, because some services take a key
+  as the user name or as the password alone.
+- no headers, or a header with a blank value
+
+To remove a stored credential, the caller gives null for `secret` and for `auth_mechanism`. A reply can have a
+secret without a credential, and the SDK reads it.
 
 **The filter `attr_*`.** The API compares texts, so the SDK writes the value as the API writes it:
 
@@ -601,7 +630,12 @@ everything.
 
 **Pages and times.** `page` and `per_page` below 1 are refused. For the times of `auditLogs.list`, the
 SDK moves the start back to the start of its second, and the end on to the end of it. It sends 1 in place
-of 0, which the API takes as not set.
+of 0, which the API takes as not set. The API filters by time only if it gets both times. So if the caller
+gives one of them, the SDK sends the other too: 1 as the start, or 253402300799, the last second of the
+year 9999, as the end.
+
+**Timeouts.** A client has one timeout for calls to the API, and one for calls to the PDP. A call for facts
+through the PDP container has the timeout of the calls to the API.
 
 **Scope.** If the scope of the client has no project or no environment, a call that needs one is refused.
 The scope of an API key is known only after the lookup, so this call can have sent the lookup.
@@ -623,6 +657,19 @@ tenant of the client, which is `default`. For `authZen` the SDK adds no tenant.
 
 It never shows `input` of an entry or `token` of `detail`, because these repeat what the caller sent. A field
 of another type counts as missing, and so does the whole body if it is no JSON object.
+
+The message of the API can have an email address or another value of a user if `userInvites.approve` fails
+with status 400. So the SDK does not repeat the texts of this reply in the message, the text form and the
+trace of the error, nor in a log. The message has the operation, the status, `error_code` and the ID of the
+request, and can say what to check: the status of the invite and the email. The error still gives the text
+of the reply in the field where it is for other errors. If a text form of the error shows that field, the
+field hides its value as a `redacted` field of a model does.
+
+The SDK reads at most 1 MiB of the body of an error reply. If the body is longer, the call fails with the
+error of its status all the same, and the fields count as missing.
+
+**Proxies.** If a proxy answers 407, because it wants another user name or password, the call fails at once
+with a connection error. It is never sent again, whatever `resend` says.
 
 ### Constraints
 

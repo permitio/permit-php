@@ -136,6 +136,43 @@ class RequestTest(unittest.TestCase):
             "            'name' => $this->name,",
         )
 
+    def test_a_blank_text_is_refused_where_the_ir_says_it(self) -> None:
+        text = _updated(
+            needed("tenant", refuses=["blank"]),
+            field("instance", clears=True, refuses=["blank"]),
+            field("role"),
+        )
+        self._holds(
+            text,
+            "        public string $tenant,",
+            "        public string|NotSet|null $instance = NotSet::Value,",
+            "            'instance' => Write::filled('instance', $this->instance),",
+            "            'role' => $this->role,",
+            "            'tenant' => Write::filled('tenant', $this->tenant),",
+        )
+
+    def test_null_is_refused_for_the_object_of_an_invite_and_sent_if_it_is_left_out(self) -> None:
+        name = "resource_instance_id"
+        text = code(
+            model(
+                "UserInviteCreate",
+                "request",
+                needed(name, nullable=True, doc="Leave it out.", refuses=["blank"]),
+                needed("last_name", nullable=True),
+            ),
+            operations=(sends("POST", "UserInviteCreate"),),
+        )
+        self._holds(
+            text,
+            "     * @param string|NotSet $resourceInstanceId Leave it out.",
+            "        public string|NotSet $resourceInstanceId = NotSet::Value,",
+            "        public ?string $lastName = null,",
+            "            'resource_instance_id' => Write::filledOrNull(\n"
+            "                'resourceInstanceId',\n"
+            "                $this->resourceInstanceId,\n"
+            "            ),",
+        )
+
     def test_a_field_that_null_clears_and_the_api_needs_has_to_be_decided(self) -> None:
         text = _updated(
             needed("key"), field("last_name", required=True, nullable=True, clears=True)
@@ -228,7 +265,8 @@ class RequestTest(unittest.TestCase):
         page = {"kind": "page", "items": {"kind": "string"}}
         other = {"kind": "union", "name": None, "options": [{"kind": "string"}, list_of("integer")]}
         fields = {
-            "refuses": field("a", refuses=["blank"]),
+            "refuses": field("a", refuses=["empty"]),
+            "refuses.*blank": field("a", "integer", refuses=["blank"]),
             "number": field("a", "number"),
             "page": field("a", page),
             "union": field("a", other),
@@ -253,6 +291,11 @@ class RequestModelsTest(unittest.TestCase):
             ),
             model("PetUpdate", "request", field("name", clears=True), field("rank", "integer")),
             model("UserCreate", "request", field("email")),
+            model(
+                "UserInviteCreate",
+                "request",
+                needed("resource_instance_id", nullable=True, refuses=["blank"]),
+            ),
             PART,
             model("PetRead", "reply", needed("key")),
             operations=(sends("POST", "PetCreate"), sends("PATCH", "PetUpdate")),
@@ -271,7 +314,8 @@ class RequestModelsTest(unittest.TestCase):
         for line in (
             "key: $in->required('key', Read::string(...)),",
             "lastName: $in->optional('last_name', Read::string(...)),",
-            "email: $in->leftOut('email', Read::string(...)),",
+            "email: $in->optional('email', Read::string(...)),",
+            "resourceInstanceId: $in->orNotSet('resource_instance_id', Read::string(...)),",
             "kind: $in->orNotSet('kind', Read::string(...)),",
             "parts: $in->orNotSet('parts', Read::listOf(self::part(...))),",
             "name: $in->orNotSet('name', Read::string(...)),",

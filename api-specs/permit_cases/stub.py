@@ -196,6 +196,8 @@ def _head(status: int, headers: dict[str, str], length: int | None) -> bytes:
 def _commands(player: Player, done: threading.Event) -> type[BaseHTTPRequestHandler]:
     class Commands(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
+        # The body follows the headers in a second write. Without this, Linux holds it back for 40 ms.
+        disable_nagle_algorithm = True
 
         def do_GET(self) -> None:
             self._run({"/requests": lambda _: {"requests": list(map(_shown, player.requests()))}})

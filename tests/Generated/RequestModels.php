@@ -270,7 +270,7 @@ final class RequestModels
             key: $in->required('key', Read::string(...)),
             name: $in->required('name', Read::string(...)),
             conditions: $in->orNotSet('conditions', Read::object(...)),
-            description: $in->leftOut('description', Read::string(...)),
+            description: $in->optional('description', Read::string(...)),
             parentId: $in->orNotSet('parent_id', Read::string(...)),
             resourceId: $in->orNotSet('resource_id', Read::string(...)),
             type: $in->orNotSet('type', Read::string(...)),
@@ -452,7 +452,7 @@ final class RequestModels
             key: $in->required('key', Read::string(...)),
             name: $in->required('name', Read::string(...)),
             customBranchName: $in->orNotSet('custom_branch_name', Read::string(...)),
-            description: $in->leftOut('description', Read::string(...)),
+            description: $in->optional('description', Read::string(...)),
             jwks: $in->orNotSet('jwks', self::jwksConfig(...)),
             settings: $in->orNotSet('settings', Read::object(...)),
         );
@@ -701,7 +701,7 @@ final class RequestModels
             key: $in->required('key', Read::string(...)),
             name: $in->required('name', Read::string(...)),
             activePolicyRepoId: $in->orNotSet('active_policy_repo_id', Read::string(...)),
-            description: $in->leftOut('description', Read::string(...)),
+            description: $in->optional('description', Read::string(...)),
             initialEnvironments: $in->orNotSet(
                 'initial_environments',
                 Read::listOf(self::environmentCreate(...)),
@@ -759,7 +759,7 @@ final class RequestModels
             key: $in->required('key', Read::string(...)),
             name: $in->required('name', Read::string(...)),
             subjectResource: $in->required('subject_resource', Read::string(...)),
-            description: $in->leftOut('description', Read::string(...)),
+            description: $in->optional('description', Read::string(...)),
         );
     }
 
@@ -798,7 +798,7 @@ final class RequestModels
             key: $in->required('key', Read::string(...)),
             name: $in->required('name', Read::string(...)),
             attributes: $in->orNotSet('attributes', Read::object(...)),
-            description: $in->leftOut('description', Read::string(...)),
+            description: $in->optional('description', Read::string(...)),
         );
     }
 
@@ -813,7 +813,7 @@ final class RequestModels
             name: $in->required('name', Read::string(...)),
             actions: $in->orNotSet('actions', Read::listOf(Read::string(...))),
             attributes: $in->orNotSet('attributes', Read::object(...)),
-            description: $in->leftOut('description', Read::string(...)),
+            description: $in->optional('description', Read::string(...)),
         );
     }
 
@@ -851,7 +851,7 @@ final class RequestModels
         return new ResourceAttributeCreate(
             key: $in->required('key', Read::string(...)),
             type: $in->required('type', Read::string(...)),
-            description: $in->leftOut('description', Read::string(...)),
+            description: $in->optional('description', Read::string(...)),
         );
     }
 
@@ -876,7 +876,7 @@ final class RequestModels
             name: $in->required('name', Read::string(...)),
             actions: $in->required('actions', Read::mapOf(self::actionBlockEditable(...))),
             attributes: $in->orNotSet('attributes', Read::mapOf(self::attributeBlockEditable(...))),
-            description: $in->leftOut('description', Read::string(...)),
+            description: $in->optional('description', Read::string(...)),
             relations: $in->orNotSet('relations', Read::mapOf(Read::string(...))),
             roles: $in->orNotSet('roles', Read::mapOf(self::roleBlockEditable(...))),
             typeAttributes: $in->orNotSet('type_attributes', Read::object(...)),
@@ -933,7 +933,7 @@ final class RequestModels
             key: $in->required('key', Read::string(...)),
             name: $in->required('name', Read::string(...)),
             attributes: $in->orNotSet('attributes', Read::object(...)),
-            description: $in->leftOut('description', Read::string(...)),
+            description: $in->optional('description', Read::string(...)),
             extendedRoles: $in->orNotSet('extends', Read::listOf(Read::string(...))),
             grantedTo: $in->orNotSet('granted_to', self::derivedRoleBlockEdit(...)),
             permissions: $in->orNotSet('permissions', Read::listOf(Read::string(...))),
@@ -1016,7 +1016,7 @@ final class RequestModels
             key: $in->required('key', Read::string(...)),
             name: $in->required('name', Read::string(...)),
             attributes: $in->orNotSet('attributes', Read::object(...)),
-            description: $in->leftOut('description', Read::string(...)),
+            description: $in->optional('description', Read::string(...)),
             extendedRoles: $in->orNotSet('extends', Read::listOf(Read::string(...))),
             grantedTo: $in->orNotSet('granted_to', self::derivedRoleBlockEdit(...)),
             permissions: $in->orNotSet('permissions', Read::listOf(Read::string(...))),
@@ -1076,7 +1076,7 @@ final class RequestModels
             key: $in->required('key', Read::string(...)),
             name: $in->required('name', Read::string(...)),
             attributes: $in->orNotSet('attributes', Read::object(...)),
-            description: $in->leftOut('description', Read::string(...)),
+            description: $in->optional('description', Read::string(...)),
         );
     }
 
@@ -1098,9 +1098,9 @@ final class RequestModels
         return new UserCreate(
             key: $in->required('key', Read::string(...)),
             attributes: $in->orNotSet('attributes', Read::object(...)),
-            email: $in->leftOut('email', Read::string(...)),
-            firstName: $in->leftOut('first_name', Read::string(...)),
-            lastName: $in->leftOut('last_name', Read::string(...)),
+            email: $in->optional('email', Read::string(...)),
+            firstName: $in->optional('first_name', Read::string(...)),
+            lastName: $in->optional('last_name', Read::string(...)),
             roleAssignments: $in->orNotSet(
                 'role_assignments',
                 Read::listOf(self::userRoleCreate(...)),
@@ -1131,7 +1131,7 @@ final class RequestModels
             firstName: $in->optional('first_name', Read::string(...)),
             key: $in->optional('key', Read::string(...)),
             lastName: $in->optional('last_name', Read::string(...)),
-            resourceInstanceId: $in->optional('resource_instance_id', Read::string(...)),
+            resourceInstanceId: $in->orNotSet('resource_instance_id', Read::string(...)),
         );
     }
 

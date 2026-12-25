@@ -53,6 +53,7 @@ class Kinds:
                 found += [] if can_be_null else [f"{inner} is null."]
             else:
                 found += self.problems(field["type"], value[key], inner, given=given)
+                found += refused(field, value[key], inner) if given else []
         return found
 
     def _page(self, kind: Json, value: Any, where: str) -> list[str]:
@@ -77,6 +78,18 @@ class Kinds:
         for name, entry in entries.items():
             found += self.problems(inner, entry, f"{where}[{name}]", given=given)
         return found
+
+
+def refused(row: Json, value: Any, where: str) -> list[str]:
+    """Returns a problem if a caller gives a blank text that an SDK refuses.
+
+    `row` is a field of a model, or a parameter.
+    """
+    texts = value if isinstance(value, list) else [value]
+    blank = any(isinstance(text, str) and not text.strip() for text in texts)
+    if blank and "blank" in row["refuses"]:
+        return [f"{where} is blank, so the call is refused."]
+    return []
 
 
 def _is_count(value: Any) -> bool:

@@ -112,10 +112,6 @@ final class Stub
             CURLOPT_URL => "{$this->control}{$path}",
             CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
             CURLOPT_NOPROXY => '*',
-            // The server sends the headers and the body one after the other. On Linux, the body then
-            // comes 40 ms late if the connection was used before. macOS has no such delay, and too
-            // few ports for a new connection each time.
-            CURLOPT_FORBID_REUSE => PHP_OS_FAMILY === 'Linux',
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_TIMEOUT => self::LIMIT,
         ]);

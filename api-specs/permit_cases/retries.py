@@ -2,10 +2,14 @@
 
 from typing import Any
 
-from permit_cases.calls import REQUIRED, SCOPE, Calls, error_reply, vary
+from permit_cases.calls import FACTS, REQUIRED, SCOPE, Calls, error_reply, vary
 from permit_specs.jsontext import Json
 
 _AGAIN = {"attempts": 4, "backoff_ms": 1}
+# The body stops until long after a timeout of 300 ms.
+STALLED: Json = {"reply": {"stall_ms": 5000}, "fail": {"kind": "timeout"}}
+# The server closes the connection before the timeout that counts, and after one of 300 ms.
+ENDS_LATER: Json = {"reply": {"stall_ms": 1000}, "fail": {"kind": "connection"}}
 _GONE = error_reply(404)["reply"]
 _REFUSED = {429: "rate_limited", 503: "server", 409: "conflict"}
 
@@ -107,17 +111,19 @@ def _statuses(maker: Calls) -> list[Json]:
 
 def _unclear(maker: Calls) -> list[Json]:
     """After an unclear result, a conflict can come from the request before it."""
-    assign = maker.case("users.assignRole", REQUIRED)
     replace = maker.case("resources.replace", REQUIRED)
     failed, limited, conflict = ({"status": status, "body": {}} for status in (503, 429, 409))
     refused = {"kind": "conflict", "status": 409}
-    good = assign["reply"]
-    return [
-        _played(assign, "conflict-after-503", [failed, conflict, good], ok=assign["ok"]),
-        _played(assign, "conflict-after-429", [limited, conflict], fail=refused),
-        _played(assign, "conflict-first", [conflict], fail=refused),
-        _played(replace, "conflicts-after-503", [failed, *[conflict] * 3], fail=refused),
-    ]
+    found = [_played(replace, "conflicts-after-503", [failed, *[conflict] * 3], fail=refused)]
+    for name in ("users.assignRole", "roleAssignments.assign"):
+        assign = maker.case(name, REQUIRED)
+        good = assign["reply"]
+        found += [
+            _played(assign, "conflict-after-503", [failed, conflict, good], ok=assign["ok"]),
+            _played(assign, "conflict-after-429", [limited, conflict], fail=refused),
+            _played(assign, "conflict-first", [conflict], fail=refused),
+        ]
+    return found
 
 
 def _retry_after(maker: Calls) -> list[Json]:
@@ -192,12 +198,25 @@ def _deletes(maker: Calls) -> list[Json]:
 def _deadline(maker: Calls) -> list[Json]:
     get = maker.case("users.get", REQUIRED)
     create = maker.case("users.create", REQUIRED)
+    through = maker.container_case("users.get", REQUIRED)
     late = {"timeout_ms": 300}
-    stalled = {"reply": {"stall_ms": 5000}, "fail": {"kind": "timeout"}}
     return [
-        vary(case, "stalled-body", client={"scope": SCOPE, **late}, **stalled)
+        vary(case, "stalled-body", client={"scope": SCOPE, **late}, **STALLED)
         for case in (get, create)
     ] + [
-        vary(get, "shorter-timeout-for-one-call", derive=late, **stalled),
-        vary(get, "timeout-of-the-api", client={"scope": SCOPE, "api_timeout_ms": 300}, **stalled),
+        vary(get, "shorter-timeout-for-one-call", derive=late, **STALLED),
+        vary(get, "timeout-of-the-api", client={"scope": SCOPE, "api_timeout_ms": 300}, **STALLED),
+        vary(
+            get,
+            "no-timeout-of-the-pdp",
+            client={"scope": SCOPE, "pdp_timeout_ms": 300, "retry": False},
+            **ENDS_LATER,
+        ),
+        vary(through, "pdp-timeout-of-the-api", client={**FACTS, "api_timeout_ms": 300}, **STALLED),
+        vary(
+            through,
+            "pdp-no-timeout-of-the-pdp",
+            client={**FACTS, "pdp_timeout_ms": 300, "retry": False},
+            **ENDS_LATER,
+        ),
     ]

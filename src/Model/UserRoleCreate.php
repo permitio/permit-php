@@ -6,6 +6,7 @@ declare(strict_types=1);
 
 namespace Permit\Model;
 
+use Permit\Internal\Json\Write;
 use Permit\Model;
 use Permit\NotSet;
 
@@ -32,9 +33,9 @@ final readonly class UserRoleCreate extends Model
     public function wire(): array
     {
         return [
-            'resource_instance' => $this->resourceInstance,
+            'resource_instance' => Write::filled('resourceInstance', $this->resourceInstance),
             'role' => $this->role,
-            'tenant' => $this->tenant,
+            'tenant' => Write::filled('tenant', $this->tenant),
         ];
     }
 }

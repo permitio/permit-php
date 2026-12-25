@@ -28,6 +28,10 @@ _FILTERS_WITH_A_LIST = {
 }
 
 
+# An empty role lists the users without a role.
+_MAY_BE_BLANK = {"tenants.listTenantUsers role", "users.list role"}
+
+
 def _filters(case: Json) -> Json:
     return case["args"].get("query", {})
 
@@ -159,6 +163,96 @@ class CasesTest(unittest.TestCase):
             with self.subTest(case["id"]):
                 self.assertEqual((case["request"], case["fail"]), ([], _REFUSED))
                 self.assertNotIn("may_skip", case)
+
+    def test_every_filter_with_a_text_refuses_a_blank_one(self) -> None:
+        rows = {
+            f"{op['service']}.{op['method']} {row['name']}": row
+            for op in self.ir["operations"]
+            for row in op["query"]
+            if row["source"] == "filter" and row["type"]["kind"] in ("string", "enum")
+            if row["name"] != "attr_*"
+        }
+        allowed = {name for name, row in rows.items() if "blank" not in row["refuses"]}
+        self.assertEqual(allowed, _MAY_BE_BLANK)
+        for name in rows.keys() - allowed:
+            method, _, option = name.partition(" ")
+            for what in ("empty", "spaces"):
+                with self.subTest(name, what=what):
+                    case = self.cases[f"{method}/refuses-{what}-{option}"]
+                    self.assertEqual((case["request"], case["fail"]), ([], _REFUSED))
+
+    def test_finds_a_blank_text_that_is_sent(self) -> None:
+        for name, path, value, where in (
+            ("users.list/all-pages", ("query", "search"), "", "the filter search"),
+            ("auditLogs.list/required", ("query", "users"), ["ann", " "], "the filter users"),
+            ("roleAssignments.assign/all", ("body", "tenant"), " ", "args.body.tenant"),
+            ("users.unassignRole/all", ("body", "tenant"), "", "args.body.tenant"),
+        ):
+            with self.subTest(name, path=path):
+                part, option = path
+                args = copy.deepcopy(self.cases[name]["args"])
+                args.setdefault(part, {})[option] = value
+                problem = f"{where} is blank, so the call is refused."
+                self.assertEqual(self._changed(name, args=args), [problem])
+
+    def test_finds_a_key_that_leads_to_another_method(self) -> None:
+        for name, key, path, other in (
+            (
+                "apiKeys.get/required",
+                {"api_key_id": "scope"},
+                "/v2/api-key/scope",
+                "permit.getScope",
+            ),
+            (
+                "resourceInstances.get/required",
+                {"instance_id": "detailed"},
+                "/v2/facts/p/e/resource_instances/detailed",
+                "resourceInstances.listDetailed",
+            ),
+        ):
+            with self.subTest(name):
+                request = {**self.cases[name]["request"], "target": path}
+                found = self._changed(name, args={"path": key}, request=request)
+                problem = f"the path {path} is the one of {other}, so the call is refused."
+                self.assertEqual(found, [f"request 1: {problem}"])
+
+    def test_finds_a_resource_of_a_user_set_that_is_sent(self) -> None:
+        name = "conditionSets.create/all"
+        case = self.cases[name]
+        without = {key: value for key, value in case["args"]["body"].items() if key != "type"}
+        for body in (without, {**without, "type": "userset"}):
+            with self.subTest(type=body.get("type")):
+                request = {**case["request"], "body": body}
+                found = self._changed(name, args={"body": body}, request=request)
+                problem = "the user set has a resource_id, so the call is refused."
+                self.assertEqual(found, [problem])
+
+    def test_finds_a_secret_without_a_credential_that_is_sent(self) -> None:
+        problem = "the secret has no credential, so the call is refused."
+        for name in ("proxyConfigs.create/takes-a-user-alone", "proxyConfigs.update/all"):
+            case = self.cases[name]
+            for mechanism, secret in (
+                ("Bearer", ""),
+                ("Bearer", " \t"),
+                ("Basic", " : "),
+                ("Headers", {}),
+                ("Headers", {"X-Region": "eu", "X-Key": " "}),
+            ):
+                with self.subTest(name, secret=secret):
+                    changes = {"auth_mechanism": mechanism, "secret": secret}
+                    args = {**case["args"], "body": {**case["args"]["body"], **changes}}
+                    body = {**case["request"]["body"], **changes}
+                    request = {**case["request"], "body": body}
+                    self.assertEqual(self._changed(name, args=args, request=request), [problem])
+
+    def test_a_refused_approval_hides_each_value_of_a_user(self) -> None:
+        case = self.cases["userInvites.approve/hides-the-text-of-the-reply"]
+        asked, *stored = case["hides"]
+        self.assertEqual(asked, case["args"]["body"]["email"])
+        for text in case["hides"]:
+            self.assertIn(text, case["reply"]["body"]["message"])
+        for text in stored:
+            self.assertNotIn(text, str(case["args"]))
 
     def test_every_service_with_filters_refuses_null(self) -> None:
         services = {
@@ -298,6 +392,30 @@ class CasesTest(unittest.TestCase):
         failed = self._changed("users.unassignRole/all", reply={"status": 400, "body": {}})
         self.assertEqual(failed, ["the call fails: api 400."])
         self.assertIn("another form", str(self._changed(name, reply={"stall": 1})))
+
+    def test_finds_a_time_that_is_sent_alone(self) -> None:
+        for given, other in (("from", "to"), ("to", "from")):
+            with self.subTest(given):
+                name = f"auditLogs.list/only-timestamp_{given}"
+                target = self.cases[name]["request"]["target"]
+                path, _, query = target.partition("?")
+                parts = [p for p in query.split("&") if f"timestamp_{other}" not in p]
+                found = self._request(name, target=f"{path}?{'&'.join(parts)}")
+                self.assertIn(f"the parameter timestamp_{other} is []", str(found))
+
+    def test_finds_a_wrong_timeout(self) -> None:
+        for name in (
+            "permit.check/timeout-of-the-pdp",
+            "permit.check/no-timeout-of-the-api",
+            "users.get/pdp-timeout-of-the-api",
+            "users.get/pdp-no-timeout-of-the-pdp",
+            "users.get/no-timeout-of-the-pdp",
+        ):
+            with self.subTest(name):
+                kind = self.cases[name]["fail"]["kind"]
+                other = {"timeout": "connection", "connection": "timeout"}[kind]
+                found = self._changed(name, fail={"kind": other})
+                self.assertIn(f"the failure is {kind}", str(found))
 
     def test_finds_a_wrong_result(self) -> None:
         name = "users.get/required"

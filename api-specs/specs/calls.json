@@ -42,7 +42,10 @@
       {
         "name": "status",
         "doc": "Keeps the requests with this status.",
-        "value": "The status."
+        "value": "The status.",
+        "refuses": [
+          "blank"
+        ]
       },
       {
         "name": "role",
@@ -73,25 +76,35 @@
       {
         "name": "object_type",
         "doc": "Lists only the keys of one level, such as `env` for keys that act on one environment.",
-        "value": "The level."
+        "value": "The level.",
+        "refuses": [
+          "blank"
+        ]
       },
       {
         "name": "proj_id",
         "doc": "Lists only the keys that act on one project or on an environment of it.",
-        "value": "The ID of the project. The API does not find a project by its key here."
+        "value": "The ID of the project. The API does not find a project by its key here.",
+        "refuses": [
+          "blank"
+        ]
       }
     ],
     "auditLog": [
       {
         "name": "pdp_id",
         "doc": "Lists only the decisions of one PDP.",
-        "value": "The ID of the PDP configuration."
+        "value": "The ID of the PDP configuration.",
+        "refuses": [
+          "blank"
+        ]
       },
       {
         "name": "users",
         "doc": "Lists only decisions about some users.\n\nThe API searches for each value in the key, the email and the name of a user, so it can also find other users: `ann@acme.com` finds `joann@acme.com`, and `123` finds `5123`. Compare the [[AuditLogRead.user_key]] of each audit log if you need exactly these users. For a value of fewer than 3 characters, the API can return an empty list although there are decisions.",
         "value": "The key, the email or the name of each user, in full.",
         "refuses": [
+          "blank",
           "empty"
         ]
       },
@@ -105,45 +118,61 @@
         "doc": "Lists only decisions about some types of resources. The API cannot list the decisions about one resource instance.",
         "value": "The key of each resource type, such as `document`.",
         "refuses": [
+          "blank",
           "empty"
         ]
       },
       {
         "name": "tenant",
         "doc": "Lists only decisions in one tenant.",
-        "value": "The key of the tenant."
+        "value": "The key of the tenant.",
+        "refuses": [
+          "blank"
+        ]
       },
       {
         "name": "action",
         "doc": "Lists only decisions about one action.\n\nUse this only for a key without capital letters and hyphens. For another key, such as `createUser` or `read-all`, the API can return an empty list although there are decisions. List those without this filter, and compare the [[AuditLogRead.action]] of each audit log. Compare it also if you need exactly one action: `read` can find `Read` and `read-all` too.",
-        "value": "The key of the action."
+        "value": "The key of the action.",
+        "refuses": [
+          "blank"
+        ]
       },
       {
         "name": "timestamp_from",
         "doc": "Lists only decisions from this time on.",
-        "value": "The time, sent as whole seconds since 1970 in UTC. Move a time within a second back to its start. Send at least 1: the API ignores both times if one of them is 0."
+        "value": "The time, sent as whole seconds since 1970 in UTC. Move a time within a second back to its start. Send at least 1: the API ignores both times if one of them is 0. The API filters by time only if it gets both times, so with only this one, send 253402300799 as `timestamp_to`, the last second of the year 9999."
       },
       {
         "name": "timestamp_to",
         "doc": "Lists only decisions up to this time.",
-        "value": "The time, sent as whole seconds since 1970 in UTC. Move a time within a second on to its end. Send at least 1: the API ignores both times if one of them is 0."
+        "value": "The time, sent as whole seconds since 1970 in UTC. Move a time within a second on to its end. Send at least 1: the API ignores both times if one of them is 0. The API filters by time only if it gets both times, so with only this one, send 1 as `timestamp_from`."
       },
       {
         "name": "query",
         "doc": "Lists the answers to one kind of query. The default is `check`, which includes bulk checks.",
-        "value": "The kind of query, or `none` for every kind."
+        "value": "The kind of query, or `none` for every kind.",
+        "refuses": [
+          "blank"
+        ]
       }
     ],
     "conditionSet": [
       {
         "name": "search",
         "doc": "Lists only condition sets whose name or key has a text.",
-        "value": "The text."
+        "value": "The text.",
+        "refuses": [
+          "blank"
+        ]
       },
       {
         "name": "type",
         "doc": "Lists only user sets, or only resource sets.",
-        "value": "The type."
+        "value": "The type.",
+        "refuses": [
+          "blank"
+        ]
       },
       {
         "name": "include_total_count",
@@ -155,24 +184,36 @@
       {
         "name": "user_set",
         "doc": "Lists only the rules of a user set.",
-        "value": "The key of the user set."
+        "value": "The key of the user set.",
+        "refuses": [
+          "blank"
+        ]
       },
       {
         "name": "permission",
         "doc": "Lists only the rules that give the permission to perform an action. The API finds no rule for an action that is given with its resource, such as `document:read`.",
-        "value": "Only the key of the action, such as `read`."
+        "value": "Only the key of the action, such as `read`.",
+        "refuses": [
+          "blank"
+        ]
       },
       {
         "name": "resource_set",
         "doc": "Lists only the rules for a resource set.",
-        "value": "The key of the resource set."
+        "value": "The key of the resource set.",
+        "refuses": [
+          "blank"
+        ]
       }
     ],
     "elementsAccessRequest": [
       {
         "name": "status",
         "doc": "Keeps the requests with this status.",
-        "value": "The status."
+        "value": "The status.",
+        "refuses": [
+          "blank"
+        ]
       },
       {
         "name": "tenant",
@@ -227,7 +268,10 @@
       {
         "name": "search",
         "doc": "Lists only the groups whose key contains a text.",
-        "value": "The text."
+        "value": "The text.",
+        "refuses": [
+          "blank"
+        ]
       }
     ],
     "localRoleAssignment": [
@@ -276,7 +320,10 @@
       {
         "name": "status",
         "doc": "Keeps the requests with this status.",
-        "value": "The status."
+        "value": "The status.",
+        "refuses": [
+          "blank"
+        ]
       },
       {
         "name": "resource",
@@ -390,7 +437,10 @@
       {
         "name": "search",
         "doc": "Lists only resources whose name or key has a text.",
-        "value": "The text."
+        "value": "The text.",
+        "refuses": [
+          "blank"
+        ]
       },
       {
         "name": "include_built_in",
@@ -465,7 +515,10 @@
       {
         "name": "search",
         "doc": "Lists only roles whose name or key has a text.",
-        "value": "The text."
+        "value": "The text.",
+        "refuses": [
+          "blank"
+        ]
       },
       {
         "name": "include_total_count",
@@ -482,7 +535,10 @@
       {
         "name": "search",
         "doc": "Lists only the tenants whose name or key has a text.",
-        "value": "The text."
+        "value": "The text.",
+        "refuses": [
+          "blank"
+        ]
       },
       {
         "name": "include_total_count",
@@ -499,7 +555,10 @@
       {
         "name": "search",
         "doc": "Lists only the users whose email, key, first name or last name has a text.",
-        "value": "The text."
+        "value": "The text.",
+        "refuses": [
+          "blank"
+        ]
       },
       {
         "name": "role",
@@ -532,19 +591,28 @@
       {
         "name": "search",
         "doc": "Lists only the invites whose email, key or name has a text.",
-        "value": "The text."
+        "value": "The text.",
+        "refuses": [
+          "blank"
+        ]
       }
     ],
     "user": [
       {
         "name": "search",
         "doc": "Lists only users whose key, email, first name or last name has a text, in upper or lower case.",
-        "value": "The text. An empty one does not filter."
+        "value": "The text.",
+        "refuses": [
+          "blank"
+        ]
       },
       {
         "name": "search_operator",
         "doc": "Where the text of `search` has to be. The default is `contains`.",
-        "value": "The operator."
+        "value": "The operator.",
+        "refuses": [
+          "blank"
+        ]
       },
       {
         "name": "role",
@@ -1047,6 +1115,9 @@
           "when": "If there is no such key."
         }
       ],
+      "refuses": [
+        "the ID `scope`, because the API reads that path as [[permit.getScope]]"
+      ],
       "java": [
         "ApiKeyRead get(String apiKeyId)"
       ]
@@ -1381,7 +1452,7 @@
       "errors": [
         {
           "error": "not_found",
-          "when": "If there is no such rule."
+          "when": "If there is no such rule, also if an earlier attempt of this call may have deleted it."
         }
       ],
       "java": [
@@ -1450,6 +1521,9 @@
           "error": "validation",
           "when": "If the API does not accept the conditions. The additional information of the error can hold a report for each problem."
         }
+      ],
+      "refuses": [
+        "a `resource_id` for a user set, which has no resource. Without a `type`, the set is a user set."
       ],
       "java": [
         "ConditionSetRead create(ConditionSetCreate conditionSet)"
@@ -1880,7 +1954,7 @@
     },
     {
       "call": "elements.listAccessRequests",
-      "doc": "Returns one page of the access requests that the user can see.\n\nA user with level 1 or 2 in the configuration sees the requests of other users too. A user with level 3 sees only their own.",
+      "doc": "Returns one page of the access requests that the user can see.\n\nA user with level 1 or 2 in the configuration sees the requests of other users too. A user with level 3 sees only their own.\n\nTo list the requests of one tenant, give that tenant as the filter `tenant`, also if it is the one that the user logged in to.",
       "returns": "The page.",
       "arguments": [
         {
@@ -2133,7 +2207,7 @@
     },
     {
       "call": "environments.copy",
-      "doc": "Copies an environment into a new or an existing environment of the same project, and waits for the end of the copy. A copy can take longer than the timeout of the client, and then may still end. [[environments.startCopy]] does not have this limit.\n\nIt copies the policy: resources, roles, condition sets and their rules, relations and role derivations. Without a scope it copies all of them. It does not copy users, tenants or role assignments.\n\nA copy into an existing environment with the conflict strategy `overwrite` cannot be undone. Objects with the same key get the values of the source. In the resources that it copies, it also deletes what only the target has: attributes, actions with the permissions and rules on them, and relations between these resources with their relationship tuples and role derivations. A built-in resource such as `__user` keeps its own, unless the scope names it. Resources and roles that only the target has stay. So do condition sets, unless the copy sets `delete_target_only_condition_sets`, which works with both strategies.\n\nThe default strategy, `fail`, changes nothing if it finds a conflict. It does not copy custom policy files into an existing environment. A role that both environments have is not a conflict by itself. It gets the name and the description of the source, and each permission that only the source has, so its users in the target can do more than before. It is a conflict if its attributes have other values, or if it would lose a permission.",
+      "doc": "Copies an environment into a new or an existing environment of the same project, and waits for the end of the copy. A copy can take longer than the timeout of the client, and then may still end. [[environments.startCopy]] does not have this limit.\n\nIt copies the policy: resources, roles, condition sets and their rules, relations and role derivations. Without a scope it copies all of them. It does not copy users, tenants or role assignments.\n\nA copy into an existing environment with the conflict strategy `overwrite` cannot be undone. Objects with the same key get the values of the source. In the resources that it copies, it also deletes what only the target has: attributes, actions with the permissions and rules on them, and relations between these resources with their relationship tuples and role derivations. Of the roles and condition sets that it copies, it deletes each permission on these resources, and each rule between these sets, that the source does not have. A built-in resource such as `__user` keeps its own, unless the scope names it. Resources and roles that only the target has stay. So do condition sets, unless the copy sets `delete_target_only_condition_sets`, which works with both strategies.\n\nThe default strategy, `fail`, changes nothing if it finds a conflict. It does not copy custom policy files into an existing environment. A role that both environments have is not a conflict by itself. It gets the name and the description of the source, and each permission that only the source has, so its users in the target can do more than before. It is a conflict if its attributes have other values, or if it would lose a permission.",
       "returns": "The environment that was copied into.",
       "arguments": [
         {
@@ -2733,7 +2807,7 @@
       "errors": [
         {
           "error": "not_found",
-          "when": "If there is no such group, role or object. It can also mean that the group does not have the role."
+          "when": "If there is no such group, role or object. It can also mean that the group does not have the role, also if an earlier attempt of this call may have removed it."
         }
       ],
       "java": [
@@ -3266,7 +3340,7 @@
       "errors": [
         {
           "error": "not_found",
-          "when": "If there is no such guard scope or rule."
+          "when": "If there is no such guard scope or rule, also if an earlier attempt of this call may have deleted the rule."
         }
       ],
       "java": [
@@ -3311,7 +3385,7 @@
       "errors": [
         {
           "error": "not_found",
-          "when": "If there is no such guard scope or project."
+          "when": "If there is no such guard scope or project, also if an earlier attempt of this call may have removed the project."
         }
       ],
       "java": [
@@ -3510,7 +3584,8 @@
         }
       ],
       "refuses": [
-        "a secret text with a colon and without an `auth_mechanism`, if the secret was read from a proxy config"
+        "a secret text with a colon and without an `auth_mechanism`, if the secret was read from a proxy config",
+        "a secret without a credential: a blank token, a blank user name with a blank password, no headers, or a header with a blank value"
       ],
       "secrets": [
         {
@@ -3613,6 +3688,9 @@
           "when": "If the API does not accept a value."
         }
       ],
+      "refuses": [
+        "a secret without a credential: a blank token, a blank user name with a blank password, no headers, or a header with a blank value"
+      ],
       "secrets": [
         {
           "in": "secret",
@@ -3669,7 +3747,7 @@
     },
     {
       "call": "relationshipTuples.create",
-      "doc": "Creates a relationship tuple, or returns the one that exists already. A resource instance that does not exist is created too. If neither exists, the tuple needs a tenant.\n\nIf one of the two instances exists, the other is created in the tenant of that one, so give that tenant or none. The returned tuple names the tenant.",
+      "doc": "Creates a relationship tuple, or returns the one that exists already. A resource instance that does not exist is created too. If neither exists, the tuple needs a tenant.\n\nIf one of the two instances exists, the other is created in the tenant of that one, so give that tenant or none. If the two exist in different tenants, the call fails. The returned tuple names the tenant.",
       "returns": "The tuple as the API stored it.",
       "arguments": [
         {
@@ -4231,6 +4309,9 @@
           "when": "If there is no such instance."
         }
       ],
+      "refuses": [
+        "the key `detailed` alone, because the API reads that path as [[resourceInstances.listDetailed]]. Name such an instance with its resource, as in `document:detailed`"
+      ],
       "java": [
         "ResourceInstanceRead get(String instance)"
       ]
@@ -4562,7 +4643,7 @@
       "errors": [
         {
           "error": "not_found",
-          "when": "If there is no such resource, role or derivation."
+          "when": "If there is no such resource, role or derivation, also if an earlier attempt of this call may have deleted the derivation."
         }
       ],
       "java": [
@@ -5010,7 +5091,7 @@
       "errors": [
         {
           "error": "not_found",
-          "when": "If the user does not have this role there."
+          "when": "If the user does not have this role there, also if an earlier attempt of this call may have removed it."
         }
       ],
       "java": [
@@ -5574,7 +5655,7 @@
     },
     {
       "call": "userInvites.approve",
-      "doc": "Approves a user invite. This creates the user, adds it to the tenant of the invite and assigns it the role of the invite. If there is already a user with the key, the API uses that user. If that user has another email or none, the API stores the email and the attributes of the approval. If the user has the same email already, the API ignores the attributes without an error. In that case, set them with [[users.update]].\n\nThe API refuses an invite that is approved already with status 400.",
+      "doc": "Approves a user invite. This creates the user, adds it to the tenant of the invite and assigns it the role of the invite. If there is already a user with the key, the API uses that user. If that user has another email or none, the API stores the email and the attributes of the approval. If the user has the same email already, the API ignores the attributes without an error. In that case, set them with [[users.update]].",
       "returns": "The user, without the role that this call assigned. [[users.get]] returns the user with it. For a role on a resource instance, use [[users.getAssignedRoles]].",
       "arguments": [
         {
@@ -5592,6 +5673,10 @@
         {
           "error": "not_found",
           "when": "If there is no such invite."
+        },
+        {
+          "error": "api",
+          "when": "With status 400 if the invite is approved already, or if the email is not that of the invite. The message of this error does not repeat the text of the API, which can have personal data."
         }
       ],
       "java": [
@@ -5933,7 +6018,7 @@
       "errors": [
         {
           "error": "not_found",
-          "when": "If the user does not have this role there."
+          "when": "If the user does not have this role there, also if an earlier attempt of this call may have removed it."
         }
       ],
       "java": [

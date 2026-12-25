@@ -37,7 +37,7 @@ def build(data: KitData) -> tuple[Json, list[str]]:
     models: list[Json] = []
     problems: list[str] = []
     for part in _parts(data, rules):
-        plan = ModelPlan(part, rules)
+        plan = ModelPlan(part, rules, calls.only_models())
         describer = CallDescriber(plan, calls)
         for section, row in _rows(data):
             if row["route"] in part.routes:

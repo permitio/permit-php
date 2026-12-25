@@ -9,10 +9,7 @@ namespace Permit\Model;
 use Permit\Internal\Json\Read;
 use Permit\Model;
 
-/**
- * Returned by {@see \Permit\Service\RoleAssignmentsService::list()} or
- * {@see \Permit\Service\RoleAssignmentsService::listDetailed()}.
- */
+/** Returned by {@see \Permit\Service\RoleAssignmentsService::listDetailed()}. */
 final readonly class RoleAssignmentDetailedRead extends Model
 {
     /**

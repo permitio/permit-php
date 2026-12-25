@@ -1356,16 +1356,6 @@
       "ok": {"items": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}], "total_count": 7, "page_count": 4}
     },
     {
-      "id": "users.list/search-empty",
-      "operation": "list_users",
-      "do": "users.list",
-      "client": {"scope": {"project": "p", "environment": "e"}},
-      "args": {"query": {"search": ""}},
-      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/users?search=&page=1"},
-      "reply": {"status": 200, "body": {"data": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}], "total_count": 7, "page_count": 4}},
-      "ok": {"items": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}], "total_count": 7, "page_count": 4}
-    },
-    {
       "id": "users.list/search-slash",
       "operation": "list_users",
       "do": "users.list",
@@ -1867,6 +1857,26 @@
       "client": {"scope": {"project": "p", "environment": "e"}},
       "args": {"query": {"timestamp_from": "1970-01-01T00:00:00Z", "timestamp_to": "1970-01-01T00:00:00Z"}},
       "request": {"server": "api", "method": "GET", "target": "/v2/pdps/p/e/audit_logs?timestamp_from=1&timestamp_to=1&page=1"},
+      "reply": {"status": 200, "body": {"data": [{"env_id": "18ad1504-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "org_id": "f4837c1b-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "timestamp": "2026-03-04T05:06:07Z"}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"env_id": "18ad1504-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "org_id": "f4837c1b-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "timestamp": "2026-03-04T05:06:07Z"}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "auditLogs.list/only-timestamp_from",
+      "operation": "list_audit_logs",
+      "do": "auditLogs.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"timestamp_from": "2026-01-01T00:00:00Z"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/pdps/p/e/audit_logs?timestamp_from=1767225600&timestamp_to=253402300799&page=1"},
+      "reply": {"status": 200, "body": {"data": [{"env_id": "18ad1504-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "org_id": "f4837c1b-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "timestamp": "2026-03-04T05:06:07Z"}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"env_id": "18ad1504-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "org_id": "f4837c1b-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "timestamp": "2026-03-04T05:06:07Z"}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "auditLogs.list/only-timestamp_to",
+      "operation": "list_audit_logs",
+      "do": "auditLogs.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"timestamp_to": "2026-01-01T00:01:00Z"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/pdps/p/e/audit_logs?timestamp_from=1&timestamp_to=1767225660&page=1"},
       "reply": {"status": 200, "body": {"data": [{"env_id": "18ad1504-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "org_id": "f4837c1b-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "timestamp": "2026-03-04T05:06:07Z"}], "total_count": 7, "page_count": 4}},
       "ok": {"items": [{"env_id": "18ad1504-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "org_id": "f4837c1b-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "timestamp": "2026-03-04T05:06:07Z"}], "total_count": 7, "page_count": 4}
     },
