@@ -127,6 +127,19 @@ final class CheckInputTest extends TestCase
         );
     }
 
+    /** @param \Closure(string): mixed $create */
+    #[Test]
+    #[DataProvider('keys')]
+    public function refusesTheTextFormOfAModel(\Closure $create, string $name): void
+    {
+        $user = new CheckUser('ann', email: self::PERSONAL);
+
+        self::assertSame(
+            "{$name} is the text form of a model. Pass the key that the model has.",
+            self::refused(static fn(): mixed => $create((string) $user)),
+        );
+    }
+
     #[Test]
     public function refusesATypeWithAColon(): void
     {

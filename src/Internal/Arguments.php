@@ -15,6 +15,12 @@ use Permit\Secret;
  */
 final class Arguments
 {
+    /**
+     * How the text form of a {@see \Permit\Model} starts, which no key of Permit does. In a file
+     * without strict types, PHP makes this text of a model that is passed in place of a key.
+     */
+    private const string MODEL = '/\A[A-Z]\w*\{(?:"|\}\z)/';
+
     /** Returns whether a text is empty or has nothing but spaces. Invalid UTF-8 counts as blank. */
     public static function blank(string $text): bool
     {
@@ -24,12 +30,18 @@ final class Arguments
     /**
      * Returns a text that has to say something, such as a key.
      *
-     * @throws \InvalidArgumentException If it is blank or not valid UTF-8
+     * @throws \InvalidArgumentException If it is blank, not valid UTF-8, or the text form of a
+     *     model
      */
     public static function text(string $name, string $text): string
     {
         if (preg_match('//u', $text) !== 1) {
             throw new \InvalidArgumentException("{$name} is not valid UTF-8.");
+        }
+        if (preg_match(self::MODEL, $text) !== 0) {
+            throw new \InvalidArgumentException(
+                "{$name} is the text form of a model. Pass the key that the model has.",
+            );
         }
 
         return self::blank($text)

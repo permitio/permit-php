@@ -82,7 +82,10 @@ the call.
   `withScope()` does not change where a decision comes from.
 - **Keys** are sent unchanged in the JSON body. A blank key, action, tenant or URL throws an
   `\InvalidArgumentException` before anything is sent. An empty resource key would otherwise turn a
-  check of one object into a check of its whole type.
+  check of one object into a check of its whole type. The text form of a model, such as
+  `UserRead{"key":"alice"}`, throws too, because the PDP would deny a user with that key. PHP makes
+  this text of a model that you pass in place of its key, if your file has no
+  `declare(strict_types=1)`. With it, PHP throws a `\TypeError`.
 - **Null** for the `$key` or `$tenant` of a `CheckResource`, for the `$id` or `$tenant` of an
   `AuthZenResource`, or for a filter throws a `\TypeError`. A lookup that found nothing often gives
   null, and the call would then be about the whole type, the default tenant or everything. Leave the

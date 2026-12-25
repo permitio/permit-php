@@ -274,6 +274,9 @@ a `\LogicException` for a call on a closed client, or a `\TypeError`. These are 
 `PermitException`, so a `catch` for failed calls does not hide them. No exception has the API key in
 its message or its trace.
 
+Start your files with `declare(strict_types=1);`. Without it, PHP throws no `\TypeError` if you pass
+a whole user in place of its key. It passes the text form of the object.
+
 ### Time limits and repeats
 
 A call takes at most 30 seconds, with all of its attempts and waits. Set a shorter limit for the PDP

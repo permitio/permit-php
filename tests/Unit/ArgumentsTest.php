@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Permit\Tests\Unit;
 
 use Permit\Internal\Arguments;
+use Permit\Model;
+use Permit\Model\UserUpdate;
 use Permit\NotSet;
 use Permit\Tests\Support\Values;
 use Permit\Tests\Unit\Json\Sample;
@@ -44,6 +46,8 @@ final class ArgumentsTest extends TestCase
         yield 'zero' => ['0'];
         yield 'a word between spaces' => [' a '];
         yield 'an emoji' => ['😀'];
+        yield 'JSON' => ['{"key":"a"}'];
+        yield 'a name with braces' => ['User{a}'];
         yield 'a word behind five megabytes of spaces' => [str_repeat(' ', 5_000_000) . 'a'];
     }
 
@@ -61,6 +65,25 @@ final class ArgumentsTest extends TestCase
         $this->expectExceptionObject(new \InvalidArgumentException('user is not valid UTF-8.'));
 
         Arguments::text('user', "\xFF");
+    }
+
+    /** @return iterable<string, array{Model}> */
+    public static function models(): iterable
+    {
+        yield 'a model with fields' => [new Sample('a')];
+        yield 'a model without a value' => [new UserUpdate()];
+    }
+
+    /** PHP makes this text of a model if the file of the caller has no strict types. */
+    #[Test]
+    #[DataProvider('models')]
+    public function refusesTheTextFormOfAModel(Model $model): void
+    {
+        $this->expectExceptionObject(new \InvalidArgumentException(
+            'user is the text form of a model. Pass the key that the model has.',
+        ));
+
+        Arguments::text('user', (string) $model);
     }
 
     #[Test]
