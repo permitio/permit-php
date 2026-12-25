@@ -11,6 +11,7 @@ use Permit\Model\ConditionSetCreate;
 use Permit\Model\ConditionSetRead;
 use Permit\Model\ConditionSetType;
 use Permit\Model\ConditionSetUpdate;
+use Permit\NotSet;
 use Permit\RetryPolicy;
 use Permit\Tests\Support\ServiceTestCase;
 use Permit\Tests\Support\StubServer;
@@ -155,6 +156,59 @@ final class ConditionSetsServiceTest extends ServiceTestCase
             self::SETS,
             '{"key":"adults","name":"Adults","type":"userset",'
                 . '"conditions":{"allOf":[{"user.age":{"greater-than":18}}]}}',
+        );
+    }
+
+    /** @return iterable<string, array{ConditionSetType|string|NotSet}> */
+    public static function typesWithoutAResource(): iterable
+    {
+        yield 'no type' => [NotSet::Value];
+        yield 'a user set' => [ConditionSetType::Userset];
+        yield 'a user set as a text' => ['userset'];
+    }
+
+    #[Test]
+    #[DataProvider('typesWithoutAResource')]
+    public function refusesAResourceOfAUserSet(ConditionSetType|string|NotSet $type): void
+    {
+        $set = new ConditionSetCreate('large', 'Large', resourceId: 'document', type: $type);
+        try {
+            $this->permit->conditionSets()->create($set);
+            self::fail('The condition set was not refused.');
+        } catch (\InvalidArgumentException $e) {
+            self::assertSame(
+                'conditionSet is a user set and has a resourceId, which only a resource set has.'
+                    . ' Set the type resourceset, or leave out resourceId.',
+                $e->getMessage(),
+            );
+        }
+        $this->assertNothingSent();
+    }
+
+    /** @return iterable<string, array{ConditionSetType|string, string}> */
+    public static function typesWithAResource(): iterable
+    {
+        yield 'a resource set' => [ConditionSetType::Resourceset, 'resourceset'];
+        yield 'a resource set as a text' => ['resourceset', 'resourceset'];
+        yield 'a type that this version does not know' => ['another', 'another'];
+    }
+
+    #[Test]
+    #[DataProvider('typesWithAResource')]
+    public function sendsTheResourceOfAResourceSet(
+        ConditionSetType|string $type,
+        string $sent,
+    ): void {
+        $this->server->then(StubServer::reply(200, self::set('large')));
+
+        $this->permit->conditionSets()->create(
+            new ConditionSetCreate('large', 'Large', resourceId: 'document', type: $type),
+        );
+
+        $this->assertSent(
+            'POST',
+            self::SETS,
+            "{\"key\":\"large\",\"name\":\"Large\",\"type\":\"{$sent}\",\"resource_id\":\"document\"}",
         );
     }
 

@@ -17,6 +17,7 @@ use Permit\Internal\Http\Route;
 use Permit\Internal\Json\Read;
 use Permit\Model\ConditionSetCreate;
 use Permit\Model\ConditionSetRead;
+use Permit\Model\ConditionSetType;
 use Permit\Model\ConditionSetUpdate;
 use Permit\NotSet;
 use Permit\Page;
@@ -114,6 +115,8 @@ final readonly class ConditionSetsService
      *
      * @param ConditionSetCreate $conditionSet The condition set to create
      * @return ConditionSetRead The condition set as the API stored it
+     * @throws \InvalidArgumentException If a user set has a resource. A set without a type is a
+     *     user set.
      * @throws ConflictException If there is already a condition set or a role with this key
      * @throws NotFoundException If there is no such resource or parent
      * @throws ApiException With status 406 if the parent has another type or resource
@@ -123,6 +126,17 @@ final readonly class ConditionSetsService
      */
     public function create(ConditionSetCreate $conditionSet): ConditionSetRead
     {
+        $isUserSet = \in_array(
+            $conditionSet->type,
+            [NotSet::Value, ConditionSetType::Userset, ConditionSetType::Userset->value],
+            true,
+        );
+        if ($isUserSet && $conditionSet->resourceId !== NotSet::Value) {
+            throw new \InvalidArgumentException(
+                'conditionSet is a user set and has a resourceId, which only a resource set has.'
+                    . ' Set the type resourceset, or leave out resourceId.',
+            );
+        }
         $call = Call::inScope(Route::post('create_condition_set', self::SETS))
             ->withBody('conditionSet', $conditionSet);
 
