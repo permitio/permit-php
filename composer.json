@@ -57,9 +57,15 @@
     "scripts": {
         "format": "php-cs-fixer fix --no-interaction --using-cache=no",
         "format:check": "@format --dry-run --diff",
-        "typecheck": "phpstan analyse --no-progress --memory-limit=1G",
-        "test": "phpunit",
-        "conformance": "phpunit tests/Conformance",
+        "typecheck": [
+            "Composer\\Config::disableProcessTimeout",
+            "phpstan analyse --no-progress --memory-limit=1G"
+        ],
+        "test": [
+            "Composer\\Config::disableProcessTimeout",
+            "phpunit"
+        ],
+        "conformance": "@test tests/Conformance",
         "models": "python3 api-specs/kit.py models",
         "api": "@php tools/api-snapshot.php --write"
     }
