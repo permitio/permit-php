@@ -417,6 +417,10 @@ $role = $_GET['role'] ?? null;
 $users = $permit->users()->list(new UserFilter(role: $role ?? NotSet::Value));
 ```
 
+A role assignment without a resource instance gives the role in the whole tenant. If you mean one
+object, make sure that its key is not null before you pass it to a `UserRoleCreate` or a
+`RoleAssignmentCreate`.
+
 ### Attributes
 
 Attributes are arrays with names. A value can be a text, a number, a boolean, null, a list, or
