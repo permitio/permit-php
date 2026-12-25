@@ -266,7 +266,8 @@ final readonly class ResourceRolesService
      * @param string $role The key or ID of the role that users get
      * @param DerivedRoleRuleDelete $rule The role that users must have, its resource, and the
      *     relation between the two resources
-     * @throws NotFoundException If there is no such resource, role or derivation
+     * @throws NotFoundException If there is no such resource, role or derivation, also if an earlier
+     *     attempt of this call may have deleted the derivation
      * @throws PermitException If the call fails
      */
     public function deleteRoleDerivation(
