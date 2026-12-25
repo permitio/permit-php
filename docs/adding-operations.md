@@ -192,7 +192,10 @@ the types of PHP refuse. The runner prints how many it skipped.
 
 1. For a new operation, change the [spec kit](../api-specs/README.md) first, and in every SDK in the
    same way. Then run `composer models`.
-2. Add a call to the example of the service in `examples/`, or a new example for a new service.
+2. Add a call to the example of the service in `examples/`, or a new example for a new service. An
+   example ends with a comment that shows what it prints. Put the requests that it sends into
+   `tests/Docs/ExampleCases.php`, and those of a new sample in a page into `SampleCases.php`. Then
+   run `vendor/bin/phpunit tests/Docs/ExamplesTest.php tests/Docs/ReadmeTest.php`.
 3. Run `composer api`, and read the difference of `api/permit-php.txt`. A line that changed or that
    is gone can break the code of a customer.
 4. Run `composer format`, `composer typecheck` and the tests above.
