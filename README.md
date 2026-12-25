@@ -76,6 +76,18 @@ If your application already uses code of this repository from before version 1.0
 In an application, create one client and keep it, because it holds the connections. Take the key of
 the user from the session that you authenticated, and not from the request.
 
+These words are in all of the SDK:
+
+| Word | Meaning | In the examples |
+| --- | --- | --- |
+| User | Somebody or something that acts, with a key that your application chooses | `alice` |
+| Action | What a user can do | `read` |
+| Resource | What the user does it to: a type, or one object of the type | `document`, `document:report-7` |
+| Tenant | A customer or a team of your application, whose data is separate from that of others. A new environment has one with the key `default`. | `acme` |
+| Role | A set of permissions. A user has it in a tenant or on one object. | `viewer` |
+| Environment | A policy and data of its own, such as one for tests and one for production | `staging` |
+| PDP | The policy decision point, which answers the checks for one environment | |
+
 ## Permission checks
 
 `check` answers with `true` or `false`. A user is a key or a `CheckUser`. A resource is a text or a
@@ -187,7 +199,7 @@ foreach ($permit->getAuthorizedUsers('read', $report)->users as $user) {
 ```
 
 Whether a user may send an HTTP request. The URL mapping rules of your environment say which action
-and resource it is. Only the PDP container answers this:
+and resource it is, and the PDP denies a URL without a rule. Only the PDP container answers this:
 
 ```php
 $url = 'https://app.example.com/documents/report-7';
@@ -283,9 +295,9 @@ $allowed = $permit->withTimeout(0.5)->check('alice', 'read', 'document');
 ```
 
 Before it throws, the client sends a request again up to 3 times if that is safe. A check, a read, a
-delete and assigning a role are safe to repeat, also after a server error or a lost reply. Any other
-`create`, and an `update`, are repeated only after status 429, when the server refused them.
-`RetryPolicy::none()` turns the repeats off. The
+delete, assigning a role and creating a relationship tuple are safe to repeat, also after a server
+error or a lost reply. Any other `create`, and an `update`, are repeated only after status 429, when
+the server refused them. `RetryPolicy::none()` turns the repeats off. The
 [complete rules](docs/http-client.md#what-is-sent-again) are in the page about the HTTP client.
 
 If a request to delete one object fails without a clear answer, and the next attempt finds no such
@@ -301,18 +313,50 @@ use Permit\Model\UserCreate;
 use Permit\Model\UserRoleCreate;
 use Permit\Model\UserRoleRemove;
 
+// Once for each customer. It throws a ConflictException if there is already a tenant acme.
 $permit->tenants()->create(new TenantCreate('acme', 'Acme Inc.'));
 
+// At each login.
 $permit->users()->sync(new UserCreate('alice', email: 'alice@example.com', firstName: 'Alice'));
 $permit->users()->assignRole('alice', new UserRoleCreate('viewer', tenant: 'acme'));
+
+foreach ($permit->users()->getAssignedRoles('alice') as $assignment) {
+    echo $assignment->role, ' in ', $assignment->tenant, "\n"; // viewer in acme
+}
 
 // When alice leaves the team.
 $permit->users()->unassignRole('alice', new UserRoleRemove('viewer', 'acme'));
 ```
 
-`sync` creates the user, or updates the one with the same key. It never removes a role. The classes
-that such calls take and return are in the namespace `Permit\Model`. The dates of a reply are
-`\DateTimeImmutable`, and its enum values are plain strings.
+`sync` creates the user, or updates the one with the same key. A field that you leave out stays as
+it is, and `sync` never removes a role. The classes that such calls take and return are in the
+namespace `Permit\Model`. The dates of a reply are `\DateTimeImmutable`, and its enum values are
+plain strings.
+
+### Resources and roles in code
+
+You can set up the resources and roles in the dashboard, as for the first check, or in code:
+
+```php
+use Permit\Model\ActionBlockEditable;
+use Permit\Model\ResourceCreate;
+use Permit\Model\RoleCreate;
+
+$permit->resources()->create(new ResourceCreate('invoice', 'Invoice', [
+    'read' => new ActionBlockEditable(),
+    'pay' => new ActionBlockEditable(),
+]));
+
+$permit->roles()->create(
+    new RoleCreate('accountant', 'Accountant', permissions: ['invoice:read']),
+);
+$permit->roles()->assignPermissions('accountant', ['invoice:pay']);
+```
+
+A permission is a resource and one of its actions. `assignPermissions` and `removePermissions`
+change some permissions of a role, and an `update` with `permissions` replaces all of them.
+[Examples](#examples) has the other parts of a policy, such as roles on single objects and rules on
+attributes.
 
 ### Lists
 
@@ -385,6 +429,8 @@ $permit->users()->sync(new UserCreate('alice', attributes: [
 $level = $permit->users()->get('alice')->attributes['level']; // 3
 ```
 
+- New attributes in a `sync` or an `update` replace all old ones, so send every one that has to
+  stay.
 - An empty array is an empty list. For an empty object, write `new \stdClass()`.
 - `array_filter` leaves gaps in the keys of a list, and PHP then takes it for an array with names.
   Put `array_values` around it.
@@ -527,8 +573,8 @@ and `reveal()` returns it.
 ## Laravel, Symfony and workers
 
 Share one client in the whole application, and pass it the key from the configuration of your
-framework. The client reads environment variables with `getenv()`, which does not see the values
-that a framework loads from a `.env` file.
+framework. The client itself reads environment variables with `getenv()`. That does not see what
+Symfony loads from a `.env` file, nor what Laravel loads from one after `config:cache`.
 
 **Laravel.** Add the settings to `config/services.php`:
 
@@ -573,13 +619,16 @@ services:
             $pdpUrl: '%env(PERMIT_PDP_URL)%'
 ```
 
-Then name `Permit` as the type of a constructor argument, and the framework passes the client.
+Symfony needs a value for both variables. In both frameworks, name `Permit` as the type of a
+constructor argument, and the framework passes the client.
 
 - **PHP-FPM** starts each web request without objects, so a client and its connections live for one
   web request. Run the PDP close to the application. If a web request calls the Permit API, set the
   option `scope` to save the question for the project and environment.
-- **Workers**, such as Laravel Octane, RoadRunner, FrankenPHP or a queue worker, keep the client.
+- **Workers**, such as RoadRunner, FrankenPHP in worker mode or a queue worker, keep the client.
   Later calls use its open connections, and it replaces one that the server closed.
+- **Laravel Octane** forgets what a web request made. To keep the client, add `Permit::class` to the
+  list `warm` in `config/octane.php`.
 - **Fork:** after `pcntl_fork()`, the child process opens its own connections.
 - **Queued jobs:** a client can't be serialized. Get it where the job runs, and don't put it into
   the data of the job.

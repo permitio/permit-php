@@ -147,8 +147,8 @@ server or a proxy could take them for another path:
 - for the PDP, for the project and for the environment also a key with a backslash, `?`, `#`, a `%`
   before two hex digits, or a semicolon at the end
 
-For such an object, use its ID, which every method takes in place of the key. Permission checks send
-keys in the body, so they have none of these limits.
+For such an object, use its ID, which almost every method takes in place of the key. Permission
+checks send keys in the body, so they have none of these limits.
 
 ## Requests and replies
 

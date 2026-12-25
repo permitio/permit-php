@@ -144,7 +144,7 @@ final class SampleCases
             'docs/http-client.md: What is sent again' => [new SampleCase(
                 [
                     new Exchange('POST /allowed', StubServer::reply(503)),
-                    new Exchange('POST /allowed', StubServer::reply(503)),
+                    new Exchange('POST /allowed', StubServer::reply(500)),
                     self::decision(true),
                 ],
                 'check: status 503, true',
@@ -173,7 +173,29 @@ final class SampleCases
                     '{"email":"alice@example.com","first_name":"Alice","key":"alice"}',
                 ),
                 Exchange::of("POST {$alice}/roles", [], $role),
+                Exchange::of(
+                    'GET /v2/facts/p/e/role_assignments?user=alice&page=1&per_page=1000',
+                    [['role' => 'viewer', 'tenant' => 'acme']],
+                ),
+                Exchange::of('GET /v2/facts/p/e/role_assignments?user=alice&page=2&per_page=1000'),
                 Exchange::of("DELETE {$alice}/roles", [], $role),
+            ], "viewer in acme\n")],
+            'README.md: Resources and roles in code' => [new SampleCase([
+                Exchange::of(
+                    'POST /v2/schema/p/e/resources',
+                    [],
+                    '{"actions":{"read":{},"pay":{}},"key":"invoice","name":"Invoice"}',
+                ),
+                Exchange::of(
+                    'POST /v2/schema/p/e/roles',
+                    [],
+                    '{"key":"accountant","name":"Accountant","permissions":["invoice:read"]}',
+                ),
+                Exchange::of(
+                    'POST /v2/schema/p/e/roles/accountant/permissions',
+                    [],
+                    '{"permissions":["invoice:pay"]}',
+                ),
             ])],
             'README.md: Lists' => [new SampleCase([
                 Exchange::of('GET ' . self::USERS . '?role=viewer&page=1&per_page=50', $people),
