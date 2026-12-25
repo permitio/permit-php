@@ -208,6 +208,10 @@ final class SampleCases
             'README.md: Null, and a value that is not set (2)' => [
                 new SampleCase([Exchange::of($page)]),
                 new SampleCase(
+                    [Exchange::of($page)],
+                    before: SampleCase::CLIENT . ' $_GET["role"] = "";',
+                ),
+                new SampleCase(
                     [Exchange::of('GET ' . self::USERS . '?role=viewer&page=1')],
                     before: SampleCase::CLIENT . ' $_GET["role"] = "viewer";',
                 ),
