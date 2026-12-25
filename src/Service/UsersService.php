@@ -215,7 +215,8 @@ final readonly class UsersService
      *
      * @param string $user The key or ID of the user
      * @param UserRoleRemove $role The role, and where the user has it
-     * @throws NotFoundException If the user does not have this role there
+     * @throws NotFoundException If the user does not have this role there, also if an earlier
+     *     attempt of this call may have removed it
      * @throws PermitException If the call fails
      */
     public function unassignRole(string $user, UserRoleRemove $role): void

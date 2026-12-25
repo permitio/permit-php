@@ -200,7 +200,8 @@ final readonly class RoleAssignmentsService
      * {@see RoleAssignmentsService::waitForSync()}.
      *
      * @param RoleAssignmentRemove $assignment The assignment to remove
-     * @throws NotFoundException If the user does not have this role there
+     * @throws NotFoundException If the user does not have this role there, also if an earlier
+     *     attempt of this call may have removed it
      * @throws PermitException If the call fails
      */
     public function unassign(RoleAssignmentRemove $assignment): void
