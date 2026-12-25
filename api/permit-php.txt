@@ -106,6 +106,7 @@ final readonly class Permit\ClientOptions
     ?Closure $logger = null,
     ?string $caFile = null,
   )
+  function __debugInfo(): array
 
 final readonly class Permit\Decision\AuthorizedUser extends Permit\Model
   readonly array $assignments

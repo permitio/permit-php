@@ -23,6 +23,12 @@ final readonly class Context
         $this->shared = array_map(self::copied(...), $shared);
     }
 
+    /** @return array<array-key, mixed> */
+    public function __debugInfo(): array
+    {
+        return Dump::of(get_object_vars($this), 'shared');
+    }
+
     /**
      * Adds the context of the client, merged with that of the call, to a body. It leaves out an
      * empty one.

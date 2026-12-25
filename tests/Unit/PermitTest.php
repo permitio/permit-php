@@ -356,6 +356,33 @@ final class PermitTest extends TestCase
     }
 
     #[Test]
+    public function showsNoContextInADump(): void
+    {
+        $options = new ClientOptions(context: ['ip' => '203.0.113.7']);
+        $permit = $this->permit($options);
+        $users = $permit->users();
+
+        foreach ([$options, $users, $users->all(), $permit->authZen()] as $value) {
+            $forms = Values::forms($value);
+            foreach (['var_dump', 'print_r', 'debug_zval_dump'] as $form) {
+                self::assertStringNotContainsString('203.0.113.7', $forms[$form], $form);
+            }
+        }
+        self::assertSame('[REDACTED]', $options->__debugInfo()['context']);
+    }
+
+    #[Test]
+    public function showsItsOtherOptionsInADump(): void
+    {
+        $shown = (new ClientOptions(timeout: 5.0, defaultTenant: 'acme'))->__debugInfo();
+
+        self::assertSame(5.0, $shown['timeout']);
+        self::assertSame('acme', $shown['defaultTenant']);
+        self::assertSame([], $shown['context']);
+        self::assertCount(11, $shown);
+    }
+
+    #[Test]
     public function showsNoSettingInTheTraceOfARefusedOne(): void
     {
         $text = Values::trace(static fn() => new Permit(

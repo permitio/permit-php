@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Permit;
 
+use Permit\Internal\Dump;
+
 /** The settings that few applications need. {@see Permit::__construct()} checks them. */
 final readonly class ClientOptions
 {
@@ -48,4 +50,14 @@ final readonly class ClientOptions
         public ?\Closure $logger = null,
         public ?string $caFile = null,
     ) {}
+
+    /**
+     * Returns what var_dump() and print_r() show: "[REDACTED]" in place of the context.
+     *
+     * @return array<array-key, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return Dump::of(get_object_vars($this), 'context');
+    }
 }
