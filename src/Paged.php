@@ -9,6 +9,10 @@ use Permit\Internal\Json\Same;
 /**
  * All items of a list. A loop reads each page when it needs it.
  *
+ * If the list changes during a loop, the loop can miss an item or give it twice. A loop that
+ * deletes the items also changes the list. So read all items first, with `iterator_to_array()`, and
+ * then delete them.
+ *
  * @template-covariant T
  * @implements \IteratorAggregate<int, T>
  */

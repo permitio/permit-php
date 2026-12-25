@@ -380,6 +380,11 @@ foreach ($permit->users()->all() as $user) {
 A page has 30 items if you don't say `perPage`. `$page->totalCount` and `$page->pageCount` are null
 for a list whose reply has no counts. The filters are in the namespace `Permit\Filter`.
 
+If a list changes while a loop over `all` reads it, the loop can miss an item or give it twice. To
+delete what a list gives, read all of it first, as in
+`foreach (iterator_to_array($permit->users()->all()) as $user)`. Without that, each deleted item
+moves the later ones towards the pages that the loop has already read, and some of them stay.
+
 ### Null, and a value that is not set
 
 In an update, a field that you leave out stays as it is, and `null` clears it:
