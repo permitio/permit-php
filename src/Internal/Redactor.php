@@ -12,7 +12,8 @@ namespace Permit\Internal;
  */
 final readonly class Redactor
 {
-    private const string HIDDEN = '[REDACTED]';
+    public const string HIDDEN = '[REDACTED]';
+
     private const string FAILED = '[message removed]';
     private const int MAX_BYTES = 16_384;
 

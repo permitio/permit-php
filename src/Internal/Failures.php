@@ -33,6 +33,9 @@ final readonly class Failures
         . " returns the user's permissions in every tenant";
     private const int MAX_LISTED_FIELDS = 10;
 
+    /** Such as "Proxy-Authorization". Everything under it is hidden. */
+    private const string CREDENTIAL_NAME = '/authorization[^\p{L}\p{N}]*\z/iu';
+
     private Route $route;
 
     private Redactor $redactor;
@@ -220,8 +223,11 @@ final readonly class Failures
     {
         $cleaned = [];
         foreach ($items as $name => $item) {
+            // In a text the name and the value are together, and the redactor finds this itself.
+            $isCredential = preg_match(self::CREDENTIAL_NAME, (string) $name) !== 0;
             $name = \is_string($name) ? $this->redactor->clean($name) : $name;
             $cleaned[$name] = match (true) {
+                $isCredential => Redactor::HIDDEN,
                 \is_string($item) => $this->redactor->clean($item),
                 \is_array($item) => $this->cleanItems($item),
                 $item instanceof \stdClass => (object) $this->cleanItems((array) $item),

@@ -374,6 +374,38 @@ final class FailuresTest extends TestCase
         }
     }
 
+    /** @return iterable<string, array{string, array<array-key, mixed>|null}> */
+    public static function details(): iterable
+    {
+        yield 'a header' => [
+            '{"headers":{"Authorization":"Basic YTpi","authorization":"Token abc.def"}}',
+            ['headers' => ['Authorization' => '[REDACTED]', 'authorization' => '[REDACTED]']],
+        ];
+        yield 'a header with several values' => [
+            '{"Proxy-Authorization":["Basic YTpi"]}',
+            ['Proxy-Authorization' => '[REDACTED]'],
+        ];
+        yield 'a header with a colon' => [
+            '{"authorization: ":{"value":"YTpi"}}',
+            ['authorization:' => '[REDACTED]'],
+        ];
+        yield 'other names' => [
+            '{"authorization_url":"https://a.example","authorizations":["a"],"12":"b"}',
+            ['authorization_url' => 'https://a.example', 'authorizations' => ['a'], 12 => 'b'],
+        ];
+    }
+
+    /** @param array<array-key, mixed>|null $expected */
+    #[Test]
+    #[DataProvider('details')]
+    public function cleansTheDetails(string $json, ?array $expected): void
+    {
+        $failure = self::api()->refused(new Reply(400, [], "{\"additional_info\":{$json}}"));
+
+        self::assertInstanceOf(ApiException::class, $failure);
+        self::assertSame($expected, $failure->additionalInfo);
+    }
+
     private static function api(): Failures
     {
         return self::failures(self::API);
