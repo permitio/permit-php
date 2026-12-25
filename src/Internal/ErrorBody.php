@@ -43,7 +43,6 @@ final readonly class ErrorBody
         $detail = $in['detail'] ?? null;
         $info = $in['additional_info'] ?? null;
         $inner = $detail instanceof \stdClass ? get_object_vars($detail) : [];
-        $reports = $info instanceof \stdClass ? get_object_vars($info)['reports'] ?? null : null;
 
         return new self(
             self::text($in, 'id'),
@@ -52,8 +51,8 @@ final readonly class ErrorBody
             self::text($in, 'message') ?? self::text($in, 'detail') ?? self::text($inner, 'error'),
             [
                 ...self::fields($detail),
-                ...self::fields($inner['errors'] ?? null),
-                ...self::fields($reports),
+                ...self::innerFields($detail),
+                ...self::innerFields($info),
             ],
             self::info($info),
             isUnknownPath: $in === ['detail' => 'Not Found'],
@@ -66,6 +65,18 @@ final readonly class ErrorBody
         $text = $in[$name] ?? null;
 
         return \is_string($text) ? $text : null;
+    }
+
+    /** @return list<FieldError> Of each name in an object that can have them */
+    private static function innerFields(#[\SensitiveParameter] mixed $object): array
+    {
+        $in = $object instanceof \stdClass ? get_object_vars($object) : [];
+
+        return [
+            ...self::fields($in['error'] ?? null),
+            ...self::fields($in['errors'] ?? null),
+            ...self::fields($in['reports'] ?? null),
+        ];
     }
 
     /** @return list<FieldError> Of a list, or of an object with the names error-0, error-1 */

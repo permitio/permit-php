@@ -78,6 +78,29 @@ final class ErrorBodyTest extends TestCase
             'm',
             [new FieldError('subject.agee', 'no such', 'UNDECLARED')],
         ];
+        $entry = '{"loc":["body"],"msg":"too long"}';
+        $forms = ['a list' => "[{$entry}]", 'an object' => "{\"error-0\":{$entry}}"];
+        foreach (['detail', 'additional_info'] as $place) {
+            foreach (['error', 'errors', 'reports'] as $name) {
+                foreach ($forms as $form => $entries) {
+                    yield "{$form} in {$place}.{$name}" => [
+                        "{\"{$place}\":{\"{$name}\":{$entries}}}",
+                        null,
+                        [new FieldError('body', 'too long', null)],
+                    ];
+                }
+            }
+        }
+        yield 'a text and entries' => [
+            "{\"detail\":{\"error\":\"Not valid\",\"errors\":[{$entry}]}}",
+            'Not valid',
+            [new FieldError('body', 'too long', null)],
+        ];
+        yield 'a text in the additional information' => [
+            '{"title":"t","additional_info":{"error":"private"}}',
+            null,
+            [],
+        ];
     }
 
     /** @param list<FieldError> $fields */
