@@ -92,7 +92,7 @@ while (true) {
             $connection->in .= $data;
             // A client that wants TLS starts with another byte, and would wait for an answer.
             $alive = $data !== ''
-                ? ctype_print($connection->in[0])
+                ? preg_match('/^[[:print:]]/', $connection->in) === 1
                 : !feof($connection->socket);
         }
         if (!$alive) {

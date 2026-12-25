@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test, type TestContext } from 'node:test';
@@ -18,24 +18,36 @@ interface Job {
   if?: string;
   needs: string | string[];
   permissions?: Record<string, string>;
+  strategy?: { matrix: { php?: string[] } };
+  container?: string;
   'runs-on': string;
   'timeout-minutes': number;
   steps: Step[];
 }
 
 interface Workflow {
+  permissions: Record<string, string>;
+  jobs: Record<string, Job>;
+}
+
+interface Ci extends Workflow {
   on: { pull_request: null; push: { branches: string[] } };
   jobs: Record<string, Job> & {
     gate: Job & { needs: string[] };
     alert: Job;
+    test: Job;
+    package: Job;
   };
 }
 
-function workflow(name: string): Workflow {
-  return parse(readFileSync(`.github/workflows/${name}.yml`, 'utf8')) as Workflow;
+const FOLDER = '.github/workflows';
+
+function read(file: string) {
+  return parse(readFileSync(join(FOLDER, file), 'utf8')) as Workflow;
 }
 
-const ci = workflow('ci');
+const ci = read('ci.yml') as Ci;
+const workflows = readdirSync(FOLDER).map((file) => ({ file, ...read(file) }));
 
 test('Dependabot updates the private workflow package from the repository root', () => {
   const manifest = JSON.parse(readFileSync('package.json', 'utf8')) as {
@@ -98,21 +110,66 @@ test('CI rejects failures, cancellations and unexpected skips', () => {
   }
 });
 
-test('every action is pinned and only CodeQL may upload analysis', () => {
-  for (const [name, job] of Object.entries(ci.jobs)) {
-    assert.equal(job['runs-on'], 'ubuntu-24.04');
-    assert.ok(job['timeout-minutes'] > 0);
-    assert.equal(job.permissions?.['id-token'], undefined);
-    assert.equal(job.permissions?.['security-events'], name === 'codeql' ? 'write' : undefined);
-    for (const step of job.steps) {
-      if (!step.uses) continue;
-      assert.match(step.uses, /@[a-f0-9]{40}$/u);
-      if (step.uses.startsWith('actions/checkout@')) {
-        assert.equal(step.with?.['persist-credentials'], false);
+test('CI tests every PHP version from the oldest that composer.json allows', () => {
+  const { require: needed } = JSON.parse(readFileSync('composer.json', 'utf8')) as {
+    require: { php: string };
+  };
+  const versions = ci.jobs.test.strategy?.matrix.php ?? [];
+  assert.deepEqual(versions, ['8.3', '8.4', '8.5', '8.6']);
+  assert.equal(needed.php, `^${versions[0]}`);
+  assert.deepEqual(ci.jobs.package.strategy?.matrix.php, [versions[0], versions.at(-1)]);
+});
+
+test('every action and image is pinned, and no checkout keeps its token', () => {
+  for (const { file, jobs } of workflows) {
+    for (const [name, job] of Object.entries(jobs)) {
+      const where = `${file} ${name}`;
+      if (job.uses !== undefined) {
+        assert.match(job.uses, /^\.\/\.github\/workflows\//u, where);
+        continue;
+      }
+      assert.equal(job['runs-on'], 'ubuntu-24.04', where);
+      assert.ok(job['timeout-minutes'] > 0, where);
+      assert.match(job.container ?? '@sha256:', /@sha256:(?:[a-f0-9]{64})?$/u, where);
+      for (const { uses = '', with: inputs } of job.steps) {
+        assert.match(uses, /^$|@[a-f0-9]{40}$/u, where);
+        if (uses.startsWith('actions/checkout@')) {
+          assert.equal(inputs?.['persist-credentials'], false, where);
+        }
       }
     }
   }
-  assert.ok(ci.jobs.gate.needs.includes('codeql'));
+});
+
+test('only these jobs can write', () => {
+  const writes = workflows.flatMap(({ file, permissions, jobs }) => {
+    assert.ok(!Object.values(permissions).includes('write'), file);
+    return Object.entries(jobs).flatMap(([name, job]) =>
+      Object.entries(job.permissions ?? {})
+        .filter(([, access]) => access === 'write')
+        .map(([permission]) => `${file} ${name} ${permission}`),
+    );
+  });
+  assert.deepEqual(writes.toSorted(), [
+    'ci.yml codeql security-events',
+    'ci.yml dependency-review pull-requests',
+    'reference.yml deploy id-token',
+    'reference.yml deploy pages',
+    'release.yml announce contents',
+    'release.yml reference id-token',
+    'release.yml reference pages',
+    'security.yml gitleaks security-events',
+  ]);
+});
+
+test('every script that a workflow runs is there', () => {
+  for (const { file, jobs } of workflows) {
+    const runs = Object.values(jobs).flatMap(({ steps = [] }) => steps.map(({ run = '' }) => run));
+    const scripts = runs
+      .join('\n')
+      .matchAll(/(?:^|\s)((?:\.github|tools|api-specs)\/[\w/.-]+\.(?:sh|ts|php|py))\b/gu);
+    for (const [, script = ''] of scripts) assert.ok(existsSync(script), `${file}: ${script}`);
+  }
 });
 
 function scratch(context: TestContext) {
