@@ -33,15 +33,7 @@ final readonly class RoleFilter
      */
     public function query(): Query
     {
-        if ($this->attributes === []) {
-            throw new \InvalidArgumentException(
-                'attributes is empty, which names nothing to look for. Leave it out to get all.',
-            );
-        }
-        $search = Query::of(['search' => $this->search]);
-
-        return $this->attributes === NotSet::Value
-            ? $search
-            : $search->and(AttributeFilters::query($this->attributes));
+        return Query::of(['search' => $this->search])
+            ->and(AttributeFilters::query($this->attributes));
     }
 }

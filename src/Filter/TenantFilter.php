@@ -17,7 +17,8 @@ final readonly class TenantFilter
      * @param array<array-key, string|int|float|bool>|NotSet $attributes Lists only the tenants that
      *     have all of these attribute values, such as `['tier' => 'gold']`. The API compares the
      *     text of the values, with the same case. So `true` also finds the text `"true"`, and `10`
-     *     does not find a value that was saved as `10.0`.
+     *     does not find a value that was saved as `10.0`. An empty array is refused, because it
+     *     would list all tenants.
      */
     public function __construct(
         public string|NotSet $search = NotSet::Value,
@@ -33,16 +34,7 @@ final readonly class TenantFilter
      */
     public function query(): Query
     {
-        $query = Query::of(['search' => $this->search]);
-        if ($this->attributes === NotSet::Value) {
-            return $query;
-        }
-        if ($this->attributes === []) {
-            throw new \InvalidArgumentException(
-                'attributes is empty, which names nothing to look for. Leave it out to get all.',
-            );
-        }
-
-        return $query->and(AttributeFilters::query($this->attributes));
+        return Query::of(['search' => $this->search])
+            ->and(AttributeFilters::query($this->attributes));
     }
 }

@@ -34,12 +34,6 @@ final readonly class ResourceActionFilter
      */
     public function query(): Query
     {
-        return match ($this->attributes) {
-            NotSet::Value => Query::of([]),
-            [] => throw new \InvalidArgumentException(
-                'attributes is empty, which names nothing to look for. Leave it out to get all.',
-            ),
-            default => AttributeFilters::query($this->attributes),
-        };
+        return AttributeFilters::query($this->attributes);
     }
 }

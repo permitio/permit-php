@@ -18,6 +18,7 @@ use Permit\Internal\Json\Read;
 use Permit\Model\ConditionSetCreate;
 use Permit\Model\ConditionSetRead;
 use Permit\Model\ConditionSetUpdate;
+use Permit\NotSet;
 use Permit\Page;
 use Permit\Paged;
 
@@ -218,7 +219,7 @@ final readonly class ConditionSetsService
         ?ConditionSetFilter $filter,
         bool $includeTotalCount = false,
     ): Call {
-        $count = Query::of(['include_total_count' => $includeTotalCount ? true : null]);
+        $count = Query::of(['include_total_count' => $includeTotalCount ? true : NotSet::Value]);
 
         return Call::inScope(Route::get('list_condition_sets', self::SETS))
             ->withQuery(($filter ?? new ConditionSetFilter())->query()->and($count));

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Permit\Tests\Unit;
 
 use Permit\Internal\AttributeFilters;
+use Permit\NotSet;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
@@ -41,7 +42,7 @@ final class AttributeFiltersTest extends TestCase
     #[Test]
     public function sendsEachAttribute(): void
     {
-        self::assertSame('', AttributeFilters::query([])->text());
+        self::assertSame('', AttributeFilters::query(NotSet::Value)->text());
         self::assertSame(
             'attr_a%20b=1&attr_12=x',
             AttributeFilters::query(['a b' => 1, '12' => 'x'])->text(),
@@ -51,6 +52,10 @@ final class AttributeFiltersTest extends TestCase
     /** @return iterable<string, array{array<array-key, mixed>, string}> */
     public static function refused(): iterable
     {
+        yield 'no attribute' => [
+            [],
+            'attributes is empty, which names nothing to look for. Leave it out to get all.',
+        ];
         yield 'a blank name' => [[' ' => 'x'], 'The name of an attribute is blank.'];
         $type = 'attributes.a is a value of the type %s, and not a text, a number or a boolean.';
         yield 'null' => [['a' => null], \sprintf($type, 'null')];

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Permit\Internal;
 
 use Permit\Internal\Http\Query;
+use Permit\NotSet;
 
 /** @internal The filters of a list by attributes: a query parameter such as attr_tier for each. */
 final class AttributeFilters
@@ -13,13 +14,23 @@ final class AttributeFilters
     private const float FIRST_WITHOUT_FRACTION = 1e16;
 
     /**
-     * Returns the query. The API compares texts, so a value is sent as the API writes it.
+     * Returns the query. The API compares texts, so a value is sent as the API writes it. An
+     * empty array would let everything through.
      *
-     * @param array<array-key, mixed> $attributes A text, a number or a boolean by name
-     * @throws \InvalidArgumentException If a name is blank, or a value is something else
+     * @param array<array-key, mixed>|NotSet $attributes A text, a number or a boolean by name
+     * @throws \InvalidArgumentException If there is none, a name is blank, or a value is
+     *     something else
      */
-    public static function query(#[\SensitiveParameter] array $attributes): Query
+    public static function query(#[\SensitiveParameter] array|NotSet $attributes): Query
     {
+        if ($attributes === NotSet::Value) {
+            return Query::of([]);
+        }
+        if ($attributes === []) {
+            throw new \InvalidArgumentException(
+                'attributes is empty, which names nothing to look for. Leave it out to get all.',
+            );
+        }
         $texts = [];
         foreach ($attributes as $name => $value) {
             Arguments::text('The name of an attribute', (string) $name);

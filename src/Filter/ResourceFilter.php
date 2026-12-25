@@ -43,12 +43,6 @@ final readonly class ResourceFilter
             'include_built_in' => $this->includeBuiltIn ? true : NotSet::Value,
         ]);
 
-        return match ($this->attributes) {
-            NotSet::Value => $query,
-            [] => throw new \InvalidArgumentException(
-                'attributes is empty, which names nothing to look for. Leave it out to get all.',
-            ),
-            default => $query->and(AttributeFilters::query($this->attributes)),
-        };
+        return $query->and(AttributeFilters::query($this->attributes));
     }
 }
