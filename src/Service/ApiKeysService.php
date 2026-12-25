@@ -67,11 +67,17 @@ final readonly class ApiKeysService
      * Returns an API key with its secret.
      *
      * @param string $apiKeyId The ID of the key
+     * @throws \InvalidArgumentException If the ID is `scope`, which no key has
      * @throws NotFoundException If there is no such key
      * @throws PermitException If the call fails
      */
     public function get(string $apiKeyId): ApiKeyRead
     {
+        if ($apiKeyId === 'scope') {
+            throw new \InvalidArgumentException(
+                'get_api_key: "scope" is not the ID of an API key. Give the ID that list() returns.',
+            );
+        }
         $call = Call::of(Route::get('get_api_key', self::KEY), $apiKeyId);
 
         return $this->api->call($call, ApiKeyRead::read(...));

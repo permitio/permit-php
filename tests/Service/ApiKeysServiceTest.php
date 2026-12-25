@@ -263,6 +263,28 @@ final class ApiKeysServiceTest extends ServiceTestCase
         $this->assertNothingSent();
     }
 
+    /** The other methods take the key, which is part of another path there. */
+    #[Test]
+    public function readsNoKeyWithTheNameOfAnotherCall(): void
+    {
+        $this->server->then(StubServer::reply(204));
+        $apiKeys = $this->permit->apiKeys();
+        try {
+            $apiKeys->get('scope');
+            self::fail('The key was not refused.');
+        } catch (\InvalidArgumentException $e) {
+            self::assertSame(
+                'get_api_key: "scope" is not the ID of an API key. Give the ID that list() returns.',
+                $e->getMessage(),
+            );
+        }
+        $this->assertNothingSent();
+
+        $apiKeys->delete('scope');
+
+        $this->assertSent('DELETE', '/v2/api-key/scope');
+    }
+
     #[Test]
     public function showsNoCredentialThatAnErrorRepeats(): void
     {

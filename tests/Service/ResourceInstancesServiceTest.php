@@ -117,10 +117,13 @@ final class ResourceInstancesServiceTest extends ServiceTestCase
     /** @return iterable<string, array{ResourceInstanceFilter, string}> */
     public static function refusedFilters(): iterable
     {
-        yield 'a blank tenant' => [new ResourceInstanceFilter(tenant: ''), 'tenant is blank.'];
+        yield 'a blank tenant' => [
+            new ResourceInstanceFilter(tenant: ''),
+            'tenant is blank. Give a value, or leave it out.',
+        ];
         yield 'a blank resource' => [
             new ResourceInstanceFilter(resource: ' '),
-            'resource is blank.',
+            'resource is blank. Give a value, or leave it out.',
         ];
         yield 'nothing to search for' => [
             new ResourceInstanceFilter(search: []),
@@ -408,6 +411,34 @@ final class ResourceInstancesServiceTest extends ServiceTestCase
             }
         }
         $this->assertNothingSent();
+    }
+
+    /** @return iterable<string, array{bool}> */
+    public static function servers(): iterable
+    {
+        yield 'through the API' => [false];
+        yield 'through the PDP' => [true];
+    }
+
+    #[Test]
+    #[DataProvider('servers')]
+    public function readsNoInstanceWithTheNameOfAnotherCall(bool $factsViaPdp): void
+    {
+        $this->server->then(StubServer::reply(200, self::instance('detailed')));
+        $instances = $this->client(factsViaPdp: $factsViaPdp)->resourceInstances();
+        try {
+            $instances->get('detailed');
+            self::fail('The instance was not refused.');
+        } catch (\InvalidArgumentException $e) {
+            self::assertSame(
+                'get_resource_instance: "detailed" does not name an instance. Give it with its'
+                    . ' resource, such as document:detailed, or give its ID.',
+                $e->getMessage(),
+            );
+        }
+        $this->assertNothingSent();
+
+        self::assertSame('detailed', $instances->get('document:detailed')->key);
     }
 
     #[Test]

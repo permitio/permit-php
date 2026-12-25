@@ -141,11 +141,18 @@ final readonly class ResourceInstancesService
      * Reads a resource instance.
      *
      * @param string $instance The instance, such as `document:doc-1`, or its ID
+     * @throws \InvalidArgumentException If the instance is `detailed`, without its resource
      * @throws NotFoundException If there is no such instance
      * @throws PermitException If the call fails
      */
     public function get(string $instance): ResourceInstanceRead
     {
+        if ($instance === 'detailed') {
+            throw new \InvalidArgumentException(
+                'get_resource_instance: "detailed" does not name an instance. Give it with its'
+                    . ' resource, such as document:detailed, or give its ID.',
+            );
+        }
         $call = Call::inScope(Route::get('get_resource_instance', self::INSTANCE), $instance);
 
         return $this->facts->call($call, ResourceInstanceRead::read(...));
