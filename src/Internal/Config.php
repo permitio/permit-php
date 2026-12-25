@@ -24,6 +24,7 @@ final readonly class Config
     /** @param bool $otherScope Whether the scope is not the one of the first client */
     private function __construct(
         public ClientOptions $options,
+        public Context $context,
         public Endpoint $api,
         public Endpoint $pdp,
         public float $apiTimeout,
@@ -65,6 +66,7 @@ final readonly class Config
 
         return new self(
             $options,
+            new Context($options->context),
             $api,
             $pdp,
             $options->apiTimeout === null
@@ -85,7 +87,15 @@ final readonly class Config
     {
         $limit = self::seconds('seconds', $seconds);
 
-        return new self($this->options, $this->api, $this->pdp, $limit, $limit, $this->otherScope);
+        return new self(
+            $this->options,
+            $this->context,
+            $this->api,
+            $this->pdp,
+            $limit,
+            $limit,
+            $this->otherScope,
+        );
     }
 
     /** Returns the same settings for a client whose scope the PDP can't know. */
@@ -93,6 +103,7 @@ final readonly class Config
     {
         return new self(
             $this->options,
+            $this->context,
             $this->api,
             $this->pdp,
             $this->apiTimeout,

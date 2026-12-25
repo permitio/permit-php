@@ -1056,6 +1056,37 @@ final class DecisionsTest extends ServiceTestCase
         ) . ']');
     }
 
+    /** The application can still hold a value of the context by reference, or as an object. */
+    #[Test]
+    public function sendsTheContextThatTheClientWasBuiltWith(): void
+    {
+        $allow = StubServer::reply(200, '{"allow":true}');
+        $decision = StubServer::reply(200, '{"decision":true}');
+        $this->server->then($allow, $allow, $decision, $allow, $decision);
+        $limits = ['max' => 1];
+        $max = &$limits['max'];
+        $plan = (object) ['name' => 'free'];
+        $context = ['region' => 'eu', 'limits' => $limits, 'plans' => [$plan], 'mfa' => false];
+        $mfa = &$context['mfa'];
+        $permit = $this->with(new ClientOptions(context: $context));
+        $subject = new AuthZenSubject('user', 'ann');
+        $resource = new AuthZenResource('document', 'budget');
+        $question = new AuthZenEvaluation($subject, 'read', $resource);
+
+        $permit->check('ann', 'read', 'document', ['mfa' => true, 'limits' => ['max' => 9]]);
+        $permit->check('bob', 'read', 'document');
+        $permit->authZen()->evaluation($question);
+        [$max, $plan->name, $mfa] = [5, 'paid', true];
+        $permit->check('bob', 'read', 'document');
+        $permit->withTimeout(5.0)->authZen()->evaluation($question);
+
+        $sent = '"context":{"region":"eu","limits":{"max":%d},"plans":[{"name":"free"}],"mfa":%s}';
+        foreach ($this->server->requests() as $index => ['body' => $body]) {
+            $expected = $index === 0 ? \sprintf($sent, 9, 'true') : \sprintf($sent, 1, 'false');
+            self::assertStringContainsString($expected, $body, "Request {$index}");
+        }
+    }
+
     #[Test]
     public function sendsTheContextOfEachCall(): void
     {

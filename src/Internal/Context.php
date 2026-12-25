@@ -9,8 +9,19 @@ use Permit\Internal\Json\Write;
 /** @internal The context of a client, which every decision sends. */
 final readonly class Context
 {
-    /** @param array<array-key, mixed> $shared */
-    public function __construct(#[\SensitiveParameter] private array $shared) {}
+    /** @var array<array-key, mixed> */
+    private array $shared;
+
+    /**
+     * Copies the values, so that a reference or an object that the application still has, and the
+     * context of a call, can't change them.
+     *
+     * @param array<array-key, mixed> $shared One that Write::encode() took, so it has an end
+     */
+    public function __construct(#[\SensitiveParameter] array $shared)
+    {
+        $this->shared = array_map(self::copied(...), $shared);
+    }
 
     /**
      * Adds the context of the client, merged with that of the call, to a body. It leaves out an
@@ -31,6 +42,16 @@ final readonly class Context
         $merged = self::merged($this->shared, $own);
 
         return $merged === [] ? $body : [...$body, 'context' => (object) $merged];
+    }
+
+    private static function copied(#[\SensitiveParameter] mixed $value): mixed
+    {
+        return match (true) {
+            \is_array($value) => array_map(self::copied(...), $value),
+            $value instanceof \stdClass
+                => (object) array_map(self::copied(...), (array) $value),
+            default => $value,
+        };
     }
 
     /**

@@ -12,7 +12,6 @@ use Permit\Exception\PermitException;
 use Permit\Exception\UnexpectedResponseException;
 use Permit\Filter\LocalRoleAssignmentFilter;
 use Permit\Internal\Config;
-use Permit\Internal\Context;
 use Permit\Internal\Decisions;
 use Permit\Internal\Shared;
 use Permit\Internal\Version;
@@ -432,7 +431,7 @@ final class Permit
     /** Returns the AuthZEN Authorization API of the PDP. */
     public function authZen(): AuthZenService
     {
-        return new AuthZenService($this->shared->pdp(), $this->context());
+        return new AuthZenService($this->shared->pdp(), $this->shared->config->context);
     }
 
     /** Returns the service for the rules that give user sets permissions on resource sets. */
@@ -632,14 +631,9 @@ final class Permit
     {
         return new Decisions(
             $this->shared->pdp(),
-            $this->context(),
+            $this->shared->config->context,
             $this->shared->config->options->defaultTenant,
         );
-    }
-
-    private function context(): Context
-    {
-        return new Context($this->shared->config->options->context);
     }
 
     private function with(Shared $shared): self

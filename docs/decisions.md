@@ -131,7 +131,8 @@ the call.
   the PDP container reads the current ones.
 - **Context.** Every call sends the context of the client, merged with that of the call. In
   `bulkCheck`, each check has its own. The call wins for a name that both have, and two objects
-  under one name are merged in the same way.
+  under one name are merged in the same way. The client copies its context when it is created, and
+  the context of a call counts for that call only.
 - **Empty maps and values that are not set** are left out. The PDP refuses a null in their place.
 - **`X-Tenant-ID`** is sent with `check` and `checkUrl`, so that a proxy can choose between PDPs
   that hold different tenants. The PDP does not read it. A key that a header cannot hold, such as

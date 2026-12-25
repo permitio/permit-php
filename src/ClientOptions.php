@@ -25,8 +25,8 @@ final readonly class ClientOptions
      *     call. Calls that cannot wait ignore this setting.
      * @param string|null $defaultTenant The tenant of a resource that names none. With null, a
      *     check of such a resource is refused.
-     * @param array<string, mixed> $context What each decision sends to the policy. The context of a
-     *     call is merged with it, and wins.
+     * @param array<string, mixed> $context What each decision sends to the policy. The client
+     *     copies it when it is created. The context of a call is merged with it, and wins.
      * @param (\Closure(LogEvent): mixed)|null $logger Gets an event for each request, and warnings
      *     about the settings. No event has a key, a header or a body.
      * @param string|null $caFile A PEM file with the certificates to trust, in place of those of
