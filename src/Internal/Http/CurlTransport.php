@@ -16,6 +16,10 @@ final class CurlTransport implements Transport
     /** The longest time that libcurl takes on every platform. */
     private const float MAX_SECONDS = 2_000_000.0;
 
+    /** `CURL_PREREQFUNC_OK` and `CURL_PREREQFUNC_ABORT`, which PHP has from 8.4 on. */
+    private const int SEND = 0;
+    private const int ABORT = 1;
+
     /** @var list<\CurlHandle> Handles without a transfer. Each keeps its connection. */
     private array $idle = [];
 
@@ -137,12 +141,16 @@ final class CurlTransport implements Transport
             // and many versions of libcurl then fail before they send a request.
             $options[CURLOPT_CAPATH] = $this->caFile;
         }
-        if (\defined('CURLOPT_PREREQFUNCTION')) {
+        // PHP has this option from 8.4 on, so on 8.3 a static analyser does not know the name.
+        $beforeRequest = \defined('CURLOPT_PREREQFUNCTION')
+            ? \constant('CURLOPT_PREREQFUNCTION')
+            : null;
+        if (\is_int($beforeRequest)) {
             // libcurl sends a request again if a reused connection dies before the first byte of
-            // the reply. This stops the second one. PHP has the option from 8.4 on.
+            // the reply. This stops the second one.
             $sent = 0;
-            $options[\CURLOPT_PREREQFUNCTION] = static function () use (&$sent): int {
-                return ++$sent > 1 ? \CURL_PREREQFUNC_ABORT : \CURL_PREREQFUNC_OK;
+            $options[$beforeRequest] = static function () use (&$sent): int {
+                return ++$sent > 1 ? self::ABORT : self::SEND;
             };
         }
 
