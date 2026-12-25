@@ -209,6 +209,50 @@ final class CheckInputTest extends TestCase
         self::assertSame("{$name} is a list. Give each value a name.", self::refused($create));
     }
 
+    /** @return iterable<array{string}> */
+    public static function maps(): iterable
+    {
+        yield ['the attributes of a user'];
+        yield ['the attributes of a resource'];
+        yield ['the context of a resource'];
+        yield ['the context of a request'];
+        yield ['the properties of a subject'];
+        yield ['the properties of a resource'];
+        yield ['the context of an evaluation'];
+    }
+
+    #[Test]
+    #[DataProvider('maps')]
+    public function keepsItsValuesWhenTheApplicationChangesItsOwn(string $where): void
+    {
+        $plan = (object) ['name' => 'free', 'limits' => (object) ['max' => 1]];
+        $level = 1;
+        $map = ['plans' => [$plan], 'level' => &$level, 'empty' => new \stdClass()];
+        $input = self::with($where, $map);
+        $before = (string) json_encode($input);
+
+        [$plan->name, $plan->limits->max, $level] = ['paid', 5, 2];
+
+        self::assertStringContainsString(
+            '{"plans":[{"name":"free","limits":{"max":1}}],"level":1,"empty":{}}',
+            $before,
+        );
+        self::assertSame($before, json_encode($input));
+    }
+
+    #[Test]
+    #[DataProvider('maps')]
+    public function refusesAnObjectThatHoldsItself(string $where): void
+    {
+        $node = new \stdClass();
+        [$node->left, $node->right] = [$node, $node];
+
+        self::assertStringEndsWith(
+            ' has more than 200 levels.',
+            self::refused(static fn(): mixed => self::with($where, ['node' => $node])),
+        );
+    }
+
     #[Test]
     public function refusesATenantAmongTheProperties(): void
     {
@@ -311,6 +355,25 @@ final class CheckInputTest extends TestCase
         foreach ($creates as $create) {
             self::assertStringNotContainsString(self::PERSONAL, Values::trace($create));
         }
+    }
+
+    /** @param array<string, mixed> $map */
+    private static function with(string $where, array $map): Model
+    {
+        $subject = new AuthZenSubject('user', 'ann');
+        $resource = new AuthZenResource('document');
+
+        return match ($where) {
+            'the attributes of a user' => new CheckUser('ann', $map),
+            'the attributes of a resource' => new CheckResource('document', attributes: $map),
+            'the context of a resource' => new CheckResource('document', context: $map),
+            'the context of a request' => new CheckRequest('ann', 'read', 'document', $map),
+            'the properties of a subject' => new AuthZenSubject('user', 'ann', $map),
+            'the properties of a resource' => new AuthZenResource('document', properties: $map),
+            'the context of an evaluation'
+                => new AuthZenEvaluation($subject, 'read', $resource, $map),
+            default => throw new \LogicException($where),
+        };
     }
 
     /** @param \Closure(): mixed $create */

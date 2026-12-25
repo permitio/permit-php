@@ -36,6 +36,9 @@ final readonly class AuthZenResource extends Model
     /** The key of the tenant, or null if the resource names none. */
     public ?string $tenant;
 
+    /** @var array<array-key, mixed> */
+    public array $properties;
+
     /**
      * An argument that is null throws a \TypeError. Without its ID, one object would be the whole
      * type.
@@ -51,14 +54,14 @@ final readonly class AuthZenResource extends Model
      *     two maps under one name are merged. One with the name `tenant` is refused, because the
      *     PDP would take it for the tenant.
      * @throws \InvalidArgumentException If a text is blank or not valid UTF-8, the type has a
-     *     colon, or a property has the name `tenant`
+     *     colon, a property has the name `tenant`, or the properties have too many levels
      */
     public function __construct(
         string $type,
         string|NotSet $id = NotSet::Value,
         string|NotSet $tenant = NotSet::Value,
         #[\SensitiveParameter]
-        public array $properties = [],
+        array $properties = [],
     ) {
         if (str_contains(Arguments::text('resource type', $type), ':')) {
             throw new \InvalidArgumentException(
@@ -74,6 +77,7 @@ final readonly class AuthZenResource extends Model
                     . ' argument.',
             );
         }
+        $this->properties = Write::copy('resource properties', $properties);
     }
 
     /**

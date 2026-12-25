@@ -18,6 +18,11 @@ final readonly class CheckUser extends Model
 {
     protected const array HIDDEN = ['attributes', 'email', 'firstName', 'lastName'];
 
+    public string $key;
+
+    /** @var array<string, mixed> */
+    public array $attributes;
+
     /**
      * @param string $key The key of the user, which is sent unchanged
      * @param array<string, mixed> $attributes What the rules can read, by name. Send an ID with
@@ -28,12 +33,12 @@ final readonly class CheckUser extends Model
      * @param string|null $firstName Null is left out
      * @param string|null $lastName Null is left out
      * @throws \InvalidArgumentException If the key is blank or not valid UTF-8, or the attributes
-     *     are a list
+     *     are a list or have too many levels
      */
     public function __construct(
-        public string $key,
+        string $key,
         #[\SensitiveParameter]
-        public array $attributes = [],
+        array $attributes = [],
         #[\SensitiveParameter]
         public ?string $email = null,
         #[\SensitiveParameter]
@@ -41,8 +46,8 @@ final readonly class CheckUser extends Model
         #[\SensitiveParameter]
         public ?string $lastName = null,
     ) {
-        Arguments::text('user key', $key);
-        Write::map('user attributes', $attributes);
+        $this->key = Arguments::text('user key', $key);
+        $this->attributes = Write::copied('user attributes', $attributes);
     }
 
     /** @internal */

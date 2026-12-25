@@ -16,11 +16,12 @@ final readonly class Context
      * Copies the values, so that a reference or an object that the application still has, and the
      * context of a call, can't change them.
      *
-     * @param array<array-key, mixed> $shared One that Write::encode() took, so it has an end
+     * @param array<array-key, mixed> $shared
+     * @throws \InvalidArgumentException If it has too many levels
      */
     public function __construct(#[\SensitiveParameter] array $shared)
     {
-        $this->shared = array_map(self::copied(...), $shared);
+        $this->shared = Write::copy('context', $shared);
     }
 
     /** @return array<array-key, mixed> */
@@ -48,16 +49,6 @@ final readonly class Context
         $merged = self::merged($this->shared, $own);
 
         return $merged === [] ? $body : [...$body, 'context' => (object) $merged];
-    }
-
-    private static function copied(#[\SensitiveParameter] mixed $value): mixed
-    {
-        return match (true) {
-            \is_array($value) => array_map(self::copied(...), $value),
-            $value instanceof \stdClass
-                => (object) array_map(self::copied(...), (array) $value),
-            default => $value,
-        };
     }
 
     /**

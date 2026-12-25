@@ -17,6 +17,13 @@ final readonly class AuthZenSubject extends Model
 {
     protected const array HIDDEN = ['properties'];
 
+    public string $type;
+
+    public string $id;
+
+    /** @var array<array-key, mixed> */
+    public array $properties;
+
     /**
      * @param string $type The type, such as `user`
      * @param string $id The key of the user, which is sent unchanged
@@ -24,16 +31,18 @@ final readonly class AuthZenSubject extends Model
      *     `email` as those of the user, and the others as attributes of the user. Only your own
      *     policy code can read these three. In the PDP container, the attributes win over the
      *     stored ones of the same name, and two maps under one name are merged.
-     * @throws \InvalidArgumentException If the type or the ID is blank or not valid UTF-8
+     * @throws \InvalidArgumentException If the type or the ID is blank or not valid UTF-8, or the
+     *     properties have too many levels
      */
     public function __construct(
-        public string $type,
-        public string $id,
+        string $type,
+        string $id,
         #[\SensitiveParameter]
-        public array $properties = [],
+        array $properties = [],
     ) {
-        Arguments::text('subject type', $type);
-        Arguments::text('subject ID', $id);
+        $this->type = Arguments::text('subject type', $type);
+        $this->id = Arguments::text('subject ID', $id);
+        $this->properties = Write::copy('subject properties', $properties);
     }
 
     /** @internal */

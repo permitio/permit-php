@@ -1106,6 +1106,38 @@ final class DecisionsTest extends ServiceTestCase
         }
     }
 
+    /** An application can use one object for several checks, and change it in between. */
+    #[Test]
+    public function sendsWhatEachCheckWasCreatedWith(): void
+    {
+        $this->server->then(StubServer::reply(200, '{"allow":[{"allow":true},{"allow":false}]}'));
+        $owner = new \stdClass();
+        $level = null;
+
+        $allowed = $this->permit->filterObjects(
+            'ann',
+            'read',
+            ['ann', 'bob'],
+            static function (string $name) use ($owner, &$level): CheckResource {
+                [$owner->name, $level] = [$name, "of {$name}"];
+                $attributes = ['owners' => [$owner], 'level' => &$level];
+
+                return new CheckResource('document', $name, 'acme', $attributes, $attributes);
+            },
+        );
+
+        self::assertSame(['ann'], $allowed);
+        $sent = array_map(
+            static fn(string $name): string => '{"owners":[{"name":"' . $name . '"}],'
+                . '"level":"of ' . $name . '"',
+            ['ann', 'bob'],
+        );
+        $body = $this->server->requests()[0]['body'];
+        foreach ($sent as $attributes) {
+            self::assertSame(2, substr_count($body, $attributes), $body);
+        }
+    }
+
     #[Test]
     public function sendsTheContextOfEachCall(): void
     {

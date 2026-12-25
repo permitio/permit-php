@@ -19,6 +19,11 @@ final class Write
 {
     private const int MAX_LEVELS = 200;
     private const int MAX_PLACE = 200;
+
+    /** What json_decode() reads. A copy of a reply can have more levels than a request. */
+    private const int MAX_COPIED_LEVELS = 512;
+
+    private const string TOO_DEEP = 'has more than 200 levels';
     private const int FLAGS = JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION
         | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE;
 
@@ -63,6 +68,53 @@ final class Write
         return $map !== [] && array_is_list($map)
             ? throw new \InvalidArgumentException("{$name} is a list. Give each value a name.")
             : (object) $map;
+    }
+
+    /**
+     * Returns a copy of a map of a caller, which then can't change it: a part of the map can be an
+     * object or a reference that the caller still has, and uses for the next check.
+     *
+     * @template TKey of array-key
+     * @param array<TKey, mixed> $map
+     * @return array<TKey, mixed>
+     * @throws \InvalidArgumentException If it is a list or has too many levels
+     */
+    public static function copied(string $name, #[\SensitiveParameter] array $map): array
+    {
+        self::map($name, $map);
+
+        return self::copy($name, $map);
+    }
+
+    /**
+     * Does the same for a map that can have the names 0, 1, 2, as in a reply.
+     *
+     * @template TKey of array-key
+     * @param array<TKey, mixed> $values
+     * @return array<TKey, mixed>
+     * @throws \InvalidArgumentException If it has too many levels
+     */
+    public static function copy(
+        string $name,
+        #[\SensitiveParameter]
+        array $values,
+        int $level = 0,
+    ): array {
+        // An object can hold itself, and then has no end.
+        if ($level > self::MAX_COPIED_LEVELS) {
+            throw self::refused($name, self::TOO_DEEP);
+        }
+        $copy = [];
+        foreach ($values as $key => $value) {
+            $copy[$key] = match (true) {
+                \is_array($value) => self::copy($name, $value, $level + 1),
+                $value instanceof \stdClass
+                    => (object) self::copy($name, (array) $value, $level + 1),
+                default => $value,
+            };
+        }
+
+        return $copy;
     }
 
     /**
@@ -180,7 +232,7 @@ final class Write
         bool $anyNumber,
     ): mixed {
         if ($level > self::MAX_LEVELS) {
-            throw self::refused($path, 'has more than 200 levels');
+            throw self::refused($path, self::TOO_DEEP);
         }
         if ($value instanceof ProxyConfigSecret) {
             $value = $value->wire();

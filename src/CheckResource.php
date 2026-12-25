@@ -25,6 +25,12 @@ final readonly class CheckResource extends Model
     /** The key of the tenant, or null for the default tenant of the client. */
     public ?string $tenant;
 
+    /** @var array<string, mixed> */
+    public array $attributes;
+
+    /** @var array<string, mixed> */
+    public array $context;
+
     /**
      * An argument that is null throws a \TypeError. Without its key, one object would be the whole
      * type, and without its tenant, it would be in the default one.
@@ -39,16 +45,16 @@ final readonly class CheckResource extends Model
      * @param array<string, mixed> $context What your own policy code can read about the resource.
      *     The client adds the tenant, unless there is one.
      * @throws \InvalidArgumentException If a text is blank or not valid UTF-8, the type has a
-     *     colon, or the attributes or the context are a list
+     *     colon, or the attributes or the context are a list or have too many levels
      */
     public function __construct(
         string $type,
         string|NotSet $key = NotSet::Value,
         string|NotSet $tenant = NotSet::Value,
         #[\SensitiveParameter]
-        public array $attributes = [],
+        array $attributes = [],
         #[\SensitiveParameter]
-        public array $context = [],
+        array $context = [],
     ) {
         if (str_contains(Arguments::text('resource type', $type), ':')) {
             throw new \InvalidArgumentException(
@@ -59,8 +65,8 @@ final readonly class CheckResource extends Model
         $this->type = $type;
         $this->key = Arguments::filterText('resource key', $key);
         $this->tenant = Arguments::filterText('tenant', $tenant);
-        Write::map('resource attributes', $attributes);
-        Write::map('resource context', $context);
+        $this->attributes = Write::copied('resource attributes', $attributes);
+        $this->context = Write::copied('resource context', $context);
     }
 
     /**

@@ -16,6 +16,11 @@ final readonly class CheckRequest extends Model
 
     public CheckResource $resource;
 
+    public string $action;
+
+    /** @var array<string, mixed> */
+    public array $context;
+
     /**
      * @param CheckUser|string $user The user, or its key
      * @param string $action The key of the action, such as `read`
@@ -24,19 +29,19 @@ final readonly class CheckRequest extends Model
      * @param array<string, mixed> $context What the policy can read about this check. It is merged
      *     with the context of the client, and wins.
      * @throws \InvalidArgumentException If a text is blank or not valid UTF-8, or the context is a
-     *     list
+     *     list or has too many levels
      */
     public function __construct(
         CheckUser|string $user,
-        public string $action,
+        string $action,
         CheckResource|string $resource,
         #[\SensitiveParameter]
-        public array $context = [],
+        array $context = [],
     ) {
         $this->user = \is_string($user) ? new CheckUser($user) : $user;
         $this->resource = \is_string($resource) ? CheckResource::of($resource) : $resource;
-        Arguments::text('action', $action);
-        Write::map('context', $context);
+        $this->action = Arguments::text('action', $action);
+        $this->context = Write::copied('context', $context);
     }
 
     /** @internal */
