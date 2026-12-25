@@ -120,9 +120,12 @@ jobs:
       COMPOSER_SHA256: 564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de
       COMPOSER_VERSION: 2.11.4
     steps:
-      - name: Check that libcurl is the old one
+      # TlsTest has to run once with a libcurl that trusts a folder of the system from the start,
+      # because the option `caFile` of the client replaces that folder.
+      - name: Check that libcurl is the old one, and trusts a folder of the system
         run: |
           php -r 'exit(str_starts_with(curl_version()["version"], "7.88.") ? 0 : 1);'
+          php -r 'exit(is_dir((string) curl_getinfo(curl_init(), CURLINFO_CAPATH)) ? 0 : 1);'
       - name: Install what the tests need
         run: |
           apt-get update
