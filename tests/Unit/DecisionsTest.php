@@ -692,6 +692,13 @@ final class DecisionsTest extends ServiceTestCase
                 . '"role":"document#viewer"}]}}',
             json_encode($found, JSON_UNESCAPED_SLASHES),
         );
+        self::assertSame(
+            '{"key":"12","assignments":['
+                . '{"user":"12","tenant":"acme","resource":"__tenant:acme","role":"editor"},'
+                . '{"user":"12","tenant":"acme","resource":"document:budget",'
+                . '"role":"document#viewer"}]}',
+            json_encode($found->users[0], JSON_UNESCAPED_SLASHES),
+        );
     }
 
     /** @return iterable<string, array{string}> */
