@@ -32,6 +32,8 @@ final readonly class Failures
         = 'Only the PDP container serves this call. The cloud PDP does not';
     private const string ALL_TENANTS_ELSEWHERE = '. There, getUserPermissions without tenants'
         . " returns the user's permissions in every tenant";
+    private const string APPROVAL_REFUSED = 'Check that the invite is not approved already, and'
+        . ' that the email is that of the invite';
     private const int MAX_LISTED_FIELDS = 10;
 
     /** Such as "Proxy-Authorization". Everything under it is hidden. */
@@ -58,6 +60,8 @@ final readonly class Failures
         }
         $error = ErrorBody::parse($reply->body);
         $fields = array_map($this->cleanField(...), $error->fields);
+        // The text of this reply can have personal data, such as an email.
+        $isPrivate = $status === 400 && $this->route->operation === 'approve_user_invite';
         $common = [
             $this->route->operation,
             $status,
@@ -65,7 +69,7 @@ final readonly class Failures
             $this->detail($error, $fields),
             $this->clean($error->id) ?? $this->requestId($reply),
             $error->additionalInfo === null ? null : $this->cleanItems($error->additionalInfo),
-            $this->hint($reply, $error),
+            $isPrivate ? self::APPROVAL_REFUSED : $this->hint($reply, $error),
         ];
 
         return match (true) {
@@ -79,7 +83,7 @@ final readonly class Failures
                 retryAfter: RetryAfter::seconds($reply->headers['retry-after'] ?? null, time()),
             ),
             $status >= 500 && $status <= 599 => new ServerException(...$common),
-            default => new ApiException(...$common),
+            default => new ApiException(...$common, isPrivate: $isPrivate),
         };
     }
 

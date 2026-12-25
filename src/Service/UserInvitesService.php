@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Permit\Service;
 
+use Permit\Exception\ApiException;
 use Permit\Exception\NotFoundException;
 use Permit\Exception\PermitException;
 use Permit\Filter\UserInviteFilter;
@@ -133,14 +134,15 @@ final readonly class UserInvitesService
      * the approval. If the user has the same email already, the API ignores the attributes without
      * an error. In that case, set them with {@see UsersService::update()}.
      *
-     * The API refuses an invite that is approved already with status 400.
-     *
      * @param string $invite The ID of the invite
      * @param UserInviteApprove $approval The key of the user, and the email, which must be that of
      *     the invite
      * @return UserRead The user, without the role that this call assigned.
      *     {@see UsersService::get()} returns the user with it. For a role on a resource instance,
      *     use {@see UsersService::getAssignedRoles()}.
+     * @throws ApiException With status 400 if the invite is approved already, or if the email is
+     *     not that of the invite. The message of this error does not repeat the text of the API,
+     *     which can have personal data. {@see ApiException::$detail} has it.
      * @throws NotFoundException If there is no such invite
      * @throws PermitException If the call fails
      */

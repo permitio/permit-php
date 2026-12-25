@@ -53,7 +53,6 @@ final class UserInvitesServiceTest extends ServiceTestCase
     {
         yield 'no filter' => [null, ''];
         yield 'nothing' => [new UserInviteFilter(), ''];
-        yield 'an empty search' => [new UserInviteFilter(search: ''), 'search=&'];
     }
 
     #[Test]
@@ -91,8 +90,10 @@ final class UserInvitesServiceTest extends ServiceTestCase
     /** @return iterable<string, array{UserInviteFilter|null, int, string}> */
     public static function refusedLists(): iterable
     {
-        yield 'an empty role' => [new UserInviteFilter(role: ''), 1, 'role is blank.'];
-        yield 'a blank tenant' => [new UserInviteFilter(tenant: ' '), 1, 'tenant is blank.'];
+        $blank = 'is blank. Give a value, or leave it out.';
+        yield 'an empty role' => [new UserInviteFilter(role: ''), 1, "role {$blank}"];
+        yield 'a blank tenant' => [new UserInviteFilter(tenant: ' '), 1, "tenant {$blank}"];
+        yield 'an empty search' => [new UserInviteFilter(search: ''), 1, "search {$blank}"];
         yield 'page zero' => [null, 0, 'page is below 1.'];
     }
 
@@ -280,6 +281,63 @@ final class UserInvitesServiceTest extends ServiceTestCase
             self::assertRefused("{$operation}: {$message}", $call);
         }
         $this->assertNothingSent();
+    }
+
+    #[Test]
+    public function showsTheTextOfARefusedApprovalOnlyInTheDetails(): void
+    {
+        $text = 'The invite is for bea@example.org, and not for ann@example.com';
+        $refused = StubServer::reply(400, json_encode([
+            'id' => 'request-1',
+            'title' => $text,
+            'error_code' => 'INVITE_REFUSED',
+            'message' => $text,
+            'additional_info' => ['email' => 'bea@example.org'],
+        ], JSON_THROW_ON_ERROR));
+        $this->server->then($refused, $refused);
+        $invites = $this->permit->userInvites();
+        $approval = new UserInviteApprove('ann@example.com', 'ann');
+        // A dump would show the arguments of the test runner, which holds the text itself.
+        $withArguments = (string) ini_set('zend.exception_ignore_args', '1');
+        try {
+            $invites->approve('i1', $approval);
+            self::fail('The error was not thrown.');
+        } catch (ApiException $e) {
+            $shown = array_intersect_key(
+                Values::forms($e),
+                ['var_dump' => 1, 'print_r' => 1, 'debug_zval_dump' => 1, 'text' => 1],
+            );
+        } finally {
+            ini_set('zend.exception_ignore_args', $withArguments);
+        }
+        $shown['trace'] = Values::trace(static fn() => $invites->approve('i1', $approval));
+
+        self::assertSame(
+            'approve_user_invite: status 400 INVITE_REFUSED (request request-1). Check that the'
+                . ' invite is not approved already, and that the email is that of the invite',
+            $e->getMessage(),
+        );
+        self::assertSame($text, $e->detail);
+        self::assertSame(['email' => 'bea@example.org'], $e->additionalInfo);
+        self::assertCount(5, $shown);
+        foreach ($shown as $form => $shownText) {
+            self::assertStringContainsString('INVITE_REFUSED', $shownText, $form);
+            self::assertDoesNotMatchRegularExpression('/(ann|bea)@/', $shownText, $form);
+        }
+    }
+
+    #[Test]
+    public function repeatsTheTextOfAnotherErrorOfAnApproval(): void
+    {
+        $this->server->then(StubServer::reply(404, '{"message":"No such invite"}'));
+
+        $this->expectException(NotFoundException::class);
+        $this->expectExceptionMessage('approve_user_invite: status 404: No such invite');
+
+        $this->permit->userInvites()->approve(
+            'i1',
+            new UserInviteApprove('ann@example.com', 'ann'),
+        );
     }
 
     #[Test]
