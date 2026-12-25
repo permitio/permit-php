@@ -251,7 +251,8 @@ final readonly class GroupsService
      * @param string $group The key or ID of the group
      * @param GroupAddRole $role The role, the object and the tenant of the group
      * @throws NotFoundException If there is no such group, role or object. It can also mean that
-     *     the group does not have the role.
+     *     the group does not have the role, for example because an earlier attempt of this call
+     *     took it from the group.
      * @throws PermitException If the call fails
      */
     public function removeRoleFromGroup(string $group, GroupAddRole $role): void

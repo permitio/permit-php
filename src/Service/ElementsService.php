@@ -80,6 +80,9 @@ final readonly class ElementsService
      * Reads one page of the access requests that the user can see. A user with level 1 or 2 in the
      * configuration sees the requests of other users too. A user with level 3 sees only their own.
      *
+     * To list the requests of one tenant, give that tenant in the filter, also if it is the one
+     * that the user logged in to.
+     *
      * Early access: the API can change, and this method with it, also in a minor release.
      *
      * @param string $config The key or ID of the Elements configuration
@@ -107,6 +110,9 @@ final readonly class ElementsService
     /**
      * Returns all access requests that the user can see and that match. Only reading them sends
      * requests, one for each page.
+     *
+     * To list the requests of one tenant, give that tenant in the filter, also if it is the one
+     * that the user logged in to.
      *
      * Early access: the API can change, and this method with it, also in a minor release.
      *
