@@ -277,6 +277,26 @@ final class ProxyConfigsServiceTest extends ServiceTestCase
     }
 
     /** The SDK could not find a credential in the headers of a rule that is an array. */
+    /** PHP makes this text of a Secret if the file of the caller has no strict types. */
+    #[Test]
+    public function keepsTheCredentialIfTheNewOneIsTheTextFormOfASecret(): void
+    {
+        $configs = $this->permit->proxyConfigs();
+        $secret = ProxyConfigSecret::bearer((string) new Secret(Values::SECRET));
+
+        try {
+            $configs->update('payments', new ProxyConfigUpdate(secret: $secret));
+            self::fail('The text form of a Secret was sent.');
+        } catch (\InvalidArgumentException $e) {
+            self::assertSame(
+                'update.secret has the text form of a Secret. '
+                    . 'Pass what its method reveal() returns.',
+                $e->getMessage(),
+            );
+        }
+        $this->assertNothingSent();
+    }
+
     #[Test]
     public function refusesAMappingRuleOfAnotherType(): void
     {

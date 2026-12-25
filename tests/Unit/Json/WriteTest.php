@@ -10,6 +10,7 @@ use Permit\Decision\TenantDetails;
 use Permit\Internal\Json\Write;
 use Permit\Model;
 use Permit\Model\UserUpdate;
+use Permit\Model\WebhookUpdate;
 use Permit\NotSet;
 use Permit\ProxyConfigSecret;
 use Permit\Secret;
@@ -128,6 +129,34 @@ final class WriteTest extends TestCase
             '{"attributes":{"note":"UserUpdate{}"},"key":"a"}',
             Write::encode(new Sample('a', attributes: ['note' => $note]), 'body'),
         );
+    }
+
+    /** @return iterable<string, array{mixed, string}> */
+    public static function textsOfASecret(): iterable
+    {
+        $text = (string) new Secret('s3cret');
+        yield 'a token' => [ProxyConfigSecret::bearer($text), 'body.secret'];
+        yield 'a password' => [ProxyConfigSecret::basic('ann', $text), 'body.secret'];
+        yield 'a header' => [
+            ProxyConfigSecret::headers(['Authorization' => "Bearer {$text}"]),
+            'body.secret.Authorization',
+        ];
+        yield 'the token of a webhook' => [
+            new WebhookUpdate('https://hook.example', new Secret($text)),
+            'body.secret.bearer_token',
+        ];
+    }
+
+    /** PHP makes this text of a Secret if the file of the caller has no strict types. */
+    #[Test]
+    #[DataProvider('textsOfASecret')]
+    public function refusesTheTextFormOfASecret(mixed $value, string $place): void
+    {
+        $this->expectExceptionObject(new \InvalidArgumentException(
+            "{$place} has the text form of a Secret. Pass what its method reveal() returns.",
+        ));
+
+        Write::encode(['secret' => $value], 'body');
     }
 
     /** @return iterable<string, array{mixed, string}> */

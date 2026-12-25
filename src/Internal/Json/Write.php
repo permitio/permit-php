@@ -171,7 +171,7 @@ final class Write
             \is_string($value) => self::text($value, $path),
             \is_float($value) => self::number($value, $path, $anyNumber),
             \is_array($value) => self::items($value, $path, $level, $anyNumber),
-            $value instanceof Secret => self::text($value->reveal(), $path),
+            $value instanceof Secret => self::credential($value, $path),
             $value instanceof \BackedEnum => $value->value,
             $value instanceof \stdClass => self::fields($value, $path, $level, $anyNumber),
             $value instanceof Model
@@ -181,6 +181,22 @@ final class Write
                 'has the type ' . get_debug_type($value) . ', which JSON has no form for',
             ),
         };
+    }
+
+    /**
+     * Returns the text of a credential. Refuses one that a caller made of the text form of a
+     * Secret, because it would take the place of the credential that the API has.
+     */
+    private static function credential(Secret $secret, string $path): string
+    {
+        $text = self::text($secret->reveal(), $path);
+
+        return str_contains($text, (string) $secret)
+            ? throw self::refused(
+                $path,
+                'has the text form of a Secret. Pass what its method reveal() returns',
+            )
+            : $text;
     }
 
     /**
