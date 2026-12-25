@@ -15,8 +15,8 @@ An agent can apply this guide with the [migration skill][skill].
 
 1. Run the application on PHP 8.3 or later, in a 64-bit build.
 2. Make sure that a test covers each call to Permit: what it sends, what your code does with the
-   result, and what happens if the call fails. PHP reports a wrong class or method only when the line
-   runs.
+   result, and what happens if the call fails. PHP reports a wrong class or method only when the
+   line runs.
 3. Read [the changes that PHP does not report](#changes-that-php-does-not-report) first. Search your
    code for each of them.
 4. Change the dependency and all calls in one step. The package has the same name as before, so an
@@ -39,9 +39,9 @@ The samples show the new code under "1.0:", with `$permit` as the client of
 
 ### PHP-1-01 · Failed calls throw other classes
 
-In 1.0 every call that fails throws a `PermitException`. PHP does not check the name of the class in a
-`catch`, so a block with an old name stays in the code and never runs. The exception then goes up to
-the caller. If the block denies access, look at what the caller does with an exception.
+In 1.0 every call that fails throws a `PermitException`. PHP does not check the name of the class in
+a `catch`, so a block with an old name stays in the code and never runs. The exception then goes up
+to the caller. If the block denies access, look at what the caller does with an exception.
 
 Look at every `catch` around a call to the SDK, and keep the operation protected when a call fails.
 `false` always means that the PDP denied the action.
@@ -76,7 +76,7 @@ try {
 | --- | --- |
 | `OpenAPI\Client\ApiException` for an error reply | `ApiException`, or its subclass for the status |
 | `OpenAPI\Client\ApiException` for a call without a reply | `ConnectionException`, or its subclass `TimeoutException` |
-| `\RuntimeException` from `check()` | The same `catch` still runs, because `PermitException` extends `\RuntimeException`. |
+| `\RuntimeException` from `check()` | The same block still runs, because `PermitException` extends `\RuntimeException`. |
 | `\UnexpectedValueException` from `check()` | `UnexpectedResponseException` |
 | `\InvalidArgumentException` from `check()` | The same class, also for all other calls. It is not a `PermitException`. |
 | `GuzzleHttp\Exception\GuzzleException` | None. A failed call throws only a `PermitException`. |
@@ -91,8 +91,8 @@ The subclasses of `ApiException` are `UnauthorizedException` (401), `ForbiddenEx
 
 ### PHP-1-02 · A text such as `document:doc-1` names one object
 
-In 1.0 the part before the first colon is the resource type, and the rest is the key of the object. So
-`check('alice', 'read', 'document:doc-1')` asks about the object `doc-1`, and the answer can be
+In 1.0 the part before the first colon is the resource type, and the rest is the key of the object.
+So `check('alice', 'read', 'document:doc-1')` asks about the object `doc-1`, and the answer can be
 another one than before. A type can't have a colon.
 
 Before:
@@ -111,14 +111,14 @@ $allowed = $permit->check('alice', 'read', $document);
 ```
 
 `new CheckResource('document:doc-1')` throws an `\InvalidArgumentException`, because there the type
-and the key are separate arguments. `CheckResource::of('document:doc-1')` reads the text. A text that
-ends with the colon, such as `document:`, also throws. Your code can build it from an empty ID.
+and the key are separate arguments. `CheckResource::of('document:doc-1')` reads the text. A text
+that ends with the colon, such as `document:`, also throws. Your code can build it from an empty ID.
 
 ### PHP-1-03 · The PDP is on localhost unless you name another one
 
 In 1.0 the client asks the PDP at `http://localhost:7766` if neither the argument `pdpUrl` nor the
-environment variable `PERMIT_PDP_URL` names another one. Pass the URL to go on with the cloud PDP. If no
-PDP answers at the URL, a check throws a `ConnectionException`.
+environment variable `PERMIT_PDP_URL` names another one. Pass the URL to go on with the cloud PDP.
+If no PDP answers at the URL, a check throws a `ConnectionException`.
 
 Before:
 
@@ -145,12 +145,13 @@ The cloud PDP does not evaluate attribute-based rules. For these, run the PDP co
 | `PERMIT_PDP_URL` | `pdpUrl` |
 | `PERMIT_API_URL` | `apiUrl` |
 
-Check that these variables hold the right values where the application runs. An empty variable counts
-as not set. An empty text in code is an error.
+Check that these variables hold the right values where the application runs. An empty variable
+counts as not set. An empty text in code is an error.
 
-The client reads them with `getenv()`, and does not see a value that is only in `$_ENV` or `$_SERVER`,
-as some loaders of `.env` files do. In Laravel and Symfony, pass the settings from the configuration of
-the framework. See [Laravel, Symfony and workers](README.md#laravel-symfony-and-workers).
+The client reads them with `getenv()`, and does not see a value that is only in `$_ENV` or
+`$_SERVER`, as some loaders of `.env` files do. In Laravel and Symfony, pass the settings from the
+configuration of the framework. See
+[Laravel, Symfony and workers](README.md#laravel-symfony-and-workers).
 
 Before:
 
@@ -172,13 +173,13 @@ $permit = new Permit();
 
 ### PHP-1-05 · One time limit for a call, and repeats
 
-In 1.0 each call has one limit of 30 seconds, for connecting, every attempt, the waits between them and
-reading the reply. Before a call throws, the client sends the request again up to 3 times:
+In 1.0 each call has one limit of 30 seconds, for connecting, every attempt, the waits between them
+and reading the reply. Before a call throws, the client sends the request again up to 3 times:
 
 - After status 429 it does this for every request except `apiKeys()->rotateSecret`.
-- After status 500, 502, 503 or 504 or a lost connection it does so only if sending twice is safe. That
-  includes reads, deletes and checks, `users()->sync`, assigning a role and creating a relationship
-  tuple. It excludes any other `create`, and an `update`.
+- After status 500, 502, 503 or 504 or a lost connection it does so only if sending twice is safe.
+  That includes reads, deletes and checks, `users()->sync`, assigning a role and creating a
+  relationship tuple. It excludes any other `create`, and an `update`.
 - It never does this when the time is over.
 
 [What is sent again](docs/http-client.md#what-is-sent-again) has the complete rules. If the PDP is
@@ -208,18 +209,18 @@ $permit = new Permit($apiKey, $pdpUrl, options: new ClientOptions(
 ));
 ```
 
-`RetryPolicy::none()` turns the repeats off. `$permit->withTimeout(1.0)` returns a client with another
-limit, on the same connections.
+`RetryPolicy::none()` turns the repeats off. `$permit->withTimeout(1.0)` returns a client with
+another limit, on the same connections.
 
 ### PHP-1-06 · A resource without a tenant is in the default tenant
 
-In 1.0 `check`, `bulkCheck`, `filterObjects` and `getAuthorizedUsers` send the tenant `default` for a
-resource that names none. They also put the tenant into the context of the resource, where your own
-policy code can read it as `input.resource.context.tenant`.
+In 1.0 `check`, `bulkCheck`, `filterObjects` and `getAuthorizedUsers` send the tenant `default` for
+a resource that names none. They also put the tenant into the context of the resource, where your
+own policy code can read it as `input.resource.context.tenant`.
 
 Name the tenant of each resource. If your application has several tenants, build the client with
-`defaultTenant: null`. A check without a tenant then throws an `\InvalidArgumentException`, so you find
-the calls that name none.
+`defaultTenant: null`. A check without a tenant then throws an `\InvalidArgumentException`, so you
+find the calls that name none.
 
 Before:
 
@@ -251,8 +252,8 @@ $allowed = $permit->check('alice', 'read', $document);
 In 1.0 `list` returns a `Page`. It has 30 items if you don't say `perPage`. To read every item, use
 `all`, which asks for the next page when the loop gets there.
 
-A `Page` is an object, so it is true also when it has no items: `if (!$roles)` and `empty($roles)` never
-find an empty one. Use `count()`, or compare `$page->items` with `[]`.
+A `Page` is an object, so it is true also when it has no items: `if (!$roles)` and `empty($roles)`
+never find an empty one. Use `count()`, or compare `$page->items` with `[]`.
 
 Before:
 
@@ -287,8 +288,8 @@ In 1.0 an update tells three things apart:
 | Nothing, or `email: NotSet::Value` | Keeps the email |
 
 So a variable that is null when there is nothing to change now clears the stored value. Pass
-`NotSet::Value` in its place. Null for a field that can't be cleared throws a `\TypeError`. In a create,
-null is left out, as before.
+`NotSet::Value` in its place. Null for a field that can't be cleared throws a `\TypeError`. In a
+create, null is left out, as before.
 
 Before:
 
@@ -315,8 +316,8 @@ $permit->users()->update('alice', $changes);
 ### PHP-1-09 · Attributes are arrays at every depth
 
 In 1.0 an object inside the attributes of a reply is an array with names. An integer of more than 64
-bits is a text with all of its digits. An empty object is a `\stdClass`, and an empty list is `[]`. The
-same applies to other free-form data, such as the `context` of an audit log.
+bits is a text with all of its digits. An empty object is a `\stdClass`, and an empty list is `[]`.
+The same applies to other free-form data, such as the `context` of an audit log.
 
 Before:
 
@@ -331,9 +332,9 @@ $address = $tenant->attributes['address'] ?? null;
 $city = is_array($address) ? $address['city'] ?? null : null;
 ```
 
-What you send follows the same rules. Inside the attributes, `[]` is an empty list. For an empty object,
-write `new \stdClass()`. `array_filter` leaves gaps in the keys of a list, and PHP then takes it for an
-array with names, so put `array_values` around it.
+What you send follows the same rules. Inside the attributes, `[]` is an empty list. For an empty
+object, write `new \stdClass()`. `array_filter` leaves gaps in the keys of a list, and PHP then
+takes it for an array with names, so put `array_values` around it.
 
 ### PHP-1-10 · Enum values of a reply are texts
 
@@ -357,8 +358,9 @@ use Permit\Model\AttributeType;
 $isNumber = $attribute->type === AttributeType::Number->value;
 ```
 
-The API can add a value, and a reply then has its text. `AttributeType::tryFrom($attribute->type)` gives
-the case, or null for a value that this version does not know. A request takes the case or the text.
+The API can add a value, and a reply then has its text. `AttributeType::tryFrom($attribute->type)`
+gives the case, or null for a value that this version does not know. A request takes the case or the
+text.
 
 | Before | 1.0 |
 | --- | --- |
@@ -370,12 +372,12 @@ the case, or null for a value that this version does not know. A request takes t
 
 ### PHP-1-11 · Redirects and proxies
 
-In 1.0 a redirect throws an `UnexpectedResponseException`, and the client does not follow it. Use the
-final address as the URL of the PDP and of the API.
+In 1.0 a redirect throws an `UnexpectedResponseException`, and the client does not follow it. Use
+the final address as the URL of the PDP and of the API.
 
-For an `https:` URL, the client uses the proxy that the environment of the PHP process names. An `http:`
-URL never uses a proxy, and neither do `localhost`, `127.x.x.x` and `[::1]`. The client has no setting
-for a proxy. See [Proxies](docs/http-client.md#proxies).
+For an `https:` URL, the client uses the proxy that the environment of the PHP process names. An
+`http:` URL never uses a proxy, and neither do `localhost`, `127.x.x.x` and `[::1]`. The client has
+no setting for a proxy. See [Proxies](docs/http-client.md#proxies).
 
 Before:
 
@@ -392,14 +394,14 @@ export https_proxy=http://proxy.example.com:8080
 ### PHP-1-12 · A repeated delete succeeds when the object is gone
 
 If a request to delete one object ends without a clear answer, the client sends it again, see
-[PHP-1-05](#php-1-05--one-time-limit-for-a-call-and-repeats). If the next attempt finds no such object,
-the call succeeds, because the first one can have deleted it. It also succeeds then if the key was wrong,
-because the client can't tell the difference.
+[PHP-1-05](#php-1-05--one-time-limit-for-a-call-and-repeats). If the next attempt finds no such
+object, the call succeeds, because the first one can have deleted it. It also succeeds then if the
+key was wrong, because the client can't tell the difference.
 
 Without such an earlier attempt, a delete of an object that does not exist throws a
 `NotFoundException`. A removal that names several things, such as `users()->unassignRole` and
-`roleAssignments()->unassign`, throws it in both cases. Code that tries a failed removal again later has
-to take this exception as done.
+`roleAssignments()->unassign`, throws it in both cases. Code that tries a failed removal again later
+has to take this exception as done.
 
 Before:
 
@@ -428,15 +430,15 @@ try {
 ### PHP-1-13 · Text forms hide personal data and credentials
 
 In 1.0 `(string) $user`, `"{$user}"`, `var_dump($user)` and `print_r($user)` are for logs. They show
-`[REDACTED]` in place of names, email addresses, attributes and other free-form data. The text is one
-line that starts with the name of the class, and is not JSON. Do not read values from it, also not in a
-test. The properties have the values.
+`[REDACTED]` in place of names, email addresses, attributes and other free-form data. The text is
+one line that starts with the name of the class, and is not JSON. Do not read values from it, also
+not in a test. The properties have the values.
 
-`json_encode($user)` has all data except credentials, with the names of the API, such as `first_name`. A
-field without a value is null there, and a time has microseconds.
+`json_encode($user)` has all data except credentials, with the names of the API, such as
+`first_name`. A field without a value is null there, and a time has microseconds.
 
-A credential, such as the secret of a new API key or the URL of a login, is a `Secret`. No form shows
-it. Read it with `reveal()`.
+A credential, such as the secret of a new API key or the URL of a login, is a `Secret`. No form
+shows it. Read it with `reveal()`.
 
 Before:
 
@@ -455,12 +457,12 @@ $secret = $permit->apiKeys()->create($newKey)->secret?->reveal();
 ### PHP-1-14 · PHP ignores arguments that a method does not have
 
 In 1.0 the calls take no project and no environment, see
-[PHP-1-22](#php-1-22--project-and-environment). PHP runs a call that still passes them, and drops the
-arguments at the end. `$permit->users()->delete($project, $environment, 'alice')` would delete the user
-whose key is that of the project.
+[PHP-1-22](#php-1-22--project-and-environment). PHP runs a call that still passes them, and drops
+the arguments at the end. `$permit->users()->delete($project, $environment, 'alice')` would delete
+the user whose key is that of the project.
 
-Take both arguments out in the same step in which you change the name of the method. This concerns the
-methods that take only keys: `get`, `delete` and `tenants()->removeUser`. The others throw a
+Take both arguments out in the same step in which you change the name of the method. This concerns
+the methods that take only keys: `get`, `delete` and `tenants()->removeUser`. The others throw a
 `\TypeError`.
 
 Before:
@@ -489,9 +491,9 @@ In 1.0 these values throw before anything is sent:
 | A key in a URL that has a slash or a control character, or is `.` or `..` | `\InvalidArgumentException` |
 | An empty API key, and a URL with a user, a password, a query or a fragment | `\InvalidArgumentException`, when you create the client |
 
-Neither class is a `PermitException`, so a `catch` for failed calls does not handle them. Check values
-that come from a request before you use them. If your list of tenants is empty because the user may see
-none, do not make the call. If the key of an object has a slash, use its ID.
+Neither class is a `PermitException`, so a `catch` for failed calls does not handle them. Check
+values that come from a request before you use them. If your list of tenants is empty because the
+user may see none, do not make the call. If the key of an object has a slash, use its ID.
 
 Before:
 
@@ -515,8 +517,8 @@ $allowed = $id !== null && $permit->check(
 
 ### PHP-1-16 · Dates do not change
 
-In 1.0 a date is a `\DateTimeImmutable`. Its methods, such as `modify`, `add` and `setTimezone`, return a
-new date and leave the old one as it is. PHP does not report a result that nobody uses.
+In 1.0 a date is a `\DateTimeImmutable`. Its methods, such as `modify`, `add` and `setTimezone`,
+return a new date and leave the old one as it is. PHP does not report a result that nobody uses.
 
 Before:
 
@@ -538,8 +540,8 @@ A function of your own with the type `\DateTime` throws a `\TypeError` for such 
 
 ### PHP-1-20 · Install
 
-1.0 needs PHP 8.3 or later in a 64-bit build, with the extensions `curl` and `json`. It brings no other
-package.
+1.0 needs PHP 8.3 or later in a 64-bit build, with the extensions `curl` and `json`. It brings no
+other package.
 
 Before:
 
@@ -567,16 +569,16 @@ Before:
 1. Delete the entry for this SDK from `repositories` in `composer.json`. The package comes from
    Packagist.
 2. Run `composer require permitio/permit-php:^1.0`.
-3. If your own code uses Guzzle, declare it with `composer require guzzlehttp/guzzle`. Do the same for
-   `guzzlehttp/psr7`.
+3. If your own code uses Guzzle, declare it with `composer require guzzlehttp/guzzle`. Do the same
+   for `guzzlehttp/psr7`.
 
 With `dev-main` or `*@dev`, `composer install` keeps the commit of your `composer.lock`, and
 `composer update` takes the newest one. So an update also brings the new API.
 
 ### PHP-1-21 · One client
 
-In 1.0 the class `Permit` is the client for the PDP and for the Permit API. The groups of calls are its
-methods.
+In 1.0 the class `Permit` is the client for the PDP and for the Permit API. The groups of calls are
+its methods.
 
 Before:
 
@@ -600,8 +602,8 @@ $permit = new Permit($apiKey, $pdpUrl);
 $users = $permit->users();
 ```
 
-Create one client for the application and keep it, because it holds the connections. It can't change:
-`withScope` and `withTimeout` return another client on the same connections.
+Create one client for the application and keep it, because it holds the connections. It can't
+change: `withScope` and `withTimeout` return another client on the same connections.
 
 | Before | 1.0 |
 | --- | --- |
@@ -615,8 +617,8 @@ Create one client for the application and keep it, because it holds the connecti
 
 ### PHP-1-22 · Project and environment
 
-In 1.0 the client looks up the project and the environment of the API key by itself, and no call takes
-them as its first arguments. With the option `scope` it does not have to ask.
+In 1.0 the client looks up the project and the environment of the API key by itself, and no call
+takes them as its first arguments. With the option `scope` it does not have to ask.
 
 Before:
 
@@ -635,10 +637,10 @@ $user = $permit->users()->get('alice');
 $inStaging = $permit->withScope('my-project', 'staging')->users()->get('alice');
 ```
 
-- `$permit->getScope()` returns the project and the environment, as `project` and `environment`. It has
-  no organization. A reply has it, such as `$user->organizationId`.
-- `withScope` is only for calls to the Permit API. A check always uses the data of the environment that
-  the PDP holds.
+- `$permit->getScope()` returns the project and the environment, as `project` and `environment`. It
+  has no organization. A reply has it, such as `$user->organizationId`.
+- `withScope` is only for calls to the Permit API. A check always uses the data of the environment
+  that the PDP holds.
 - The calls about projects and environments still name them: `projects()`, `environments()` and
   `apiKeys()->getEnvironmentKey`. See [PHP-1-24](#php-1-24--calls-to-the-permit-api).
 
@@ -653,9 +655,9 @@ Before 1.0, a call has five forms. In 1.0 it has one, which waits for the reply 
 | `getUserAsync(...)`, `getUserAsyncWithHttpInfo(...)` | The same, without a promise |
 | `getUserRequest(...)` | None |
 
-Where promises made several checks at the same time, use `bulkCheck` or `filterObjects`, which send one
-request. For many users, tenants, role assignments, resource instances or relationship tuples, use the
-methods that start with `bulk`, such as `users()->bulkCreate`.
+Where promises made several checks at the same time, use `bulkCheck` or `filterObjects`, which send
+one request. For many users, tenants, role assignments, resource instances or relationship tuples,
+use the methods that start with `bulk`, such as `users()->bulkCreate`.
 
 Before:
 
@@ -770,9 +772,9 @@ tenant, and is the context now. A text there throws a `\TypeError`.
 ### PHP-1-24 · Calls to the Permit API
 
 Each class `OpenAPI\Client\Api\*Api` is a method of the client. `createX`, `getX`, `updateX` and
-`deleteX` are `create`, `get`, `update` and `delete`, and `listXs` is `list` for one page and `all` for
-all of them. For example, `ProjectsApi::getProject` is `projects()->get`. The table names the methods
-with another name.
+`deleteX` are `create`, `get`, `update` and `delete`, and `listXs` is `list` for one page and `all`
+for all of them. For example, `ProjectsApi::getProject` is `projects()->get`. The table names the
+methods with another name.
 
 | Before | 1.0 | Other names |
 | --- | --- | --- |
@@ -845,8 +847,8 @@ Filters of a list are an object:
 | `listRoleAssignments(..., $user, $role, $tenant)` | `new RoleAssignmentFilter(users: [$user])`, and `roles` and `tenants`, each a list |
 | `listAuditLogs(..., $pdp_id, $users, $decision, $resources, $tenant, $action, $timestamp_from, $timestamp_to)` | `new AuditLogFilter(pdpId: $pdpId)`, and `users`, `decision`, `resources`, `tenant`, `action`, `from` and `to` |
 
-The methods of `PDP\LocalFactsAPIApi` write facts through the PDP container. In 1.0 these are the usual
-calls, on a client with the option `factsViaPdp`.
+The methods of `PDP\LocalFactsAPIApi` write facts through the PDP container. In 1.0 these are the
+usual calls, on a client with the option `factsViaPdp`.
 
 Before:
 
@@ -873,8 +875,9 @@ See [See a change in the next check](README.md#see-a-change-in-the-next-check).
 
 ### PHP-1-25 · Models
 
-In 1.0 the constructor of a model takes named arguments, and its properties have the values. The names
-are in camel case, such as `firstName` for `first_name`. A model can't change after it is made.
+In 1.0 the constructor of a model takes named arguments, and its properties have the values. The
+names are in camel case, such as `firstName` for `first_name`. A model can't change after it is
+made.
 
 Before:
 
@@ -898,12 +901,16 @@ $name = $user->firstName ?? $user->key;
 ```
 
 - The required values come first, without a name. Name the others, because their order can change.
-- `$user['key']` and `isset($user['email'])` throw an `\Error`. When you replace them, use the new name of
-  the property. `$user->first_name ?? ''` and `isset($user->first_name)` find nothing, and PHP does not
-  report it.
-- `getX()`, `setX()`, `valid()` and `listInvalidProperties()` are gone. A required value that is missing
-  is a `\TypeError`.
+- `$user['key']` and `isset($user['email'])` throw an `\Error`. When you replace them, use the new
+  name of the property. PHP does not report the old one inside `isset` and before `??`, so
+  `$user->first_name ?? ''` is always the empty text.
 - To compare two models, use `$a->equals($b)`.
+
+| Before | 1.0 |
+| --- | --- |
+| `$user->getFirstName()`, `$user['first_name']` | `$user->firstName` |
+| `$user->setFirstName(...)` | None. Pass the value to the constructor. |
+| `$user->valid()`, `$user->listInvalidProperties()` | None. A required value that is missing is a `\TypeError`. |
 
 These models have another name:
 
@@ -961,13 +968,13 @@ foreach ($page as $user) {
 | An array, such as from `listRoles` | A `Page`. For functions such as `array_map`, use `$page->items`. |
 | A loop that counts up `$page` | A loop over `all()`. Each page is a call that can throw. |
 
-`all()` reads until a page is empty, so it sends one request more than there are pages. A fake server in
-a test has to answer `page=2` with an empty list.
+`all()` reads until a page is empty, so it sends one request more than there are pages. A fake
+server in a test has to answer `page=2` with an empty list.
 
 ### PHP-1-29 · Calls without a replacement
 
-1.0 has the calls that an application needs at run time and to manage its policy. These calls have no
-method in it:
+1.0 has the calls that an application needs at run time and to manage its policy. These calls have
+no method in it:
 
 | Before | What to do |
 | --- | --- |
@@ -1006,10 +1013,10 @@ The list replaces the stored one, so name every role that the role extends.
 
 ### PHP-1-30 · Routes and their methods
 
-If your application sends requests with Guzzle, curl or another HTTP library, replace them one by one.
-The client adds the headers, finds the project and the environment, and reads the reply. Read also
-[the changes that PHP does not report](#changes-that-php-does-not-report), because they describe how the
-client behaves.
+If your application sends requests with Guzzle, curl or another HTTP library, replace them one by
+one. The client adds the headers, finds the project and the environment, and reads the reply. Read
+also [the changes that PHP does not report](#changes-that-php-does-not-report), because they
+describe how the client behaves.
 
 Before:
 
@@ -1048,8 +1055,8 @@ The calls to the PDP:
 | `/access/v1/*` | `$permit->authZen()` |
 | `/facts/*` | The same methods as for the Permit API, with the option `factsViaPdp` |
 
-For the Permit API, find the longest route in this table that yours starts with. `{p}` is the project,
-and `{e}` the environment.
+For the Permit API, find the longest route in this table that yours starts with. `{p}` is the
+project, and `{e}` the environment.
 
 | Route | 1.0 |
 | --- | --- |
@@ -1098,9 +1105,9 @@ The other methods are in the [API reference][reference].
 
 ## Verify the upgrade
 
-Run the tests of the application. Test a user who is allowed, a user who is denied, and a PDP that can't
-be reached. The last one must not give access. Search the code for `OpenAPI\Client`, `GuzzleHttp` and
-`permitio/permit-php`.
+Run the tests of the application. Test a user who is allowed, a user who is denied, and a PDP that
+can't be reached. The last one must not give access. Search the code for `OpenAPI\Client`,
+`GuzzleHttp` and `permitio/permit-php`.
 
 [docs]: https://docs.permit.io/
 [reference]: https://permitio.github.io/permit-php/

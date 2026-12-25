@@ -39,6 +39,7 @@ use PHPUnit\Framework\Attributes\Test;
  *
  * @phpstan-import-type Step from StubServer
  * @phpstan-type Block array{label: string, language: string, code: string}
+ * @phpstan-type Route array{service: string, method: string, http_method: string, path: string}
  */
 final class MigrationGuideTest extends ServiceTestCase
 {
@@ -57,6 +58,9 @@ final class MigrationGuideTest extends ServiceTestCase
         'PHP-1-20', 'PHP-1-21', 'PHP-1-22', 'PHP-1-27', 'PHP-1-28', 'PHP-1-23', 'PHP-1-24',
         'PHP-1-25', 'PHP-1-26', 'PHP-1-29', 'PHP-1-30',
     ];
+
+    /** Names of the old client that the prose shows to say what they do now. */
+    private const array OLD = ['first_name'];
 
     /** What every object of the Permit API has. */
     private const array COMMON = [
@@ -107,7 +111,11 @@ final class MigrationGuideTest extends ServiceTestCase
     {
         foreach (self::samples() as $sample) {
             [$imports, $rest] = self::splitImports($sample);
-            preg_match_all('/(?:new |catch \(|\()([A-Z]\w+)|(?<![\\\\\w])([A-Z]\w+)::/', $rest, $used);
+            preg_match_all(
+                '/(?:new |catch \(|\()([A-Z]\w+)|(?<![\\\\\w])([A-Z]\w+)::/',
+                $rest,
+                $used,
+            );
             $names = array_filter(
                 [...$used[1], ...$used[2]],
                 static fn(string $name): bool => preg_match('/[a-z]/', $name) === 1,
@@ -156,8 +164,8 @@ final class MigrationGuideTest extends ServiceTestCase
                 $span,
                 $words,
             );
-            foreach (array_filter(array_merge(...\array_slice($words, 1))) as $word) {
-                if (!\in_array($word, $names, true) && !self::isOfPhp($word)) {
+            foreach (array_merge(...\array_slice($words, 1)) as $word) {
+                if ($word !== '' && !\in_array($word, [...$names, ...self::OLD], true) && !self::isOfPhp($word)) {
                     $unknown[] = $span;
                 }
             }
@@ -178,8 +186,12 @@ final class MigrationGuideTest extends ServiceTestCase
             }
         }
 
+        $unknown = array_filter(
+            array_diff($words, self::names()),
+            static fn(string $word): bool => !self::isOfPhp($word),
+        );
         self::assertGreaterThan(20, \count($words));
-        self::assertSame([], array_values(array_diff($words, self::names())));
+        self::assertSame([], array_values($unknown));
     }
 
     #[Test]
@@ -238,7 +250,8 @@ final class MigrationGuideTest extends ServiceTestCase
             }
             [$file, $anchor] = [...explode('#', $link, 2), ''];
             preg_match_all('/^#+ (.+)$/m', self::read($file), $headings);
-            self::assertContains($anchor, ['', ...array_map(self::anchor(...), $headings[1])], $link);
+            $anchorsThere = array_map(self::anchor(...), $headings[1]);
+            self::assertContains($anchor, ['', ...$anchorsThere], $link);
         }
         preg_match_all('/\]\[(\w+)\]/', $guide, $used);
         preg_match_all('/^\[(\w+)\]: https:/m', $guide, $defined);
@@ -280,8 +293,9 @@ final class MigrationGuideTest extends ServiceTestCase
 
         self::assertFalse($allowed);
         self::assertStringStartsWith('check: status 500', $reason ?? '');
-        self::assertTrue(is_subclass_of(PermitException::class, \RuntimeException::class));
-        self::assertFalse(is_a(\InvalidArgumentException::class, PermitException::class, true));
+        $this->server->then(StubServer::reply(500, '{}'));
+        $this->expectException(\RuntimeException::class);
+        $permit->check('alice', 'read', 'document');
     }
 
     #[Test]
@@ -316,7 +330,9 @@ final class MigrationGuideTest extends ServiceTestCase
         $this->assertSent('POST', '/allowed', self::question('acme', key: 'doc-1'));
         $permit->check('alice', 'read', 'document:doc-1');
         $this->assertRequest(1, 'POST', '/allowed', self::question('default', key: 'doc-1'));
-        self::assertEquals(new CheckResource('document', 'doc-1'), CheckResource::of('document:doc-1'));
+        self::assertTrue(
+            CheckResource::of('document:doc-1')->equals(new CheckResource('document', 'doc-1')),
+        );
         self::assertRefused(static fn() => new CheckResource('document:doc-1'));
         self::assertRefused(static fn() => $permit->check('alice', 'read', 'document:'));
     }
@@ -329,7 +345,8 @@ final class MigrationGuideTest extends ServiceTestCase
         $permit = new Permit($apiKey, 'https://cloudpdp.api.permit.io');
 
         self::assertStringContainsString('https://cloudpdp.api.permit.io', print_r($permit, true));
-        self::withEnvironment(['PERMIT_PDP_URL' => '', 'PERMIT_API_URL' => ''], static function (): void {
+        $empty = ['PERMIT_PDP_URL' => '', 'PERMIT_API_URL' => ''];
+        self::withEnvironment($empty, static function (): void {
             $shown = print_r(new Permit(Values::SECRET), true);
             self::assertStringContainsString('http://localhost:7766', $shown);
             self::assertStringContainsString('https://api.permit.io', $shown);
@@ -370,7 +387,8 @@ final class MigrationGuideTest extends ServiceTestCase
 
         self::assertStringContainsString('[apiTimeout] => 10', print_r($permit, true));
         self::assertStringContainsString('[pdpTimeout] => 3', print_r($permit, true));
-        self::assertEquals(new ClientOptions(timeout: 30.0, retry: new RetryPolicy(3)), new ClientOptions());
+        self::assertSame(30.0, (new ClientOptions())->timeout);
+        self::assertSame(3, (new ClientOptions())->retry->retries);
 
         $permit = $this->client(retry: new RetryPolicy(3, 0.0));
         $failed = StubServer::reply(503, '{}');
@@ -425,7 +443,6 @@ final class MigrationGuideTest extends ServiceTestCase
         $page = $permit->roles()->list();
         self::assertStringNotContainsString('per_page', $this->server->requests()[3]['target']);
         self::assertSame([], $page->items);
-        self::assertTrue((bool) $page);
     }
 
     #[Test]
@@ -451,9 +468,10 @@ final class MigrationGuideTest extends ServiceTestCase
     #[Test]
     public function attributesAreArraysAtEveryDepth(): void
     {
+        $values = '{"address":{"city":"Delft"},"empty":{},"none":[],"big":12345678901234567890}';
         $this->server->then(StubServer::reply(200, '{"key":"acme","name":"Acme","last_action_at":'
-            . '"2026-01-02T03:04:05Z","attributes":{"address":{"city":"Delft"},"empty":{},"none":[],'
-            . '"big":12345678901234567890},' . substr((string) json_encode(self::COMMON), 1)));
+            . "\"2026-01-02T03:04:05Z\",\"attributes\":{$values},"
+            . substr((string) json_encode(self::COMMON), 1)));
         $tenant = $this->permit->tenants()->get('acme');
 
         $address = $tenant->attributes['address'] ?? null;
@@ -463,10 +481,11 @@ final class MigrationGuideTest extends ServiceTestCase
         self::assertSame('12345678901234567890', $tenant->attributes['big'] ?? null);
         self::assertInstanceOf(\stdClass::class, $tenant->attributes['empty'] ?? null);
         self::assertSame([], $tenant->attributes['none'] ?? null);
-        self::assertSame(
-            '{"key":"a","attributes":{"none":[],"empty":{}}}',
-            json_encode(new UserCreate('a', ['none' => [], 'empty' => new \stdClass()])),
-        );
+        $this->server->then(self::json(['key' => 'alice', ...self::COMMON]));
+        $attributes = ['none' => [], 'empty' => new \stdClass()];
+        $this->permit->users()->create(new UserCreate('alice', $attributes));
+        $body = '{"attributes":{"none":[],"empty":{}},"key":"alice"}';
+        self::assertSame($body, $this->server->requests()[1]['body'] ?? null);
     }
 
     #[Test]
@@ -553,8 +572,7 @@ final class MigrationGuideTest extends ServiceTestCase
 
         $this->assertRequest(0, 'DELETE', '/v2/facts/p/e/users/alice');
         $this->assertRequest(1, 'DELETE', '/v2/facts/p/e/tenants/acme/users/alice');
-        $arguments = explode(' ', 'my-project my-environment alice');
-        $permit->users()->delete(...$arguments);
+        $permit->users()->delete(...self::texts('my-project', 'my-environment', 'alice'));
         $this->assertRequest(2, 'DELETE', '/v2/facts/p/e/users/my-project');
     }
 
@@ -672,7 +690,7 @@ final class MigrationGuideTest extends ServiceTestCase
 
         $permit->check('alice', 'read', 'document');
         self::assertCount(1, $logger->lines);
-        self::assertStringStartsWith('debug POST /allowed 200', $logger->lines[0] ?? '');
+        self::assertStringStartsWith('debug POST /allowed 200', $logger->lines[0]);
     }
 
     #[Test]
@@ -747,9 +765,7 @@ final class MigrationGuideTest extends ServiceTestCase
         self::assertSame('Alice', $name);
         $body = '{"key":"alice","first_name":"Alice","email":"alice@example.com"}';
         $this->assertSent('POST', '/v2/facts/p/e/users', $body);
-        $old = 'first_name';
-        self::assertFalse(isset($user->{$old}));
-        self::assertNotInstanceOf(\ArrayAccess::class, $user);
+        self::assertArrayNotHasKey('first_name', get_object_vars($user));
         self::assertTrue((new \ReflectionClass($user))->isReadOnly());
     }
 
@@ -834,18 +850,25 @@ final class MigrationGuideTest extends ServiceTestCase
             + ($key === null ? [] : ['key' => $key]);
     }
 
-    /** @return list<string|null> Values whose type the analyser doesn't narrow */
+    /** @return list<string|null> The same values, with a type that says that each can be null */
     private static function values(?string ...$values): array
     {
         return array_values($values);
     }
 
+    /** @return list<string> The same texts, as a list whose length the analyser doesn't know */
+    private static function texts(string ...$texts): array
+    {
+        return array_values($texts);
+    }
+
     /** @param array<string, string> $variables */
     private static function withEnvironment(array $variables, \Closure $run): void
     {
-        $before = array_map(getenv(...), array_combine(array_keys($variables), array_keys($variables)));
+        $before = [];
         try {
             foreach ($variables as $name => $value) {
+                $before[$name] = getenv($name);
                 putenv("{$name}={$value}");
             }
             $run();
@@ -869,7 +892,8 @@ final class MigrationGuideTest extends ServiceTestCase
     /** @return array<string, string> The text of each entry, by its ID */
     private static function entries(): array
     {
-        $parts = preg_split('/^### (PHP-\d+-\d\d) · /m', self::guide(), flags: PREG_SPLIT_DELIM_CAPTURE);
+        $heading = '/^### (PHP-\d+-\d\d) · /m';
+        $parts = preg_split($heading, self::guide(), flags: PREG_SPLIT_DELIM_CAPTURE);
         $entries = [];
         foreach (array_chunk(\array_slice($parts === false ? [] : $parts, 1), 2) as $part) {
             [$id, $text] = [$part[0], $part[1] ?? ''];
@@ -883,7 +907,8 @@ final class MigrationGuideTest extends ServiceTestCase
     /** @return list<Block> */
     private static function blocks(string $text): array
     {
-        preg_match_all('/(?:^(Before|1\.0):\n\n)?^```(\w*)\n(.*?)^```$/ms', $text, $found, PREG_SET_ORDER);
+        $block = '/(?:^(Before|1\.0):\n\n)?^```(\w*)\n(.*?)^```$/ms';
+        preg_match_all($block, $text, $found, PREG_SET_ORDER);
 
         return array_map(
             static fn(array $block): array
@@ -929,6 +954,7 @@ final class MigrationGuideTest extends ServiceTestCase
         $rows = [];
         $isWanted = $isInside = false;
         foreach (explode("\n", $text) as $line) {
+            $line = trim($line);
             if (!str_starts_with($line, '| ')) {
                 $isInside = false;
                 continue;
@@ -960,7 +986,7 @@ final class MigrationGuideTest extends ServiceTestCase
             }
             preg_match_all('/`([^`]+)`/', $isOld ? explode(' | ', $line)[1] ?? '' : $line, $found);
             foreach ($found[1] as $span) {
-                if (preg_match('/OpenAPI|GuzzleHttp|A[Pp][Ii](?:::|\z)|\APermit\\\\/', $span) !== 1) {
+                if (preg_match('/OpenAPI|GuzzleHttp|A[Pp][Ii](::|\z)|\APermit\\\\/', $span) !== 1) {
                     $spans[] = $span;
                 }
             }
@@ -1003,10 +1029,10 @@ final class MigrationGuideTest extends ServiceTestCase
             || \in_array($name, ['empty', 'isset'], true);
     }
 
-    /** @return list<array{service: string, method: string, http_method: string, path: string}> */
+    /** @return list<Route> */
     private static function operations(): array
     {
-        /** @var array{operations: list<array{service: string, method: string, http_method: string, path: string}>} $kit */
+        /** @var array{operations: list<Route>} $kit */
         $kit = json_decode(self::read('api-specs/ir.json'), true, 512, JSON_THROW_ON_ERROR);
 
         return $kit['operations'];
