@@ -7,11 +7,15 @@ namespace Permit\Internal\Http;
 /** @internal An attempt that ended without a complete reply. The message is not cleaned yet. */
 final class NoReply extends \RuntimeException
 {
-    /** @param bool $maybeSent Whether the server may have got the request */
+    /**
+     * @param bool $maybeSent Whether the server may have got the request
+     * @param bool $loginRefused Whether a proxy did not take the user and password, or got none
+     */
     public function __construct(
         string $why,
         public readonly bool $timedOut = false,
         public readonly bool $maybeSent = true,
+        public readonly bool $loginRefused = false,
     ) {
         parent::__construct($why);
     }

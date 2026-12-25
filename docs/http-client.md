@@ -42,6 +42,7 @@ The client sends a request again if a failure can pass and the request can't do 
 | No connection, or the connection is lost | Again | | Again |
 | Status 409 | Again, if an earlier attempt can have changed something | | Again |
 | The time is over | | | |
+| A proxy answers 407, because it needs another password | | | |
 | Any other status | | | |
 
 - **Group A** is safe to repeat: every GET, PUT and DELETE that is not in group B, all questions to

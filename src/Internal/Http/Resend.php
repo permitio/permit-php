@@ -9,7 +9,8 @@ enum Resend
 {
     /**
      * After status 429, 500, 502, 503 or 504, or without a complete reply. After an unclear failure
-     * also after 409, because the server can still be at work on the earlier request.
+     * also after 409, because the server can still be at work on the earlier request. Never after a
+     * proxy refused the password: each attempt would be one more failed login.
      */
     case IfFailed;
 
@@ -27,7 +28,7 @@ enum Resend
     {
         $ifFailed = $this === self::IfFailed || $this === self::IfFailedOrConflict;
         if ($result instanceof NoReply) {
-            return $ifFailed && !$result->timedOut;
+            return $ifFailed && !$result->timedOut && !$result->loginRefused;
         }
 
         return match ($result->status) {

@@ -62,9 +62,15 @@ final class CurlTransport implements Transport
             return new Reply($status, $reply->headers, $reply->body, cut: $reply->tooLong);
         }
 
-        throw $tunnel >= 300
-            ? new NoReply("the proxy answered {$tunnel} to CONNECT", maybeSent: false)
-            : NoReply::ofCurl($error, $why, $sent, $deadline->left());
+        if ($tunnel >= 300) {
+            throw new NoReply(
+                "the proxy answered {$tunnel} to CONNECT",
+                maybeSent: false,
+                loginRefused: $tunnel === 407,
+            );
+        }
+
+        throw NoReply::ofCurl($error, $why, $sent, $deadline->left());
     }
 
     public function close(): void

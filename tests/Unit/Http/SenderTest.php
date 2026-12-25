@@ -42,6 +42,11 @@ final class SenderTest extends TestCase
         $this->server = new StubServer();
     }
 
+    protected function tearDown(): void
+    {
+        putenv('https_proxy');
+    }
+
     /**
      * For each first reply and each rule: whether there is a second request, and the status of the
      * result, or null without a reply.
@@ -171,6 +176,32 @@ final class SenderTest extends TestCase
             self::assertFalse($e->maybeSent);
         }
         self::assertCount(2, $this->waits);
+    }
+
+    /** @return iterable<string, array{int, int}> The status of a proxy, and the requests to it */
+    public static function refusedTunnels(): iterable
+    {
+        yield 'the password is wrong' => [407, 1];
+        yield 'the proxy is not ready' => [503, 3];
+    }
+
+    #[Test]
+    #[DataProvider('refusedTunnels')]
+    public function sendsAPasswordThatAProxyRefusesOnlyOnce(int $status, int $requests): void
+    {
+        $refusal = StubServer::closing(StubServer::reply($status));
+        $this->server->then(...array_fill(0, 3, $refusal));
+        putenv('https_proxy=' . str_replace('://', '://user:wrong@', $this->server->url));
+
+        $result = $this->send(
+            Resend::IfFailed,
+            new RetryPolicy(2),
+            url: 'https://api.example.invalid/x',
+        );
+
+        self::assertInstanceOf(NoReply::class, $result);
+        self::assertSame("the proxy answered {$status} to CONNECT", $result->getMessage());
+        self::assertCount($requests, $this->server->requests());
     }
 
     #[Test]
@@ -392,6 +423,7 @@ final class SenderTest extends TestCase
         Resend $resend,
         RetryPolicy $retry = new RetryPolicy(3, 0.2),
         float $seconds = 5.0,
+        ?string $url = null,
     ): Reply|NoReply {
         $sender = new Sender(
             new CurlTransport(),
@@ -403,7 +435,8 @@ final class SenderTest extends TestCase
                 $this->waits[] = $wait;
             },
         );
-        $request = new Request('POST', $this->server->url, body: '{}', newConnection: true);
+        $url ??= $this->server->url;
+        $request = new Request('POST', $url, body: '{}', newConnection: true);
         try {
             return $sender->send(
                 $request,
