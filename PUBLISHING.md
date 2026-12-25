@@ -100,8 +100,8 @@ An administrator does these steps once, in this order. `validate` stops until st
 done.
 
 1. **Environment `release`.** In **Settings**, **Environments**, create `release`:
-   - Required reviewers: the team `R&D`. Leave **Prevent self-review** off, because the team is
-     small.
+   - Required reviewers: the team of the maintainers. Leave **Prevent self-review** off, because the
+     team is small.
    - Turn **Allow administrators to bypass** off.
    - Deployment branches: **Selected branches**, with `main` only.
 2. **App and tag rule.** Create a private GitHub App in the organization, without a webhook, with
