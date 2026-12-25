@@ -141,32 +141,61 @@ final class ProxyConfigSecretTest extends TestCase
         ProxyConfigSecret::headers(['X-Key' => 1]);
     }
 
-    /** @return iterable<string, array{\Closure(): ProxyConfigSecret, string}> */
+    /** @return iterable<string, array{\Closure(): mixed, string}> */
     public static function emptyCredentials(): iterable
     {
-        yield 'a token' => [static fn() => ProxyConfigSecret::bearer(''), 'token is'];
+        yield 'a token' => [static fn() => ProxyConfigSecret::bearer(''), 'token is blank'];
+        yield 'a token of spaces' => [
+            static fn() => ProxyConfigSecret::bearer(" \t\u{A0}"),
+            'token is blank',
+        ];
         yield 'a user and a password' => [
             static fn() => ProxyConfigSecret::basic('', ''),
-            'user and password are',
+            'user and password are blank',
         ];
-        yield 'no headers' => [static fn() => ProxyConfigSecret::headers([]), 'headers is'];
+        yield 'a user and a password of spaces' => [
+            static fn() => ProxyConfigSecret::basic(' ', "\n"),
+            'user and password are blank',
+        ];
+        yield 'no headers' => [static fn() => ProxyConfigSecret::headers([]), 'headers is empty'];
         yield 'a header' => [
             static fn() => ProxyConfigSecret::headers(['X-Region' => 'eu', 'X-Key' => '']),
-            'A value of headers is',
+            'A value of headers is blank',
         ];
+        yield 'a header of spaces' => [
+            static fn() => ProxyConfigSecret::headers(['X-Key' => '  ']),
+            'A value of headers is blank',
+        ];
+        $replies = ['""', '"  "', '":"', '" : "', '{}', '{"X-Region":"eu","X-Key":""}'];
+        foreach ([...$replies, '{"X-Key":" "}'] as $json) {
+            $secret = ProxyConfigSecret::read(Decode::body($json), 'reply.secret');
+            yield "{$json} that was read" => [
+                static fn() => $secret->wire(),
+                'secret has a blank credential',
+            ];
+        }
     }
 
-    /** @param \Closure(): ProxyConfigSecret $create */
+    /** @param \Closure(): mixed $use */
     #[Test]
     #[DataProvider('emptyCredentials')]
-    public function refusesAnEmptyCredential(\Closure $create, string $what): void
+    public function refusesAnEmptyCredential(\Closure $use, string $problem): void
     {
         $this->expectExceptionObject(new \InvalidArgumentException(
-            "{$what} empty. For a proxy config without a credential, clear secret and"
-                . ' authMechanism with null.',
+            "{$problem}. For a proxy config without a credential, clear secret and authMechanism"
+                . ' with null.',
         ));
 
-        $create();
+        $use();
+    }
+
+    /** The error about the text says more than one about a blank credential. */
+    #[Test]
+    public function takesATextThatIsNotValidForNoBlankOne(): void
+    {
+        $this->expectExceptionObject(new \InvalidArgumentException('secret is not valid UTF-8.'));
+
+        Write::encode(ProxyConfigSecret::bearer("\xFF"), 'secret');
     }
 
     /** Some services take a key as the user, and others take it as the password. */

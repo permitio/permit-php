@@ -93,8 +93,9 @@ final readonly class ProxyConfigsService
      * @param ProxyConfigCreate $proxyConfig The new proxy config
      * @return ProxyConfigRead The proxy config that was created
      * @throws \InvalidArgumentException If the secret needs another auth mechanism than the one
-     *     that is set, or a mapping rule is no {@see MappingRule}. Also if the auth mechanism is
-     *     left out, and the secret is a text with a colon that was read from a proxy config.
+     *     that is set, or was read from a proxy config and is blank, or a mapping rule is no
+     *     {@see MappingRule}. Also if the auth mechanism is left out, and the secret is a text with
+     *     a colon that was read from a proxy config.
      * @throws ConflictException If the key is taken
      * @throws ForbiddenException If the API key may not do this, or a policy guard protects the
      *     environment
@@ -123,7 +124,8 @@ final readonly class ProxyConfigsService
      * @param ProxyConfigUpdate $update The changes
      * @return ProxyConfigRead The proxy config after the change
      * @throws \InvalidArgumentException If the secret needs another auth mechanism than the one
-     *     that is set, or a mapping rule is no {@see MappingRuleUpdate}
+     *     that is set, or was read from a proxy config and is blank, or a mapping rule is no
+     *     {@see MappingRuleUpdate}
      * @throws NotFoundException If there is no such proxy config
      * @throws ForbiddenException If the API key may not do this, or a policy guard protects the
      *     environment

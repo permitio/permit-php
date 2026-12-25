@@ -279,6 +279,30 @@ final class ProxyConfigsServiceTest extends ServiceTestCase
 
     /** PHP makes this text of a Secret if the file of the caller has no strict types. */
     #[Test]
+    public function sendsNoBlankCredentialThatWasRead(): void
+    {
+        $secret = ProxyConfigSecret::read(' : ', 'reply.secret');
+        $configs = $this->permit->proxyConfigs();
+        $calls = [
+            static fn() => $configs->create(new ProxyConfigCreate('stripe', 'S', secret: $secret)),
+            static fn() => $configs->update('stripe', new ProxyConfigUpdate(secret: $secret)),
+        ];
+        foreach ($calls as $call) {
+            try {
+                $call();
+                self::fail('The secret was not refused.');
+            } catch (\InvalidArgumentException $e) {
+                self::assertSame(
+                    'secret has a blank credential. For a proxy config without a credential, clear'
+                        . ' secret and authMechanism with null.',
+                    $e->getMessage(),
+                );
+            }
+        }
+        $this->assertNothingSent();
+    }
+
+    #[Test]
     public function keepsTheCredentialIfTheNewOneIsTheTextFormOfASecret(): void
     {
         $configs = $this->permit->proxyConfigs();

@@ -27,19 +27,19 @@ final readonly class ProxyConfigSecret implements \JsonSerializable, \Stringable
     /**
      * Returns a bearer token.
      *
-     * @throws \InvalidArgumentException If the token is empty
+     * @throws \InvalidArgumentException If the token is blank
      */
     public static function bearer(#[\SensitiveParameter] string $token): self
     {
-        return $token === ''
-            ? throw self::isEmpty('token is')
+        return self::isBlank($token)
+            ? throw self::missing('token is blank')
             : new self(new Secret($token), AuthMechanism::Bearer);
     }
 
     /**
      * Returns the name of a user and a password. One of the two can be empty.
      *
-     * @throws \InvalidArgumentException If the name has a colon, or both are empty
+     * @throws \InvalidArgumentException If the name has a colon, or both are blank
      */
     public static function basic(string $user, #[\SensitiveParameter] string $password): self
     {
@@ -48,8 +48,8 @@ final readonly class ProxyConfigSecret implements \JsonSerializable, \Stringable
                 'user has a colon, which would start the password.',
             );
         }
-        if ($user === '' && $password === '') {
-            throw self::isEmpty('user and password are');
+        if (self::isBlank($user) && self::isBlank($password)) {
+            throw self::missing('user and password are blank');
         }
 
         return new self(new Secret("{$user}:{$password}"), AuthMechanism::Basic);
@@ -60,12 +60,12 @@ final readonly class ProxyConfigSecret implements \JsonSerializable, \Stringable
      *
      * @param array<array-key, string> $headers The values by the names of the headers
      * @throws \InvalidArgumentException If there is no header, one has no name, or its value is
-     *     empty or no text
+     *     blank or no text
      */
     public static function headers(#[\SensitiveParameter] array $headers): self
     {
         if ($headers === []) {
-            throw self::isEmpty('headers is');
+            throw self::missing('headers is empty');
         }
         Write::map('headers', $headers);
         $values = [];
@@ -76,8 +76,8 @@ final readonly class ProxyConfigSecret implements \JsonSerializable, \Stringable
                     "headers has a value of the type {$type}. Each value has to be a text.",
                 );
             }
-            if ($value === '') {
-                throw self::isEmpty('A value of headers is');
+            if (self::isBlank($value)) {
+                throw self::missing('A value of headers is blank');
             }
             $values[$name] = new Secret($value);
         }
@@ -131,15 +131,22 @@ final readonly class ProxyConfigSecret implements \JsonSerializable, \Stringable
     }
 
     /**
-     * Returns the credential as it is sent.
+     * Returns the credential as it is sent. One that was read can be blank, and is not sent again.
      *
      * @internal
      *
      * @return Secret|array<array-key, Secret>
+     * @throws \InvalidArgumentException If it is blank
      */
     public function wire(): Secret|array
     {
-        return $this->value;
+        // A text can be a user and a password, with the first colon between them.
+        $blank = $this->value instanceof Secret
+            ? self::isBlank(implode('', explode(':', $this->value->reveal(), 2)))
+            : $this->value === []
+                || array_filter($this->revealHeaders() ?? [], self::isBlank(...)) !== [];
+
+        return $blank ? throw self::missing('secret has a blank credential') : $this->value;
     }
 
     /**
@@ -206,11 +213,17 @@ final readonly class ProxyConfigSecret implements \JsonSerializable, \Stringable
         throw new \LogicException('A ProxyConfigSecret cannot be unserialized.');
     }
 
-    private static function isEmpty(string $what): \InvalidArgumentException
+    /** Returns whether a text has nothing but spaces. One that is not valid UTF-8 has more. */
+    private static function isBlank(#[\SensitiveParameter] string $text): bool
+    {
+        return preg_match('/\A\s*+\z/u', $text) === 1;
+    }
+
+    private static function missing(string $problem): \InvalidArgumentException
     {
         return new \InvalidArgumentException(
-            "{$what} empty. For a proxy config without a credential, clear secret and"
-                . ' authMechanism with null.',
+            "{$problem}. For a proxy config without a credential, clear secret and authMechanism"
+                . ' with null.',
         );
     }
 }
