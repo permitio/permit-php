@@ -41,8 +41,8 @@ final readonly class AuditLogsService
      * @param int|null $perPage How many audit logs a page has, up to 100. Null leaves it to the
      *     API, which then gives 30.
      * @return Page<AuditLogRead>
-     * @throws \InvalidArgumentException If a list of the filter is empty, or its $to is before its
-     *     $from
+     * @throws \InvalidArgumentException If a list of the filter is empty, one of its users is
+     *     blank, or its $to is before its $from
      * @throws PermitException If the call fails
      */
     public function list(?AuditLogFilter $filter = null, int $page = 1, ?int $perPage = null): Page
@@ -65,8 +65,8 @@ final readonly class AuditLogsService
      * @param int|null $perPage How many audit logs a request reads. Null and any number above 100
      *     mean 100.
      * @return Paged<AuditLogRead> A loop over it throws a PermitException if a request fails.
-     * @throws \InvalidArgumentException If a list of the filter is empty, or its $to is before its
-     *     $from
+     * @throws \InvalidArgumentException If a list of the filter is empty, one of its users is
+     *     blank, or its $to is before its $from
      */
     public function all(?AuditLogFilter $filter = null, int $page = 1, ?int $perPage = null): Paged
     {

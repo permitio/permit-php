@@ -135,8 +135,10 @@ final class AuditLogsServiceTest extends ServiceTestCase
     {
         yield 'no users' => [
             new AuditLogFilter(users: []),
-            'The query users is an empty list.',
+            'users is an empty list, which names nothing to look for. Leave it out to get all.',
         ];
+        yield 'an empty user' => [new AuditLogFilter(users: ['ann', '']), 'users[1] is blank.'];
+        yield 'a user of spaces' => [new AuditLogFilter(users: [" \u{a0}"]), 'users[0] is blank.'];
         yield 'no resources' => [
             new AuditLogFilter(resources: []),
             'The query resources is an empty list.',
