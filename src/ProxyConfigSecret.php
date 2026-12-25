@@ -110,6 +110,27 @@ final readonly class ProxyConfigSecret implements \JsonSerializable, \Stringable
     }
 
     /**
+     * Returns the token, or the name of the user and the password with a colon between them, or
+     * null if the credential is in headers. Do not log it.
+     */
+    public function revealText(): ?string
+    {
+        return $this->value instanceof Secret ? $this->value->reveal() : null;
+    }
+
+    /**
+     * Returns the headers by name, or null if the credential is a text. Do not log them.
+     *
+     * @return array<array-key, string>|null
+     */
+    public function revealHeaders(): ?array
+    {
+        return \is_array($this->value)
+            ? array_map(static fn(Secret $secret): string => $secret->reveal(), $this->value)
+            : null;
+    }
+
+    /**
      * Returns the credential as it is sent.
      *
      * @internal
@@ -131,13 +152,10 @@ final readonly class ProxyConfigSecret implements \JsonSerializable, \Stringable
      */
     public function secrets(): array
     {
-        if (\is_array($this->value)) {
-            return array_map(
-                static fn(Secret $secret): string => $secret->reveal(),
-                array_values($this->value),
-            );
+        $text = $this->revealText();
+        if ($text === null) {
+            return array_values($this->revealHeaders() ?? []);
         }
-        $text = $this->value->reveal();
         $password = strstr($text, ':');
 
         return $password === false ? [$text] : [$text, substr($password, 1), base64_encode($text)];

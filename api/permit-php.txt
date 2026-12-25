@@ -2321,6 +2321,8 @@ final readonly class Permit\ProxyConfigSecret implements JsonSerializable, Strin
   function equals(Permit\ProxyConfigSecret $other): bool
   function jsonSerialize(): string
   function mechanism(): ?Permit\Model\AuthMechanism
+  function revealHeaders(): ?array
+  function revealText(): ?string
   static function basic(string $user, string $password): Permit\ProxyConfigSecret
   static function bearer(string $token): Permit\ProxyConfigSecret
   static function headers(array $headers): Permit\ProxyConfigSecret

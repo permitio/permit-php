@@ -50,6 +50,23 @@ final class ProxyConfigSecretTest extends TestCase
     }
 
     #[Test]
+    public function returnsTheCredentialOnlyIfItIsAsked(): void
+    {
+        $texts = [
+            't0ken' => ProxyConfigSecret::bearer('t0ken'),
+            'ann:pa:ss' => ProxyConfigSecret::basic('ann', 'pa:ss'),
+            '********' => ProxyConfigSecret::read('********', 'reply'),
+        ];
+        foreach ($texts as $text => $secret) {
+            self::assertSame($text, $secret->revealText());
+            self::assertNull($secret->revealHeaders());
+        }
+        $headers = ProxyConfigSecret::headers(['X-Key' => 'k1', '7' => 'k2']);
+        self::assertNull($headers->revealText());
+        self::assertSame(['X-Key' => 'k1', 7 => 'k2'], $headers->revealHeaders());
+    }
+
+    #[Test]
     public function comparesTheCredentials(): void
     {
         $secret = ProxyConfigSecret::headers(['a' => '1e3', 'b' => 'x']);

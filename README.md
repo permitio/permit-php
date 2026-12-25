@@ -587,7 +587,8 @@ an array cast show everything**, and so do Monolog and the functions `dump()` an
 these forms. Pass them the text form, or single fields.
 
 A credential in a reply, such as the secret of an API key, is a `Permit\Secret`. No form shows it,
-and `reveal()` returns it.
+and `reveal()` returns it. That of a proxy config is a `Permit\ProxyConfigSecret`, and has
+`revealText()` and `revealHeaders()`.
 
 ## Laravel, Symfony and workers
 
