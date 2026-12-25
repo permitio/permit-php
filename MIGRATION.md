@@ -366,6 +366,7 @@ text.
 | --- | --- |
 | `AttributeType::BOOL`, `NUMBER`, `STRING`, `TIME`, `_ARRAY`, `JSON` | `AttributeType::Bool`, `AttributeType::Number`, `AttributeType::String`, `AttributeType::Time`, `AttributeType::Array`, `AttributeType::Json` |
 | `ConditionSetType::USERSET`, `RESOURCESET` | `ConditionSetType::Userset`, `ConditionSetType::Resourceset` |
+| `ElementsType::USER_MANAGEMENT`, `AUDIT_LOG`, `APPROVAL_FLOW` | `ElementsType::UserManagement`, `ElementsType::AuditLog`, `ElementsType::ApprovalFlow` |
 | `MemberAccessLevel::ADMIN`, `WRITE`, `READ` | `MemberAccessLevel::Admin`, `MemberAccessLevel::Write`, `MemberAccessLevel::Read` |
 | `MemberAccessObj::ORG`, `PROJECT`, `ENV` | `ApiKeyObjectType::Org`, `ApiKeyObjectType::Project`, `ApiKeyObjectType::Env` |
 | `APIKeyOwnerType::PDP_CONFIG`, `MEMBER`, `ELEMENTS` | `ApiKeyOwnerType::PdpConfig`, `ApiKeyOwnerType::Member`, `ApiKeyOwnerType::Elements` |

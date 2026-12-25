@@ -43,7 +43,7 @@ results with their IDs.
    | `->list` followed by `empty(`, `if (!`, `count(` or `is_array(` on the result, and lists without a page size | PHP-1-07 |
    | `new UserUpdate(` and other names that end with `Update(`, with a value that can be null | PHP-1-08 |
    | `getAttributes()`, `getContext()` and `getConditions()` followed by `->`, and large integers in attributes | PHP-1-09 |
-   | `AttributeType::`, `ConditionSetType::`, `MemberAccessLevel::`, `MemberAccessObj::` and `APIKeyOwnerType::` | PHP-1-10 |
+   | `AttributeType::`, `ConditionSetType::`, `ElementsType::`, `MemberAccessLevel::`, `MemberAccessObj::` and `APIKeyOwnerType::` | PHP-1-10 |
    | `proxy`, `HTTP_PROXY`, `HTTPS_PROXY` and `allow_redirects` | PHP-1-11 |
    | `404` after a delete or an unassign, and jobs that try a removal again | PHP-1-12 |
    | `(string)`, `echo`, `print_r(`, `var_dump(`, `json_encode(` and `sprintf(` with a model, also in tests | PHP-1-13 |
