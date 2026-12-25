@@ -276,7 +276,6 @@ final class ProxyConfigsServiceTest extends ServiceTestCase
         );
     }
 
-    /** The SDK could not find a credential in the headers of a rule that is an array. */
     /** PHP makes this text of a Secret if the file of the caller has no strict types. */
     #[Test]
     public function keepsTheCredentialIfTheNewOneIsTheTextFormOfASecret(): void
@@ -297,6 +296,7 @@ final class ProxyConfigsServiceTest extends ServiceTestCase
         $this->assertNothingSent();
     }
 
+    /** The SDK could not find a credential in the headers of a rule that is an array. */
     #[Test]
     public function refusesAMappingRuleOfAnotherType(): void
     {
