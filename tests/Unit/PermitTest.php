@@ -268,6 +268,8 @@ final class PermitTest extends TestCase
     #[Test]
     public function freesTheConnectionsWhenNothingUsesThem(): void
     {
+        // The tests before this one can leave cycles, which the count below would have in it.
+        gc_collect_cycles();
         $permit = $this->permit();
         $copy = \WeakReference::create($permit->withScope('q'));
         $first = \WeakReference::create($permit);
