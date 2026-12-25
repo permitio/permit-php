@@ -16,12 +16,6 @@ final class CurlTransport implements Transport
     /** The longest time that libcurl takes on every platform. */
     private const float MAX_SECONDS = 2_000_000.0;
 
-    /**
-     * Errors that end before a request is sent: proxy or host not found, not connected, TLS
-     * handshake, certificate, CA file.
-     */
-    private const array NOT_SENT = [5, 6, 7, 35, 60, 77];
-
     /** @var list<\CurlHandle> Handles without a transfer. Each keeps its connections. */
     private array $idle = [];
 
@@ -54,6 +48,8 @@ final class CurlTransport implements Transport
         $done = curl_exec($handle);
         $status = curl_getinfo($handle, CURLINFO_RESPONSE_CODE);
         $tunnel = curl_getinfo($handle, CURLINFO_HTTP_CONNECTCODE);
+        // curl sets this time when it has sent the request, on a new connection or an open one.
+        $sent = curl_getinfo($handle, CURLINFO_PRETRANSFER_TIME) > 0.0;
         $error = curl_errno($handle);
         $why = curl_error($handle);
         curl_reset($handle);
@@ -62,27 +58,20 @@ final class CurlTransport implements Transport
             return new Reply($status, $reply->headers, $reply->body, cut: $reply->tooLong);
         }
 
-        throw match (true) {
-            $tunnel >= 300 => new NoReply(
-                "the proxy answered {$tunnel} to CONNECT",
-                maybeSent: false,
-            ),
-            $error === CURLE_OPERATION_TIMEDOUT => new NoReply($why, timedOut: true),
+        $text = match (true) {
+            $tunnel >= 300 => "the proxy answered {$tunnel} to CONNECT",
             // This text of curl quotes the setting, which can have a password.
-            str_starts_with($why, 'Unsupported proxy') => new NoReply(
-                'libcurl cannot use the proxy that https_proxy or all_proxy names',
-                maybeSent: false,
-            ),
+            str_starts_with($why, 'Unsupported proxy')
+                => 'libcurl cannot use the proxy that https_proxy or all_proxy names',
             // This one names the host. With an "@" and a slash in it, that is a part of a password.
-            $error === CURLE_COULDNT_RESOLVE_PROXY => new NoReply(
-                'libcurl cannot find the host of the proxy that https_proxy or all_proxy names',
-                maybeSent: false,
-            ),
-            default => new NoReply(
-                $why === '' ? (string) curl_strerror($error) : $why,
-                maybeSent: !\in_array($error, self::NOT_SENT, true),
-            ),
+            $error === CURLE_COULDNT_RESOLVE_PROXY
+                => 'libcurl cannot find the host of the proxy that https_proxy or all_proxy names',
+            $why === '' => (string) curl_strerror($error),
+            default => $why,
         };
+        $timedOut = $error === CURLE_OPERATION_TIMEDOUT;
+
+        throw new NoReply($text, $timedOut, maybeSent: $sent);
     }
 
     public function close(): void

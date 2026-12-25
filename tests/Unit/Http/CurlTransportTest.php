@@ -452,6 +452,39 @@ final class CurlTransportTest extends TestCase
         self::assertStringNotContainsString(Values::SECRET, print_r($requests, true));
     }
 
+    /** @return iterable<string, array{string, Step|null, bool}> */
+    public static function failingTunnels(): iterable
+    {
+        yield 'the proxy closes the connection' => ['http', StubServer::drop(), false];
+        yield 'the proxy does not answer' => ['http', StubServer::stall(), true];
+        yield 'the server has no TLS'
+            => ['http', StubServer::closing(StubServer::raw("HTTP/1.1 200 OK\r\n\r\n")), false];
+        // The stub server closes a connection that does not start with HTTP.
+        yield 'the SOCKS proxy closes the connection' => ['socks5h', null, false];
+    }
+
+    /** @param Step|null $step */
+    #[Test]
+    #[DataProvider('failingTunnels')]
+    public function knowsThatNothingWasSentWithoutATunnel(
+        string $scheme,
+        ?array $step,
+        bool $timedOut,
+    ): void {
+        $proxy = new StubServer();
+        $proxy->then(...$step === null ? [] : [$step]);
+        putenv('https_proxy=' . str_replace('http:', "{$scheme}:", $proxy->url));
+        $request = new Request('DELETE', 'https://api.example.invalid/x', newConnection: true);
+
+        $result = $this->attempt($request, seconds: 0.5);
+
+        self::assertInstanceOf(NoReply::class, $result);
+        self::assertSame($timedOut, $result->timedOut);
+        self::assertFalse($result->maybeSent);
+        self::assertSame(1, $proxy->connections());
+        self::assertSame(0, $proxy->unused());
+    }
+
     /** @return iterable<string, array{string}> Settings that libcurl quotes in its error */
     public static function unusableProxies(): iterable
     {
