@@ -77,6 +77,17 @@ final class ApiSnapshotTest extends TestCase
         self::assertStringContainsString('array $context = [],', $text);
     }
 
+    /** A line that changed or that is gone can break the code of a customer. */
+    #[Test]
+    public function isCurrent(): void
+    {
+        self::assertStringEqualsFile(
+            \dirname(__DIR__, 2) . '/api/permit-php.txt',
+            PublicApi::snapshot(),
+            'The public API changed. If that is intended, run composer api, and review the change.',
+        );
+    }
+
     #[Test]
     public function hasEveryPublicClassAndNoOther(): void
     {
