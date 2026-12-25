@@ -27,12 +27,14 @@ abstract class ProgramTestCase extends TestCase
      * @param list<string> $command The file of the program, and its arguments
      * @param list<Exchange> $exchanges
      * @param string|null $certificate A PEM file with a certificate and its key, for https:
+     * @param array<string, string> $environment The variables that only this program needs
      * @return string What the program printed
      */
     final protected function play(
         array $command,
         array $exchanges,
         ?string $certificate = null,
+        array $environment = [],
     ): string {
         $server = new StubServer($certificate);
         try {
@@ -41,6 +43,7 @@ abstract class ProgramTestCase extends TestCase
                 'PERMIT_API_KEY' => Values::SECRET,
                 'PERMIT_API_URL' => $server->url,
                 'PERMIT_PDP_URL' => $server->url,
+                ...$environment,
             ]);
             $requests = $server->requests();
         } finally {
@@ -48,10 +51,11 @@ abstract class ProgramTestCase extends TestCase
         }
         self::assertSame(
             array_column($exchanges, 'request'),
-            array_map(
+            // The time at which the program runs is not known before.
+            preg_replace('/=\d{10}(?=&|\z)/', '={time}', array_map(
                 static fn(array $request): string => "{$request['method']} {$request['target']}",
                 $requests,
-            ),
+            )),
         );
         foreach ($exchanges as $index => $exchange) {
             if ($exchange->body !== null) {

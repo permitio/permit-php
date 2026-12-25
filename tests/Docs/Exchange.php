@@ -29,9 +29,14 @@ final readonly class Exchange
      * that has to be there.
      *
      * @param array<array-key, mixed> $values The fields that matter, or a list of them for a list
+     * @param int|null $status Null for the usual one of the operation
      */
-    public static function of(string $request, array $values = [], ?string $body = null): self
-    {
-        return new self($request, SampleReply::to($request, $values), $body);
+    public static function of(
+        string $request,
+        array $values = [],
+        ?string $body = null,
+        ?int $status = null,
+    ): self {
+        return new self($request, SampleReply::to($request, $values, $status), $body);
     }
 }

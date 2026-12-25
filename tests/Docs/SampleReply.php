@@ -34,12 +34,13 @@ final class SampleReply
     /**
      * @param string $request The method and the target
      * @param array<array-key, mixed> $values
+     * @param int|null $status Null for the usual one of the operation
      * @return Step
      */
-    public static function to(string $request, array $values): array
+    public static function to(string $request, array $values, ?int $status = null): array
     {
         $reply = self::operation($request)['reply'];
-        $status = $reply['statuses'][0];
+        $status ??= $reply['statuses'][0];
         if ($reply['type'] === null) {
             return $values === []
                 ? StubServer::reply($status, $status === 204 ? '' : '{}')
