@@ -41,7 +41,7 @@ final readonly class AccessRequestFilter
     public function query(): Query
     {
         return Query::of([
-            'status' => $this->status,
+            'status' => Arguments::filterText('status', $this->status),
             'role' => Arguments::filterText('role', $this->role),
             'resource' => Arguments::filterText('resource', $this->resource),
             'resource_instance_id' => Arguments::filterText(

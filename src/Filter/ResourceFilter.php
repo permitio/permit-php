@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Permit\Filter;
 
+use Permit\Internal\Arguments;
 use Permit\Internal\AttributeFilters;
 use Permit\Internal\Dump;
 use Permit\Internal\Http\Query;
@@ -44,13 +45,13 @@ final readonly class ResourceFilter
     /**
      * @internal
      *
-     * @throws \InvalidArgumentException If a text is not valid UTF-8, or there is no attribute,
-     *     one without a name, or one whose value is no text, number or boolean
+     * @throws \InvalidArgumentException If a text is blank or not valid UTF-8, or there is no
+     *     attribute, one without a name, or one whose value is no text, number or boolean
      */
     public function query(): Query
     {
         $query = Query::of([
-            'search' => $this->search,
+            'search' => Arguments::filterText('search', $this->search),
             'include_built_in' => $this->includeBuiltIn ? true : NotSet::Value,
         ]);
 

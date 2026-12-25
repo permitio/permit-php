@@ -110,6 +110,47 @@ final class FilterTest extends TestCase
         self::assertStringNotContainsString(self::EMAIL, $text);
     }
 
+    /** @return iterable<string, array{class-string, string}> */
+    public static function texts(): iterable
+    {
+        $files = glob(__DIR__ . '/../../src/Filter/*.php');
+        foreach ($files === false ? [] : $files as $file) {
+            $class = 'Permit\\Filter\\' . basename($file, '.php');
+            \assert(class_exists($class));
+            $constructor = new \ReflectionMethod($class, '__construct');
+            foreach ($constructor->getParameters() as $parameter) {
+                $name = $parameter->getName();
+                if (\in_array('string', explode('|', (string) $parameter->getType()), true)) {
+                    yield "{$class} {$name}" => [$class, $name];
+                }
+            }
+        }
+    }
+
+    /** @param class-string $class */
+    #[Test]
+    #[DataProvider('texts')]
+    public function refusesABlankText(string $class, string $name): void
+    {
+        $users = \in_array($class, [UserFilter::class, TenantUserFilter::class], true);
+        foreach (['', " \u{A0}"] as $blank) {
+            $message = null;
+            try {
+                $filter = new $class(...[$name => $blank]);
+                \assert(method_exists($filter, 'query'));
+                $filter->query();
+            } catch (\InvalidArgumentException $e) {
+                $message = $e->getMessage();
+            }
+
+            // This one lists the users without a role.
+            $expected = $users && $name === 'role'
+                ? null
+                : "{$name} is blank. Give a value, or leave it out.";
+            self::assertSame($expected, $message);
+        }
+    }
+
     private static function assertHidden(object $value): void
     {
         $forms = Values::forms($value);

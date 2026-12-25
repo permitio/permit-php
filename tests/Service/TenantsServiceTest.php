@@ -72,7 +72,6 @@ final class TenantsServiceTest extends ServiceTestCase
             new TenantFilter('acme', ['tier' => 'gold', 'seats' => 10]),
             'search=acme&attr_tier=gold&attr_seats=10&',
         ];
-        yield 'an empty search' => [new TenantFilter(search: ''), 'search=&'];
         yield 'an attribute that is false' => [
             new TenantFilter(attributes: ['active' => false]),
             'attr_active=false&',
@@ -277,7 +276,6 @@ final class TenantsServiceTest extends ServiceTestCase
         yield 'no filter' => [null, ''];
         yield 'nothing' => [new TenantUserFilter(), ''];
         yield 'users without a role' => [new TenantUserFilter(role: ''), 'role=&'];
-        yield 'an empty search' => [new TenantUserFilter(search: ''), 'search=&'];
     }
 
     #[Test]

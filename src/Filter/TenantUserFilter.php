@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Permit\Filter;
 
+use Permit\Internal\Arguments;
 use Permit\Internal\Dump;
 use Permit\Internal\Http\Query;
 use Permit\NotSet;
@@ -16,7 +17,7 @@ final readonly class TenantUserFilter
 {
     /**
      * @param string|NotSet $search Lists only the users whose email, key, first name or last name
-     *     has this text. An empty text does not filter.
+     *     has this text
      * @param string|NotSet $role Lists only the users who have the role with this key or ID in the
      *     tenant. Roles on resource instances do not count. An empty text lists the users of the
      *     tenant who have no role at all, also none in another tenant or on a resource instance.
@@ -43,12 +44,12 @@ final readonly class TenantUserFilter
     /**
      * @internal
      *
-     * @throws \InvalidArgumentException If a text is not valid UTF-8
+     * @throws \InvalidArgumentException If $search is blank, or a text is not valid UTF-8
      */
     public function query(): Query
     {
         return Query::of([
-            'search' => $this->search,
+            'search' => Arguments::filterText('search', $this->search),
             'role' => $this->role,
             'include_resource_instance_roles' => $this->includeResourceInstanceRoles
                 ? true

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Permit\Filter;
 
+use Permit\Internal\Arguments;
 use Permit\Internal\AttributeFilters;
 use Permit\Internal\Dump;
 use Permit\Internal\Http\Query;
@@ -40,11 +41,11 @@ final readonly class RoleFilter
      * @internal
      *
      * @throws \InvalidArgumentException If there is no attribute in $attributes, one has a blank
-     *     name or a value of another type, or a text is not valid UTF-8
+     *     name or a value of another type, or a text is blank or not valid UTF-8
      */
     public function query(): Query
     {
-        return Query::of(['search' => $this->search])
+        return Query::of(['search' => Arguments::filterText('search', $this->search)])
             ->and(AttributeFilters::query($this->attributes));
     }
 }

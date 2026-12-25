@@ -31,10 +31,11 @@ final class Arguments
     /**
      * Returns a text that has to say something, such as a key.
      *
+     * @param string $instead What the message of a blank text tells the caller to do
      * @throws \InvalidArgumentException If it is blank, not valid UTF-8, or the text form of a
      *     model
      */
-    public static function text(string $name, string $text): string
+    public static function text(string $name, string $text, string $instead = ''): string
     {
         if (preg_match('//u', $text) !== 1) {
             throw new \InvalidArgumentException("{$name} is not valid UTF-8.");
@@ -46,7 +47,7 @@ final class Arguments
         }
 
         return self::blank($text)
-            ? throw new \InvalidArgumentException("{$name} is blank.")
+            ? throw new \InvalidArgumentException(rtrim("{$name} is blank. {$instead}"))
             : $text;
     }
 
@@ -118,13 +119,18 @@ final class Arguments
     }
 
     /**
-     * Returns the text of a filter, or null if it is not set.
+     * Returns the text of a filter, or null if it is not set. A blank one names nothing to look
+     * for.
      *
      * @throws \InvalidArgumentException If it is blank or not valid UTF-8
      */
-    public static function filterText(string $name, string|NotSet $text): ?string
+    public static function filterText(string $name, \BackedEnum|string|NotSet $text): ?string
     {
-        return $text === NotSet::Value ? null : self::text($name, $text);
+        return match (true) {
+            $text === NotSet::Value => null,
+            $text instanceof \BackedEnum => (string) $text->value,
+            default => self::text($name, $text, 'Give a value, or leave it out.'),
+        };
     }
 
     /**

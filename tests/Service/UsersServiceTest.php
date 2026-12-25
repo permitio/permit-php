@@ -78,7 +78,6 @@ final class UsersServiceTest extends ServiceTestCase
             'search_operator=like&',
         ];
         yield 'users without a role' => [new UserFilter(role: ''), 'role=&'];
-        yield 'an empty search' => [new UserFilter(search: ''), 'search=&'];
     }
 
     #[Test]

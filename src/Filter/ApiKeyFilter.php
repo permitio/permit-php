@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Permit\Filter;
 
+use Permit\Internal\Arguments;
 use Permit\Internal\Http\Query;
 use Permit\Model\ApiKeyObjectType;
 use Permit\NotSet;
@@ -25,13 +26,13 @@ final readonly class ApiKeyFilter
     /**
      * @internal
      *
-     * @throws \InvalidArgumentException If a text is not valid UTF-8
+     * @throws \InvalidArgumentException If a text is blank or not valid UTF-8
      */
     public function query(): Query
     {
         return Query::of([
-            'object_type' => $this->objectType,
-            'proj_id' => $this->projectId,
+            'object_type' => Arguments::filterText('objectType', $this->objectType),
+            'proj_id' => Arguments::filterText('projectId', $this->projectId),
         ]);
     }
 }

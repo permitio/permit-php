@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Permit\Filter;
 
+use Permit\Internal\Arguments;
 use Permit\Internal\Http\Query;
 use Permit\NotSet;
 
@@ -29,14 +30,14 @@ final readonly class ConditionSetRuleFilter
     /**
      * @internal
      *
-     * @throws \InvalidArgumentException If a text is not valid UTF-8
+     * @throws \InvalidArgumentException If a text is blank or not valid UTF-8
      */
     public function query(): Query
     {
         return Query::of([
-            'user_set' => $this->userSet,
-            'permission' => $this->permission,
-            'resource_set' => $this->resourceSet,
+            'user_set' => Arguments::filterText('userSet', $this->userSet),
+            'permission' => Arguments::filterText('permission', $this->permission),
+            'resource_set' => Arguments::filterText('resourceSet', $this->resourceSet),
         ]);
     }
 }

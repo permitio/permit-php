@@ -63,8 +63,8 @@ final readonly class CheckResource extends Model
             );
         }
         $this->type = $type;
-        $this->key = Arguments::filterText('resource key', $key);
-        $this->tenant = Arguments::filterText('tenant', $tenant);
+        $this->key = $key === NotSet::Value ? null : Arguments::text('resource key', $key);
+        $this->tenant = $tenant === NotSet::Value ? null : Arguments::text('tenant', $tenant);
         $this->attributes = Write::copied('resource attributes', $attributes);
         $this->context = Write::copied('resource context', $context);
     }

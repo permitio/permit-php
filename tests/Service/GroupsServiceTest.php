@@ -60,7 +60,6 @@ final class GroupsServiceTest extends ServiceTestCase
             new GroupFilter('acme', 'team', 'sup'),
             'tenant=acme&resource=team&search=sup&',
         ];
-        yield 'an empty search' => [new GroupFilter(search: ''), 'search=&'];
     }
 
     #[Test]
@@ -99,8 +98,10 @@ final class GroupsServiceTest extends ServiceTestCase
     /** @return iterable<string, array{GroupFilter, string}> */
     public static function refusedFilters(): iterable
     {
-        yield 'an empty tenant' => [new GroupFilter(tenant: ''), 'tenant is blank.'];
-        yield 'a blank resource type' => [new GroupFilter(resource: ' '), 'resource is blank.'];
+        $blank = 'is blank. Give a value, or leave it out.';
+        yield 'an empty tenant' => [new GroupFilter(tenant: ''), "tenant {$blank}"];
+        yield 'a blank resource type' => [new GroupFilter(resource: ' '), "resource {$blank}"];
+        yield 'an empty search' => [new GroupFilter(search: ''), "search {$blank}"];
         yield 'invalid UTF-8' => [new GroupFilter(tenant: "\xff"), 'tenant is not valid UTF-8.'];
     }
 

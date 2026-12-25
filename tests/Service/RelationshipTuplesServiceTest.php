@@ -146,7 +146,10 @@ final class RelationshipTuplesServiceTest extends ServiceTestCase
                 $call();
                 self::fail('The filter was not refused.');
             } catch (\InvalidArgumentException $e) {
-                self::assertSame("{$name} is blank.", $e->getMessage());
+                self::assertSame(
+                    "{$name} is blank. Give a value, or leave it out.",
+                    $e->getMessage(),
+                );
             }
         }
         $this->assertNothingSent();

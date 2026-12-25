@@ -69,8 +69,8 @@ final readonly class AuthZenResource extends Model
             );
         }
         $this->type = $type;
-        $this->id = Arguments::filterText('resource ID', $id);
-        $this->tenant = Arguments::filterText('tenant', $tenant);
+        $this->id = $id === NotSet::Value ? null : Arguments::text('resource ID', $id);
+        $this->tenant = $tenant === NotSet::Value ? null : Arguments::text('tenant', $tenant);
         if (\array_key_exists(self::TENANT, $properties)) {
             throw new \InvalidArgumentException(
                 'The properties have a tenant. Leave it out, and give the tenant as its own'

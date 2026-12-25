@@ -71,7 +71,6 @@ final class ResourcesServiceTest extends ServiceTestCase
             new ResourceFilter('doc', true, ['owner' => 'billing', 'public' => false]),
             'search=doc&include_built_in=true&attr_owner=billing&attr_public=false&',
         ];
-        yield 'an empty search' => [new ResourceFilter(search: ''), 'search=&'];
     }
 
     #[Test]

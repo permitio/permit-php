@@ -15,8 +15,7 @@ final readonly class UserInviteFilter
     /**
      * @param string|NotSet $role Lists only the invites to this role
      * @param string|NotSet $tenant Lists only the invites to this tenant
-     * @param string|NotSet $search Lists only the invites whose email, key or name has this text.
-     *     An empty text does not filter.
+     * @param string|NotSet $search Lists only the invites whose email, key or name has this text
      */
     public function __construct(
         public string|NotSet $role = NotSet::Value,
@@ -38,15 +37,14 @@ final readonly class UserInviteFilter
     /**
      * @internal
      *
-     * @throws \InvalidArgumentException If the role or the tenant is blank, or a text is not valid
-     *     UTF-8
+     * @throws \InvalidArgumentException If a text is blank or not valid UTF-8
      */
     public function query(): Query
     {
         return Query::of([
             'role' => Arguments::filterText('role', $this->role),
             'tenant' => Arguments::filterText('tenant', $this->tenant),
-            'search' => $this->search,
+            'search' => Arguments::filterText('search', $this->search),
         ]);
     }
 }

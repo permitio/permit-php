@@ -826,7 +826,7 @@ final class DecisionsTest extends ServiceTestCase
             static fn(Permit $permit): mixed => $permit->getAllLocalRoleAssignments($filter),
         ];
         foreach ($calls as $call) {
-            $this->assertRefused("{$name} is blank.", $call);
+            $this->assertRefused("{$name} is blank. Give a value, or leave it out.", $call);
         }
     }
 

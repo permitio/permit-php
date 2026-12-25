@@ -39,15 +39,14 @@ final readonly class GroupFilter
     /**
      * @internal
      *
-     * @throws \InvalidArgumentException If a text is not valid UTF-8, or the tenant or the resource
-     *     type is blank
+     * @throws \InvalidArgumentException If a text is blank or not valid UTF-8
      */
     public function query(): Query
     {
         return Query::of([
             'tenant' => Arguments::filterText('tenant', $this->tenant),
             'resource' => Arguments::filterText('resource', $this->resource),
-            'search' => $this->search,
+            'search' => Arguments::filterText('search', $this->search),
         ]);
     }
 }

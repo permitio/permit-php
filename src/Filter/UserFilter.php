@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Permit\Filter;
 
+use Permit\Internal\Arguments;
 use Permit\Internal\Dump;
 use Permit\Internal\Http\Query;
 use Permit\Model\SearchOperator;
@@ -14,7 +15,7 @@ final readonly class UserFilter
 {
     /**
      * @param string|NotSet $search Lists only users whose key, email, first name or last name has
-     *     this text, in upper or lower case. An empty text does not filter.
+     *     this text, in upper or lower case
      * @param SearchOperator|string|NotSet $searchOperator Where the text of $search has to be.
      *     Without it, that is anywhere, as with `contains`.
      * @param string|NotSet $role Lists only users who have the role with this key or ID in a
@@ -44,13 +45,14 @@ final readonly class UserFilter
     /**
      * @internal
      *
-     * @throws \InvalidArgumentException If a text is not valid UTF-8
+     * @throws \InvalidArgumentException If $search or $searchOperator is blank, or a text is not
+     *     valid UTF-8
      */
     public function query(): Query
     {
         return Query::of([
-            'search' => $this->search,
-            'search_operator' => $this->searchOperator,
+            'search' => Arguments::filterText('search', $this->search),
+            'search_operator' => Arguments::filterText('searchOperator', $this->searchOperator),
             'role' => $this->role,
             'include_resource_instance_roles' => $this->includeResourceInstanceRoles
                 ? true

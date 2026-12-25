@@ -37,7 +37,7 @@ final readonly class OperationApprovalFilter
     public function query(): Query
     {
         return Query::of([
-            'status' => $this->status,
+            'status' => Arguments::filterText('status', $this->status),
             'resource' => Arguments::filterText('resource', $this->resource),
             'resource_instance' => Arguments::filterText(
                 'resourceInstance',

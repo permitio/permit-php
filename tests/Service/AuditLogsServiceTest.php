@@ -141,8 +141,9 @@ final class AuditLogsServiceTest extends ServiceTestCase
         yield 'a user of spaces' => [new AuditLogFilter(users: [" \u{a0}"]), 'users[0] is blank.'];
         yield 'no resources' => [
             new AuditLogFilter(resources: []),
-            'The query resources is an empty list.',
+            'resources is an empty list, which names nothing to look for. Leave it out to get all.',
         ];
+        yield 'an empty resource' => [new AuditLogFilter(resources: ['']), 'resources[0] is blank.'];
         yield 'users with names' => [
             // @phpstan-ignore argument.type (PHP can't check that an array is a list.)
             new AuditLogFilter(users: ['a' => 'ann']),

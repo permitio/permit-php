@@ -74,7 +74,6 @@ final class RolesServiceTest extends ServiceTestCase
             new RoleFilter(attributes: ['tier' => '']),
             'attr_tier=&',
         ];
-        yield 'an empty search' => [new RoleFilter(search: ''), 'search=&'];
     }
 
     #[Test]

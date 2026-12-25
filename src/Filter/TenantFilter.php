@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Permit\Filter;
 
+use Permit\Internal\Arguments;
 use Permit\Internal\AttributeFilters;
 use Permit\Internal\Dump;
 use Permit\Internal\Http\Query;
@@ -13,8 +14,7 @@ use Permit\NotSet;
 final readonly class TenantFilter
 {
     /**
-     * @param string|NotSet $search Lists only the tenants whose name or key has this text. An empty
-     *     text does not filter.
+     * @param string|NotSet $search Lists only the tenants whose name or key has this text
      * @param array<array-key, string|int|float|bool>|NotSet $attributes Lists only the tenants that
      *     have all of these attribute values, such as `['tier' => 'gold']`. The API compares the
      *     text of the values, with the same case. So `true` also finds the text `"true"`, and `10`
@@ -40,12 +40,12 @@ final readonly class TenantFilter
     /**
      * @internal
      *
-     * @throws \InvalidArgumentException If a text is not valid UTF-8, there are no attributes, or
-     *     one has a blank name or a value of another type
+     * @throws \InvalidArgumentException If a text is blank or not valid UTF-8, there are no
+     *     attributes, or one has a blank name or a value of another type
      */
     public function query(): Query
     {
-        return Query::of(['search' => $this->search])
+        return Query::of(['search' => Arguments::filterText('search', $this->search)])
             ->and(AttributeFilters::query($this->attributes));
     }
 }

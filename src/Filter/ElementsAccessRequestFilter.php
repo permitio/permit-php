@@ -19,7 +19,8 @@ final readonly class ElementsAccessRequestFilter
 {
     /**
      * @param RequestStatus|string|NotSet $status Lists only the requests with this status
-     * @param string|NotSet $tenant Lists only the requests in the tenant with this key or ID
+     * @param string|NotSet $tenant Lists only the requests in the tenant with this key or ID. Give
+     *     it also for the tenant that the user logged in to.
      * @param string|NotSet $role Lists only the requests for the role with this key or ID
      * @param string|NotSet $resource Lists only the requests for the resource with this key or ID
      * @param string|NotSet $resourceInstance Lists only the requests for this resource instance.
@@ -43,7 +44,7 @@ final readonly class ElementsAccessRequestFilter
     public function query(): Query
     {
         return Query::of([
-            'status' => $this->status,
+            'status' => Arguments::filterText('status', $this->status),
             'tenant' => Arguments::filterText('tenant', $this->tenant),
             'role' => Arguments::filterText('role', $this->role),
             'resource' => Arguments::filterText('resource', $this->resource),

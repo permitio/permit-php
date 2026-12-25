@@ -7,6 +7,7 @@ namespace Permit\Tests\Unit;
 use Permit\CheckUser;
 use Permit\Internal\Arguments;
 use Permit\Model;
+use Permit\Model\ConditionSetType;
 use Permit\Model\UserUpdate;
 use Permit\NotSet;
 use Permit\Secret;
@@ -136,6 +137,7 @@ final class ArgumentsTest extends TestCase
     public function returnsTheTextsOfAFilter(): void
     {
         self::assertSame('a', Arguments::filterText('tenant', 'a'));
+        self::assertSame('userset', Arguments::filterText('type', ConditionSetType::Userset));
         self::assertSame(['a', 'b'], Arguments::filterTexts('tenants', ['a', 'b']));
     }
 
@@ -149,7 +151,9 @@ final class ArgumentsTest extends TestCase
     #[Test]
     public function refusesABlankFilter(): void
     {
-        $this->expectExceptionObject(new \InvalidArgumentException('tenant is blank.'));
+        $this->expectExceptionObject(new \InvalidArgumentException(
+            'tenant is blank. Give a value, or leave it out.',
+        ));
 
         Arguments::filterText('tenant', ' ');
     }

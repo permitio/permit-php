@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Permit\Filter;
 
+use Permit\Internal\Arguments;
 use Permit\Internal\Http\Query;
 use Permit\Model\ConditionSetType;
 use Permit\NotSet;
@@ -26,13 +27,13 @@ final readonly class ConditionSetFilter
     /**
      * @internal
      *
-     * @throws \InvalidArgumentException If a text is not valid UTF-8
+     * @throws \InvalidArgumentException If a text is blank or not valid UTF-8
      */
     public function query(): Query
     {
         return Query::of([
-            'search' => $this->search,
-            'type' => $this->type,
+            'search' => Arguments::filterText('search', $this->search),
+            'type' => Arguments::filterText('type', $this->type),
         ]);
     }
 }

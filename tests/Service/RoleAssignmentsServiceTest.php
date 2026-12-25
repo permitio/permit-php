@@ -127,11 +127,11 @@ final class RoleAssignmentsServiceTest extends ServiceTestCase
         yield 'a blank tenant' => [new RoleAssignmentFilter(tenants: ['']), 'tenants[0] is blank.'];
         yield 'a blank resource' => [
             new RoleAssignmentFilter(resource: ''),
-            'resource is blank.',
+            'resource is blank. Give a value, or leave it out.',
         ];
         yield 'a blank resource instance' => [
             new RoleAssignmentFilter(resourceInstance: ' '),
-            'resourceInstance is blank.',
+            'resourceInstance is blank. Give a value, or leave it out.',
         ];
     }
 

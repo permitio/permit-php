@@ -74,8 +74,8 @@ final readonly class AuditLogFilter
     /**
      * @internal
      *
-     * @throws \InvalidArgumentException If a text is not valid UTF-8, a list is empty or has
-     *     something else than texts, a user is blank, or $to is before $from
+     * @throws \InvalidArgumentException If a text is blank or not valid UTF-8, a list is empty or
+     *     has something else than texts, or $to is before $from
      */
     public function query(): Query
     {
@@ -88,16 +88,14 @@ final readonly class AuditLogFilter
         }
 
         return Query::of([
-            'pdp_id' => $this->pdpId,
+            'pdp_id' => Arguments::filterText('pdpId', $this->pdpId),
             'users' => Arguments::filterTexts('users', $this->users),
             'decision' => $this->decision,
-            'resources' => \is_array($this->resources)
-                ? Arguments::texts('resources', $this->resources)
-                : $this->resources,
-            'tenant' => $this->tenant,
-            'action' => $this->action,
+            'resources' => Arguments::filterTexts('resources', $this->resources),
+            'tenant' => Arguments::filterText('tenant', $this->tenant),
+            'action' => Arguments::filterText('action', $this->action),
             ...$this->times(),
-            'query' => $this->queryType,
+            'query' => Arguments::filterText('queryType', $this->queryType),
         ]);
     }
 
