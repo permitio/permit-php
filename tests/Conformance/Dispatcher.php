@@ -45,7 +45,7 @@ final class Dispatcher
                 'scope' => $options['scope'] = new Scope(...self::scope($value)),
                 'wait_for_sync' => $options['waitForSync'] = new SyncWait(...self::wait($value)),
                 'context' => $options['context'] = (array) $value,
-                'default_tenant', 'facts_via_pdp'
+                'default_tenant', 'facts_via_pdp', 'ca_file'
                     => $options[Operation::phpName($name)] = $value,
                 'log' => $options['logger'] = $value === true ? $this->logger : null,
                 default => throw new BadCase("There is no setting {$name}."),

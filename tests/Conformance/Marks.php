@@ -26,6 +26,12 @@ final class Marks
         }
         $fields = (array) $value;
         $mark = self::nameOfMark($fields);
+        if ($mark === '$data') {
+            $fields = $fields[$mark] instanceof \stdClass
+                ? (array) $fields[$mark]
+                : throw new BadCase('The mark $data has no object.');
+            $mark = null;
+        }
 
         return $mark === null
             ? (object) array_map($read, $fields)

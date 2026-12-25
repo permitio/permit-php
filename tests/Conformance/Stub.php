@@ -49,6 +49,21 @@ final class Stub
         return $this->command('/case', ['id' => $id]);
     }
 
+    /** @return mixed The body of the only request since load(), or null if there was none */
+    public function sent(): mixed
+    {
+        $requests = $this->command('/requests')->requests ?? null;
+        if (!\is_array($requests) || \count($requests) > 1) {
+            throw new \RuntimeException('The stub server recorded more than one request.');
+        }
+        $request = $requests[0] ?? null;
+        $body = $request instanceof \stdClass ? $request->body : null;
+
+        return \is_string($body)
+            ? json_decode($body, false, Cases::LEVELS, JSON_THROW_ON_ERROR)
+            : null;
+    }
+
     /**
      * Compares the requests since load(), and this result.
      *
@@ -86,14 +101,16 @@ final class Stub
         return new self($urls['api'], $urls['pdp'], $urls['control'], $process);
     }
 
-    /** @param array<string, mixed> $body */
-    private function command(string $path, array $body): \stdClass
+    /** @param array<string, mixed>|null $body Null for a question, which has none */
+    private function command(string $path, ?array $body = null): \stdClass
     {
         $flags = JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION | JSON_INVALID_UTF8_SUBSTITUTE;
-        curl_setopt_array($this->curl, [
+        $method = $body === null
+            ? [CURLOPT_HTTPGET => true]
+            : [CURLOPT_POSTFIELDS => json_encode($body, $flags, Cases::LEVELS)];
+        curl_setopt_array($this->curl, $method + [
             CURLOPT_URL => "{$this->control}{$path}",
             CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
-            CURLOPT_POSTFIELDS => json_encode($body, $flags, Cases::LEVELS),
             CURLOPT_NOPROXY => '*',
             // The server sends the headers and the body one after the other. On Linux, the body then
             // comes 40 ms late if the connection was used before. macOS has no such delay, and too

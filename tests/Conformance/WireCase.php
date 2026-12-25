@@ -32,6 +32,8 @@ final readonly class WireCase
     public mixed $ok;
     /** Whether the case has texts that the SDK may not show */
     public bool $hides;
+    /** Whether the SDK can leave out a null of the body in place of refusing it */
+    public bool $canLeaveNullOut;
 
     public function __construct(\stdClass $case)
     {
@@ -54,6 +56,11 @@ final readonly class WireCase
         $this->repeat = self::count($fields['repeat'] ?? 1);
         $this->ok = $fields['ok'] ?? null;
         $this->hides = isset($fields['hides']);
+        $this->canLeaveNullOut = \in_array(
+            'null_left_out',
+            (array) ($fields['may_skip'] ?? []),
+            true,
+        );
     }
 
     private static function object(mixed $value): \stdClass

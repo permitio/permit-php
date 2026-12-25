@@ -60,6 +60,16 @@ final class DispatcherTest extends TestCase
             '{"body":{"x":null}}',
         ];
         yield 'a mark' => ['users.get', '{"path":{"user_id":{"$text":"a"}}}', 'no mark $text.'];
+        yield 'an object as a mark' => [
+            'users.get',
+            '{"path":{"user_id":{"$text":{"a":1}}}}',
+            'The mark $text has no text.',
+        ];
+        yield 'data that is no object' => [
+            'users.get',
+            '{"path":{"user_id":{"$data":"a"}}}',
+            'The mark $data has no object.',
+        ];
         yield 'a secret' => ['users.get', '{"path":{"user_id":{"$secret":"x"}}}', 'no secret x.'];
     }
 
@@ -97,6 +107,34 @@ final class DispatcherTest extends TestCase
         $this->expectExceptionMessage($problem);
 
         $this->dispatcher->open(self::object($settings));
+    }
+
+    #[Test]
+    public function opensAClientWithTheCertificatesOfAFile(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('caFile is not a file that this process can read.');
+
+        $this->dispatcher->open(self::object(
+            '{"api_key":{"$secret":"api_key"},"ca_file":"/no/such/file.pem"}',
+        ));
+    }
+
+    /** The names in it are names, also those that look like a mark. Its values can have marks. */
+    #[Test]
+    public function readsAnObjectThatLooksLikeAMark(): void
+    {
+        $given = self::object(
+            '{"a":{"$data":{"$int":"x"}},"b":[{"$data":{"$secret":{"$int":"7"},"c":null}}]}',
+        );
+
+        self::assertEquals(
+            (object) [
+                'a' => (object) ['$int' => 'x'],
+                'b' => [(object) ['$secret' => 7, 'c' => null]],
+            ],
+            Marks::read($given, []),
+        );
     }
 
     #[Test]

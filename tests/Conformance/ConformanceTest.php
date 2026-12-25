@@ -40,9 +40,17 @@ final class ConformanceTest extends TestCase
     public function plays(string $id): void
     {
         $stub = Stub::running();
+        $case = new WireCase($stub->load($id));
 
-        $result = $this->play(new WireCase($stub->load($id)), $stub);
+        $result = $this->play($case, $stub);
 
+        $sent = $case->canLeaveNullOut ? $stub->sent() : null;
+        if ($sent !== null) {
+            $given = self::withoutNull($case->args->body ?? null);
+            $body = \is_array($given) ? (object) ['operations' => $given] : $given;
+            self::assertEquals($body, $sent, "The SDK leaves out only the null of {$id}.");
+            $result = ['unsupported' => 'null_left_out'];
+        }
         $problems = $stub->verdict($result);
         $reason = $result['unsupported'] ?? null;
         $expected = Cases::skipped()[$id] ?? null;
@@ -93,6 +101,20 @@ final class ConformanceTest extends TestCase
             ...Result::shown([$client, $dispatcher->given(), $result]),
             ...($error === null ? [] : Result::trace($error)),
         ] : []];
+    }
+
+    /** Returns a body without each field that is null. */
+    private static function withoutNull(mixed $value): mixed
+    {
+        if (\is_array($value)) {
+            return array_map(self::withoutNull(...), $value);
+        }
+        if (!$value instanceof \stdClass) {
+            return $value;
+        }
+        $fields = array_filter((array) $value, static fn(mixed $field): bool => $field !== null);
+
+        return (object) array_map(self::withoutNull(...), $fields);
     }
 
     /** Makes the call of a case as often as it says, and returns the last result. */
