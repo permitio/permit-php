@@ -165,7 +165,8 @@ final class MigrationGuideTest extends ServiceTestCase
                 $words,
             );
             foreach (array_merge(...\array_slice($words, 1)) as $word) {
-                if ($word !== '' && !\in_array($word, [...$names, ...self::OLD], true) && !self::isOfPhp($word)) {
+                $isKnown = \in_array($word, ['', ...$names, ...self::OLD], true);
+                if (!$isKnown && !self::isOfPhp($word)) {
                     $unknown[] = $span;
                 }
             }
@@ -238,21 +239,18 @@ final class MigrationGuideTest extends ServiceTestCase
     #[Test]
     public function everyLinkLeadsSomewhere(): void
     {
-        $guide = self::guide();
-        preg_match_all('/^#+ (.+)$/m', $guide, $headings);
-        $anchors = array_map(self::anchor(...), $headings[1]);
-        preg_match_all('/\]\(([^)]+)\)/', $guide, $links);
-        self::assertGreaterThan(20, \count($links[1]));
-        foreach ($links[1] as $link) {
-            if (str_starts_with($link, '#')) {
-                self::assertContains(substr($link, 1), $anchors);
+        $page = new MarkdownPage(self::ROOT . '/MIGRATION.md');
+        self::assertGreaterThan(20, \count($page->links));
+        foreach ($page->links as $link) {
+            if (str_starts_with($link, 'https://')) {
                 continue;
             }
             [$file, $anchor] = [...explode('#', $link, 2), ''];
-            preg_match_all('/^#+ (.+)$/m', self::read($file), $headings);
-            $anchorsThere = array_map(self::anchor(...), $headings[1]);
-            self::assertContains($anchor, ['', ...$anchorsThere], $link);
+            $path = self::ROOT . '/' . ($file === '' ? 'MIGRATION.md' : $file);
+            self::assertFileExists($path);
+            self::assertContains($anchor, ['', ...(new MarkdownPage($path))->anchors], $link);
         }
+        $guide = self::guide();
         preg_match_all('/\]\[(\w+)\]/', $guide, $used);
         preg_match_all('/^\[(\w+)\]: https:/m', $guide, $defined);
         self::assertEqualsCanonicalizing($defined[1], array_unique($used[1]));
@@ -1048,13 +1046,5 @@ final class MigrationGuideTest extends ServiceTestCase
         $pattern = (string) preg_replace('/\\\\\{\w+\\\\\}/', '[^/]+', preg_quote($route, '~'));
 
         return preg_match("~\A{$pattern}(?:/|\z)~", $request) === 1;
-    }
-
-    /** Returns the name that GitHub gives a heading. */
-    private static function anchor(string $heading): string
-    {
-        $letters = (string) preg_replace('/[^\p{L}\p{N} _-]/u', '', mb_strtolower($heading));
-
-        return str_replace(' ', '-', $letters);
     }
 }
