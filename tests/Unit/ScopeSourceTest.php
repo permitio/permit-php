@@ -136,6 +136,10 @@ final class ScopeSourceTest extends TestCase
             '{"organization_id":"o","project_id":"../private"}',
             'reply has a key that cannot be a part of a URL',
         ];
+        yield 'an environment without its project' => [
+            '{"organization_id":"o","project_id":null,"environment_id":"e"}',
+            'reply has an environment and no project',
+        ];
         yield 'an empty key' => [
             '{"organization_id":"o","project_id":"p","environment_id":""}',
             'reply has a key that cannot be a part of a URL',
@@ -155,6 +159,23 @@ final class ScopeSourceTest extends TestCase
         );
 
         $this->permit()->getScope();
+    }
+
+    #[Test]
+    public function doesNotKeepAScopeOfNoUse(): void
+    {
+        $this->server->then(
+            StubServer::reply(200, '{"organization_id":"o","environment_id":"e"}'),
+            StubServer::reply(200, self::SCOPE),
+        );
+        $permit = $this->permit();
+
+        try {
+            $permit->getScope();
+            self::fail('The error was not thrown.');
+        } catch (UnexpectedResponseException) {
+            self::assertEquals(new Scope('p', 'e'), $permit->getScope());
+        }
     }
 
     /** @return iterable<string, array{Scope, string}> */

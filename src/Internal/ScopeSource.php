@@ -36,6 +36,9 @@ final class ScopeSource
         $in->required('organization_id', Read::string(...));
         $project = $in->optional('project_id', Read::string(...));
         $environment = $in->optional('environment_id', Read::string(...));
+        if ($project === null && $environment !== null) {
+            throw InvalidReply::at($path, 'has an environment and no project');
+        }
         try {
             return new Scope($project, $environment);
         } catch (\InvalidArgumentException) {
