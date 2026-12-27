@@ -19,5 +19,11 @@
       <visibility>public</visibility>
       <default-package-name>Permit</default-package-name>
     </api>
+    <guide format="md">
+      <source dsn=".">
+        <path>build/guide</path>
+      </source>
+      <output>guide</output>
+    </guide>
   </version>
 </phpdocumentor>

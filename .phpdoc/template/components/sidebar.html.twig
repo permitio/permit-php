@@ -1,0 +1,33 @@
+{# The menu of every page. tools/reference-links.php fails for a guide that is not in it. #}
+{% set guides = {
+    'index': 'Start',
+    'decisions': 'Decisions',
+    'http-client': 'The HTTP client',
+    'migration': 'Migration guide',
+    'changelog': 'Changelog',
+    'security': 'Security',
+} %}
+<input class="phpdocumentor-sidebar__menu-button" type="checkbox" id="sidebar-button" name="sidebar-button" />
+<label class="phpdocumentor-sidebar__menu-icon" for="sidebar-button">
+    Menu
+</label>
+<aside class="phpdocumentor-column -three phpdocumentor-sidebar">
+    <section class="phpdocumentor-sidebar__category -guides">
+        <h2 class="phpdocumentor-sidebar__category-header">Guides</h2>
+        {% for name, title in guides %}
+        <h4 class="phpdocumentor-sidebar__root-namespace">
+            <a href="{{ name == 'index' ? '' : 'guide/' }}{{ name }}.html" class="{{ destinationPath|trim('/', 'left') == 'guide/' ~ name ? '-active' }}">{{ title }}</a>
+        </h4>
+        {% endfor %}
+    </section>
+    {% for version in project.versions %}
+        {% for toc in version.tableOfContents|filter(toc => toc.name == 'Namespaces') %}
+        <section class="phpdocumentor-sidebar__category -namespaces">
+            <h2 class="phpdocumentor-sidebar__category-header">API reference</h2>
+            {% for root in toc.roots %}
+                {{ toc(root, 'components/menu.html.twig', 1) }}
+            {% endfor %}
+        </section>
+        {% endfor %}
+    {% endfor %}
+</aside>

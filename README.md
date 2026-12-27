@@ -744,4 +744,4 @@ Licensed under [Apache 2.0](LICENSE).
 [issues]: https://github.com/permitio/permit-php/issues
 [packagist]: https://packagist.org/packages/permitio/permit-php
 [pdp]: https://docs.permit.io/how-to/deploy/deploy-to-production/
-[reference]: https://permitio.github.io/permit-php/
+[reference]: https://permitio.github.io/permit-php/namespaces/permit.html

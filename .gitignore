@@ -7,7 +7,7 @@ auth.json
 .phpunit.cache/
 .phpstan/
 coverage/
-.phpdoc/
+.phpdoc/cache/
 build/
 __pycache__/
 .cache/
