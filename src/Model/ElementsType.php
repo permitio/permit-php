@@ -15,9 +15,18 @@ namespace Permit\Model;
  */
 enum ElementsType: string
 {
+    /** Shows the users of a tenant, and changes their roles. */
     case UserManagement = 'user_management';
+
+    /** Shows the audit log of a tenant. */
     case AuditLog = 'audit_log';
+
+    /** Users ask for a role with it, which makes an access request. */
     case ApprovalFlow = 'approval_flow';
+
+    /** Users ask with it for the approval of one operation. */
     case OperationApproval = 'operation_approval';
+
+    /** Reviewers approve or deny the operation approvals of users with it. */
     case ApprovalManagement = 'approval_management';
 }

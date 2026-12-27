@@ -28,6 +28,25 @@ class EnumTest(unittest.TestCase):
         kind = enum("Kind", "object_array", "LEVEL_1", "Bearer", "array")
         self.assertEqual(code(kind), KIND)
 
+    def test_writes_the_text_of_a_value_above_its_case(self) -> None:
+        docs = {"red": "", "blue": "as in\n[[petOwners.listAll]]", "green": "", "grey": "word " * 20}
+        self.assertIn(
+            "{\n"
+            "    case Red = 'red';\n"
+            "\n"
+            "    /** As in {@see \\Permit\\Service\\PetOwnersService::listAll()}. */\n"
+            "    case Blue = 'blue';\n"
+            "    case Green = 'green';\n"
+            "\n"
+            "    /**\n"
+            f"     * Word {'word ' * 16}word\n"
+            "     * word word.\n"
+            "     */\n"
+            "    case Grey = 'grey';\n"
+            "}\n",
+            code(enum("Kind", *docs, value_docs=docs)),
+        )
+
     def test_says_that_a_reply_can_have_other_values(self) -> None:
         for direction in ("reply", "both"):
             with self.subTest(direction):

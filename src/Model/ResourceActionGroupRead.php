@@ -19,41 +19,45 @@ final readonly class ResourceActionGroupRead extends Model
 {
     protected const array HIDDEN = ['attributes'];
 
-    /**
-     * @internal
-     *
-     * @param \DateTimeImmutable $createdAt Date and time when the action group was created
-     *     (ISO_8601 format).
-     * @param string $environmentId Unique id of the environment that the action group belongs to.
-     * @param string $id Unique id of the action group.
-     * @param string $key A URL-friendly name of the action group (i.e: slug). You will be able to
-     *     query later using this key instead of the id (UUID) of the action group.
-     * @param string $name The name of the action group.
-     * @param string $organizationId Unique id of the organization that the action group belongs to.
-     * @param string $projectId Unique id of the project that the action group belongs to.
-     * @param string $resourceId Unique id of the resource that the action group belongs to.
-     * @param \DateTimeImmutable $updatedAt Date and time when the action group was last
-     *     updated/modified (ISO_8601 format).
-     * @param list<string> $actions
-     * @param array<array-key, mixed>|null $attributes Optional dictionary of key-value pairs that
-     *     can be used to store arbitrary metadata about this action group. To filter a list by
-     *     them, see {@see \Permit\Service\ResourceActionGroupsService::list()}.
-     * @param string|null $description An optional longer description of what this action group
-     *     represents in your system.
-     */
+    /** @internal */
     public function __construct(
+        /** Date and time when the action group was created (ISO_8601 format). */
         public \DateTimeImmutable $createdAt,
+        /** Unique id of the environment that the action group belongs to. */
         public string $environmentId,
+        /** Unique id of the action group. */
         public string $id,
+        /**
+         * A URL-friendly name of the action group (i.e: slug). You will be able to query later
+         * using this key instead of the id (UUID) of the action group.
+         */
         public string $key,
+        /** The name of the action group. */
         public string $name,
+        /** Unique id of the organization that the action group belongs to. */
         public string $organizationId,
+        /** Unique id of the project that the action group belongs to. */
         public string $projectId,
+        /** Unique id of the resource that the action group belongs to. */
         public string $resourceId,
+        /** Date and time when the action group was last updated/modified (ISO_8601 format). */
         public \DateTimeImmutable $updatedAt,
+        /**
+         * The keys of the actions in the group, such as `read`.
+         *
+         * @var list<string>
+         */
         public array $actions,
+        /**
+         * Optional dictionary of key-value pairs that can be used to store arbitrary metadata about
+         * this action group. To filter a list by them, see
+         * {@see \Permit\Service\ResourceActionGroupsService::list()}.
+         *
+         * @var array<array-key, mixed>|null
+         */
         #[\SensitiveParameter]
         public ?array $attributes,
+        /** An optional longer description of what this action group represents in your system. */
         public ?string $description,
     ) {}
 

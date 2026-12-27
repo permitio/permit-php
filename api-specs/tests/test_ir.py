@@ -257,6 +257,25 @@ class ModelTest(SmallIrTest):
         self.assertEqual((size["values"], size["direction"]), (["s", "m"], "reply"))
         self.assertEqual((size["schema"], size["part_of"]), ("PetRead.size", ["PetRead"]))
 
+    def test_describes_the_values_of_an_enum(self) -> None:
+        color = self._model("Color")
+        self.assertEqual(color["values"], ["red", "blue"])
+        self.assertEqual(color["value_docs"], {"red": "Like a fox.", "blue": ""})
+
+    def test_describes_the_values_of_an_enum_without_a_schema(self) -> None:
+        self.schemas["PetRead"]["properties"]["size"] = {"type": "string", "enum": ["s", "m"]}
+        self.data.models["fields"].append({"field": "PetRead.size", "as": "enum", "name": "Size"})
+        self.data.models["notes"]["Size.s"] = "Up to 5 kg."
+        self.assertEqual(self._model("Size")["value_docs"], {"s": "Up to 5 kg.", "m": ""})
+
+    def test_reports_a_text_for_a_value_that_does_not_exist(self) -> None:
+        self.data.models["notes"]["Color.green"] = "Like a frog."
+        self._assert_problem("a row for Color.green, which no model uses")
+
+    def test_reports_a_link_of_a_value_that_leads_nowhere(self) -> None:
+        self.data.models["notes"]["Color.red"] = "See [[pets.gone]]."
+        self._assert_problem("links to [[pets.gone]]")
+
     def test_reads_one_text_or_several(self) -> None:
         several = {"anyOf": [TEXT, {"type": "array", "items": TEXT}, {"type": "null"}]}
         self.schemas["PetRead"]["properties"]["audience"] = several

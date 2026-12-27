@@ -12,21 +12,29 @@ use Permit\Model;
 /** A part of {@see UserRead}. */
 final readonly class UserInTenant extends Model
 {
-    /**
-     * @internal
-     *
-     * @param list<string> $roles List of roles assigned to the user in that tenant.
-     * @param value-of<UserStatus>|string $status Whether the user has signed in or not.
-     * @param string $tenant The tenant key which the user is associated with.
-     * @param list<UserResourceInstanceRole> $resourceInstanceRoles Empty, also for a user who has
-     *     such roles, unless a list of users asks for them with `include_resource_instance_roles`.
-     *     {@see \Permit\Service\RoleAssignmentsService::list()} with the user as the filter returns
-     *     all roles of a user.
-     */
+    /** @internal */
     public function __construct(
+        /**
+         * List of roles assigned to the user in that tenant.
+         *
+         * @var list<string>
+         */
         public array $roles,
+        /**
+         * Whether the user has signed in or not.
+         *
+         * @var value-of<UserStatus>|string
+         */
         public string $status,
+        /** The tenant key which the user is associated with. */
         public string $tenant,
+        /**
+         * Empty, also for a user who has such roles, unless a list of users asks for them with
+         * `include_resource_instance_roles`. {@see \Permit\Service\RoleAssignmentsService::list()}
+         * with the user as the filter returns all roles of a user.
+         *
+         * @var list<UserResourceInstanceRole>
+         */
         public array $resourceInstanceRoles,
     ) {}
 

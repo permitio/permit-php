@@ -12,17 +12,23 @@ use Permit\Model;
 /** A part of {@see AuditLogObjects}. */
 final readonly class AuditLogResource extends Model
 {
-    /**
-     * @internal
-     *
-     * @param list<AuditLogResourceAttribute>|null $attributes
-     */
+    /** @internal */
     public function __construct(
+        /** Date and time when the resource type was created. */
         public \DateTimeImmutable $createdAt,
+        /** The ID of the resource type. */
         public string $id,
+        /** The key of the resource type, such as `document`. */
         public string $key,
+        /** Date and time when the resource type was last changed. */
         public \DateTimeImmutable $updatedAt,
+        /**
+         * The attributes that the resource type defines, each with its type. It can be null.
+         *
+         * @var list<AuditLogResourceAttribute>|null
+         */
         public ?array $attributes,
+        /** The name of the resource type, for people to read. It can be null. */
         public ?string $name,
     ) {}
 

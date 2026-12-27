@@ -19,7 +19,8 @@ final readonly class ResourceActionGroupCreate extends Model
      * @param string $key A URL-friendly name of the action group (i.e: slug). You will be able to
      *     query later using this key instead of the id (UUID) of the action group.
      * @param string $name The name of the action group.
-     * @param list<string>|NotSet $actions The API uses `[]` if it is left out.
+     * @param list<string>|NotSet $actions The keys of the actions in the group, such as `read`. If
+     *     you leave it out, the group has none. The API uses `[]` if it is left out.
      * @param array<array-key, mixed>|NotSet $attributes Optional dictionary of key-value pairs that
      *     can be used to store arbitrary metadata about this action group. To filter a list by
      *     them, see {@see \Permit\Service\ResourceActionGroupsService::list()}.

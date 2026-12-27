@@ -15,23 +15,38 @@ final readonly class ElementsLogin extends Model
 {
     protected const array HIDDEN = ['elementsToken', 'redirectUrl', 'token'];
 
-    /**
-     * @internal
-     *
-     * @param Secret|null $elementsToken Pass it as `elements_token` to the other methods of
-     *     `elements`, which then act as this user.
-     * @param Secret|null $token The token in `redirect_url`. It works once and for a short time:
-     *     the browser that opens the URL gets a session cookie for it. The methods of `elements` do
-     *     not take it, see {@see ElementsLogin::$elementsToken}.
-     */
+    /** @internal */
     public function __construct(
+        /**
+         * The URL that completes the login when the browser of the user opens it. If the API
+         * refused the login, it leads to a page that shows the error.
+         */
         #[\SensitiveParameter]
         public Secret $redirectUrl,
+        /**
+         * Pass it as `elements_token` to the other methods of `elements`, which then act as this
+         * user.
+         */
         #[\SensitiveParameter]
         public ?Secret $elementsToken,
+        /** Why the API refused the login, in words. Null if the login worked. */
         public ?string $error,
+        /**
+         * Why the API refused the login, as an HTTP status: 404 if there is no such user or tenant,
+         * or the user is not in the tenant, and 403 if the API key may not log users in. Null if
+         * the login worked.
+         */
         public ?int $errorCode,
+        /**
+         * More about the error, such as which user or tenant was not found. Null if the login
+         * worked.
+         */
         public ?string $extra,
+        /**
+         * The token in {@see ElementsLogin::$redirectUrl}. It works once and for a short time: the
+         * browser that opens the URL gets a session cookie for it. The methods of `elements` do not
+         * take it, see {@see ElementsLogin::$elementsToken}.
+         */
         #[\SensitiveParameter]
         public ?Secret $token,
     ) {}

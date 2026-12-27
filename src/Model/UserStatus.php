@@ -12,6 +12,9 @@ namespace Permit\Model;
  */
 enum UserStatus: string
 {
+    /** The user has signed in. */
     case Active = 'active';
+
+    /** The user has not signed in yet. A user who is added to a tenant starts with this status. */
     case Pending = 'pending';
 }

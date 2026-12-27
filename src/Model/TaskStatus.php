@@ -13,8 +13,15 @@ namespace Permit\Model;
  */
 enum TaskStatus: string
 {
+    /** The task waits or runs. Ask again later. */
     case Processing = 'processing';
+
+    /** The task is done, and `result` has what it made. */
     case Success = 'success';
+
+    /** The task failed. `error` says why. */
     case Failure = 'failure';
+
+    /** The task was stopped before its end. */
     case Cancelled = 'cancelled';
 }

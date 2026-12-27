@@ -18,44 +18,45 @@ use Permit\Model;
  */
 final readonly class OperationApprovalRead extends Model
 {
-    /**
-     * @internal
-     *
-     * @param OperationApprovalDetails $details Details of the operation approval, including the
-     *     resource and tenant.
-     * @param \DateTimeImmutable $createdAt Date and time when the operation approval was created
-     *     (ISO_8601 format).
-     * @param string $environmentId Unique id of the environment that the operation approval belongs
-     *     to.
-     * @param string $id Unique id of the operation approval.
-     * @param string $organizationId Unique id of the organization that the operation approval
-     *     belongs to.
-     * @param string $projectId Unique id of the project that the operation approval belongs to.
-     * @param string $requestingUserId Optional id of the user that is requesting the approval.
-     * @param value-of<RequestStatus>|string $status Current status of the operation approval.
-     * @param \DateTimeImmutable $updatedAt Date and time when the operation approval was last
-     *     updated/modified (ISO_8601 format).
-     * @param string|null $reason Optional business justification provided by the user requesting
-     *     operation approval.
-     * @param \DateTimeImmutable|null $reviewedAt When the operation approval was reviewed.
-     * @param string|null $reviewerComment Comment provided by the reviewer_user_id.
-     * @param string|null $reviewerUserId Optional id of the user who review the operation approval.
-     * @param value-of<RequestType>|string $type
-     */
+    /** @internal */
     public function __construct(
+        /** Details of the operation approval, including the resource and tenant. */
         public OperationApprovalDetails $details,
+        /** Date and time when the operation approval was created (ISO_8601 format). */
         public \DateTimeImmutable $createdAt,
+        /** Unique id of the environment that the operation approval belongs to. */
         public string $environmentId,
+        /** Unique id of the operation approval. */
         public string $id,
+        /** Unique id of the organization that the operation approval belongs to. */
         public string $organizationId,
+        /** Unique id of the project that the operation approval belongs to. */
         public string $projectId,
+        /** Optional id of the user that is requesting the approval. */
         public string $requestingUserId,
+        /**
+         * Current status of the operation approval.
+         *
+         * @var value-of<RequestStatus>|string
+         */
         public string $status,
+        /**
+         * Date and time when the operation approval was last updated/modified (ISO_8601 format).
+         */
         public \DateTimeImmutable $updatedAt,
+        /** Optional business justification provided by the user requesting operation approval. */
         public ?string $reason,
+        /** When the operation approval was reviewed. */
         public ?\DateTimeImmutable $reviewedAt,
+        /** Comment provided by the reviewer_user_id. */
         public ?string $reviewerComment,
+        /** Optional id of the user who review the operation approval. */
         public ?string $reviewerUserId,
+        /**
+         * Always `operation_approval`: a user asks for the approval of one operation.
+         *
+         * @var value-of<RequestType>|string
+         */
         public string $type,
     ) {}
 

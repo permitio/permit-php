@@ -12,20 +12,21 @@ use Permit\Model;
 /** A part of {@see ResourceRead}. */
 final readonly class AttributeBlockRead extends Model
 {
-    /**
-     * @internal
-     *
-     * @param string $id Unique id of the attribute.
-     * @param value-of<AttributeType>|string $type The type of the attribute, we currently support:
-     *     `bool`, `number` (ints, floats), `time` (a timestamp), `string`, and `json`.
-     * @param string|null $description Optional description string explaining what data this
-     *     attribute will store.
-     * @param string|null $key Action key.
-     */
+    /** @internal */
     public function __construct(
+        /** Unique id of the attribute. */
         public string $id,
+        /**
+         * The type of the attribute, we currently support: `bool`, `number` (ints, floats), `time`
+         * (a timestamp), `string`, `array`, `json`, `object`, and `object_array` (a list of
+         * objects).
+         *
+         * @var value-of<AttributeType>|string
+         */
         public string $type,
+        /** Optional description string explaining what data this attribute will store. */
         public ?string $description,
+        /** The key of the attribute. */
         public ?string $key,
     ) {}
 

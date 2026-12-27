@@ -14,6 +14,10 @@ final readonly class BulkRoleUnassignmentReport extends Model
 {
     /** @internal */
     public function __construct(
+        /**
+         * How many role assignments were removed. One that did not exist does not count, nor does
+         * one that an earlier attempt of the same call removed.
+         */
         public int $assignmentsRemoved,
     ) {}
 

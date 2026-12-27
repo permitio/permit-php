@@ -15,15 +15,19 @@ final readonly class RoleAssignmentResourceInstance extends Model
 {
     protected const array HIDDEN = ['attributes'];
 
-    /**
-     * @internal
-     *
-     * @param array<array-key, mixed> $attributes
-     */
+    /** @internal */
     public function __construct(
+        /** The ID of the resource instance. */
         public string $id,
+        /** The key of the object without its type, such as `budget`. */
         public string $key,
+        /** The key of the resource type of the object, such as `document`. */
         public string $resource,
+        /**
+         * The attributes of the object, by name.
+         *
+         * @var array<array-key, mixed>
+         */
         #[\SensitiveParameter]
         public array $attributes,
     ) {}

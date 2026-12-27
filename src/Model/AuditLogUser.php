@@ -15,24 +15,36 @@ final readonly class AuditLogUser extends Model
 {
     protected const array HIDDEN = ['attributes', 'email', 'firstName', 'lastName'];
 
-    /**
-     * @internal
-     *
-     * @param list<string>|null $assignedRoles
-     * @param array<array-key, mixed>|null $attributes
-     */
+    /** @internal */
     public function __construct(
+        /** Date and time when the user was created. */
         public \DateTimeImmutable $createdAt,
+        /** The ID of the user. */
         public string $id,
+        /** The key of the user. */
         public string $key,
+        /** Date and time when the user was last changed. */
         public \DateTimeImmutable $updatedAt,
+        /**
+         * The keys of the roles that the user has. It can be null.
+         *
+         * @var list<string>|null
+         */
         public ?array $assignedRoles,
+        /**
+         * The attributes of the user, by name. It can be null.
+         *
+         * @var array<array-key, mixed>|null
+         */
         #[\SensitiveParameter]
         public ?array $attributes,
+        /** The email of the user. Null if Permit does not have one. */
         #[\SensitiveParameter]
         public ?string $email,
+        /** The first name of the user. Null if Permit does not have one. */
         #[\SensitiveParameter]
         public ?string $firstName,
+        /** The last name of the user. Null if Permit does not have one. */
         #[\SensitiveParameter]
         public ?string $lastName,
     ) {}

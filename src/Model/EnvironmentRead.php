@@ -19,46 +19,52 @@ final readonly class EnvironmentRead extends Model
 {
     protected const array HIDDEN = ['settings'];
 
-    /**
-     * @internal
-     *
-     * @param \DateTimeImmutable $createdAt Date and time when the environment was created (ISO_8601
-     *     format).
-     * @param string $id Unique id of the environment.
-     * @param string $key A URL-friendly name of the environment (i.e: slug). You will be able to
-     *     query later using this key instead of the id (UUID) of the environment.
-     * @param string $name The name of the environment.
-     * @param string $organizationId Unique id of the organization that the environment belongs to.
-     * @param string $projectId Unique id of the project that the environment belongs to.
-     * @param \DateTimeImmutable $updatedAt Date and time when the environment was last
-     *     updated/modified (ISO_8601 format).
-     * @param string|null $customBranchName When using gitops feature, an optional branch name for
-     *     the environment.
-     * @param string|null $description An optional longer description of the environment.
-     * @param string|null $emailConfiguration Only {@see \Permit\Service\EnvironmentsService::get()}
-     *     and {@see \Permit\Service\EnvironmentsService::list()} return it.
-     * @param JwksConfig|null $jwks Jwks for element frontend only login.
-     * @param list<string>|null $jwksUnpinned Read-only. Which of `jwks.issuer` and `jwks.audience`
-     *     this environment leaves unset: Elements login takes each of those from the token itself,
-     *     so it checks nothing, and any application whose tokens the same JWKS signs can log in. On
-     *     a JWKS that must pin both (Firebase Auth's always; a shared IdP host, such as Entra ID or
-     *     Google, once the deployment refuses unpinned shared configs) Elements login and invite
-     *     approval are refused instead. Empty when both are set or no JWKS is configured.
-     * @param array<array-key, mixed>|null $settings The settings for this environment.
-     */
+    /** @internal */
     public function __construct(
+        /** Date and time when the environment was created (ISO_8601 format). */
         public \DateTimeImmutable $createdAt,
+        /** Unique id of the environment. */
         public string $id,
+        /**
+         * A URL-friendly name of the environment (i.e: slug). You will be able to query later using
+         * this key instead of the id (UUID) of the environment.
+         */
         public string $key,
+        /** The name of the environment. */
         public string $name,
+        /** Unique id of the organization that the environment belongs to. */
         public string $organizationId,
+        /** Unique id of the project that the environment belongs to. */
         public string $projectId,
+        /** Date and time when the environment was last updated/modified (ISO_8601 format). */
         public \DateTimeImmutable $updatedAt,
+        /** When using gitops feature, an optional branch name for the environment. */
         public ?string $customBranchName,
+        /** An optional longer description of the environment. */
         public ?string $description,
+        /**
+         * Only {@see \Permit\Service\EnvironmentsService::get()} and
+         * {@see \Permit\Service\EnvironmentsService::list()} return it.
+         */
         public ?string $emailConfiguration,
+        /** Jwks for element frontend only login. */
         public ?JwksConfig $jwks,
+        /**
+         * Read-only. Which of `jwks.issuer` and `jwks.audience` this environment leaves unset:
+         * Elements login takes each of those from the token itself, so it checks nothing, and any
+         * application whose tokens the same JWKS signs can log in. On a JWKS that must pin both
+         * (Firebase Auth's always; a shared IdP host, such as Entra ID or Google, once the
+         * deployment refuses unpinned shared configs) Elements login and invite approval are
+         * refused instead. Empty when both are set or no JWKS is configured.
+         *
+         * @var list<string>|null
+         */
         public ?array $jwksUnpinned,
+        /**
+         * The settings for this environment.
+         *
+         * @var array<array-key, mixed>|null
+         */
         #[\SensitiveParameter]
         public ?array $settings,
     ) {}

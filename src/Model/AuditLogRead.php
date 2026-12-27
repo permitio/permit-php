@@ -16,26 +16,59 @@ final readonly class AuditLogRead extends Model
 
     /** @internal */
     public function __construct(
+        /** The ID of the environment that the PDP decided for. */
         public string $environmentId,
+        /** The ID of the audit log, which {@see \Permit\Service\AuditLogsService::get()} takes. */
         public string $id,
+        /** The ID of the organization that the environment belongs to. */
         public string $organizationId,
+        /** The ID of the project that the environment belongs to. */
         public string $projectId,
+        /** Date and time when the PDP decided. */
         public \DateTimeImmutable $timestamp,
+        /** The key of the action, such as `read`. Null if the query does not name one. */
         public ?string $action,
+        /** The context that the query was sent with. */
         #[\SensitiveParameter]
         public mixed $context,
+        /**
+         * `true` if the PDP allowed the action, `false` if it denied it. Null if the query has no
+         * such answer, such as one for a list of permissions.
+         */
         public ?bool $decision,
+        /**
+         * The query as the PDP got it, such as the user, the action and the resource of a check.
+         */
         #[\SensitiveParameter]
         public mixed $input,
+        /**
+         * The ID of the configuration of the PDP that decided, as in {@see PdpConfigRead::$id}.
+         * Null if it is not known.
+         */
         public ?string $pdpConfigId,
+        /** What the PDP asked its policy, such as `permit/root` for a check. */
         public ?string $query,
+        /**
+         * The key of the resource type, such as `document`. Null if the query does not name one.
+         */
         public ?string $resourceType,
+        /** The whole answer of the PDP. Its form depends on the query. */
         #[\SensitiveParameter]
         public mixed $result,
+        /** The key of the tenant that the PDP decided in. Null if the query does not name one. */
         public ?string $tenant,
+        /**
+         * The email of the user, from the query or from what the PDP knows. Null if neither has
+         * one.
+         */
         #[\SensitiveParameter]
         public ?string $userEmail,
+        /** The key of the user that the query is about. Null if it does not name one. */
         public ?string $userKey,
+        /**
+         * The first and last name of the user in one text, from the query or from what the PDP
+         * knows. Null if neither has one.
+         */
         #[\SensitiveParameter]
         public ?string $userName,
     ) {}

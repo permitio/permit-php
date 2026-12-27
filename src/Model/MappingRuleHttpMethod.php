@@ -13,11 +13,24 @@ namespace Permit\Model;
  */
 enum MappingRuleHttpMethod: string
 {
+    /** `GET` requests. */
     case Get = 'get';
+
+    /** `POST` requests. */
     case Post = 'post';
+
+    /** `PUT` requests. */
     case Put = 'put';
+
+    /** `PATCH` requests. */
     case Patch = 'patch';
+
+    /** `DELETE` requests. */
     case Delete = 'delete';
+
+    /** `HEAD` requests. */
     case Head = 'head';
+
+    /** `OPTIONS` requests. */
     case Options = 'options';
 }

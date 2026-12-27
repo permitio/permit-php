@@ -22,16 +22,18 @@ final readonly class PetRead extends Model
 {
     protected const array HIDDEN = ['attributes'];
 
-    /**
-     * @internal
-     *
-     * @param list<string> $tags
-     * @param array<array-key, mixed>|null $attributes The attributes.
-     */
+    /** @internal */
     public function __construct(
         public \\DateTimeImmutable $bornAt,
+        /** The ID. */
         public string $id,
+        /** @var list<string> */
         public array $tags,
+        /**
+         * The attributes.
+         *
+         * @var array<array-key, mixed>|null
+         */
         #[\\SensitiveParameter]
         public ?array $attributes,
         public ?\\DateTimeImmutable $soldAt,
@@ -79,7 +81,7 @@ class ReplyTest(unittest.TestCase):
         text = _reply(
             field("attributes", map_of("any"), doc="The attributes.", redacted=True),
             needed("born_at", "date-time"),
-            needed("id", "uuid"),
+            needed("id", "uuid", doc="The ID."),
             field("sold_at", "date-time", nullable=True),
             needed("tags", list_of("string")),
         )
@@ -130,10 +132,9 @@ class ReplyTest(unittest.TestCase):
         )
         self._holds(
             text,
-            "     * @param value-of<Kind>|string|null $kind",
-            "     * @param list<Part> $parts",
             "        public mixed $context,",
-            "        public ?string $kind,",
+            "        /** @var value-of<Kind>|string|null */\n        public ?string $kind,",
+            "        /** @var list<Part> */\n        public array $parts,",
             "        public ?Part $part,",
             "        public int $rank,",
             "        public ?Secret $token,",
@@ -150,8 +151,9 @@ class ReplyTest(unittest.TestCase):
         text = _reply(field("parts", map_of(named("model", "Part")), doc="The parts."))
         self._holds(
             text,
-            "     * @param array<array-key, Part>|null $parts The parts. PHP turns a name such as"
-            ' "12" into the\n     *     integer 12, so cast a name with `(string)`.',
+            '         * The parts. PHP turns a name such as "12" into the integer 12, so cast a'
+            " name with\n         * `(string)`.",
+            "         * @var array<array-key, Part>|null",
             "            parts: $in->optional('parts', Read::mapOf(Part::read(...))),",
             "            'parts' => Write::object($this->parts),",
         )

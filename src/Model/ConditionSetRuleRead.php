@@ -15,38 +15,36 @@ use Permit\Model;
  */
 final readonly class ConditionSetRuleRead extends Model
 {
-    /**
-     * @internal
-     *
-     * @param \DateTimeImmutable $createdAt Date and time when the condition set rule was created
-     *     (ISO_8601 format).
-     * @param string $environmentId Unique id of the environment that the condition set rule belongs
-     *     to.
-     * @param string $id Unique id of the condition set rule.
-     * @param string $key A unique id by which Permit will identify this condition set rule.
-     * @param string $organizationId Unique id of the organization that the condition set rule
-     *     belongs to.
-     * @param string $permission A permission that is currently granted to the userset *on* the
-     *     resourceset.
-     * @param string $projectId Unique id of the project that the condition set rule belongs to.
-     * @param string $resourceSet The resourceset that represents the resources that are currently
-     *     granted for access, i.e: all the resources matching this rule can be accessed by the
-     *     userset to perform the granted *permission*.
-     * @param \DateTimeImmutable $updatedAt Date and time when the condition set rule was last
-     *     updated/modified (ISO_8601 format).
-     * @param string $userSet The userset that is currently granted permissions, i.e: all the users
-     *     matching this rule are granted the permission on the resourceset.
-     */
+    /** @internal */
     public function __construct(
+        /** Date and time when the condition set rule was created (ISO_8601 format). */
         public \DateTimeImmutable $createdAt,
+        /** Unique id of the environment that the condition set rule belongs to. */
         public string $environmentId,
+        /** Unique id of the condition set rule. */
         public string $id,
+        /** A unique id by which Permit will identify this condition set rule. */
         public string $key,
+        /** Unique id of the organization that the condition set rule belongs to. */
         public string $organizationId,
+        /** A permission that is currently granted to the userset *on* the resourceset. */
         public string $permission,
+        /** Unique id of the project that the condition set rule belongs to. */
         public string $projectId,
+        /**
+         * The resourceset that represents the resources that are currently granted for access, i.e:
+         * all the resources matching this rule can be accessed by the userset to perform the
+         * granted *permission*.
+         */
         public string $resourceSet,
+        /**
+         * Date and time when the condition set rule was last updated/modified (ISO_8601 format).
+         */
         public \DateTimeImmutable $updatedAt,
+        /**
+         * The userset that is currently granted permissions, i.e: all the users matching this rule
+         * are granted the permission on the resourceset.
+         */
         public string $userSet,
     ) {}
 

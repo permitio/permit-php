@@ -16,39 +16,33 @@ use Permit\Model;
  */
 final readonly class RoleAssignmentRead extends Model
 {
-    /**
-     * @internal
-     *
-     * @param \DateTimeImmutable $createdAt Date and time when the role assignment was created
-     *     (ISO_8601 format).
-     * @param string $environmentId Unique id of the environment that the role assignment belongs
-     *     to.
-     * @param string $id Unique id of the role assignment.
-     * @param string $organizationId Unique id of the organization that the role assignment belongs
-     *     to.
-     * @param string $projectId Unique id of the project that the role assignment belongs to.
-     * @param string $role The role that is assigned.
-     * @param string $roleId Unique id of the role.
-     * @param string $tenantId Unique id of the tenant.
-     * @param string $user The user the role is assigned to.
-     * @param string $userId Unique id of the user.
-     * @param string|null $resourceInstance The resource instance the role is associated with.
-     * @param string|null $resourceInstanceId Unique id of the resource instance.
-     * @param string|null $tenant The tenant the role is associated with.
-     */
+    /** @internal */
     public function __construct(
+        /** Date and time when the role assignment was created (ISO_8601 format). */
         public \DateTimeImmutable $createdAt,
+        /** Unique id of the environment that the role assignment belongs to. */
         public string $environmentId,
+        /** Unique id of the role assignment. */
         public string $id,
+        /** Unique id of the organization that the role assignment belongs to. */
         public string $organizationId,
+        /** Unique id of the project that the role assignment belongs to. */
         public string $projectId,
+        /** The role that is assigned. */
         public string $role,
+        /** Unique id of the role. */
         public string $roleId,
+        /** Unique id of the tenant. */
         public string $tenantId,
+        /** The user the role is assigned to. */
         public string $user,
+        /** Unique id of the user. */
         public string $userId,
+        /** The resource instance the role is associated with. */
         public ?string $resourceInstance,
+        /** Unique id of the resource instance. */
         public ?string $resourceInstanceId,
+        /** The tenant the role is associated with. */
         public ?string $tenant,
     ) {}
 

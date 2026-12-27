@@ -31,6 +31,8 @@ final readonly class ElementsConfigUpdate extends Model
      * @param string|NotSet $name The name of the elements_config.
      * @param array<array-key, mixed>|NotSet $settings Obj with the options of the elements
      *     interface, e.g: primary color.
+     * @param WebhookUpdate|NotSet $webhook Replaces the URL and the bearer token of the webhook
+     *     together. If you leave it out, the webhook stays as it is.
      */
     public function __construct(
         public array $rolesToLevels,

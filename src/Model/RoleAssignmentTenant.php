@@ -15,15 +15,19 @@ final readonly class RoleAssignmentTenant extends Model
 {
     protected const array HIDDEN = ['attributes'];
 
-    /**
-     * @internal
-     *
-     * @param array<array-key, mixed> $attributes
-     */
+    /** @internal */
     public function __construct(
+        /** The ID of the tenant. */
         public string $id,
+        /** The key of the tenant, which {@see \Permit\Service\TenantsService::get()} takes. */
         public string $key,
+        /** The name of the tenant, for people to read. */
         public string $name,
+        /**
+         * The attributes of the tenant, by name.
+         *
+         * @var array<array-key, mixed>
+         */
         #[\SensitiveParameter]
         public array $attributes,
     ) {}

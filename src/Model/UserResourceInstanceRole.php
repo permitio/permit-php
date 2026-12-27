@@ -12,16 +12,13 @@ use Permit\Model;
 /** A part of {@see UserInTenant}. */
 final readonly class UserResourceInstanceRole extends Model
 {
-    /**
-     * @internal
-     *
-     * @param string $resource The resource type which the role is associated with.
-     * @param string $resourceInstance The resource instance key which the role is associated with.
-     * @param string $role The role key of this resource role.
-     */
+    /** @internal */
     public function __construct(
+        /** The resource type which the role is associated with. */
         public string $resource,
+        /** The resource instance key which the role is associated with. */
         public string $resourceInstance,
+        /** The role key of this resource role. */
         public string $role,
     ) {}
 

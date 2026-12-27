@@ -12,16 +12,13 @@ use Permit\Model;
 /** A part of {@see ResourceInstanceDetailedRead}. */
 final readonly class RelationshipTupleSummary extends Model
 {
-    /**
-     * @internal
-     *
-     * @param string $objectKey Resource_key:resource_instance_key of the object.
-     * @param string $relation Key of the assigned relation.
-     * @param string $subject Resource_key:resource_instance_key of the subject.
-     */
+    /** @internal */
     public function __construct(
+        /** Resource_key:resource_instance_key of the object. */
         public string $objectKey,
+        /** Key of the assigned relation. */
         public string $relation,
+        /** Resource_key:resource_instance_key of the subject. */
         public string $subject,
     ) {}
 

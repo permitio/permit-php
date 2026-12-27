@@ -12,14 +12,21 @@ use Permit\Model;
 /** Returned by {@see \Permit\Service\RolesService::bulkReplace()}. */
 final readonly class RoleCreateBulkOperationResult extends Model
 {
-    /**
-     * @internal
-     *
-     * @param list<string> $created
-     * @param list<string> $updated
-     */
+    /** @internal */
     public function __construct(
+        /**
+         * The keys of the roles that are new: `editor` for a role in the tenants, and
+         * `document#editor` for a role of a resource.
+         *
+         * @var list<string>
+         */
         public array $created,
+        /**
+         * The keys of the roles that existed already and were replaced, in the same form as in
+         * {@see RoleCreateBulkOperationResult::$created}.
+         *
+         * @var list<string>
+         */
         public array $updated,
     ) {}
 

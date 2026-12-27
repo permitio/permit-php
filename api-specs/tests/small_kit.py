@@ -201,7 +201,11 @@ def _row(verb: str, path: str, operation: str, method: str, **more: Any) -> Json
 def _models() -> Json:
     return {
         "names": {"born_at": "birthday"},
-        "notes": {"PetRead": "See [[pets.create]].", "PetRead.key": "Unique."},
+        "notes": {
+            "Color.red": "Like a fox.",
+            "PetRead": "See [[pets.create]].",
+            "PetRead.key": "Unique.",
+        },
         "spelling": {},
         "refuses": {"pdp-container#Query.action": ["blank"]},
         "models": [

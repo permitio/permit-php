@@ -13,6 +13,9 @@ namespace Permit\Model;
  */
 enum ConditionSetType: string
 {
+    /** The users whose attributes match the conditions. */
     case Userset = 'userset';
+
+    /** The objects of one resource type whose attributes match the conditions. */
     case Resourceset = 'resourceset';
 }

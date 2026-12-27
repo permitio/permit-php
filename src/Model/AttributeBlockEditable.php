@@ -14,7 +14,8 @@ final readonly class AttributeBlockEditable extends Model
 {
     /**
      * @param AttributeType|string $type The type of the attribute, we currently support: `bool`,
-     *     `number` (ints, floats), `time` (a timestamp), `string`, and `json`.
+     *     `number` (ints, floats), `time` (a timestamp), `string`, `array`, `json`, `object`, and
+     *     `object_array` (a list of objects).
      * @param string|NotSet|null $description Optional description string explaining what data this
      *     attribute will store. Null clears it.
      */

@@ -18,48 +18,48 @@ final readonly class UserInviteRead extends Model
 {
     protected const array HIDDEN = ['email', 'firstName', 'lastName'];
 
-    /**
-     * @internal
-     *
-     * @param \DateTimeImmutable $createdAt Date and time when the elements_user_invite was created
-     *     (ISO_8601 format).
-     * @param string $email The email of the user that being invited.
-     * @param string $environmentId Unique id of the environment that the elements_user_invite
-     *     belongs to.
-     * @param string $id Unique id of the elements_user_invite.
-     * @param string $organizationId Unique id of the organization that the elements_user_invite
-     *     belongs to.
-     * @param string $projectId Unique id of the project that the elements_user_invite belongs to.
-     * @param string $roleId The role of the user that is being invited.
-     * @param value-of<UserInviteStatus>|string $status The status of the user invite.
-     * @param string $tenantId The tenant id of the user that is being invited.
-     * @param \DateTimeImmutable $updatedAt Date and time when the elements_user_invite was last
-     *     updated/modified (ISO_8601 format).
-     * @param string|null $firstName The first name of the user that is being invited.
-     * @param string|null $key The key of the user that is being invited. When set before approval,
-     *     only a user JWT carrying this user key can approve the invite through the Elements
-     *     approve route; when unset, the JWT's verified email must match the invite's.
-     * @param string|null $lastName The last name of the user that is being invited.
-     * @param string|null $resourceInstanceId The resource instance id of the user that is being
-     *     invited.
-     */
+    /** @internal */
     public function __construct(
+        /** Date and time when the elements_user_invite was created (ISO_8601 format). */
         public \DateTimeImmutable $createdAt,
+        /** The email of the user that being invited. */
         #[\SensitiveParameter]
         public string $email,
+        /** Unique id of the environment that the elements_user_invite belongs to. */
         public string $environmentId,
+        /** Unique id of the elements_user_invite. */
         public string $id,
+        /** Unique id of the organization that the elements_user_invite belongs to. */
         public string $organizationId,
+        /** Unique id of the project that the elements_user_invite belongs to. */
         public string $projectId,
+        /** The role of the user that is being invited. */
         public string $roleId,
+        /**
+         * The status of the user invite.
+         *
+         * @var value-of<UserInviteStatus>|string
+         */
         public string $status,
+        /** The tenant id of the user that is being invited. */
         public string $tenantId,
+        /**
+         * Date and time when the elements_user_invite was last updated/modified (ISO_8601 format).
+         */
         public \DateTimeImmutable $updatedAt,
+        /** The first name of the user that is being invited. */
         #[\SensitiveParameter]
         public ?string $firstName,
+        /**
+         * The key of the user that is being invited. When set before approval, only a user JWT
+         * carrying this user key can approve the invite through the Elements approve route; when
+         * unset, the JWT's verified email must match the invite's.
+         */
         public ?string $key,
+        /** The last name of the user that is being invited. */
         #[\SensitiveParameter]
         public ?string $lastName,
+        /** The resource instance id of the user that is being invited. */
         public ?string $resourceInstanceId,
     ) {}
 

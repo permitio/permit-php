@@ -19,7 +19,8 @@ final readonly class ResourceAttributeCreate extends Model
      * @param string $key A URL-friendly name of the attribute (i.e: slug). You will be able to
      *     query later using this key instead of the id (UUID) of the attribute.
      * @param AttributeType|string $type The type of the attribute, we currently support: `bool`,
-     *     `number` (ints, floats), `time` (a timestamp), `string`, and `json`.
+     *     `number` (ints, floats), `time` (a timestamp), `string`, `array`, `json`, `object`, and
+     *     `object_array` (a list of objects).
      * @param string|null $description An optional longer description of what this attribute
      *     represents in your system. Null is left out.
      */

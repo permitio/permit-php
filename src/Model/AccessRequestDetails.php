@@ -16,23 +16,20 @@ use Permit\Model;
  */
 final readonly class AccessRequestDetails extends Model
 {
-    /**
-     * @internal
-     *
-     * @param string $resource Resource id or key that the user is requesting access to.
-     * @param string $role Role id or key that the user is requesting access to.
-     * @param string $tenant Tenant id or key that the user is requesting access to.
-     * @param string|null $elementsConfigId Element config id or key that the user is requesting
-     *     access request from.
-     * @param string|null $resourceInstance Either the unique id of the resource instance that the
-     *     user is requesting access to, or the URL-friendly key of the
-     *     <resource_key:resource_instance_key> (i.e: file:my_file).
-     */
+    /** @internal */
     public function __construct(
+        /** Resource id or key that the user is requesting access to. */
         public string $resource,
+        /** Role id or key that the user is requesting access to. */
         public string $role,
+        /** Tenant id or key that the user is requesting access to. */
         public string $tenant,
+        /** Element config id or key that the user is requesting access request from. */
         public ?string $elementsConfigId,
+        /**
+         * Either the unique id of the resource instance that the user is requesting access to, or
+         * the URL-friendly key of the <resource_key:resource_instance_key> (i.e: file:my_file).
+         */
         public ?string $resourceInstance,
     ) {}
 

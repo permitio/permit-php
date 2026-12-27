@@ -18,8 +18,11 @@ final readonly class GroupRoleRead extends Model
 {
     /** @internal */
     public function __construct(
+        /** The key of the role, such as `editor`. */
         public string $key,
+        /** The resource type of the object that the role is on. */
         public GroupRoleResource $resource,
+        /** The object that the role is on. */
         public GroupRoleResource $resourceInstance,
     ) {}
 

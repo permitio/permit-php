@@ -24,8 +24,8 @@ final readonly class RoleBlockEditable extends Model
      * @param list<string>|NotSet $extendedRoles List of role keys that define what roles this role
      *     extends. In other words: this role will automatically inherit all the permissions of the
      *     given roles in this list.
-     * @param DerivedRoleBlockEdit|NotSet|null $grantedTo Derived role that inherit will be applied
-     *     on this role. Null clears it.
+     * @param DerivedRoleBlockEdit|NotSet|null $grantedTo The rules that give this role to users who
+     *     have another role on a related resource instance. Null clears it.
      * @param list<string>|NotSet $permissions List of action keys and action group keys that define
      *     what actions this role is permitted to do.
      */

@@ -9,7 +9,12 @@ namespace Permit\Model;
 /** Sent by {@see \Permit\Service\RoleAssignmentsService::bulkAssign()}. */
 enum MissingUserPolicy: string
 {
+    /** The call fails if a user does not exist, and assigns nothing. */
     case Fail = 'fail';
+
+    /** Skips the assignments whose user does not exist. */
     case Ignore = 'ignore';
+
+    /** Creates the users that do not exist, and assigns the roles to them. */
     case Create = 'create';
 }

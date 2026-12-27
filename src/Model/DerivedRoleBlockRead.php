@@ -12,16 +12,17 @@ use Permit\Model;
 /** A part of {@see ResourceRoleRead} or {@see RoleRead}. */
 final readonly class DerivedRoleBlockRead extends Model
 {
-    /**
-     * @internal
-     *
-     * @param string $id The unique id of the derived_role.
-     * @param list<DerivedRoleRuleRead> $usersWithRole The rules of the derived role.
-     * @param RoleDerivationSettings|null $settings The settings of the derived role.
-     */
+    /** @internal */
     public function __construct(
+        /** The unique id of the derived_role. */
         public string $id,
+        /**
+         * The rules of the derived role.
+         *
+         * @var list<DerivedRoleRuleRead>
+         */
         public array $usersWithRole,
+        /** The settings of the derived role. */
         public ?RoleDerivationSettings $settings,
     ) {}
 

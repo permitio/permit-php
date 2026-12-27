@@ -13,8 +13,18 @@ namespace Permit\Model;
  */
 enum ApiKeyOwnerType: string
 {
+    /** A PDP uses the key, which belongs to its configuration. */
     case PdpConfig = 'pdp_config';
+
+    /**
+     * A member of the organization uses the key, or your own code. Only this type can be created
+     * with {@see \Permit\Service\ApiKeysService::create()}.
+     */
     case Member = 'member';
+
+    /** Permit Elements uses the key. */
     case Elements = 'elements';
+
+    /** The Nexus PDP of the environment uses the key. */
     case NatsPdpConfig = 'nats_pdp_config';
 }

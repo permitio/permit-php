@@ -349,14 +349,174 @@
           "value": "List of Detailed Resource Instances"
         },
         {
+          "path": "/components/schemas/ResourceCreate/properties/actions/description",
+          "expect": "\n        A actions definition block, typically contained within a resource type definition block.\n        The actions represents the ways you can interact with a protected resource.\n        ",
+          "value": "An actions definition block, typically contained within a resource type definition block. The actions represent the ways you can interact with a protected resource."
+        },
+        {
+          "path": "/components/schemas/ResourceRead/properties/actions/description",
+          "expect": "\n        A actions definition block, typically contained within a resource type definition block.\n        The actions represents the ways you can interact with a protected resource.\n        ",
+          "value": "An actions definition block, typically contained within a resource type definition block. The actions represent the ways you can interact with a protected resource."
+        },
+        {
+          "path": "/components/schemas/ResourceReplace/properties/actions/description",
+          "expect": "\n        A actions definition block, typically contained within a resource type definition block.\n        The actions represents the ways you can interact with a protected resource.\n        ",
+          "value": "An actions definition block, typically contained within a resource type definition block. The actions represent the ways you can interact with a protected resource."
+        },
+        {
+          "path": "/components/schemas/ResourceUpdate/properties/actions/description",
+          "expect": "\n        A actions definition block, typically contained within a resource type definition block.\n        The actions represents the ways you can interact with a protected resource.\n        ",
+          "value": "An actions definition block, typically contained within a resource type definition block. The actions represent the ways you can interact with a protected resource."
+        },
+        {
+          "path": "/components/schemas/RoleAssignmentCreate/properties/resource_instance/description",
+          "expect": "the resource instance the role is associated with (accepts either the resource instance id or key using this format resource_type:resource_instance)The resource instance will be implicitly created if the tenant parameter is specified and the resource instance does not exist.",
+          "value": "the resource instance the role is associated with (accepts either the resource instance id or key using this format resource_type:resource_instance). The resource instance will be implicitly created if the tenant parameter is specified and the resource instance does not exist."
+        },
+        {
           "path": "/components/schemas/TenantBlockRead/properties/attributes/description",
           "expect": "Arbitraty tenant attributes that will be used to enforce attribute-based access control policies.",
           "value": "Arbitrary tenant attributes that will be used to enforce attribute-based access control policies."
         },
         {
+          "path": "/components/schemas/UserRoleCreate/properties/resource_instance/description",
+          "expect": "the resource instance the role is associated with (accepts either the resource instance id or key using this format resource_type:resource_instance)The resource instance will be implicitly created if the tenant parameter is specified and the resource instance does not exist.",
+          "value": "the resource instance the role is associated with (accepts either the resource instance id or key using this format resource_type:resource_instance). The resource instance will be implicitly created if the tenant parameter is specified and the resource instance does not exist."
+        },
+        {
           "path": "/components/schemas/data_generator_lib__schemas__schema_opal_data__DerivationSettings/properties/superseded_by_direct_role/description",
           "expect": "If True, the derived role is superseded by a direct role.meaning role derivation is not considered if the user has a direct role.",
           "value": "If True, the derived role is superseded by a direct role. Meaning role derivation is not considered if the user has a direct role."
+        }
+      ]
+    },
+    {
+      "id": "attribute-block-key-text",
+      "spec": "control-plane",
+      "ticket": "PER-16342",
+      "reason": "The text calls the key of an attribute the key of an action.",
+      "changes": [
+        {
+          "path": "/components/schemas/AttributeBlockRead/properties/key/description",
+          "expect": "action key",
+          "value": "The key of the attribute"
+        }
+      ]
+    },
+    {
+      "id": "attribute-types-text",
+      "spec": "control-plane",
+      "ticket": "PER-16342",
+      "reason": "The texts leave out three of the types that the API takes.",
+      "changes": [
+        {
+          "path": "/components/schemas/AttributeBlockEditable/properties/type/description",
+          "expect": "The type of the attribute, we currently support: `bool`, `number` (ints, floats), `time` (a timestamp), `string`, and `json`.",
+          "value": "The type of the attribute, we currently support: `bool`, `number` (ints, floats), `time` (a timestamp), `string`, `array`, `json`, `object`, and `object_array` (a list of objects)."
+        },
+        {
+          "path": "/components/schemas/AttributeBlockRead/properties/type/description",
+          "expect": "The type of the attribute, we currently support: `bool`, `number` (ints, floats), `time` (a timestamp), `string`, and `json`.",
+          "value": "The type of the attribute, we currently support: `bool`, `number` (ints, floats), `time` (a timestamp), `string`, `array`, `json`, `object`, and `object_array` (a list of objects)."
+        },
+        {
+          "path": "/components/schemas/ResourceAttributeCreate/properties/type/description",
+          "expect": "The type of the attribute, we currently support: `bool`, `number` (ints, floats), `time` (a timestamp), `string`, and `json`.",
+          "value": "The type of the attribute, we currently support: `bool`, `number` (ints, floats), `time` (a timestamp), `string`, `array`, `json`, `object`, and `object_array` (a list of objects)."
+        },
+        {
+          "path": "/components/schemas/ResourceAttributeRead/properties/type/description",
+          "expect": "The type of the attribute, we currently support: `bool`, `number` (ints, floats), `time` (a timestamp), `string`, and `json`.",
+          "value": "The type of the attribute, we currently support: `bool`, `number` (ints, floats), `time` (a timestamp), `string`, `array`, `json`, `object`, and `object_array` (a list of objects)."
+        },
+        {
+          "path": "/components/schemas/ResourceAttributeUpdate/properties/type/description",
+          "expect": "The type of the attribute, we currently support: `bool`, `number` (ints, floats), `time` (a timestamp), `string`, and `json`.",
+          "value": "The type of the attribute, we currently support: `bool`, `number` (ints, floats), `time` (a timestamp), `string`, `array`, `json`, `object`, and `object_array` (a list of objects)."
+        }
+      ]
+    },
+    {
+      "id": "granted-to-text",
+      "spec": "control-plane",
+      "ticket": "PER-16342",
+      "reason": "The texts do not say what the rules of a derived role do.",
+      "changes": [
+        {
+          "path": "/components/schemas/ResourceRoleCreate/properties/granted_to/description",
+          "expect": "Derived role that inherit will be applied on this role",
+          "value": "The rules that give this role to users who have another role on a related resource instance."
+        },
+        {
+          "path": "/components/schemas/ResourceRoleRead/properties/granted_to/description",
+          "expect": "Derived role that inherit will be applied on this role",
+          "value": "The rules that give this role to users who have another role on a related resource instance."
+        },
+        {
+          "path": "/components/schemas/ResourceRoleUpdate/properties/granted_to/description",
+          "expect": "Derived role that inherit will be applied on this role",
+          "value": "The rules that give this role to users who have another role on a related resource instance."
+        },
+        {
+          "path": "/components/schemas/RoleBlockEditable/properties/granted_to/description",
+          "expect": "Derived role that inherit will be applied on this role",
+          "value": "The rules that give this role to users who have another role on a related resource instance."
+        },
+        {
+          "path": "/components/schemas/RoleCreate/properties/granted_to/description",
+          "expect": "Derived role that inherit will be applied on this role",
+          "value": "The rules that give this role to users who have another role on a related resource instance."
+        },
+        {
+          "path": "/components/schemas/RoleCreateBulk/properties/granted_to/description",
+          "expect": "Derived role that inherit will be applied on this role",
+          "value": "The rules that give this role to users who have another role on a related resource instance."
+        },
+        {
+          "path": "/components/schemas/RoleRead/properties/granted_to/description",
+          "expect": "\n        A derived role defintion block, typically contained whithin a role definition.\n        The derived role is a role that is derived from the role definition.\n        ",
+          "value": "The rules that give this role to users who have another role on a related resource instance."
+        },
+        {
+          "path": "/components/schemas/RoleUpdate/properties/granted_to/description",
+          "expect": "Derived role that inherit will be applied on this role",
+          "value": "The rules that give this role to users who have another role on a related resource instance."
+        }
+      ]
+    },
+    {
+      "id": "jwks-source-text",
+      "spec": "control-plane",
+      "ticket": "PER-16342",
+      "reason": "The texts are only three dots.",
+      "changes": [
+        {
+          "path": "/components/schemas/JwksConfig/properties/jwks/description",
+          "expect": "...",
+          "value": "The public keys of your identity provider. They are used only without a [[JwksConfig.url]], and stay the same when your provider changes its keys. A config needs one of the two."
+        },
+        {
+          "path": "/components/schemas/JwksConfig/properties/url/description",
+          "expect": "...",
+          "value": "An `https` URL that returns the public keys of your identity provider, as an object with `keys`. With a URL, the keys in [[JwksConfig.jwks]] are not used. A config needs one of the two."
+        }
+      ]
+    },
+    {
+      "id": "permission-level-role-text",
+      "spec": "control-plane",
+      "ticket": "PER-16342",
+      "reason": "The texts speak of the Elements configuration. The fields are the ID and the key of a role.",
+      "changes": [
+        {
+          "path": "/components/schemas/PermissionLevelRoleRead/properties/id/description",
+          "expect": "Unique id of the elements_config",
+          "value": "Unique id of the role"
+        },
+        {
+          "path": "/components/schemas/PermissionLevelRoleRead/properties/key/description",
+          "expect": "A URL-friendly name of the elements_config (i.e: slug). You will be able to query later using this key instead of the id (UUID) of the elements_config.",
+          "value": "A URL-friendly name of the role (i.e: slug). You will be able to query later using this key instead of the id (UUID) of the role."
         }
       ]
     },

@@ -13,6 +13,12 @@ namespace Permit\Model;
  */
 enum UserInviteStatus: string
 {
+    /** The invite was not approved yet. */
     case Pending = 'pending';
+
+    /**
+     * The invite was approved. Creating an invite with this status does not create the user: use
+     * {@see \Permit\Service\UserInvitesService::approve()}.
+     */
     case Approved = 'approved';
 }

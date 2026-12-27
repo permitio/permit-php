@@ -19,26 +19,63 @@ final readonly class ApiKeyRead extends Model
 {
     protected const array HIDDEN = ['secret'];
 
-    /**
-     * @internal
-     *
-     * @param value-of<ApiKeyOwnerType>|string $ownerType
-     * @param value-of<MemberAccessLevel>|string $accessLevel
-     * @param value-of<ApiKeyObjectType>|string $objectType
-     */
+    /** @internal */
     public function __construct(
+        /** Date and time when the key was created. */
         public \DateTimeImmutable $createdAt,
+        /**
+         * The ID of the key, which {@see \Permit\Service\ApiKeysService::get()} and
+         * {@see \Permit\Service\ApiKeysService::delete()} take. It is not the secret.
+         */
         public string $id,
+        /** The ID of the organization that the key belongs to. */
         public string $organizationId,
+        /**
+         * What uses the key, such as a member or a PDP.
+         *
+         * @var value-of<ApiKeyOwnerType>|string
+         */
         public string $ownerType,
+        /**
+         * What the key may do in the organization, the project or the environment that it is for.
+         *
+         * @var value-of<MemberAccessLevel>|string
+         */
         public string $accessLevel,
+        /**
+         * The environment that the key is for, as an object. Null if the key is not for one
+         * environment, or if the reply does not have the object.
+         */
         public ?EnvironmentRead $environment,
+        /**
+         * The ID of the environment that the key is for. Null for a key for a project or an
+         * organization.
+         */
         public ?string $environmentId,
+        /** Date and time when the key was last used. Null if no use is recorded. */
         public ?\DateTimeImmutable $lastUsedAt,
+        /** The text by which you recognize the key. It can be null. */
         public ?string $name,
+        /**
+         * Whether the key is for an organization, a project or an environment.
+         *
+         * @var value-of<ApiKeyObjectType>|string
+         */
         public string $objectType,
+        /**
+         * The project of the key, as an object. Null for a key for the whole organization, or if
+         * the reply does not have the object.
+         */
         public ?ProjectRead $project,
+        /**
+         * The ID of the project that the key is for, or of the project of its environment. Null for
+         * a key for the whole organization.
+         */
         public ?string $projectId,
+        /**
+         * The API key itself, which a client or a PDP sends to log in. Null in the results of
+         * {@see \Permit\Service\ApiKeysService::list()}.
+         */
         #[\SensitiveParameter]
         public ?Secret $secret,
     ) {}

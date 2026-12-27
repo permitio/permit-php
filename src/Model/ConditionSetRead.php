@@ -17,48 +17,55 @@ use Permit\Model;
  */
 final readonly class ConditionSetRead extends Model
 {
-    /**
-     * @internal
-     *
-     * @param \DateTimeImmutable $createdAt Date and time when the condition set was created
-     *     (ISO_8601 format).
-     * @param string $environmentId Unique id of the environment that the condition set belongs to.
-     * @param string $id Unique id of the condition set.
-     * @param string $key A unique id by which Permit will identify the condition set. The key will
-     *     be used as the generated rego rule name.
-     * @param string $name A descriptive name for the set, i.e: 'US based employees' or 'Users
-     *     behind VPN'.
-     * @param string $organizationId Unique id of the organization that the condition set belongs
-     *     to.
-     * @param string $projectId Unique id of the project that the condition set belongs to.
-     * @param \DateTimeImmutable $updatedAt Date and time when the condition set was last
-     *     updated/modified (ISO_8601 format).
-     * @param array<array-key, mixed> $conditions A boolean expression that consists of multiple
-     *     conditions, with and/or logic.
-     * @param string|null $description An optional longer description of the set.
-     * @param string|null $parentId Parent Condition Set.
-     * @param ConditionSetRenderIssueRead|null $renderIssue Set when the policy of this version of
-     *     the condition set cannot be generated. Until it is fixed, PDPs keep the policy they last
-     *     received for the set, if any; a set that was never applied has none. Null when there is
-     *     no known issue.
-     * @param string|null $resourceId For ResourceSets, the id of the base resource.
-     * @param value-of<ConditionSetType>|string $type The type of the set: UserSet or ResourceSet.
-     */
+    /** @internal */
     public function __construct(
+        /** Date and time when the condition set was created (ISO_8601 format). */
         public \DateTimeImmutable $createdAt,
+        /** Unique id of the environment that the condition set belongs to. */
         public string $environmentId,
+        /** Unique id of the condition set. */
         public string $id,
+        /**
+         * A unique id by which Permit will identify the condition set. The key will be used as the
+         * generated rego rule name.
+         */
         public string $key,
+        /** A descriptive name for the set, i.e: 'US based employees' or 'Users behind VPN'. */
         public string $name,
+        /** Unique id of the organization that the condition set belongs to. */
         public string $organizationId,
+        /** Unique id of the project that the condition set belongs to. */
         public string $projectId,
+        /** Date and time when the condition set was last updated/modified (ISO_8601 format). */
         public \DateTimeImmutable $updatedAt,
+        /**
+         * A boolean expression that consists of multiple conditions, with and/or logic.
+         *
+         * @var array<array-key, mixed>
+         */
         public array $conditions,
+        /** An optional longer description of the set. */
         public ?string $description,
+        /** Parent Condition Set. */
         public ?string $parentId,
+        /**
+         * Set when the policy of this version of the condition set cannot be generated. Until it is
+         * fixed, PDPs keep the policy they last received for the set, if any; a set that was never
+         * applied has none. Null when there is no known issue.
+         */
         public ?ConditionSetRenderIssueRead $renderIssue,
+        /**
+         * The resource of a resource set, as an object. Null for a user set, or if the reply does
+         * not have the object.
+         */
         public ?ResourceRead $resource,
+        /** For ResourceSets, the id of the base resource. */
         public ?string $resourceId,
+        /**
+         * The type of the set: UserSet or ResourceSet.
+         *
+         * @var value-of<ConditionSetType>|string
+         */
         public string $type,
     ) {}
 

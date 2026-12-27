@@ -18,7 +18,9 @@ final readonly class GroupUserRead extends Model
 {
     /** @internal */
     public function __construct(
+        /** The ID of the user. */
         public string $id,
+        /** The key of the user, which {@see \Permit\Service\UsersService::get()} takes. */
         public string $key,
     ) {}
 

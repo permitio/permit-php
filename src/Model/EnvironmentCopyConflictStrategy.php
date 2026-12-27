@@ -9,6 +9,9 @@ namespace Permit\Model;
 /** A part of {@see EnvironmentCopy}. */
 enum EnvironmentCopyConflictStrategy: string
 {
+    /** The copy fails if the target environment already has one of the objects. */
     case Fail = 'fail';
+
+    /** An object of the source environment replaces the one that the target environment has. */
     case Overwrite = 'overwrite';
 }

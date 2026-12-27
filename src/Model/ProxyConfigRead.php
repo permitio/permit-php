@@ -19,43 +19,49 @@ final readonly class ProxyConfigRead extends Model
 {
     protected const array HIDDEN = ['secret'];
 
-    /**
-     * @internal
-     *
-     * @param \DateTimeImmutable $createdAt Date and time when the proxy config was created
-     *     (ISO_8601 format).
-     * @param string $environmentId Unique id of the environment that the proxy config belongs to.
-     * @param string $id Unique id of the proxy config.
-     * @param string $key Proxy Config is set to enable the Permit Proxy to make proxied requests as
-     *     part of the Frontend AuthZ.
-     * @param string $name The name of the proxy config, for example: 'Stripe API'.
-     * @param string $organizationId Unique id of the organization that the proxy config belongs to.
-     * @param string $projectId Unique id of the project that the proxy config belongs to.
-     * @param \DateTimeImmutable $updatedAt Date and time when the proxy config was last
-     *     updated/modified (ISO_8601 format).
-     * @param value-of<AuthMechanism>|string|null $authMechanism Proxy config auth mechanism will
-     *     define the authentication mechanism that will be used to authenticate the request. Bearer
-     *     injects the secret into the Authorization header as a Bearer token, Basic injects the
-     *     secret into the Authorization header as a Basic user:password, Headers injects plain
-     *     headers into the request.
-     * @param list<MappingRule> $mappingRules Proxy config mapping rules will include the rules that
-     *     will be used to map the request to the backend service by a URL and a http method.
-     * @param ProxyConfigSecret|null $secret Proxy config secret is set to enable the Permit Proxy
-     *     to make proxied requests to the backend service. Responses carry it to a caller who may
-     *     update the proxy config, and as `********` to any other; sending `********` back in an
-     *     update keeps the stored secret, so `********` itself cannot be set as the secret.
-     */
+    /** @internal */
     public function __construct(
+        /** Date and time when the proxy config was created (ISO_8601 format). */
         public \DateTimeImmutable $createdAt,
+        /** Unique id of the environment that the proxy config belongs to. */
         public string $environmentId,
+        /** Unique id of the proxy config. */
         public string $id,
+        /**
+         * Proxy Config is set to enable the Permit Proxy to make proxied requests as part of the
+         * Frontend AuthZ.
+         */
         public string $key,
+        /** The name of the proxy config, for example: 'Stripe API'. */
         public string $name,
+        /** Unique id of the organization that the proxy config belongs to. */
         public string $organizationId,
+        /** Unique id of the project that the proxy config belongs to. */
         public string $projectId,
+        /** Date and time when the proxy config was last updated/modified (ISO_8601 format). */
         public \DateTimeImmutable $updatedAt,
+        /**
+         * Proxy config auth mechanism will define the authentication mechanism that will be used to
+         * authenticate the request. Bearer injects the secret into the Authorization header as a
+         * Bearer token, Basic injects the secret into the Authorization header as a Basic
+         * user:password, Headers injects plain headers into the request.
+         *
+         * @var value-of<AuthMechanism>|string|null
+         */
         public ?string $authMechanism,
+        /**
+         * Proxy config mapping rules will include the rules that will be used to map the request to
+         * the backend service by a URL and a http method.
+         *
+         * @var list<MappingRule>
+         */
         public array $mappingRules,
+        /**
+         * Proxy config secret is set to enable the Permit Proxy to make proxied requests to the
+         * backend service. Responses carry it to a caller who may update the proxy config, and as
+         * `********` to any other; sending `********` back in an update keeps the stored secret, so
+         * `********` itself cannot be set as the secret.
+         */
         #[\SensitiveParameter]
         public ?ProxyConfigSecret $secret,
     ) {}

@@ -25402,7 +25402,7 @@
         {
           "name": "type",
           "sdk_name": "type",
-          "doc": "",
+          "doc": "Always `access_request`: a user asks for a role.",
           "type": {
             "kind": "enum",
             "name": "RequestType"
@@ -25672,7 +25672,7 @@
         {
           "name": "type",
           "sdk_name": "type",
-          "doc": "",
+          "doc": "Always `access_request`: a user asks for a role.",
           "type": {
             "kind": "enum",
             "name": "RequestType"
@@ -25874,7 +25874,7 @@
         {
           "name": "attributes",
           "sdk_name": "attributes",
-          "doc": "",
+          "doc": "Metadata of your own about the action, by name. If you leave it out, an action that the resource already has keeps its metadata.",
           "type": {
             "kind": "map",
             "values": {
@@ -25946,7 +25946,7 @@
         {
           "name": "attributes",
           "sdk_name": "attributes",
-          "doc": "",
+          "doc": "Metadata of your own about the action, by name. Null if it has none.",
           "type": {
             "kind": "map",
             "values": {
@@ -26112,7 +26112,34 @@
         "KEY_SCOPE",
         "NOT_PROVISIONED",
         "POLICY_BUILD_NOT_RECORDED"
-      ]
+      ],
+      "value_docs": {
+        "INVALID_INPUT": "The request is not valid. The message says why.",
+        "INVALID_JWKS_CONFIGURATION": "The API could not read a valid key set for the JWKS config of the environment.",
+        "UNEXPECTED_ERROR": "The API could not finish the request for a reason that has no code of its own.",
+        "NOT_FOUND": "There is no such object, or the API key cannot see it.",
+        "DUPLICATE_ENTITY": "There is already an object with this key, or with another value that has to be unique.",
+        "EMPTY_DECISION_LOGS": "",
+        "MISSING_REQUEST_ATTRIBUTE": "",
+        "FORBIDDEN_ACCESS": "The API key may not do this, or nobody may, for example because the object is built in.",
+        "INVALID_PERMISSION_FORMAT": "A permission is neither an ID nor written as `document:read`.",
+        "MISSING_PERMISSIONS": "A permission in the request does not exist. Create the resource and its action first.",
+        "UNSUPPORTED_ATTRIBUTE_TYPE": "A condition uses an attribute whose type this kind of condition set does not support.",
+        "MISSING_RESOURCE_ATTRIBUTE": "A condition uses an attribute that the resource does not have.",
+        "MISMATCH_ATTRIBUTES_TYPES": "Two attributes that a condition compares do not have the same type, or a relationship tuple connects objects of different tenants.",
+        "INVALID_POLICY_REPO_STATUS": "The policy repository cannot be activated in the status that it has.",
+        "INVALID_SMTP_CONFIGURATION": "Permit could not send an email with the settings of your email provider.",
+        "MISMATCH_RESOURCE_INSTANCES_TENANTS": "The request names another tenant than that of the resource instance, or names none where a new resource instance needs one.",
+        "PAGINATION_SIZE_OVERREACHED": "There are more results than the API returns for one query. Use filters, or a shorter time.",
+        "MISMATCH_RELATION_TYPE": "The subject or the object of a relationship tuple does not have the resource type that the relation connects.",
+        "CONCURRENT_OPERATION_DISALLOWED": "The same operation is still running. Wait until it has ended, and try again.",
+        "UNAUTHORIZED": "The request has no valid API key.",
+        "CONDITION_SET_OVER_DEPTH": "With this change, the conditions of a set would be nested too deeply for the PDP. Nothing was changed.",
+        "POLICY_GUARD_PROTECTED": "A policy guard protects the environment from this change. An admin of the organization can take the project out of the scope of the guard.",
+        "KEY_SCOPE": "The API key has no access to the environment: it is for another project or organization, or its access level is too low.",
+        "NOT_PROVISIONED": "Nexus PDP is not active for the environment. The support of Permit can activate it.",
+        "POLICY_BUILD_NOT_RECORDED": "The environment exists, but no build of its policy is recorded yet."
+      }
     },
     {
       "name": "ApiKeyCreate",
@@ -26153,7 +26180,7 @@
         {
           "name": "environment_id",
           "sdk_name": "environment_id",
-          "doc": "",
+          "doc": "The ID of the environment. A key for one environment needs it. Leave it out for a key for a project or an organization.",
           "type": {
             "kind": "uuid"
           },
@@ -26170,7 +26197,7 @@
         {
           "name": "name",
           "sdk_name": "name",
-          "doc": "",
+          "doc": "A text by which you recognize the key. If you leave it out, the API makes one.",
           "type": {
             "kind": "string"
           },
@@ -26205,7 +26232,7 @@
         {
           "name": "organization_id",
           "sdk_name": "organization_id",
-          "doc": "",
+          "doc": "The ID of the organization that the key belongs to. A key for a project or an environment needs it too.",
           "type": {
             "kind": "uuid"
           },
@@ -26240,7 +26267,7 @@
         {
           "name": "project_id",
           "sdk_name": "project_id",
-          "doc": "",
+          "doc": "The ID of the project. A key for a project or an environment needs it. Leave it out for a key for the whole organization.",
           "type": {
             "kind": "uuid"
           },
@@ -26277,7 +26304,12 @@
         "org",
         "project",
         "env"
-      ]
+      ],
+      "value_docs": {
+        "org": "The whole organization, with all its projects and environments.",
+        "project": "One project, with all its environments.",
+        "env": "One environment, and none of the others in its project."
+      }
     },
     {
       "name": "ApiKeyOwnerType",
@@ -26299,7 +26331,13 @@
         "member",
         "elements",
         "nats_pdp_config"
-      ]
+      ],
+      "value_docs": {
+        "pdp_config": "A PDP uses the key, which belongs to its configuration.",
+        "member": "A member of the organization uses the key, or your own code. Only this type can be created with [[apiKeys.create]].",
+        "elements": "Permit Elements uses the key.",
+        "nats_pdp_config": "The Nexus PDP of the environment uses the key."
+      }
     },
     {
       "name": "ApiKeyRead",
@@ -26324,7 +26362,7 @@
         {
           "name": "access_level",
           "sdk_name": "access_level",
-          "doc": "",
+          "doc": "What the key may do in the organization, the project or the environment that it is for.",
           "type": {
             "kind": "enum",
             "name": "MemberAccessLevel"
@@ -26342,7 +26380,7 @@
         {
           "name": "created_at",
           "sdk_name": "created_at",
-          "doc": "",
+          "doc": "Date and time when the key was created.",
           "type": {
             "kind": "date-time"
           },
@@ -26359,7 +26397,7 @@
         {
           "name": "env",
           "sdk_name": "environment",
-          "doc": "",
+          "doc": "The environment that the key is for, as an object. Null if the key is not for one environment, or if the reply does not have the object.",
           "type": {
             "kind": "model",
             "name": "EnvironmentRead"
@@ -26377,7 +26415,7 @@
         {
           "name": "environment_id",
           "sdk_name": "environment_id",
-          "doc": "",
+          "doc": "The ID of the environment that the key is for. Null for a key for a project or an organization.",
           "type": {
             "kind": "uuid"
           },
@@ -26394,7 +26432,7 @@
         {
           "name": "id",
           "sdk_name": "id",
-          "doc": "",
+          "doc": "The ID of the key, which [[apiKeys.get]] and [[apiKeys.delete]] take. It is not the secret.",
           "type": {
             "kind": "uuid"
           },
@@ -26411,7 +26449,7 @@
         {
           "name": "last_used_at",
           "sdk_name": "last_used_at",
-          "doc": "",
+          "doc": "Date and time when the key was last used. Null if no use is recorded.",
           "type": {
             "kind": "date-time"
           },
@@ -26428,7 +26466,7 @@
         {
           "name": "name",
           "sdk_name": "name",
-          "doc": "",
+          "doc": "The text by which you recognize the key. It can be null.",
           "type": {
             "kind": "string"
           },
@@ -26445,7 +26483,7 @@
         {
           "name": "object_type",
           "sdk_name": "object_type",
-          "doc": "",
+          "doc": "Whether the key is for an organization, a project or an environment.",
           "type": {
             "kind": "enum",
             "name": "ApiKeyObjectType"
@@ -26463,7 +26501,7 @@
         {
           "name": "organization_id",
           "sdk_name": "organization_id",
-          "doc": "",
+          "doc": "The ID of the organization that the key belongs to.",
           "type": {
             "kind": "uuid"
           },
@@ -26480,7 +26518,7 @@
         {
           "name": "owner_type",
           "sdk_name": "owner_type",
-          "doc": "",
+          "doc": "What uses the key, such as a member or a PDP.",
           "type": {
             "kind": "enum",
             "name": "ApiKeyOwnerType"
@@ -26498,7 +26536,7 @@
         {
           "name": "project",
           "sdk_name": "project",
-          "doc": "",
+          "doc": "The project of the key, as an object. Null for a key for the whole organization, or if the reply does not have the object.",
           "type": {
             "kind": "model",
             "name": "ProjectRead"
@@ -26516,7 +26554,7 @@
         {
           "name": "project_id",
           "sdk_name": "project_id",
-          "doc": "",
+          "doc": "The ID of the project that the key is for, or of the project of its environment. Null for a key for the whole organization.",
           "type": {
             "kind": "uuid"
           },
@@ -26533,7 +26571,7 @@
         {
           "name": "secret",
           "sdk_name": "secret",
-          "doc": "",
+          "doc": "The API key itself, which a client or a PDP sends to log in. Null in the results of [[apiKeys.list]].",
           "type": {
             "kind": "string"
           },
@@ -26658,7 +26696,7 @@
         {
           "name": "type",
           "sdk_name": "type",
-          "doc": "The type of the attribute, we currently support: `bool`, `number` (ints, floats), `time` (a timestamp), `string`, and `json`.",
+          "doc": "The type of the attribute, we currently support: `bool`, `number` (ints, floats), `time` (a timestamp), `string`, `array`, `json`, `object`, and `object_array` (a list of objects).",
           "type": {
             "kind": "enum",
             "name": "AttributeType"
@@ -26728,7 +26766,7 @@
         {
           "name": "key",
           "sdk_name": "key",
-          "doc": "action key",
+          "doc": "The key of the attribute",
           "type": {
             "kind": "string"
           },
@@ -26745,7 +26783,7 @@
         {
           "name": "type",
           "sdk_name": "type",
-          "doc": "The type of the attribute, we currently support: `bool`, `number` (ints, floats), `time` (a timestamp), `string`, and `json`.",
+          "doc": "The type of the attribute, we currently support: `bool`, `number` (ints, floats), `time` (a timestamp), `string`, `array`, `json`, `object`, and `object_array` (a list of objects).",
           "type": {
             "kind": "enum",
             "name": "AttributeType"
@@ -26790,7 +26828,17 @@
         "json",
         "object",
         "object_array"
-      ]
+      ],
+      "value_docs": {
+        "bool": "`true` or `false`.",
+        "number": "A number, with or without a fraction.",
+        "string": "A text.",
+        "time": "A point in time.",
+        "array": "A list of values.",
+        "json": "Any JSON value.",
+        "object": "A JSON object.",
+        "object_array": "A list of JSON objects."
+      }
     },
     {
       "name": "AuditLogAction",
@@ -26811,7 +26859,7 @@
         {
           "name": "created_at",
           "sdk_name": "created_at",
-          "doc": "",
+          "doc": "Date and time when the action was created.",
           "type": {
             "kind": "date-time"
           },
@@ -26828,7 +26876,7 @@
         {
           "name": "id",
           "sdk_name": "id",
-          "doc": "",
+          "doc": "The ID of the action.",
           "type": {
             "kind": "uuid"
           },
@@ -26845,7 +26893,7 @@
         {
           "name": "key",
           "sdk_name": "key",
-          "doc": "",
+          "doc": "The key of the action, such as `read`.",
           "type": {
             "kind": "string"
           },
@@ -26862,7 +26910,7 @@
         {
           "name": "name",
           "sdk_name": "name",
-          "doc": "",
+          "doc": "The name of the action, for people to read. It can be null.",
           "type": {
             "kind": "string"
           },
@@ -26879,7 +26927,7 @@
         {
           "name": "updated_at",
           "sdk_name": "updated_at",
-          "doc": "",
+          "doc": "Date and time when the action was last changed.",
           "type": {
             "kind": "date-time"
           },
@@ -26914,7 +26962,7 @@
         {
           "name": "action",
           "sdk_name": "action",
-          "doc": "",
+          "doc": "The key of the action, such as `read`. Null if the query does not name one.",
           "type": {
             "kind": "string"
           },
@@ -26931,7 +26979,7 @@
         {
           "name": "context",
           "sdk_name": "context",
-          "doc": "",
+          "doc": "The context that the query was sent with.",
           "type": {
             "kind": "any"
           },
@@ -26948,7 +26996,7 @@
         {
           "name": "decision",
           "sdk_name": "decision",
-          "doc": "",
+          "doc": "`true` if the PDP allowed the action, `false` if it denied it. Null if the query has no such answer, such as one for a list of permissions.",
           "type": {
             "kind": "boolean"
           },
@@ -26965,7 +27013,7 @@
         {
           "name": "env_id",
           "sdk_name": "environment_id",
-          "doc": "",
+          "doc": "The ID of the environment that the PDP decided for.",
           "type": {
             "kind": "uuid"
           },
@@ -26982,7 +27030,7 @@
         {
           "name": "id",
           "sdk_name": "id",
-          "doc": "",
+          "doc": "The ID of the audit log, which [[auditLogs.get]] takes.",
           "type": {
             "kind": "uuid"
           },
@@ -26999,7 +27047,7 @@
         {
           "name": "input",
           "sdk_name": "input",
-          "doc": "",
+          "doc": "The query as the PDP got it, such as the user, the action and the resource of a check.",
           "type": {
             "kind": "any"
           },
@@ -27034,7 +27082,7 @@
         {
           "name": "org_id",
           "sdk_name": "organization_id",
-          "doc": "",
+          "doc": "The ID of the organization that the environment belongs to.",
           "type": {
             "kind": "uuid"
           },
@@ -27051,7 +27099,7 @@
         {
           "name": "pdp_config_id",
           "sdk_name": "pdp_config_id",
-          "doc": "",
+          "doc": "The ID of the configuration of the PDP that decided, as in [[PdpConfigRead.id]]. Null if it is not known.",
           "type": {
             "kind": "uuid"
           },
@@ -27068,7 +27116,7 @@
         {
           "name": "project_id",
           "sdk_name": "project_id",
-          "doc": "",
+          "doc": "The ID of the project that the environment belongs to.",
           "type": {
             "kind": "uuid"
           },
@@ -27085,7 +27133,7 @@
         {
           "name": "query",
           "sdk_name": "query",
-          "doc": "",
+          "doc": "What the PDP asked its policy, such as `permit/root` for a check.",
           "type": {
             "kind": "string"
           },
@@ -27102,7 +27150,7 @@
         {
           "name": "raw_data",
           "sdk_name": "raw_data",
-          "doc": "",
+          "doc": "The decision log as the engine of the PDP wrote it. Its `engine` names the engine, such as `OPA`.",
           "type": {
             "kind": "map",
             "values": {
@@ -27122,7 +27170,7 @@
         {
           "name": "resource_type",
           "sdk_name": "resource_type",
-          "doc": "",
+          "doc": "The key of the resource type, such as `document`. Null if the query does not name one.",
           "type": {
             "kind": "string"
           },
@@ -27139,7 +27187,7 @@
         {
           "name": "result",
           "sdk_name": "result",
-          "doc": "",
+          "doc": "The whole answer of the PDP. Its form depends on the query.",
           "type": {
             "kind": "any"
           },
@@ -27156,7 +27204,7 @@
         {
           "name": "tenant",
           "sdk_name": "tenant",
-          "doc": "",
+          "doc": "The key of the tenant that the PDP decided in. Null if the query does not name one.",
           "type": {
             "kind": "string"
           },
@@ -27173,7 +27221,7 @@
         {
           "name": "timestamp",
           "sdk_name": "timestamp",
-          "doc": "",
+          "doc": "Date and time when the PDP decided.",
           "type": {
             "kind": "date-time"
           },
@@ -27190,7 +27238,7 @@
         {
           "name": "user_email",
           "sdk_name": "user_email",
-          "doc": "",
+          "doc": "The email of the user, from the query or from what the PDP knows. Null if neither has one.",
           "type": {
             "kind": "string"
           },
@@ -27207,7 +27255,7 @@
         {
           "name": "user_key",
           "sdk_name": "user_key",
-          "doc": "",
+          "doc": "The key of the user that the query is about. Null if it does not name one.",
           "type": {
             "kind": "string"
           },
@@ -27224,7 +27272,7 @@
         {
           "name": "user_name",
           "sdk_name": "user_name",
-          "doc": "",
+          "doc": "The first and last name of the user in one text, from the query or from what the PDP knows. Null if neither has one.",
           "type": {
             "kind": "string"
           },
@@ -27259,7 +27307,7 @@
         {
           "name": "action_object",
           "sdk_name": "action_object",
-          "doc": "",
+          "doc": "The action that the PDP decided about. Null in a new audit log.",
           "type": {
             "kind": "model",
             "name": "AuditLogAction"
@@ -27277,7 +27325,7 @@
         {
           "name": "environment_object",
           "sdk_name": "environment_object",
-          "doc": "",
+          "doc": "The environment that the PDP decided for. Null in a new audit log.",
           "type": {
             "kind": "map",
             "values": {
@@ -27297,7 +27345,7 @@
         {
           "name": "organization_object",
           "sdk_name": "organization_object",
-          "doc": "",
+          "doc": "The organization that the environment belongs to. Null in a new audit log.",
           "type": {
             "kind": "map",
             "values": {
@@ -27317,7 +27365,7 @@
         {
           "name": "pdp_config_object",
           "sdk_name": "pdp_config_object",
-          "doc": "",
+          "doc": "The configuration of the PDP that decided. Null in a new audit log.",
           "type": {
             "kind": "map",
             "values": {
@@ -27337,7 +27385,7 @@
         {
           "name": "project_object",
           "sdk_name": "project_object",
-          "doc": "",
+          "doc": "The project that the environment belongs to. Null in a new audit log.",
           "type": {
             "kind": "map",
             "values": {
@@ -27357,7 +27405,7 @@
         {
           "name": "resource_type_object",
           "sdk_name": "resource_type_object",
-          "doc": "",
+          "doc": "The resource type that the PDP decided about. Null in a new audit log.",
           "type": {
             "kind": "model",
             "name": "AuditLogResource"
@@ -27375,7 +27423,7 @@
         {
           "name": "tenant_object",
           "sdk_name": "tenant_object",
-          "doc": "",
+          "doc": "The tenant that the PDP decided in. Null in a new audit log.",
           "type": {
             "kind": "model",
             "name": "AuditLogTenant"
@@ -27393,7 +27441,7 @@
         {
           "name": "user_object",
           "sdk_name": "user_object",
-          "doc": "",
+          "doc": "The user that the PDP decided about. Null in a new audit log.",
           "type": {
             "kind": "model",
             "name": "AuditLogUser"
@@ -27429,7 +27477,13 @@
         "get_user_permissions",
         "get_authorized_users",
         "none"
-      ]
+      ],
+      "value_docs": {
+        "check": "Permission checks, one at a time or in bulk. The API lists these if the filter is left out.",
+        "get_user_permissions": "Queries for the permissions of a user, as [[permit.getUserPermissions]] sends them.",
+        "get_authorized_users": "Queries for the users who may do an action, as [[permit.getAuthorizedUsers]] sends them.",
+        "none": "Queries of every type."
+      }
     },
     {
       "name": "AuditLogRead",
@@ -27450,7 +27504,7 @@
         {
           "name": "action",
           "sdk_name": "action",
-          "doc": "",
+          "doc": "The key of the action, such as `read`. Null if the query does not name one.",
           "type": {
             "kind": "string"
           },
@@ -27467,7 +27521,7 @@
         {
           "name": "context",
           "sdk_name": "context",
-          "doc": "",
+          "doc": "The context that the query was sent with.",
           "type": {
             "kind": "any"
           },
@@ -27484,7 +27538,7 @@
         {
           "name": "decision",
           "sdk_name": "decision",
-          "doc": "",
+          "doc": "`true` if the PDP allowed the action, `false` if it denied it. Null if the query has no such answer, such as one for a list of permissions.",
           "type": {
             "kind": "boolean"
           },
@@ -27501,7 +27555,7 @@
         {
           "name": "env_id",
           "sdk_name": "environment_id",
-          "doc": "",
+          "doc": "The ID of the environment that the PDP decided for.",
           "type": {
             "kind": "uuid"
           },
@@ -27518,7 +27572,7 @@
         {
           "name": "id",
           "sdk_name": "id",
-          "doc": "",
+          "doc": "The ID of the audit log, which [[auditLogs.get]] takes.",
           "type": {
             "kind": "uuid"
           },
@@ -27535,7 +27589,7 @@
         {
           "name": "input",
           "sdk_name": "input",
-          "doc": "",
+          "doc": "The query as the PDP got it, such as the user, the action and the resource of a check.",
           "type": {
             "kind": "any"
           },
@@ -27552,7 +27606,7 @@
         {
           "name": "org_id",
           "sdk_name": "organization_id",
-          "doc": "",
+          "doc": "The ID of the organization that the environment belongs to.",
           "type": {
             "kind": "uuid"
           },
@@ -27569,7 +27623,7 @@
         {
           "name": "pdp_config_id",
           "sdk_name": "pdp_config_id",
-          "doc": "",
+          "doc": "The ID of the configuration of the PDP that decided, as in [[PdpConfigRead.id]]. Null if it is not known.",
           "type": {
             "kind": "uuid"
           },
@@ -27586,7 +27640,7 @@
         {
           "name": "project_id",
           "sdk_name": "project_id",
-          "doc": "",
+          "doc": "The ID of the project that the environment belongs to.",
           "type": {
             "kind": "uuid"
           },
@@ -27603,7 +27657,7 @@
         {
           "name": "query",
           "sdk_name": "query",
-          "doc": "",
+          "doc": "What the PDP asked its policy, such as `permit/root` for a check.",
           "type": {
             "kind": "string"
           },
@@ -27620,7 +27674,7 @@
         {
           "name": "resource_type",
           "sdk_name": "resource_type",
-          "doc": "",
+          "doc": "The key of the resource type, such as `document`. Null if the query does not name one.",
           "type": {
             "kind": "string"
           },
@@ -27637,7 +27691,7 @@
         {
           "name": "result",
           "sdk_name": "result",
-          "doc": "",
+          "doc": "The whole answer of the PDP. Its form depends on the query.",
           "type": {
             "kind": "any"
           },
@@ -27654,7 +27708,7 @@
         {
           "name": "tenant",
           "sdk_name": "tenant",
-          "doc": "",
+          "doc": "The key of the tenant that the PDP decided in. Null if the query does not name one.",
           "type": {
             "kind": "string"
           },
@@ -27671,7 +27725,7 @@
         {
           "name": "timestamp",
           "sdk_name": "timestamp",
-          "doc": "",
+          "doc": "Date and time when the PDP decided.",
           "type": {
             "kind": "date-time"
           },
@@ -27688,7 +27742,7 @@
         {
           "name": "user_email",
           "sdk_name": "user_email",
-          "doc": "",
+          "doc": "The email of the user, from the query or from what the PDP knows. Null if neither has one.",
           "type": {
             "kind": "string"
           },
@@ -27705,7 +27759,7 @@
         {
           "name": "user_key",
           "sdk_name": "user_key",
-          "doc": "",
+          "doc": "The key of the user that the query is about. Null if it does not name one.",
           "type": {
             "kind": "string"
           },
@@ -27722,7 +27776,7 @@
         {
           "name": "user_name",
           "sdk_name": "user_name",
-          "doc": "",
+          "doc": "The first and last name of the user in one text, from the query or from what the PDP knows. Null if neither has one.",
           "type": {
             "kind": "string"
           },
@@ -27757,7 +27811,7 @@
         {
           "name": "attributes",
           "sdk_name": "attributes",
-          "doc": "",
+          "doc": "The attributes that the resource type defines, each with its type. It can be null.",
           "type": {
             "kind": "list",
             "items": {
@@ -27778,7 +27832,7 @@
         {
           "name": "created_at",
           "sdk_name": "created_at",
-          "doc": "",
+          "doc": "Date and time when the resource type was created.",
           "type": {
             "kind": "date-time"
           },
@@ -27795,7 +27849,7 @@
         {
           "name": "id",
           "sdk_name": "id",
-          "doc": "",
+          "doc": "The ID of the resource type.",
           "type": {
             "kind": "uuid"
           },
@@ -27812,7 +27866,7 @@
         {
           "name": "key",
           "sdk_name": "key",
-          "doc": "",
+          "doc": "The key of the resource type, such as `document`.",
           "type": {
             "kind": "string"
           },
@@ -27829,7 +27883,7 @@
         {
           "name": "name",
           "sdk_name": "name",
-          "doc": "",
+          "doc": "The name of the resource type, for people to read. It can be null.",
           "type": {
             "kind": "string"
           },
@@ -27846,7 +27900,7 @@
         {
           "name": "updated_at",
           "sdk_name": "updated_at",
-          "doc": "",
+          "doc": "Date and time when the resource type was last changed.",
           "type": {
             "kind": "date-time"
           },
@@ -27881,7 +27935,7 @@
         {
           "name": "key",
           "sdk_name": "key",
-          "doc": "",
+          "doc": "The key of the attribute, such as `department`.",
           "type": {
             "kind": "string"
           },
@@ -27898,7 +27952,7 @@
         {
           "name": "type",
           "sdk_name": "type",
-          "doc": "",
+          "doc": "Which kind of value the attribute holds.",
           "type": {
             "kind": "enum",
             "name": "AttributeType"
@@ -27934,7 +27988,7 @@
         {
           "name": "attributes",
           "sdk_name": "attributes",
-          "doc": "",
+          "doc": "The attributes of the tenant, by name. It can be null.",
           "type": {
             "kind": "map",
             "values": {
@@ -27954,7 +28008,7 @@
         {
           "name": "created_at",
           "sdk_name": "created_at",
-          "doc": "",
+          "doc": "Date and time when the tenant was created.",
           "type": {
             "kind": "date-time"
           },
@@ -27971,7 +28025,7 @@
         {
           "name": "id",
           "sdk_name": "id",
-          "doc": "",
+          "doc": "The ID of the tenant.",
           "type": {
             "kind": "uuid"
           },
@@ -27988,7 +28042,7 @@
         {
           "name": "key",
           "sdk_name": "key",
-          "doc": "",
+          "doc": "The key of the tenant.",
           "type": {
             "kind": "string"
           },
@@ -28005,7 +28059,7 @@
         {
           "name": "name",
           "sdk_name": "name",
-          "doc": "",
+          "doc": "The name of the tenant, for people to read. It can be null.",
           "type": {
             "kind": "string"
           },
@@ -28022,7 +28076,7 @@
         {
           "name": "updated_at",
           "sdk_name": "updated_at",
-          "doc": "",
+          "doc": "Date and time when the tenant was last changed.",
           "type": {
             "kind": "date-time"
           },
@@ -28057,7 +28111,7 @@
         {
           "name": "assigned_roles",
           "sdk_name": "assigned_roles",
-          "doc": "",
+          "doc": "The keys of the roles that the user has. It can be null.",
           "type": {
             "kind": "list",
             "items": {
@@ -28077,7 +28131,7 @@
         {
           "name": "attributes",
           "sdk_name": "attributes",
-          "doc": "",
+          "doc": "The attributes of the user, by name. It can be null.",
           "type": {
             "kind": "map",
             "values": {
@@ -28097,7 +28151,7 @@
         {
           "name": "created_at",
           "sdk_name": "created_at",
-          "doc": "",
+          "doc": "Date and time when the user was created.",
           "type": {
             "kind": "date-time"
           },
@@ -28114,7 +28168,7 @@
         {
           "name": "email",
           "sdk_name": "email",
-          "doc": "",
+          "doc": "The email of the user. Null if Permit does not have one.",
           "type": {
             "kind": "string"
           },
@@ -28131,7 +28185,7 @@
         {
           "name": "first_name",
           "sdk_name": "first_name",
-          "doc": "",
+          "doc": "The first name of the user. Null if Permit does not have one.",
           "type": {
             "kind": "string"
           },
@@ -28148,7 +28202,7 @@
         {
           "name": "id",
           "sdk_name": "id",
-          "doc": "",
+          "doc": "The ID of the user.",
           "type": {
             "kind": "uuid"
           },
@@ -28165,7 +28219,7 @@
         {
           "name": "key",
           "sdk_name": "key",
-          "doc": "",
+          "doc": "The key of the user.",
           "type": {
             "kind": "string"
           },
@@ -28182,7 +28236,7 @@
         {
           "name": "last_name",
           "sdk_name": "last_name",
-          "doc": "",
+          "doc": "The last name of the user. Null if Permit does not have one.",
           "type": {
             "kind": "string"
           },
@@ -28199,7 +28253,7 @@
         {
           "name": "updated_at",
           "sdk_name": "updated_at",
-          "doc": "",
+          "doc": "Date and time when the user was last changed.",
           "type": {
             "kind": "date-time"
           },
@@ -28235,7 +28289,12 @@
         "Bearer",
         "Basic",
         "Headers"
-      ]
+      ],
+      "value_docs": {
+        "Bearer": "The secret is a token, sent as a bearer token in the `Authorization` header.",
+        "Basic": "The secret is a user name and a password, sent with HTTP basic authentication.",
+        "Headers": "The secret is an object of header names and values, which are added to the request."
+      }
     },
     {
       "name": "AuthZenAction",
@@ -28323,7 +28382,7 @@
         {
           "name": "page",
           "sdk_name": "page",
-          "doc": "",
+          "doc": "Which page to get. The first request has none.",
           "type": {
             "kind": "model",
             "name": "AuthZenPageRequest"
@@ -28395,7 +28454,7 @@
         {
           "name": "page",
           "sdk_name": "page",
-          "doc": "",
+          "doc": "The token of the next page. Missing or null on the last page.",
           "type": {
             "kind": "model",
             "name": "AuthZenPage"
@@ -28685,7 +28744,7 @@
         {
           "name": "access_evaluation_endpoint",
           "sdk_name": "access_evaluation_endpoint",
-          "doc": "",
+          "doc": "The URL for one decision, with the path `/access/v1/evaluation`.",
           "type": {
             "kind": "string"
           },
@@ -28702,7 +28761,7 @@
         {
           "name": "access_evaluations_endpoint",
           "sdk_name": "access_evaluations_endpoint",
-          "doc": "",
+          "doc": "The URL for several decisions in one request, with the path `/access/v1/evaluations`.",
           "type": {
             "kind": "string"
           },
@@ -28719,7 +28778,7 @@
         {
           "name": "policy_decision_point",
           "sdk_name": "policy_decision_point",
-          "doc": "",
+          "doc": "The base URL of the PDP, with which the other URLs start.",
           "type": {
             "kind": "string"
           },
@@ -28736,7 +28795,7 @@
         {
           "name": "search_action_endpoint",
           "sdk_name": "search_action_endpoint",
-          "doc": "",
+          "doc": "The URL that lists what a subject may do on a resource, with the path `/access/v1/search/action`.",
           "type": {
             "kind": "string"
           },
@@ -28753,7 +28812,7 @@
         {
           "name": "search_resource_endpoint",
           "sdk_name": "search_resource_endpoint",
-          "doc": "",
+          "doc": "The URL that lists the resources on which a subject may do an action, with the path `/access/v1/search/resource`.",
           "type": {
             "kind": "string"
           },
@@ -28770,7 +28829,7 @@
         {
           "name": "search_subject_endpoint",
           "sdk_name": "search_subject_endpoint",
-          "doc": "",
+          "doc": "The URL that lists the subjects that may do an action on a resource, with the path `/access/v1/search/subject`.",
           "type": {
             "kind": "string"
           },
@@ -29006,7 +29065,7 @@
         {
           "name": "page",
           "sdk_name": "page",
-          "doc": "",
+          "doc": "Which page to get. The first request has none.",
           "type": {
             "kind": "model",
             "name": "AuthZenPageRequest"
@@ -29078,7 +29137,7 @@
         {
           "name": "page",
           "sdk_name": "page",
-          "doc": "",
+          "doc": "The token of the next page. Missing or null on the last page.",
           "type": {
             "kind": "model",
             "name": "AuthZenPage"
@@ -29261,7 +29320,7 @@
         {
           "name": "page",
           "sdk_name": "page",
-          "doc": "",
+          "doc": "Which page to get. The first request has none.",
           "type": {
             "kind": "model",
             "name": "AuthZenPageRequest"
@@ -29333,7 +29392,7 @@
         {
           "name": "page",
           "sdk_name": "page",
-          "doc": "",
+          "doc": "The token of the next page. Missing or null on the last page.",
           "type": {
             "kind": "model",
             "name": "AuthZenPage"
@@ -29633,7 +29692,7 @@
         {
           "name": "resource",
           "sdk_name": "resource",
-          "doc": "",
+          "doc": "What the users act on: one object, or a whole type.",
           "type": {
             "kind": "model",
             "name": "Resource"
@@ -29708,7 +29767,7 @@
         {
           "name": "assignments_created",
           "sdk_name": "assignments_created",
-          "doc": "",
+          "doc": "How many role assignments are new. One that existed already does not count, nor does one that an earlier attempt of the same call created.",
           "type": {
             "kind": "integer"
           },
@@ -29743,7 +29802,7 @@
         {
           "name": "assignments_removed",
           "sdk_name": "assignments_removed",
-          "doc": "",
+          "doc": "How many role assignments were removed. One that did not exist does not count, nor does one that an earlier attempt of the same call removed.",
           "type": {
             "kind": "integer"
           },
@@ -29823,7 +29882,7 @@
         {
           "name": "resource",
           "sdk_name": "resource",
-          "doc": "",
+          "doc": "What the user acts on: one object, or a whole type.",
           "type": {
             "kind": "model",
             "name": "Resource"
@@ -29841,7 +29900,7 @@
         {
           "name": "user",
           "sdk_name": "user",
-          "doc": "",
+          "doc": "Who acts. The PDP finds the roles of the user by the key.",
           "type": {
             "kind": "model",
             "name": "User"
@@ -30257,7 +30316,7 @@
         {
           "name": "resource",
           "sdk_name": "resource",
-          "doc": "",
+          "doc": "The resource of a resource set, as an object. Null for a user set, or if the reply does not have the object.",
           "type": {
             "kind": "model",
             "name": "ResourceRead"
@@ -30819,7 +30878,11 @@
       "values": [
         "userset",
         "resourceset"
-      ]
+      ],
+      "value_docs": {
+        "userset": "The users whose attributes match the conditions.",
+        "resourceset": "The objects of one resource type whose attributes match the conditions."
+      }
     },
     {
       "name": "ConditionSetUpdate",
@@ -30928,7 +30991,7 @@
         "RoleUpdate"
       ],
       "kind": "object",
-      "doc": "A part of [[ResourceRoleCreate]], [[ResourceRoleUpdate]], [[RoleBlockEditable]] and 3 more. For a role that exists, the API keeps the part that this leaves out. `users_with_role` replaces the list of rules. To change the settings of a rule that the role already has, remove the rule with one call, and add it with the new settings in the next. The [[DerivedRoleBlockEdit.when]] of this block counts for all rules of the role.",
+      "doc": "A part of [[ResourceRoleCreate]], [[ResourceRoleUpdate]], [[RoleBlockEditable]] and 3 more. For a role that exists, the API keeps the part that this leaves out. [[DerivedRoleBlockEdit.users_with_role]] replaces the list of rules. To change the settings of a rule that the role already has, remove the rule with one call, and add it with the new settings in the next. The [[DerivedRoleBlockEdit.when]] of this block counts for all rules of the role.",
       "required_arguments": [],
       "fields": [
         {
@@ -31123,7 +31186,7 @@
         {
           "name": "when",
           "sdk_name": "settings",
-          "doc": "[[resourceRoles.createRoleDerivation]] does not keep these settings. Give them with the rule in the `granted_to` of a role, as [[DerivedRoleBlockEdit]] says.\n\nthe settings of the derived role rule",
+          "doc": "[[resourceRoles.createRoleDerivation]] does not keep these settings. Give them with the rule in [[ResourceRoleCreate.granted_to]] or [[ResourceRoleUpdate.granted_to]], as [[DerivedRoleBlockEdit]] says.\n\nthe settings of the derived role rule",
           "type": {
             "kind": "model",
             "name": "RoleDerivationSettings"
@@ -31510,7 +31573,7 @@
         {
           "name": "webhook",
           "sdk_name": "webhook",
-          "doc": "",
+          "doc": "What Permit calls with the events of the component. If you leave it out, Permit calls nothing.",
           "type": {
             "kind": "model",
             "name": "WebhookCreateWithElements"
@@ -31635,7 +31698,7 @@
         {
           "name": "is_active",
           "sdk_name": "is_active",
-          "doc": "",
+          "doc": "`false` until a user loads the component for the first time.",
           "type": {
             "kind": "boolean"
           },
@@ -31781,7 +31844,7 @@
         {
           "name": "webhook",
           "sdk_name": "webhook",
-          "doc": "",
+          "doc": "What Permit calls with the events of the component. Null if there is no webhook. It never has the bearer token.",
           "type": {
             "kind": "model",
             "name": "WebhookRead"
@@ -31914,7 +31977,7 @@
         {
           "name": "webhook",
           "sdk_name": "webhook",
-          "doc": "",
+          "doc": "Replaces the URL and the bearer token of the webhook together. If you leave it out, the webhook stays as it is.",
           "type": {
             "kind": "model",
             "name": "WebhookUpdate"
@@ -31967,7 +32030,7 @@
         {
           "name": "error",
           "sdk_name": "error",
-          "doc": "",
+          "doc": "Why the API refused the login, in words. Null if the login worked.",
           "type": {
             "kind": "string"
           },
@@ -31984,7 +32047,7 @@
         {
           "name": "error_code",
           "sdk_name": "error_code",
-          "doc": "",
+          "doc": "Why the API refused the login, as an HTTP status: 404 if there is no such user or tenant, or the user is not in the tenant, and 403 if the API key may not log users in. Null if the login worked.",
           "type": {
             "kind": "integer"
           },
@@ -32001,7 +32064,7 @@
         {
           "name": "extra",
           "sdk_name": "extra",
-          "doc": "",
+          "doc": "More about the error, such as which user or tenant was not found. Null if the login worked.",
           "type": {
             "kind": "string"
           },
@@ -32018,7 +32081,7 @@
         {
           "name": "redirect_url",
           "sdk_name": "redirect_url",
-          "doc": "",
+          "doc": "The URL that completes the login when the browser of the user opens it. If the API refused the login, it leads to a page that shows the error.",
           "type": {
             "kind": "string"
           },
@@ -32035,7 +32098,7 @@
         {
           "name": "token",
           "sdk_name": "token",
-          "doc": "The token in `redirect_url`. It works once and for a short time: the browser that opens the URL gets a session cookie for it. The methods of `elements` do not take it, see [[ElementsLogin.element_bearer_token]].",
+          "doc": "The token in [[ElementsLogin.redirect_url]]. It works once and for a short time: the browser that opens the URL gets a session cookie for it. The methods of `elements` do not take it, see [[ElementsLogin.element_bearer_token]].",
           "type": {
             "kind": "string"
           },
@@ -32073,7 +32136,7 @@
         {
           "name": "tenant_id",
           "sdk_name": "tenant_id",
-          "doc": "",
+          "doc": "The key or ID of the tenant that the user logs in to.",
           "type": {
             "kind": "string"
           },
@@ -32090,7 +32153,7 @@
         {
           "name": "user_id",
           "sdk_name": "user_id",
-          "doc": "",
+          "doc": "The key or ID of the user who logs in.",
           "type": {
             "kind": "string"
           },
@@ -32128,7 +32191,14 @@
         "approval_flow",
         "operation_approval",
         "approval_management"
-      ]
+      ],
+      "value_docs": {
+        "user_management": "Shows the users of a tenant, and changes their roles.",
+        "audit_log": "Shows the audit log of a tenant.",
+        "approval_flow": "Users ask for a role with it, which makes an access request.",
+        "operation_approval": "Users ask with it for the approval of one operation.",
+        "approval_management": "Reviewers approve or deny the operation approvals of users with it."
+      }
     },
     {
       "name": "EnvironmentCopy",
@@ -32239,7 +32309,11 @@
       "values": [
         "fail",
         "overwrite"
-      ]
+      ],
+      "value_docs": {
+        "fail": "The copy fails if the target environment already has one of the objects.",
+        "overwrite": "An object of the source environment replaces the one that the target environment has."
+      }
     },
     {
       "name": "EnvironmentCopyScope",
@@ -32864,7 +32938,7 @@
         {
           "name": "has_decision_logs",
           "sdk_name": "has_decision_logs",
-          "doc": "",
+          "doc": "Whether the environment has decision logs. It is also `false` if the API key may not read them.",
           "type": {
             "kind": "boolean"
           },
@@ -32881,7 +32955,7 @@
         {
           "name": "mau",
           "sdk_name": "mau",
-          "doc": "",
+          "doc": "How many users were active in the current calendar month.",
           "type": {
             "kind": "integer"
           },
@@ -32900,7 +32974,7 @@
         {
           "name": "policies",
           "sdk_name": "policies",
-          "doc": "",
+          "doc": "How many actions the resources have, all counted together.",
           "type": {
             "kind": "integer"
           },
@@ -32919,7 +32993,7 @@
         {
           "name": "resources",
           "sdk_name": "resources",
-          "doc": "",
+          "doc": "How many resources there are, without the built-in ones.",
           "type": {
             "kind": "integer"
           },
@@ -32938,7 +33012,7 @@
         {
           "name": "roles",
           "sdk_name": "roles",
-          "doc": "",
+          "doc": "How many roles there are, without the built-in one.",
           "type": {
             "kind": "integer"
           },
@@ -32957,7 +33031,7 @@
         {
           "name": "tenants",
           "sdk_name": "tenants",
-          "doc": "",
+          "doc": "How many tenants there are.",
           "type": {
             "kind": "integer"
           },
@@ -32976,7 +33050,7 @@
         {
           "name": "users",
           "sdk_name": "users",
-          "doc": "",
+          "doc": "How many users there are, active or not.",
           "type": {
             "kind": "integer"
           },
@@ -33277,7 +33351,7 @@
         {
           "name": "pdp_configs",
           "sdk_name": "pdp_configs",
-          "doc": "",
+          "doc": "The configurations of the PDPs of the environment, without their API keys.",
           "type": {
             "kind": "list",
             "items": {
@@ -33335,7 +33409,7 @@
         {
           "name": "stats",
           "sdk_name": "stats",
-          "doc": "",
+          "doc": "The numbers of the environment, such as those of its users and roles.",
           "type": {
             "kind": "model",
             "name": "EnvironmentStatistics"
@@ -33389,7 +33463,7 @@
         {
           "name": "additional_info",
           "sdk_name": "additional_info",
-          "doc": "",
+          "doc": "More about the error, such as the fields that exist already. Its form depends on the error, and it can be null.",
           "type": {
             "kind": "any"
           },
@@ -33406,7 +33480,7 @@
         {
           "name": "error_code",
           "sdk_name": "error_code",
-          "doc": "",
+          "doc": "The kind of the error. Use it in your code, and not the text of `message`.",
           "type": {
             "kind": "enum",
             "name": "ApiErrorCode"
@@ -33424,7 +33498,7 @@
         {
           "name": "id",
           "sdk_name": "id",
-          "doc": "",
+          "doc": "The ID of this one error. Give it to the support of Permit when you ask about it.",
           "type": {
             "kind": "string"
           },
@@ -33441,7 +33515,7 @@
         {
           "name": "message",
           "sdk_name": "message",
-          "doc": "",
+          "doc": "What went wrong, for people to read. It can be empty.",
           "type": {
             "kind": "string"
           },
@@ -33458,7 +33532,7 @@
         {
           "name": "support_link",
           "sdk_name": "support_link",
-          "doc": "",
+          "doc": "The URL of a page where you get help. It can be null.",
           "type": {
             "kind": "string"
           },
@@ -33479,7 +33553,7 @@
         {
           "name": "title",
           "sdk_name": "title",
-          "doc": "",
+          "doc": "The error in a few words.",
           "type": {
             "kind": "string"
           },
@@ -33847,7 +33921,7 @@
         {
           "name": "key",
           "sdk_name": "key",
-          "doc": "",
+          "doc": "The key of the role, such as `editor`.",
           "type": {
             "kind": "string"
           },
@@ -33864,7 +33938,7 @@
         {
           "name": "resource",
           "sdk_name": "resource",
-          "doc": "",
+          "doc": "The resource type of the object that the role is on.",
           "type": {
             "kind": "model",
             "name": "GroupRoleResource"
@@ -33882,7 +33956,7 @@
         {
           "name": "resource_instance",
           "sdk_name": "resource_instance",
-          "doc": "",
+          "doc": "The object that the role is on.",
           "type": {
             "kind": "model",
             "name": "GroupRoleResource"
@@ -33918,7 +33992,7 @@
         {
           "name": "id",
           "sdk_name": "id",
-          "doc": "",
+          "doc": "The ID of the resource type or of the object.",
           "type": {
             "kind": "uuid"
           },
@@ -33935,7 +34009,7 @@
         {
           "name": "key",
           "sdk_name": "key",
-          "doc": "",
+          "doc": "The key alone: `document` for a resource type, or `budget` for an object.",
           "type": {
             "kind": "string"
           },
@@ -33970,7 +34044,7 @@
         {
           "name": "id",
           "sdk_name": "id",
-          "doc": "",
+          "doc": "The ID of the user.",
           "type": {
             "kind": "uuid"
           },
@@ -33987,7 +34061,7 @@
         {
           "name": "key",
           "sdk_name": "key",
-          "doc": "",
+          "doc": "The key of the user, which [[users.get]] takes.",
           "type": {
             "kind": "string"
           },
@@ -34240,7 +34314,7 @@
         {
           "name": "jwks",
           "sdk_name": "jwks",
-          "doc": "...",
+          "doc": "The public keys of your identity provider. They are used only without a [[JwksConfig.url]], and stay the same when your provider changes its keys. A config needs one of the two.",
           "type": {
             "kind": "model",
             "name": "Jwks"
@@ -34275,7 +34349,7 @@
         {
           "name": "url",
           "sdk_name": "url",
-          "doc": "...",
+          "doc": "An `https` URL that returns the public keys of your identity provider, as an object with `keys`. With a URL, the keys in [[JwksConfig.jwks]] are not used. A config needs one of the two.",
           "type": {
             "kind": "string"
           },
@@ -34568,7 +34642,16 @@
         "delete",
         "head",
         "options"
-      ]
+      ],
+      "value_docs": {
+        "get": "`GET` requests.",
+        "post": "`POST` requests.",
+        "put": "`PUT` requests.",
+        "patch": "`PATCH` requests.",
+        "delete": "`DELETE` requests.",
+        "head": "`HEAD` requests.",
+        "options": "`OPTIONS` requests."
+      }
     },
     {
       "name": "MappingRuleUpdate",
@@ -34752,7 +34835,10 @@
       "doc": "A value of `url_type`.",
       "values": [
         "regex"
-      ]
+      ],
+      "value_docs": {
+        "regex": "The URL of the rule is a regular expression, which has to match from the start of the URL. End it with `$` to match the whole URL."
+      }
     },
     {
       "name": "MemberAccessLevel",
@@ -34774,7 +34860,13 @@
         "write",
         "read",
         "no_access"
-      ]
+      ],
+      "value_docs": {
+        "admin": "Also gives access to others and takes it away, such as with members and API keys.",
+        "write": "Reads, creates, changes and deletes, but does not give access to others.",
+        "read": "Only reads.",
+        "no_access": "No access at all."
+      }
     },
     {
       "name": "MissingUserPolicy",
@@ -34794,7 +34886,12 @@
         "fail",
         "ignore",
         "create"
-      ]
+      ],
+      "value_docs": {
+        "fail": "The call fails if a user does not exist, and assigns nothing.",
+        "ignore": "Skips the assignments whose user does not exist.",
+        "create": "Creates the users that do not exist, and assigns the roles to them."
+      }
     },
     {
       "name": "ObjectPermissions",
@@ -35364,7 +35461,7 @@
         {
           "name": "type",
           "sdk_name": "type",
-          "doc": "",
+          "doc": "Always `operation_approval`: a user asks for the approval of one operation.",
           "type": {
             "kind": "enum",
             "name": "RequestType"
@@ -35628,7 +35725,7 @@
         {
           "name": "type",
           "sdk_name": "type",
-          "doc": "",
+          "doc": "Always `operation_approval`: a user asks for the approval of one operation.",
           "type": {
             "kind": "enum",
             "name": "RequestType"
@@ -35809,7 +35906,7 @@
         {
           "name": "id",
           "sdk_name": "id",
-          "doc": "",
+          "doc": "The ID of the configuration, which [[pdps.refreshPdp]] takes.",
           "type": {
             "kind": "uuid"
           },
@@ -35845,7 +35942,7 @@
         {
           "name": "name",
           "sdk_name": "name",
-          "doc": "",
+          "doc": "The name of the configuration, for people to read. It can be null.",
           "type": {
             "kind": "string"
           },
@@ -35862,7 +35959,7 @@
         {
           "name": "num_shards",
           "sdk_name": "num_shards",
-          "doc": "",
+          "doc": "Into how many shards the data of the PDP is split, at least 2. Null if it is not split.",
           "type": {
             "kind": "integer"
           },
@@ -36046,7 +36143,7 @@
         {
           "name": "id",
           "sdk_name": "id",
-          "doc": "Unique id of the elements_config",
+          "doc": "Unique id of the role",
           "type": {
             "kind": "uuid"
           },
@@ -36063,7 +36160,7 @@
         {
           "name": "key",
           "sdk_name": "key",
-          "doc": "A URL-friendly name of the elements_config (i.e: slug). You will be able to query later using this key instead of the id (UUID) of the elements_config.",
+          "doc": "A URL-friendly name of the role (i.e: slug). You will be able to query later using this key instead of the id (UUID) of the role.",
           "type": {
             "kind": "string"
           },
@@ -36080,7 +36177,7 @@
         {
           "name": "name",
           "sdk_name": "name",
-          "doc": "",
+          "doc": "The name of the role that has the level.",
           "type": {
             "kind": "string"
           },
@@ -39070,7 +39167,13 @@
         "unreadable",
         "portability",
         "too_large"
-      ]
+      ],
+      "value_docs": {
+        "opa_check": "OPA, the policy engine, refuses the policy that the conditions give.",
+        "unreadable": "Permit cannot read the stored conditions of the set or of one of its parents.",
+        "portability": "The conditions give a policy that not every PDP can load.",
+        "too_large": "The conditions of the set and of its parents are too large together."
+      }
     },
     {
       "name": "RequestStatus",
@@ -39098,7 +39201,13 @@
         "approved",
         "denied",
         "canceled"
-      ]
+      ],
+      "value_docs": {
+        "pending": "Nobody has approved, denied or canceled the request yet.",
+        "approved": "A reviewer approved the request. The user of an access request then has the role.",
+        "denied": "A reviewer denied the request.",
+        "canceled": "The user who made the request took it back."
+      }
     },
     {
       "name": "RequestType",
@@ -39120,7 +39229,11 @@
       "values": [
         "access_request",
         "operation_approval"
-      ]
+      ],
+      "value_docs": {
+        "access_request": "A user asks for a role.",
+        "operation_approval": "A user asks for the approval of one operation."
+      }
     },
     {
       "name": "Resource",
@@ -39358,7 +39471,7 @@
         {
           "name": "actions",
           "sdk_name": "actions",
-          "doc": "",
+          "doc": "The keys of the actions in the group, such as `read`. If you leave it out, the group has none.",
           "type": {
             "kind": "list",
             "items": {
@@ -39472,7 +39585,7 @@
         {
           "name": "actions",
           "sdk_name": "actions",
-          "doc": "",
+          "doc": "The keys of the actions in the group, such as `read`.",
           "type": {
             "kind": "list",
             "items": {
@@ -39702,7 +39815,7 @@
         {
           "name": "actions",
           "sdk_name": "actions",
-          "doc": "",
+          "doc": "The keys of all actions that the group is to have, such as `read`. If you leave it out, the actions stay as they are. An empty list removes all of them.",
           "type": {
             "kind": "list",
             "items": {
@@ -40134,7 +40247,7 @@
         {
           "name": "type",
           "sdk_name": "type",
-          "doc": "The type of the attribute, we currently support: `bool`, `number` (ints, floats), `time` (a timestamp), `string`, and `json`.",
+          "doc": "The type of the attribute, we currently support: `bool`, `number` (ints, floats), `time` (a timestamp), `string`, `array`, `json`, `object`, and `object_array` (a list of objects).",
           "type": {
             "kind": "enum",
             "name": "AttributeType"
@@ -40347,7 +40460,7 @@
         {
           "name": "type",
           "sdk_name": "type",
-          "doc": "The type of the attribute, we currently support: `bool`, `number` (ints, floats), `time` (a timestamp), `string`, and `json`.",
+          "doc": "The type of the attribute, we currently support: `bool`, `number` (ints, floats), `time` (a timestamp), `string`, `array`, `json`, `object`, and `object_array` (a list of objects).",
           "type": {
             "kind": "enum",
             "name": "AttributeType"
@@ -40418,7 +40531,7 @@
         {
           "name": "type",
           "sdk_name": "type",
-          "doc": "The type of the attribute, we currently support: `bool`, `number` (ints, floats), `time` (a timestamp), `string`, and `json`.",
+          "doc": "The type of the attribute, we currently support: `bool`, `number` (ints, floats), `time` (a timestamp), `string`, `array`, `json`, `object`, and `object_array` (a list of objects).",
           "type": {
             "kind": "enum",
             "name": "AttributeType"
@@ -40458,7 +40571,7 @@
         {
           "name": "actions",
           "sdk_name": "actions",
-          "doc": "Each entry has the key of an action, such as `read`, and its definition.\n\nA actions definition block, typically contained within a resource type definition block. The actions represents the ways you can interact with a protected resource.",
+          "doc": "Each entry has the key of an action, such as `read`, and its definition.\n\nAn actions definition block, typically contained within a resource type definition block. The actions represent the ways you can interact with a protected resource.",
           "type": {
             "kind": "map",
             "values": {
@@ -41435,7 +41548,7 @@
         {
           "name": "action_groups",
           "sdk_name": "action_groups",
-          "doc": "",
+          "doc": "The key of each action group of the resource, with the keys of its actions. Empty if there is no group.",
           "type": {
             "kind": "map",
             "values": {
@@ -41458,7 +41571,7 @@
         {
           "name": "actions",
           "sdk_name": "actions",
-          "doc": "A actions definition block, typically contained within a resource type definition block. The actions represents the ways you can interact with a protected resource.",
+          "doc": "An actions definition block, typically contained within a resource type definition block. The actions represent the ways you can interact with a protected resource.",
           "type": {
             "kind": "map",
             "values": {
@@ -41757,7 +41870,7 @@
         {
           "name": "actions",
           "sdk_name": "actions",
-          "doc": "Each entry has the key of an action, such as `read`, and its definition.\n\nA actions definition block, typically contained within a resource type definition block. The actions represents the ways you can interact with a protected resource.",
+          "doc": "Each entry has the key of an action, such as `read`, and its definition.\n\nAn actions definition block, typically contained within a resource type definition block. The actions represent the ways you can interact with a protected resource.",
           "type": {
             "kind": "map",
             "values": {
@@ -42000,7 +42113,7 @@
         {
           "name": "granted_to",
           "sdk_name": "granted_to",
-          "doc": "Derived role that inherit will be applied on this role",
+          "doc": "The rules that give this role to users who have another role on a related resource instance.",
           "type": {
             "kind": "model",
             "name": "DerivedRoleBlockEdit"
@@ -42246,7 +42359,7 @@
         {
           "name": "granted_to",
           "sdk_name": "granted_to",
-          "doc": "Derived role that inherit will be applied on this role",
+          "doc": "The rules that give this role to users who have another role on a related resource instance.",
           "type": {
             "kind": "model",
             "name": "DerivedRoleBlockRead"
@@ -42495,7 +42608,7 @@
         {
           "name": "granted_to",
           "sdk_name": "granted_to",
-          "doc": "Derived role that inherit will be applied on this role",
+          "doc": "The rules that give this role to users who have another role on a related resource instance.",
           "type": {
             "kind": "model",
             "name": "DerivedRoleBlockEdit"
@@ -42568,7 +42681,7 @@
         {
           "name": "actions",
           "sdk_name": "actions",
-          "doc": "Each entry has the key of an action, such as `read`, and its definition.\n\nA actions definition block, typically contained within a resource type definition block. The actions represents the ways you can interact with a protected resource.",
+          "doc": "Each entry has the key of an action, such as `read`, and its definition.\n\nAn actions definition block, typically contained within a resource type definition block. The actions represent the ways you can interact with a protected resource.",
           "type": {
             "kind": "map",
             "values": {
@@ -42755,7 +42868,7 @@
         {
           "name": "resource_instance",
           "sdk_name": "resource_instance",
-          "doc": "the resource instance the role is associated with (accepts either the resource instance id or key using this format resource_type:resource_instance)The resource instance will be implicitly created if the tenant parameter is specified and the resource instance does not exist.",
+          "doc": "the resource instance the role is associated with (accepts either the resource instance id or key using this format resource_type:resource_instance). The resource instance will be implicitly created if the tenant parameter is specified and the resource instance does not exist.",
           "type": {
             "kind": "string"
           },
@@ -42930,7 +43043,7 @@
         {
           "name": "resource_instance",
           "sdk_name": "resource_instance",
-          "doc": "",
+          "doc": "The object that the role is on. Null for a role in the tenant.",
           "type": {
             "kind": "model",
             "name": "RoleAssignmentResourceInstance"
@@ -43356,7 +43469,7 @@
         {
           "name": "attributes",
           "sdk_name": "attributes",
-          "doc": "",
+          "doc": "The attributes of the object, by name.",
           "type": {
             "kind": "map",
             "values": {
@@ -43376,7 +43489,7 @@
         {
           "name": "id",
           "sdk_name": "id",
-          "doc": "",
+          "doc": "The ID of the resource instance.",
           "type": {
             "kind": "uuid"
           },
@@ -43393,7 +43506,7 @@
         {
           "name": "key",
           "sdk_name": "key",
-          "doc": "",
+          "doc": "The key of the object without its type, such as `budget`.",
           "type": {
             "kind": "string"
           },
@@ -43410,7 +43523,7 @@
         {
           "name": "resource",
           "sdk_name": "resource",
-          "doc": "",
+          "doc": "The key of the resource type of the object, such as `document`.",
           "type": {
             "kind": "string"
           },
@@ -43445,7 +43558,7 @@
         {
           "name": "id",
           "sdk_name": "id",
-          "doc": "",
+          "doc": "The ID of the role.",
           "type": {
             "kind": "uuid"
           },
@@ -43462,7 +43575,7 @@
         {
           "name": "key",
           "sdk_name": "key",
-          "doc": "",
+          "doc": "The key of the role, such as `editor`.",
           "type": {
             "kind": "string"
           },
@@ -43479,7 +43592,7 @@
         {
           "name": "name",
           "sdk_name": "name",
-          "doc": "",
+          "doc": "The name of the role, for people to read.",
           "type": {
             "kind": "string"
           },
@@ -43496,7 +43609,7 @@
         {
           "name": "permissions",
           "sdk_name": "permissions",
-          "doc": "",
+          "doc": "What the role allows, each with its resource, such as `document:read`. It can be null.",
           "type": {
             "kind": "list",
             "items": {
@@ -43534,7 +43647,7 @@
         {
           "name": "attributes",
           "sdk_name": "attributes",
-          "doc": "",
+          "doc": "The attributes of the tenant, by name.",
           "type": {
             "kind": "map",
             "values": {
@@ -43554,7 +43667,7 @@
         {
           "name": "id",
           "sdk_name": "id",
-          "doc": "",
+          "doc": "The ID of the tenant.",
           "type": {
             "kind": "uuid"
           },
@@ -43571,7 +43684,7 @@
         {
           "name": "key",
           "sdk_name": "key",
-          "doc": "",
+          "doc": "The key of the tenant, which [[tenants.get]] takes.",
           "type": {
             "kind": "string"
           },
@@ -43588,7 +43701,7 @@
         {
           "name": "name",
           "sdk_name": "name",
-          "doc": "",
+          "doc": "The name of the tenant, for people to read.",
           "type": {
             "kind": "string"
           },
@@ -43623,7 +43736,7 @@
         {
           "name": "attributes",
           "sdk_name": "attributes",
-          "doc": "",
+          "doc": "The attributes of the user, by name.",
           "type": {
             "kind": "map",
             "values": {
@@ -43643,7 +43756,7 @@
         {
           "name": "email",
           "sdk_name": "email",
-          "doc": "",
+          "doc": "The email of the user. Null if Permit does not have one.",
           "type": {
             "kind": "string"
           },
@@ -43660,7 +43773,7 @@
         {
           "name": "first_name",
           "sdk_name": "first_name",
-          "doc": "",
+          "doc": "The first name of the user. Null if Permit does not have one.",
           "type": {
             "kind": "string"
           },
@@ -43677,7 +43790,7 @@
         {
           "name": "id",
           "sdk_name": "id",
-          "doc": "",
+          "doc": "The ID of the user.",
           "type": {
             "kind": "uuid"
           },
@@ -43694,7 +43807,7 @@
         {
           "name": "key",
           "sdk_name": "key",
-          "doc": "",
+          "doc": "The key of the user, which [[users.get]] takes.",
           "type": {
             "kind": "string"
           },
@@ -43711,7 +43824,7 @@
         {
           "name": "last_name",
           "sdk_name": "last_name",
-          "doc": "",
+          "doc": "The last name of the user. Null if Permit does not have one.",
           "type": {
             "kind": "string"
           },
@@ -43807,7 +43920,7 @@
         {
           "name": "granted_to",
           "sdk_name": "granted_to",
-          "doc": "Derived role that inherit will be applied on this role",
+          "doc": "The rules that give this role to users who have another role on a related resource instance.",
           "type": {
             "kind": "model",
             "name": "DerivedRoleBlockEdit"
@@ -43940,7 +44053,7 @@
         {
           "name": "granted_to",
           "sdk_name": "granted_to",
-          "doc": "Derived role that inherit will be applied on this role",
+          "doc": "The rules that give this role to users who have another role on a related resource instance.",
           "type": {
             "kind": "model",
             "name": "DerivedRoleBlockEdit"
@@ -44092,7 +44205,7 @@
         {
           "name": "granted_to",
           "sdk_name": "granted_to",
-          "doc": "Derived role that inherit will be applied on this role",
+          "doc": "The rules that give this role to users who have another role on a related resource instance.",
           "type": {
             "kind": "model",
             "name": "DerivedRoleBlockEdit"
@@ -44201,7 +44314,7 @@
         {
           "name": "created",
           "sdk_name": "created",
-          "doc": "",
+          "doc": "The keys of the roles that are new: `editor` for a role in the tenants, and `document#editor` for a role of a resource.",
           "type": {
             "kind": "list",
             "items": {
@@ -44221,7 +44334,7 @@
         {
           "name": "updated",
           "sdk_name": "updated",
-          "doc": "",
+          "doc": "The keys of the roles that existed already and were replaced, in the same form as in [[RoleCreateBulkOperationResult.created]].",
           "type": {
             "kind": "list",
             "items": {
@@ -44454,7 +44567,7 @@
         {
           "name": "granted_to",
           "sdk_name": "granted_to",
-          "doc": "A derived role definition block, typically contained within a role definition. The derived role is a role that is derived from the role definition.",
+          "doc": "The rules that give this role to users who have another role on a related resource instance.",
           "type": {
             "kind": "model",
             "name": "DerivedRoleBlockRead"
@@ -44669,7 +44782,7 @@
         {
           "name": "granted_to",
           "sdk_name": "granted_to",
-          "doc": "Derived role that inherit will be applied on this role",
+          "doc": "The rules that give this role to users who have another role on a related resource instance.",
           "type": {
             "kind": "model",
             "name": "DerivedRoleBlockEdit"
@@ -44741,7 +44854,12 @@
         "startswith",
         "endswith",
         "contains"
-      ]
+      ],
+      "value_docs": {
+        "startswith": "The value starts with the searched text.",
+        "endswith": "The value ends with the searched text.",
+        "contains": "The searched text is anywhere in the value. The API uses this if the operator is left out."
+      }
     },
     {
       "name": "TaskResultEnvironmentRead",
@@ -44943,7 +45061,13 @@
         "success",
         "failure",
         "cancelled"
-      ]
+      ],
+      "value_docs": {
+        "processing": "The task waits or runs. Ask again later.",
+        "success": "The task is done, and `result` has what it made.",
+        "failure": "The task failed. `error` says why.",
+        "cancelled": "The task was stopped before its end."
+      }
     },
     {
       "name": "TenantCheckResult",
@@ -44981,7 +45105,7 @@
         {
           "name": "tenant",
           "sdk_name": "tenant",
-          "doc": "",
+          "doc": "The tenant that the decision is for.",
           "type": {
             "kind": "model",
             "name": "TenantDetails"
@@ -45628,7 +45752,7 @@
         {
           "name": "user",
           "sdk_name": "user",
-          "doc": "",
+          "doc": "Who sends the request to the URL.",
           "type": {
             "kind": "model",
             "name": "User"
@@ -46520,7 +46644,11 @@
       "values": [
         "pending",
         "approved"
-      ]
+      ],
+      "value_docs": {
+        "pending": "The invite was not approved yet.",
+        "approved": "The invite was approved. Creating an invite with this status does not create the user: use [[userInvites.approve]]."
+      }
     },
     {
       "name": "UserInviteUpdate",
@@ -46800,7 +46928,7 @@
         {
           "name": "user",
           "sdk_name": "user",
-          "doc": "",
+          "doc": "The user whose permissions the PDP lists.",
           "type": {
             "kind": "model",
             "name": "User"
@@ -46843,7 +46971,7 @@
         {
           "name": "associated_tenants",
           "sdk_name": "associated_tenants",
-          "doc": "",
+          "doc": "The tenants of the user, also those where the user has no role, each with the roles in it. In the results of [[tenants.listTenantUsers]], it is that tenant alone.",
           "type": {
             "kind": "list",
             "items": {
@@ -47220,7 +47348,7 @@
         {
           "name": "resource_instance",
           "sdk_name": "resource_instance",
-          "doc": "the resource instance the role is associated with (accepts either the resource instance id or key using this format resource_type:resource_instance)The resource instance will be implicitly created if the tenant parameter is specified and the resource instance does not exist.",
+          "doc": "the resource instance the role is associated with (accepts either the resource instance id or key using this format resource_type:resource_instance). The resource instance will be implicitly created if the tenant parameter is specified and the resource instance does not exist.",
           "type": {
             "kind": "string"
           },
@@ -47367,7 +47495,11 @@
       "values": [
         "active",
         "pending"
-      ]
+      ],
+      "value_docs": {
+        "active": "The user has signed in.",
+        "pending": "The user has not signed in yet. A user who is added to a tenant starts with this status."
+      }
     },
     {
       "name": "UserTenantsQuery",
@@ -47410,7 +47542,7 @@
         {
           "name": "user",
           "sdk_name": "user",
-          "doc": "",
+          "doc": "The user whose tenants the PDP lists.",
           "type": {
             "kind": "model",
             "name": "User"
@@ -47676,7 +47808,7 @@
         {
           "name": "type",
           "sdk_name": "type",
-          "doc": "",
+          "doc": "What the webhook is for. It is `elements` for the webhook of an Elements configuration.",
           "type": {
             "kind": "enum",
             "name": "WebhookType"
@@ -47744,7 +47876,11 @@
       "values": [
         "elements",
         "pdp_sync_error"
-      ]
+      ],
+      "value_docs": {
+        "elements": "Permit calls it with the events of a component of Permit Elements.",
+        "pdp_sync_error": "An older type, for errors in the sync of a PDP. A new webhook cannot have it."
+      }
     },
     {
       "name": "WebhookUpdate",

@@ -15,25 +15,31 @@ final readonly class ResourceInstanceSummary extends Model
 {
     protected const array HIDDEN = ['attributes'];
 
-    /**
-     * @internal
-     *
-     * @param string $key A unique identifier by which Permit will identify the resource instance
-     *     for permission checks. You will later pass this identifier to the `permit.check()` API. A
-     *     key can be anything: for example the resource db id, a url slug, a UUID or anything else
-     *     as long as it's unique on your end. The resource instance key must be url-friendly.
-     * @param string $resource The *key* of the resource (type) of this resource instance. For
-     *     example: if this resource instance is the annual budget document, the key of the resource
-     *     might be `document`.
-     * @param string $tenant The *key* of the tenant that this resource belongs to, used to enforce
-     *     tenant boundaries in multi-tenant apps.
-     * @param array<array-key, mixed> $attributes Arbitrary resource attributes that will be used to
-     *     enforce attribute-based access control policies.
-     */
+    /** @internal */
     public function __construct(
+        /**
+         * A unique identifier by which Permit will identify the resource instance for permission
+         * checks. You will later pass this identifier to the `permit.check()` API. A key can be
+         * anything: for example the resource db id, a url slug, a UUID or anything else as long as
+         * it's unique on your end. The resource instance key must be url-friendly.
+         */
         public string $key,
+        /**
+         * The *key* of the resource (type) of this resource instance. For example: if this resource
+         * instance is the annual budget document, the key of the resource might be `document`.
+         */
         public string $resource,
+        /**
+         * The *key* of the tenant that this resource belongs to, used to enforce tenant boundaries
+         * in multi-tenant apps.
+         */
         public string $tenant,
+        /**
+         * Arbitrary resource attributes that will be used to enforce attribute-based access control
+         * policies.
+         *
+         * @var array<array-key, mixed>
+         */
         #[\SensitiveParameter]
         public array $attributes,
     ) {}

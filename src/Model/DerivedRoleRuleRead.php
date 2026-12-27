@@ -12,30 +12,21 @@ use Permit\Model;
 /** Returned by {@see \Permit\Service\ResourceRolesService::createRoleDerivation()}. */
 final readonly class DerivedRoleRuleRead extends Model
 {
-    /**
-     * @internal
-     *
-     * @param string $linkedByRelation The relation key that needs to exist between the resource and
-     *     the related resource.
-     * @param string $onResource The resource key that needs to exist on the related role (from the
-     *     relation).
-     * @param string $relationId The relation id that needs to exist between the resource and the
-     *     related resource.
-     * @param string $resourceId The resource id that needs to exist on the related role (from the
-     *     relation).
-     * @param string $role The role key that needs to exist on the related resource (from the
-     *     relation).
-     * @param string $roleId The role id that needs to exist on the related resource (from the
-     *     relation).
-     * @param RoleDerivationSettings|null $settings The settings of the derived role rule.
-     */
+    /** @internal */
     public function __construct(
+        /** The relation key that needs to exist between the resource and the related resource. */
         public string $linkedByRelation,
+        /** The resource key that needs to exist on the related role (from the relation). */
         public string $onResource,
+        /** The relation id that needs to exist between the resource and the related resource. */
         public string $relationId,
+        /** The resource id that needs to exist on the related role (from the relation). */
         public string $resourceId,
+        /** The role key that needs to exist on the related resource (from the relation). */
         public string $role,
+        /** The role id that needs to exist on the related resource (from the relation). */
         public string $roleId,
+        /** The settings of the derived role rule. */
         public ?RoleDerivationSettings $settings,
     ) {}
 

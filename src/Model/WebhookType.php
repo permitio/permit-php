@@ -14,6 +14,9 @@ namespace Permit\Model;
  */
 enum WebhookType: string
 {
+    /** Permit calls it with the events of a component of Permit Elements. */
     case Elements = 'elements';
+
+    /** An older type, for errors in the sync of a PDP. A new webhook cannot have it. */
     case PdpSyncError = 'pdp_sync_error';
 }

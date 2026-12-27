@@ -13,7 +13,12 @@ namespace Permit\Model;
  */
 enum AuthMechanism: string
 {
+    /** The secret is a token, sent as a bearer token in the `Authorization` header. */
     case Bearer = 'Bearer';
+
+    /** The secret is a user name and a password, sent with HTTP basic authentication. */
     case Basic = 'Basic';
+
+    /** The secret is an object of header names and values, which are added to the request. */
     case Headers = 'Headers';
 }

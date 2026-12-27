@@ -18,19 +18,19 @@ use Permit\Model;
  */
 final readonly class PolicyGuardScopeRead extends Model
 {
-    /**
-     * @internal
-     *
-     * @param string $id Unique id of the ScopeConfig.
-     * @param string $key The unique key of the policy guard scope.
-     * @param string $organizationId Unique id of the organization that the ScopeConfig belongs to.
-     * @param list<PolicyGuardScopeDetail> $policyGuardScopeDetails List of projects that this
-     *     policy guard is assigned to.
-     */
+    /** @internal */
     public function __construct(
+        /** Unique id of the ScopeConfig. */
         public string $id,
+        /** The unique key of the policy guard scope. */
         public string $key,
+        /** Unique id of the organization that the ScopeConfig belongs to. */
         public string $organizationId,
+        /**
+         * List of projects that this policy guard is assigned to.
+         *
+         * @var list<PolicyGuardScopeDetail>
+         */
         public array $policyGuardScopeDetails,
     ) {}
 

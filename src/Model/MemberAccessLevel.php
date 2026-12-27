@@ -13,8 +13,15 @@ namespace Permit\Model;
  */
 enum MemberAccessLevel: string
 {
+    /** Also gives access to others and takes it away, such as with members and API keys. */
     case Admin = 'admin';
+
+    /** Reads, creates, changes and deletes, but does not give access to others. */
     case Write = 'write';
+
+    /** Only reads. */
     case Read = 'read';
+
+    /** No access at all. */
     case NoAccess = 'no_access';
 }

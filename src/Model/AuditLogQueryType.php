@@ -9,8 +9,23 @@ namespace Permit\Model;
 /** Sent by {@see \Permit\Service\AuditLogsService::list()}. */
 enum AuditLogQueryType: string
 {
+    /**
+     * Permission checks, one at a time or in bulk. The API lists these if the filter is left out.
+     */
     case Check = 'check';
+
+    /**
+     * Queries for the permissions of a user, as {@see \Permit\Permit::getUserPermissions()} sends
+     * them.
+     */
     case GetUserPermissions = 'get_user_permissions';
+
+    /**
+     * Queries for the users who may do an action, as {@see \Permit\Permit::getAuthorizedUsers()}
+     * sends them.
+     */
     case GetAuthorizedUsers = 'get_authorized_users';
+
+    /** Queries of every type. */
     case None = 'none';
 }

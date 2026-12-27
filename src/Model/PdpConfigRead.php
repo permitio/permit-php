@@ -15,24 +15,28 @@ use Permit\Model;
  */
 final readonly class PdpConfigRead extends Model
 {
-    /**
-     * @internal
-     *
-     * @param string $environmentId Unique id of the environment that the pdp_config belongs to.
-     * @param string $organizationId Unique id of the organization that the pdp_config belongs to.
-     * @param string $projectId Unique id of the project that the pdp_config belongs to.
-     * @param bool $debugAuditLogs Whether debug audit logs are enabled or not.
-     * @param string|null $minPdpVersion The minimum image version of PDP that can connect to this
-     *     config.
-     */
+    /** @internal */
     public function __construct(
+        /** Unique id of the environment that the pdp_config belongs to. */
         public string $environmentId,
+        /**
+         * The ID of the configuration, which {@see \Permit\Service\PdpsService::refreshPdp()}
+         * takes.
+         */
         public string $id,
+        /** Unique id of the organization that the pdp_config belongs to. */
         public string $organizationId,
+        /** Unique id of the project that the pdp_config belongs to. */
         public string $projectId,
+        /** Whether debug audit logs are enabled or not. */
         public bool $debugAuditLogs,
+        /** The minimum image version of PDP that can connect to this config. */
         public ?string $minPdpVersion,
+        /** The name of the configuration, for people to read. It can be null. */
         public ?string $name,
+        /**
+         * Into how many shards the data of the PDP is split, at least 2. Null if it is not split.
+         */
         public ?int $numShards,
     ) {}
 

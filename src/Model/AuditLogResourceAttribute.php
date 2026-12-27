@@ -12,13 +12,15 @@ use Permit\Model;
 /** A part of {@see AuditLogResource}. */
 final readonly class AuditLogResourceAttribute extends Model
 {
-    /**
-     * @internal
-     *
-     * @param value-of<AttributeType>|string $type
-     */
+    /** @internal */
     public function __construct(
+        /** The key of the attribute, such as `department`. */
         public string $key,
+        /**
+         * Which kind of value the attribute holds.
+         *
+         * @var value-of<AttributeType>|string
+         */
         public string $type,
     ) {}
 

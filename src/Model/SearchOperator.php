@@ -9,7 +9,14 @@ namespace Permit\Model;
 /** Sent by {@see \Permit\Service\UsersService::list()}. */
 enum SearchOperator: string
 {
+    /** The value starts with the searched text. */
     case Startswith = 'startswith';
+
+    /** The value ends with the searched text. */
     case Endswith = 'endswith';
+
+    /**
+     * The searched text is anywhere in the value. The API uses this if the operator is left out.
+     */
     case Contains = 'contains';
 }

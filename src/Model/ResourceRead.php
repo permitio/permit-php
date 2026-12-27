@@ -17,60 +17,81 @@ use Permit\Model;
  */
 final readonly class ResourceRead extends Model
 {
-    /**
-     * @internal
-     *
-     * @param \DateTimeImmutable $createdAt Date and time when the resource was created (ISO_8601
-     *     format).
-     * @param string $environmentId Unique id of the environment that the resource belongs to.
-     * @param string $id Unique id of the resource.
-     * @param string $key A URL-friendly name of the resource (i.e: slug). You will be able to query
-     *     later using this key instead of the id (UUID) of the resource.
-     * @param string $name The name of the resource.
-     * @param string $organizationId Unique id of the organization that the resource belongs to.
-     * @param string $projectId Unique id of the project that the resource belongs to.
-     * @param \DateTimeImmutable $updatedAt Date and time when the resource was last
-     *     updated/modified (ISO_8601 format).
-     * @param array<array-key, list<string>> $actionGroups PHP turns a name such as "12" into the
-     *     integer 12, so cast a name with `(string)`.
-     * @param array<array-key, ActionBlockRead> $actions A actions definition block, typically
-     *     contained within a resource type definition block. The actions represents the ways you
-     *     can interact with a protected resource. PHP turns a name such as "12" into the integer
-     *     12, so cast a name with `(string)`.
-     * @param array<array-key, AttributeBlockRead>|null $attributes Attributes that each resource of
-     *     this type defines, and can be used in your ABAC policies. PHP turns a name such as "12"
-     *     into the integer 12, so cast a name with `(string)`.
-     * @param string|null $description An optional longer description of what this resource
-     *     represents in your system.
-     * @param array<array-key, RelationBlockRead> $relations A relations definition block, typically
-     *     contained within a resource type definition block. The relations represents the ways you
-     *     can interact with a protected resource. PHP turns a name such as "12" into the integer
-     *     12, so cast a name with `(string)`.
-     * @param array<array-key, ResourceRoleRead>|null $roles Roles defined on this resource. The key
-     *     is the role name, and the value contains the role properties such as granted permissions,
-     *     etc. PHP turns a name such as "12" into the integer 12, so cast a name with `(string)`.
-     * @param array<array-key, mixed>|null $typeAttributes Optional dictionary of key-value pairs
-     *     that can be used to store arbitrary metadata about this resource. To filter a list by
-     *     them, see {@see \Permit\Service\ResourcesService::list()}.
-     * @param string|null $urn The [URN](https://en.wikipedia.org/wiki/Uniform_Resource_Name)
-     *     (Uniform Resource Name) of the resource.
-     */
+    /** @internal */
     public function __construct(
+        /** Date and time when the resource was created (ISO_8601 format). */
         public \DateTimeImmutable $createdAt,
+        /** Unique id of the environment that the resource belongs to. */
         public string $environmentId,
+        /** Unique id of the resource. */
         public string $id,
+        /**
+         * A URL-friendly name of the resource (i.e: slug). You will be able to query later using
+         * this key instead of the id (UUID) of the resource.
+         */
         public string $key,
+        /** The name of the resource. */
         public string $name,
+        /** Unique id of the organization that the resource belongs to. */
         public string $organizationId,
+        /** Unique id of the project that the resource belongs to. */
         public string $projectId,
+        /** Date and time when the resource was last updated/modified (ISO_8601 format). */
         public \DateTimeImmutable $updatedAt,
+        /**
+         * The key of each action group of the resource, with the keys of its actions. Empty if
+         * there is no group. PHP turns a name such as "12" into the integer 12, so cast a name with
+         * `(string)`.
+         *
+         * @var array<array-key, list<string>>
+         */
         public array $actionGroups,
+        /**
+         * An actions definition block, typically contained within a resource type definition block.
+         * The actions represent the ways you can interact with a protected resource. PHP turns a
+         * name such as "12" into the integer 12, so cast a name with `(string)`.
+         *
+         * @var array<array-key, ActionBlockRead>
+         */
         public array $actions,
+        /**
+         * Attributes that each resource of this type defines, and can be used in your ABAC
+         * policies. PHP turns a name such as "12" into the integer 12, so cast a name with
+         * `(string)`.
+         *
+         * @var array<array-key, AttributeBlockRead>|null
+         */
         public ?array $attributes,
+        /** An optional longer description of what this resource represents in your system. */
         public ?string $description,
+        /**
+         * A relations definition block, typically contained within a resource type definition
+         * block. The relations represents the ways you can interact with a protected resource. PHP
+         * turns a name such as "12" into the integer 12, so cast a name with `(string)`.
+         *
+         * @var array<array-key, RelationBlockRead>
+         */
         public array $relations,
+        /**
+         * Roles defined on this resource. The key is the role name, and the value contains the role
+         * properties such as granted permissions, etc. PHP turns a name such as "12" into the
+         * integer 12, so cast a name with `(string)`.
+         *
+         * @var array<array-key, ResourceRoleRead>|null
+         */
         public ?array $roles,
+        /**
+         * Optional dictionary of key-value pairs that can be used to store arbitrary metadata about
+         * this resource. To filter a list by them, see
+         * {@see \Permit\Service\ResourcesService::list()}.
+         *
+         * @var array<array-key, mixed>|null
+         */
         public ?array $typeAttributes,
+        /**
+         * The [URN](https://en.wikipedia.org/wiki/Uniform_Resource_Name) (Uniform Resource Name) of
+         * the resource.
+         */
         public ?string $urn,
     ) {}
 

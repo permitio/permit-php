@@ -18,7 +18,7 @@ final readonly class UserRoleCreate extends Model
      *     key).
      * @param string|NotSet $resourceInstance The resource instance the role is associated with
      *     (accepts either the resource instance id or key using this format
-     *     resource_type:resource_instance)The resource instance will be implicitly created if the
+     *     resource_type:resource_instance). The resource instance will be implicitly created if the
      *     tenant parameter is specified and the resource instance does not exist.
      * @param string|NotSet $tenant The tenant the role is associated with (accepts either the
      *     tenant id or the tenant key).

@@ -16,12 +16,9 @@ use Permit\Model;
  */
 final readonly class PolicyGuardScopeDetail extends Model
 {
-    /**
-     * @internal
-     *
-     * @param string $projectId Unique id of the project that the ScopeConfig belongs to.
-     */
+    /** @internal */
     public function __construct(
+        /** Unique id of the project that the ScopeConfig belongs to. */
         public string $projectId,
     ) {}
 

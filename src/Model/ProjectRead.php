@@ -19,35 +19,35 @@ final readonly class ProjectRead extends Model
 {
     protected const array HIDDEN = ['settings'];
 
-    /**
-     * @internal
-     *
-     * @param \DateTimeImmutable $createdAt Date and time when the project was created (ISO_8601
-     *     format).
-     * @param string $id Unique id of the project.
-     * @param string $key A URL-friendly name of the project (i.e: slug). You will be able to query
-     *     later using this key instead of the id (UUID) of the project.
-     * @param string $name The name of the project.
-     * @param string $organizationId Unique id of the organization that the project belongs to.
-     * @param \DateTimeImmutable $updatedAt Date and time when the project was last updated/modified
-     *     (ISO_8601 format).
-     * @param string|null $activePolicyRepoId The id of the policy repo to use for this project.
-     * @param string|null $description A longer description outlining the project objectives.
-     * @param array<array-key, mixed>|null $settings The settings for this project.
-     * @param string|null $urnNamespace Optional namespace for URNs. If empty, URNs will be
-     *     generated from project key.
-     */
+    /** @internal */
     public function __construct(
+        /** Date and time when the project was created (ISO_8601 format). */
         public \DateTimeImmutable $createdAt,
+        /** Unique id of the project. */
         public string $id,
+        /**
+         * A URL-friendly name of the project (i.e: slug). You will be able to query later using
+         * this key instead of the id (UUID) of the project.
+         */
         public string $key,
+        /** The name of the project. */
         public string $name,
+        /** Unique id of the organization that the project belongs to. */
         public string $organizationId,
+        /** Date and time when the project was last updated/modified (ISO_8601 format). */
         public \DateTimeImmutable $updatedAt,
+        /** The id of the policy repo to use for this project. */
         public ?string $activePolicyRepoId,
+        /** A longer description outlining the project objectives. */
         public ?string $description,
+        /**
+         * The settings for this project.
+         *
+         * @var array<array-key, mixed>|null
+         */
         #[\SensitiveParameter]
         public ?array $settings,
+        /** Optional namespace for URNs. If empty, URNs will be generated from project key. */
         public ?string $urnNamespace,
     ) {}
 

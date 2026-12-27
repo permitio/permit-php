@@ -12,30 +12,25 @@ use Permit\Model;
 /** Returned by {@see \Permit\Service\RoleAssignmentsService::listDetailed()}. */
 final readonly class RoleAssignmentDetailedRead extends Model
 {
-    /**
-     * @internal
-     *
-     * @param \DateTimeImmutable $createdAt Date and time when the role assignment was created
-     *     (ISO_8601 format).
-     * @param string $environmentId Unique id of the environment that the role assignment belongs
-     *     to.
-     * @param string $id Unique id of the role assignment.
-     * @param string $organizationId Unique id of the organization that the role assignment belongs
-     *     to.
-     * @param string $projectId Unique id of the project that the role assignment belongs to.
-     * @param RoleAssignmentRole $role The role that is assigned.
-     * @param RoleAssignmentTenant $tenant The tenant the role is associated with.
-     * @param RoleAssignmentUser $user The user the role is assigned to.
-     */
+    /** @internal */
     public function __construct(
+        /** Date and time when the role assignment was created (ISO_8601 format). */
         public \DateTimeImmutable $createdAt,
+        /** Unique id of the environment that the role assignment belongs to. */
         public string $environmentId,
+        /** Unique id of the role assignment. */
         public string $id,
+        /** Unique id of the organization that the role assignment belongs to. */
         public string $organizationId,
+        /** Unique id of the project that the role assignment belongs to. */
         public string $projectId,
+        /** The role that is assigned. */
         public RoleAssignmentRole $role,
+        /** The tenant the role is associated with. */
         public RoleAssignmentTenant $tenant,
+        /** The user the role is assigned to. */
         public RoleAssignmentUser $user,
+        /** The object that the role is on. Null for a role in the tenant. */
         public ?RoleAssignmentResourceInstance $resourceInstance,
     ) {}
 

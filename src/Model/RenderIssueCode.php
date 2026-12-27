@@ -13,8 +13,15 @@ namespace Permit\Model;
  */
 enum RenderIssueCode: string
 {
+    /** OPA, the policy engine, refuses the policy that the conditions give. */
     case OpaCheck = 'opa_check';
+
+    /** Permit cannot read the stored conditions of the set or of one of its parents. */
     case Unreadable = 'unreadable';
+
+    /** The conditions give a policy that not every PDP can load. */
     case Portability = 'portability';
+
+    /** The conditions of the set and of its parents are too large together. */
     case TooLarge = 'too_large';
 }

@@ -21,47 +21,55 @@ final readonly class ElementsConfigRead extends Model
 {
     protected const array HIDDEN = ['settings'];
 
-    /**
-     * @internal
-     *
-     * @param \DateTimeImmutable $createdAt Date and time when the elements_config was created
-     *     (ISO_8601 format).
-     * @param value-of<ElementsType>|string $elementsType The type of the elements interface, e.g:
-     *     user management.
-     * @param string $environmentId Unique id of the environment that the elements_config belongs
-     *     to.
-     * @param string $id Unique id of the elements_config.
-     * @param string $key A URL-friendly name of the elements_config (i.e: slug). You will be able
-     *     to query later using this key instead of the id (UUID) of the elements_config.
-     * @param string $name The name of the elements_config.
-     * @param string $organizationId Unique id of the organization that the elements_config belongs
-     *     to.
-     * @param string $projectId Unique id of the project that the elements_config belongs to.
-     * @param array<array-key, list<PermissionLevelRoleRead>> $rolesToLevels Obj with levels as keys
-     *     and role ids as values. PHP turns a name such as "12" into the integer 12, so cast a name
-     *     with `(string)`.
-     * @param array<array-key, mixed> $settings Obj with the options of the elements interface, e.g:
-     *     primary color.
-     * @param \DateTimeImmutable $updatedAt Date and time when the elements_config was last
-     *     updated/modified (ISO_8601 format).
-     * @param bool $emailNotifications Whether to send email notifications to users using your Email
-     *     Provider you set.
-     */
+    /** @internal */
     public function __construct(
+        /** Date and time when the elements_config was created (ISO_8601 format). */
         public \DateTimeImmutable $createdAt,
+        /**
+         * The type of the elements interface, e.g: user management.
+         *
+         * @var value-of<ElementsType>|string
+         */
         public string $elementsType,
+        /** Unique id of the environment that the elements_config belongs to. */
         public string $environmentId,
+        /** Unique id of the elements_config. */
         public string $id,
+        /** `false` until a user loads the component for the first time. */
         public bool $isActive,
+        /**
+         * A URL-friendly name of the elements_config (i.e: slug). You will be able to query later
+         * using this key instead of the id (UUID) of the elements_config.
+         */
         public string $key,
+        /** The name of the elements_config. */
         public string $name,
+        /** Unique id of the organization that the elements_config belongs to. */
         public string $organizationId,
+        /** Unique id of the project that the elements_config belongs to. */
         public string $projectId,
+        /**
+         * Obj with levels as keys and role ids as values. PHP turns a name such as "12" into the
+         * integer 12, so cast a name with `(string)`.
+         *
+         * @var array<array-key, list<PermissionLevelRoleRead>>
+         */
         public array $rolesToLevels,
+        /**
+         * Obj with the options of the elements interface, e.g: primary color.
+         *
+         * @var array<array-key, mixed>
+         */
         #[\SensitiveParameter]
         public array $settings,
+        /** Date and time when the elements_config was last updated/modified (ISO_8601 format). */
         public \DateTimeImmutable $updatedAt,
+        /** Whether to send email notifications to users using your Email Provider you set. */
         public bool $emailNotifications,
+        /**
+         * What Permit calls with the events of the component. Null if there is no webhook. It never
+         * has the bearer token.
+         */
         public ?WebhookRead $webhook,
     ) {}
 

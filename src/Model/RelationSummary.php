@@ -12,18 +12,16 @@ use Permit\Model;
 /** A part of {@see RelationshipTupleDetailedRead}. */
 final readonly class RelationSummary extends Model
 {
-    /**
-     * @internal
-     *
-     * @param string $key A URL-friendly name of the relation (i.e: slug). You will be able to query
-     *     later using this key instead of the id (UUID) of the relation.
-     * @param string $name The name of the relation.
-     * @param string|null $description An optional longer description of what this relation
-     *     represents in your system.
-     */
+    /** @internal */
     public function __construct(
+        /**
+         * A URL-friendly name of the relation (i.e: slug). You will be able to query later using
+         * this key instead of the id (UUID) of the relation.
+         */
         public string $key,
+        /** The name of the relation. */
         public string $name,
+        /** An optional longer description of what this relation represents in your system. */
         public ?string $description,
     ) {}
 

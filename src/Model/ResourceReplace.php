@@ -16,8 +16,8 @@ final readonly class ResourceReplace extends Model
     /**
      * @param string $name The name of the resource.
      * @param array<array-key, ActionBlockEditable> $actions Each entry has the key of an action,
-     *     such as `read`, and its definition. A actions definition block, typically contained
-     *     within a resource type definition block. The actions represents the ways you can interact
+     *     such as `read`, and its definition. An actions definition block, typically contained
+     *     within a resource type definition block. The actions represent the ways you can interact
      *     with a protected resource.
      * @param array<array-key, AttributeBlockEditable>|NotSet $attributes Attributes that each
      *     resource of this type defines, and can be used in your ABAC policies.
