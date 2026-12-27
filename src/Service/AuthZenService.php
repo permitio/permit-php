@@ -115,8 +115,8 @@ final readonly class AuthZenService
      * @param string $subjectType The type of the subjects, such as `user`
      * @param string $action The name of the action, such as `read`
      * @param AuthZenResource $resource One object or a whole type, with its tenant
-     * @param array<string, mixed> $context What the policy can read. It is merged with the context
-     *     of the client, and wins.
+     * @param array<string, mixed> $context What the PDP can read. It is merged with the context of
+     *     the client, and wins. Your own policy code cannot read it here.
      * @return list<AuthZenSubject>
      * @throws \InvalidArgumentException If a text is blank, or JSON has no form for a value
      * @throws UnexpectedResponseException If the reply is not a list of subjects
@@ -161,8 +161,8 @@ final readonly class AuthZenService
      * @param AuthZenSubject $subject The user who has a role on the objects
      * @param string $action The name of the action, which AuthZEN requires
      * @param string $resourceType The key of the resource type, such as `document`
-     * @param array<string, mixed> $context What the policy can read. It is merged with the context
-     *     of the client, and wins.
+     * @param array<string, mixed> $context What the PDP can read. It is merged with the context of
+     *     the client, and wins. Your own policy code cannot read it here.
      * @return list<AuthZenResource>
      * @throws \InvalidArgumentException If a text is blank, the type has a colon, or JSON has no
      *     form for a value
@@ -202,8 +202,8 @@ final readonly class AuthZenService
      *
      * @param AuthZenSubject $subject The user who has the roles
      * @param AuthZenResource $resource One object, or a whole type
-     * @param array<string, mixed> $context What the policy can read. It is merged with the context
-     *     of the client, and wins.
+     * @param array<string, mixed> $context What the PDP can read. It is merged with the context of
+     *     the client, and wins. Your own policy code cannot read it here.
      * @return list<string> The actions, each with its resource type, such as `document:read`. An
      *     evaluation takes only the part after the colon.
      * @throws \InvalidArgumentException If JSON has no form for a value
