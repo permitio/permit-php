@@ -32311,7 +32311,7 @@
         "overwrite"
       ],
       "value_docs": {
-        "fail": "The copy fails if the target environment already has one of the objects.",
+        "fail": "The copy changes nothing and fails if it finds a conflict. A role that both environments have is not a conflict by itself: it can get more permissions, see [[environments.copy]].",
         "overwrite": "An object of the source environment replaces the one that the target environment has."
       }
     },
@@ -46080,7 +46080,7 @@
         {
           "name": "status",
           "sdk_name": "status",
-          "doc": "Whether the user has signed in or not",
+          "doc": "The status of the user in the tenant. It does not change when the user signs in.",
           "type": {
             "kind": "enum",
             "name": "UserStatus"
@@ -47497,8 +47497,8 @@
         "pending"
       ],
       "value_docs": {
-        "active": "The user has signed in.",
-        "pending": "The user has not signed in yet. A user who is added to a tenant starts with this status."
+        "active": "A reply can have this status for a user who has not signed in, so do not use it to find that out.",
+        "pending": "The status of a user who is added to a tenant. It stays after the user signs in."
       }
     },
     {

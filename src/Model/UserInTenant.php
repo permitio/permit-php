@@ -21,7 +21,7 @@ final readonly class UserInTenant extends Model
          */
         public array $roles,
         /**
-         * Whether the user has signed in or not.
+         * The status of the user in the tenant. It does not change when the user signs in.
          *
          * @var value-of<UserStatus>|string
          */

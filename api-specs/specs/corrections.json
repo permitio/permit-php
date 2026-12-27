@@ -641,6 +641,19 @@
       ]
     },
     {
+      "id": "user-tenant-status-text",
+      "spec": "control-plane",
+      "ticket": "PER-16342",
+      "reason": "The text says that the status shows a sign-in. It does not change with one.",
+      "changes": [
+        {
+          "path": "/components/schemas/UserInTenant/properties/status/description",
+          "expect": "Whether the user has signed in or not",
+          "value": "The status of the user in the tenant. It does not change when the user signs in."
+        }
+      ]
+    },
+    {
       "id": "role-assignment-status",
       "spec": "control-plane",
       "ticket": "PER-16342",

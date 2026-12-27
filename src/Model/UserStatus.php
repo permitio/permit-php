@@ -12,9 +12,12 @@ namespace Permit\Model;
  */
 enum UserStatus: string
 {
-    /** The user has signed in. */
+    /**
+     * A reply can have this status for a user who has not signed in, so do not use it to find that
+     * out.
+     */
     case Active = 'active';
 
-    /** The user has not signed in yet. A user who is added to a tenant starts with this status. */
+    /** The status of a user who is added to a tenant. It stays after the user signs in. */
     case Pending = 'pending';
 }
