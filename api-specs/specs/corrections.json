@@ -521,6 +521,62 @@
       ]
     },
     {
+      "id": "pdp-refresh-text",
+      "spec": "control-plane",
+      "ticket": "PER-16342",
+      "reason": "The texts name parts that a user of the API does not see.",
+      "changes": [
+        {
+          "path": "/components/schemas/PDPDataRefreshRequest/properties/reason/description",
+          "expect": "Optional human-readable reason for the refresh, propagated to the OPAL DataUpdate and visible in PDP/OPAL logs.",
+          "value": "An optional reason for the refresh, for people to read. The logs of the PDP show it."
+        },
+        {
+          "path": "/components/schemas/PDPDataRefreshRequest/properties/shard_id/description",
+          "expect": "For sharded PDPs, target only this shard. When omitted, the refresh targets the PDP's main topic (all shards).",
+          "value": "The shard to refresh, for a PDP whose data is split into shards. Without it, all shards are refreshed."
+        },
+        {
+          "path": "/components/schemas/PDPDataRefreshResponse/properties/update_id/description",
+          "expect": "The id of this refresh. It is injected as the X-Permit-Update-Id header on every entry for correlation, and is the OPAL DataUpdate id of a refresh of one PDP. A refresh of several PDPs is published as one DataUpdate per PDP, each with only that PDP's entry and an id of its own (in OPAL logs and the relay's tracked messages), derived from this id and the PDP's topic; the backend's 'Manual data refresh ... goes out as one update per PDP' log lines list each PDP's update id. Because the refresh is a full-data reload (dst_path=\"\"), the PDP confirms it by advancing PDPInstance.current_data_date once the new bundle is fetched and saved (most_recent_data_fetch_id is only set for scoped/delta updates).",
+          "value": "The ID of this refresh. A refresh of several PDPs sends an update with an ID of its own to each one."
+        }
+      ]
+    },
+    {
+      "id": "policy-guard-text",
+      "spec": "control-plane",
+      "ticket": "PER-16342",
+      "reason": "The texts call a scope or a rule by a name that the API does not have.",
+      "changes": [
+        {
+          "path": "/components/schemas/PolicyGuardRuleRead/properties/id/description",
+          "expect": "Unique id of the ScopeConfig",
+          "value": "Unique id of the policy guard rule"
+        },
+        {
+          "path": "/components/schemas/PolicyGuardRuleRead/properties/organization_id/description",
+          "expect": "Unique id of the organization that the ScopeConfig belongs to.",
+          "value": "Unique id of the organization that the policy guard rule belongs to."
+        },
+        {
+          "path": "/components/schemas/PolicyGuardScopeDetail/properties/project_id/description",
+          "expect": "Unique id of the project that the ScopeConfig belongs to.",
+          "value": "Unique id of the project that the policy guard scope is assigned to."
+        },
+        {
+          "path": "/components/schemas/PolicyGuardScopeRead/properties/id/description",
+          "expect": "Unique id of the ScopeConfig",
+          "value": "Unique id of the policy guard scope"
+        },
+        {
+          "path": "/components/schemas/PolicyGuardScopeRead/properties/organization_id/description",
+          "expect": "Unique id of the organization that the ScopeConfig belongs to.",
+          "value": "Unique id of the organization that the policy guard scope belongs to."
+        }
+      ]
+    },
+    {
       "id": "role-assignment-status",
       "spec": "control-plane",
       "ticket": "PER-16342",

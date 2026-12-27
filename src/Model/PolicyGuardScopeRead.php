@@ -20,11 +20,11 @@ final readonly class PolicyGuardScopeRead extends Model
 {
     /** @internal */
     public function __construct(
-        /** Unique id of the ScopeConfig. */
+        /** Unique id of the policy guard scope. */
         public string $id,
         /** The unique key of the policy guard scope. */
         public string $key,
-        /** Unique id of the organization that the ScopeConfig belongs to. */
+        /** Unique id of the organization that the policy guard scope belongs to. */
         public string $organizationId,
         /**
          * List of projects that this policy guard is assigned to.

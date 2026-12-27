@@ -20,14 +20,14 @@ final readonly class PolicyGuardRuleRead extends Model
     public function __construct(
         /** The key of the action. */
         public string $actionKey,
-        /** Unique id of the ScopeConfig. */
+        /** Unique id of the policy guard rule. */
         public string $id,
         /**
          * If True, the permission will be allowed for the role in the policy guard across all
          * projectswithin the policy scope, and the permission will be locked from further editing.
          */
         public bool $isAllowed,
-        /** Unique id of the organization that the ScopeConfig belongs to. */
+        /** Unique id of the organization that the policy guard rule belongs to. */
         public string $organizationId,
         /** The key of the resource. */
         public string $resourceKey,

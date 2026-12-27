@@ -18,7 +18,7 @@ final readonly class PolicyGuardScopeDetail extends Model
 {
     /** @internal */
     public function __construct(
-        /** Unique id of the project that the ScopeConfig belongs to. */
+        /** Unique id of the project that the policy guard scope is assigned to. */
         public string $projectId,
     ) {}
 

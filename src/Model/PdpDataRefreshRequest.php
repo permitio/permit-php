@@ -16,10 +16,10 @@ use Permit\NotSet;
 final readonly class PdpDataRefreshRequest extends Model
 {
     /**
-     * @param string|NotSet $reason Optional human-readable reason for the refresh, propagated to
-     *     the OPAL DataUpdate and visible in PDP/OPAL logs.
-     * @param int|NotSet $shardId For sharded PDPs, target only this shard. When omitted, the
-     *     refresh targets the PDP's main topic (all shards).
+     * @param string|NotSet $reason An optional reason for the refresh, for people to read. The logs
+     *     of the PDP show it.
+     * @param int|NotSet $shardId The shard to refresh, for a PDP whose data is split into shards.
+     *     Without it, all shards are refreshed.
      */
     public function __construct(
         public string|NotSet $reason = NotSet::Value,

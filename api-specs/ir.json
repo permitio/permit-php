@@ -36031,7 +36031,7 @@
         {
           "name": "reason",
           "sdk_name": "reason",
-          "doc": "Optional human-readable reason for the refresh, propagated to the OPAL DataUpdate and visible in PDP/OPAL logs.",
+          "doc": "An optional reason for the refresh, for people to read. The logs of the PDP show it.",
           "type": {
             "kind": "string"
           },
@@ -36050,7 +36050,7 @@
         {
           "name": "shard_id",
           "sdk_name": "shard_id",
-          "doc": "For sharded PDPs, target only this shard. When omitted, the refresh targets the PDP's main topic (all shards).",
+          "doc": "The shard to refresh, for a PDP whose data is split into shards. Without it, all shards are refreshed.",
           "type": {
             "kind": "integer"
           },
@@ -36108,7 +36108,7 @@
         {
           "name": "update_id",
           "sdk_name": "update_id",
-          "doc": "The id of this refresh. It is injected as the X-Permit-Update-Id header on every entry for correlation, and is the OPAL DataUpdate id of a refresh of one PDP. A refresh of several PDPs is published as one DataUpdate per PDP, each with only that PDP's entry and an id of its own (in OPAL logs and the relay's tracked messages), derived from this id and the PDP's topic; the backend's 'Manual data refresh ... goes out as one update per PDP' log lines list each PDP's update id. Because the refresh is a full-data reload (dst_path=\"\"), the PDP confirms it by advancing PDPInstance.current_data_date once the new bundle is fetched and saved (most_recent_data_fetch_id is only set for scoped/delta updates).",
+          "doc": "The ID of this refresh. A refresh of several PDPs sends an update with an ID of its own to each one.",
           "type": {
             "kind": "uuid"
           },
@@ -36573,7 +36573,7 @@
         {
           "name": "id",
           "sdk_name": "id",
-          "doc": "Unique id of the ScopeConfig",
+          "doc": "Unique id of the policy guard rule",
           "type": {
             "kind": "uuid"
           },
@@ -36607,7 +36607,7 @@
         {
           "name": "organization_id",
           "sdk_name": "organization_id",
-          "doc": "Unique id of the organization that the ScopeConfig belongs to.",
+          "doc": "Unique id of the organization that the policy guard rule belongs to.",
           "type": {
             "kind": "uuid"
           },
@@ -36825,7 +36825,7 @@
         {
           "name": "project_id",
           "sdk_name": "project_id",
-          "doc": "Unique id of the project that the ScopeConfig belongs to.",
+          "doc": "Unique id of the project that the policy guard scope is assigned to.",
           "type": {
             "kind": "uuid"
           },
@@ -36901,7 +36901,7 @@
         {
           "name": "id",
           "sdk_name": "id",
-          "doc": "Unique id of the ScopeConfig",
+          "doc": "Unique id of the policy guard scope",
           "type": {
             "kind": "uuid"
           },
@@ -36935,7 +36935,7 @@
         {
           "name": "organization_id",
           "sdk_name": "organization_id",
-          "doc": "Unique id of the organization that the ScopeConfig belongs to.",
+          "doc": "Unique id of the organization that the policy guard scope belongs to.",
           "type": {
             "kind": "uuid"
           },
