@@ -287,7 +287,8 @@ final readonly class UsersService
      * Creates users, as {@see UsersService::create()} does. If the call fails with an error of the
      * API, for example because one user exists already, it creates none of them.
      *
-     * @param list<UserCreate> $users The users, at least one
+     * @param list<UserCreate> $users The users, at least one. The API limits how many one call
+     *     takes, see <https://docs.permit.io/how-to/bulk-operations#bulk-limits>.
      * @throws ConflictException If there is already a user with one of the keys, or a role
      *     assignment names a resource instance that is in another tenant
      * @throws ForbiddenException If there are more users than the API allows in one call, or the
@@ -306,7 +307,8 @@ final readonly class UsersService
      * {@see UsersService::sync()} does. Fields that a definition leaves out stay as they are, and
      * no role is removed. If the call fails with an error of the API, it changes nothing.
      *
-     * @param list<UserCreate> $users The users, at least one, each key once
+     * @param list<UserCreate> $users The users, at least one, each key once. The API limits how
+     *     many one call takes, see <https://docs.permit.io/how-to/bulk-operations#bulk-limits>.
      * @throws ConflictException If a role assignment names a resource instance that is in another
      *     tenant
      * @throws ForbiddenException If there are more users or role assignments than the API allows in
@@ -324,7 +326,8 @@ final readonly class UsersService
      * Deletes users with everything that belongs to them, such as their role assignments. Users
      * that do not exist are skipped, and the API does not say which or how many those were.
      *
-     * @param list<string> $users The keys or IDs of the users, at least one
+     * @param list<string> $users The keys or IDs of the users, at least one. The API limits how
+     *     many one call takes, see <https://docs.permit.io/how-to/bulk-operations#bulk-limits>.
      * @throws ForbiddenException If there are more users than the API allows in one call, or the
      *     API key may not delete users
      * @throws PermitException If the call fails

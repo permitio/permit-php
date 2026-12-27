@@ -230,7 +230,8 @@ final readonly class RoleAssignmentsService
      *
      * @param list<RoleAssignmentCreate> $assignments The assignments, at least one. One on a
      *     resource instance that does not exist needs the key of a tenant, because the API does not
-     *     take an ID here.
+     *     take an ID here. The API limits how many one call takes, see
+     *     <https://docs.permit.io/how-to/bulk-operations#bulk-limits>.
      * @param MissingUserPolicy|string $missingUsers Whether to fail, to skip the assignment or to
      *     create the user
      * @return BulkRoleAssignmentReport How many assignments are new
@@ -267,7 +268,8 @@ final readonly class RoleAssignmentsService
      * The client sends the request again after a server error or a lost reply. The report then does
      * not count what an earlier request removed.
      *
-     * @param list<RoleAssignmentRemove> $assignments The assignments, at least one
+     * @param list<RoleAssignmentRemove> $assignments The assignments, at least one. The API limits
+     *     how many one call takes, see <https://docs.permit.io/how-to/bulk-operations#bulk-limits>.
      * @return BulkRoleUnassignmentReport How many assignments were removed
      * @throws ForbiddenException If there are more assignments than the API allows in one call, or
      *     the API key may not remove roles

@@ -29,9 +29,11 @@ final readonly class UserInTenant extends Model
         /** The tenant key which the user is associated with. */
         public string $tenant,
         /**
-         * Empty, also for a user who has such roles, unless a list of users asks for them with
-         * `include_resource_instance_roles`. {@see \Permit\Service\RoleAssignmentsService::list()}
-         * with the user as the filter returns all roles of a user.
+         * Empty, also for a user who has such roles, unless you ask
+         * {@see \Permit\Service\UsersService::list()} or
+         * {@see \Permit\Service\TenantsService::listTenantUsers()} for them.
+         * {@see \Permit\Service\RoleAssignmentsService::list()} with the user as the filter returns
+         * all roles of a user.
          *
          * @var list<UserResourceInstanceRole>
          */

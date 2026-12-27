@@ -279,7 +279,7 @@
     "TenantObj.name": "The name of the tenant, for people to read. It can be null.",
     "TenantObj.updated_at": "Date and time when the tenant was last changed.",
     "UserCreate.role_assignments": "An assignment on a resource instance that does not exist needs the key of a tenant. The API does not take an ID of the tenant here, and answers with status 400 if there is no tenant.",
-    "UserInTenant.resource_instance_roles": "Empty, also for a user who has such roles, unless a list of users asks for them with `include_resource_instance_roles`. [[roleAssignments.list]] with the user as the filter returns all roles of a user.",
+    "UserInTenant.resource_instance_roles": "Empty, also for a user who has such roles, unless you ask [[users.list]] or [[tenants.listTenantUsers]] for them. [[roleAssignments.list]] with the user as the filter returns all roles of a user.",
     "UserInviteStatus.approved": "The invite was approved. Creating an invite with this status does not create the user: use [[userInvites.approve]].",
     "UserInviteStatus.pending": "The invite was not approved yet.",
     "UserLoginRequestInput.tenant_id": "The key or ID of the tenant that the user logs in to.",

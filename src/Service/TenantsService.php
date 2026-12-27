@@ -246,7 +246,8 @@ final readonly class TenantsService
      * Creates tenants in one call. If the call fails with an error of the API, for example because
      * one tenant exists already, it creates none of them.
      *
-     * @param list<TenantCreate> $tenants The tenants, at least one
+     * @param list<TenantCreate> $tenants The tenants, at least one. The API limits how many one
+     *     call takes, see <https://docs.permit.io/how-to/bulk-operations#bulk-limits>.
      * @throws ConflictException If there is already a tenant with one of the keys
      * @throws ForbiddenException If there are more tenants than the API allows in one call, or the
      *     API key may not create tenants
@@ -266,7 +267,9 @@ final readonly class TenantsService
      * The client sends the request again after a server error or a lost reply. The call can then
      * throw a {@see NotFoundException} although an earlier request deleted the tenants.
      *
-     * @param list<string> $tenants The keys or IDs of the tenants, at least one, each tenant once
+     * @param list<string> $tenants The keys or IDs of the tenants, at least one, each tenant once.
+     *     The API limits how many one call takes, see
+     *     <https://docs.permit.io/how-to/bulk-operations#bulk-limits>.
      * @throws ForbiddenException If there are more tenants than the API allows in one call, or the
      *     API key may not delete tenants
      * @throws NotFoundException If one of the tenants does not exist
