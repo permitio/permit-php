@@ -21,8 +21,9 @@ final readonly class DerivedRoleRuleCreate extends Model
      *     the related resource.
      * @param RoleDerivationSettings|NotSet $settings
      *     {@see \Permit\Service\ResourceRolesService::createRoleDerivation()} does not keep these
-     *     settings. Give them with the rule in the `granted_to` of a role, as
-     *     {@see DerivedRoleBlockEdit} says. The settings of the derived role rule.
+     *     settings. Give them with the rule in {@see ResourceRoleCreate::$grantedTo} or
+     *     {@see ResourceRoleUpdate::$grantedTo}, as {@see DerivedRoleBlockEdit} says. The settings
+     *     of the derived role rule.
      */
     public function __construct(
         public string $role,

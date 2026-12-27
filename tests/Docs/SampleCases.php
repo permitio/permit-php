@@ -6,12 +6,24 @@ namespace Permit\Tests\Docs;
 
 use Permit\Tests\Support\StubServer;
 
-/** Every PHP sample of the README and of the pages in docs/, with what it has to do. */
+/**
+ * Every PHP sample of the README, of the pages in docs/ and of the comments in src/, with what it
+ * has to do.
+ */
 final class SampleCases
 {
     private const string USERS = '/v2/facts/p/e/users';
 
-    /** @return array<string, list<SampleCase>> By page and heading */
+    /** Says which exception ended the program, and that nothing went on after it. */
+    private const string HANDLER = 'set_exception_handler(static function (\Throwable $e): void {'
+        . ' echo $e::class; exit(0); });';
+
+    /** A client whose PDP cannot be reached. */
+    private const string UNREACHABLE = self::HANDLER . ' $permit = new \Permit\Permit('
+        . 'pdpUrl: "http://127.0.0.1:1", options: new \Permit\ClientOptions('
+        . 'retry: \Permit\RetryPolicy::none()));';
+
+    /** @return array<string, list<SampleCase>> By page and heading, or by class and method */
     public static function all(): array
     {
         return [
@@ -21,6 +33,8 @@ final class SampleCases
             ...self::settings(),
             ...self::frameworks(),
             ...self::contributing(),
+            ...self::decisionsInComments(),
+            ...self::callsInComments(),
         ];
     }
 
@@ -369,6 +383,100 @@ final class SampleCases
                     . '$users->delete("a b");',
                 imports: 'namespace App; ' . implode(' ', $imports[0]),
             )],
+        ];
+    }
+
+    /** @return array<string, list<SampleCase>> */
+    private static function decisionsInComments(): array
+    {
+        $report = '"resource":{"type":"document","key":"report-7",'
+            . '"tenant":"acme","context":{"tenant":"acme"}}';
+        $may = "Alice may read the report\n";
+        $failed = 'Permit\Exception\ConnectionException';
+        $bulk = static fn(bool ...$allow): Exchange => Exchange::of('POST /allowed/bulk', [
+            'allow' => array_map(static fn(bool $one): array => ['allow' => $one], $allow),
+        ]);
+        $evaluation = static fn(bool $allow): Exchange => Exchange::of(
+            'POST /access/v1/evaluation',
+            ['decision' => $allow],
+            '{"subject":{"type":"user","id":"alice"},"action":{"name":"read"},'
+                . '"resource":{"type":"document","id":"report-7",'
+                . '"properties":{"tenant":"acme"}}}',
+        );
+        $both = 'echo json_encode([$mayRead, $mayDelete]);';
+        $keys = 'echo json_encode(array_column($visible, "id"));';
+        $log = ' ini_set("error_log", __DIR__ . "/error.log");';
+        $logged = 'echo json_encode([$allowed, is_file(__DIR__ . "/error.log")]);';
+
+        return [
+            'src: Permit' => [
+                new SampleCase([self::decision(true)], "Allowed\n", before: ''),
+                new SampleCase([self::decision(false)], "Denied\n", before: ''),
+                new SampleCase(
+                    output: $failed,
+                    before: self::HANDLER . ' putenv("PERMIT_PDP_URL=http://127.0.0.1:1");',
+                ),
+            ],
+            'src: Permit::check()' => [
+                new SampleCase(
+                    [self::decision(true, '{"user":{"key":"alice"},"action":"read",' . $report . '}')],
+                    $may,
+                ),
+                new SampleCase([self::decision(false)]),
+                new SampleCase(output: $failed, before: self::UNREACHABLE),
+            ],
+            'src: Permit::bulkCheck()' => [
+                new SampleCase([$bulk(true, false)], '[true,false]', after: $both),
+                new SampleCase([$bulk(false, false)], '[false,false]', after: $both),
+                new SampleCase(output: $failed, before: self::UNREACHABLE, after: $both),
+            ],
+            'src: Permit::filterObjects()' => [
+                new SampleCase([$bulk(true, false)], '["report-7"]', after: $keys),
+                new SampleCase([$bulk(false, false)], '[]', after: $keys),
+                new SampleCase(output: $failed, before: self::UNREACHABLE, after: $keys),
+            ],
+            'src: Service\AuthZenService::evaluation()' => [
+                new SampleCase([$evaluation(true)], $may),
+                new SampleCase([$evaluation(false)]),
+                new SampleCase(output: $failed, before: self::UNREACHABLE),
+            ],
+            'src: Exception\PermitException' => [
+                new SampleCase([self::decision(true)], '[true,false]', after: $logged),
+                new SampleCase([self::decision(false)], '[false,false]', after: $logged),
+                new SampleCase(
+                    output: '[false,true]',
+                    before: self::UNREACHABLE . $log,
+                    after: $logged,
+                ),
+            ],
+        ];
+    }
+
+    /** @return array<string, list<SampleCase>> */
+    private static function callsInComments(): array
+    {
+        $people = [['key' => 'alice'], ['key' => 'bob']];
+        $sync = 'PUT ' . self::USERS . '/alice';
+        $alice = '{"email":"alice@example.com","key":"alice"}';
+
+        return [
+            'src: Service\UsersService::list()' => [new SampleCase(
+                [Exchange::of('GET ' . self::USERS . '?role=viewer&page=1&per_page=50', $people)],
+                "2 of 2\nalice\nbob\n",
+            )],
+            'src: Service\UsersService::all()' => [new SampleCase([
+                Exchange::of('GET ' . self::USERS . '?page=1&per_page=100', $people),
+                Exchange::of('GET ' . self::USERS . '?page=2&per_page=100'),
+            ], "alice\nbob\n")],
+            'src: Service\UsersService::sync()' => [
+                new SampleCase([Exchange::of($sync, [], $alice, 201)], "Created\n"),
+                new SampleCase([Exchange::of($sync, [], $alice, 200)], "Updated\n"),
+            ],
+            'src: Service\UsersService::assignRole()' => [new SampleCase([Exchange::of(
+                'POST ' . self::USERS . '/alice/roles',
+                [],
+                '{"role":"viewer","tenant":"acme"}',
+            )])],
         ];
     }
 

@@ -1132,5 +1132,5 @@ can't be reached. The last one must not give access. Search the code for `OpenAP
 `GuzzleHttp` and `permitio/permit-php`.
 
 [docs]: https://docs.permit.io/
-[reference]: https://permitio.github.io/permit-php/
+[reference]: https://permitio.github.io/permit-php/namespaces/permit.html
 [skill]: https://github.com/permitio/permit-php/blob/main/.agents/skills/permit-php-migrate/SKILL.md

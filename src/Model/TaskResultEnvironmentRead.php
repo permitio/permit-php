@@ -15,18 +15,19 @@ use Permit\Model;
  */
 final readonly class TaskResultEnvironmentRead extends Model
 {
-    /**
-     * @internal
-     *
-     * @param value-of<TaskStatus>|string $status The status of the task.
-     * @param string $taskId The unique id of the task.
-     * @param ErrorDetails|null $error The error details when the task failed.
-     * @param EnvironmentRead|null $result The result of the task when the task finished.
-     */
+    /** @internal */
     public function __construct(
+        /**
+         * The status of the task.
+         *
+         * @var value-of<TaskStatus>|string
+         */
         public string $status,
+        /** The unique id of the task. */
         public string $taskId,
+        /** The error details when the task failed. */
         public ?ErrorDetails $error,
+        /** The result of the task when the task finished. */
         public ?EnvironmentRead $result,
     ) {}
 

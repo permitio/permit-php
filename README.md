@@ -15,8 +15,8 @@ rest of your environment through the Permit API.
 The SDK needs PHP 8.3 or later in a 64-bit build, with the extensions `curl` and `json`. It is
 tested on PHP 8.3, 8.4, 8.5 and 8.6, and adds no other package to your application.
 
-The package is `permitio/permit-php`, and its first release is version 1.0.0. As soon as this
-release is on [Packagist][packagist], install it with [Composer][composer]:
+The package is [`permitio/permit-php`][packagist], and its first release is version 1.0.0. Install
+it with [Composer][composer]:
 
 ```sh
 composer require permitio/permit-php
@@ -744,4 +744,4 @@ Licensed under [Apache 2.0](LICENSE).
 [issues]: https://github.com/permitio/permit-php/issues
 [packagist]: https://packagist.org/packages/permitio/permit-php
 [pdp]: https://docs.permit.io/how-to/deploy/deploy-to-production/
-[reference]: https://permitio.github.io/permit-php/
+[reference]: https://permitio.github.io/permit-php/namespaces/permit.html

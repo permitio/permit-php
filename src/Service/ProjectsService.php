@@ -96,7 +96,7 @@ final readonly class ProjectsService
      * Changes a project. What the changes leave out stays as it is.
      *
      * @param string $project The key or ID of the project
-     * @param ProjectUpdate $changes The changes
+     * @param ProjectUpdate $changes The new values of the fields to change
      * @return ProjectRead The project after the changes
      * @throws NotFoundException If there is no such project
      * @throws PermitException If the call fails

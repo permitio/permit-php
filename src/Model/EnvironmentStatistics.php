@@ -14,12 +14,22 @@ final readonly class EnvironmentStatistics extends Model
 {
     /** @internal */
     public function __construct(
+        /**
+         * Whether the environment has decision logs. It is also `false` if the API key may not read
+         * them.
+         */
         public bool $hasDecisionLogs,
+        /** How many users were active in the current calendar month. */
         public int $mau,
+        /** How many actions the resources have, all counted together. */
         public int $policies,
+        /** How many resources there are, without the built-in ones. */
         public int $resources,
+        /** How many roles there are, without the built-in one. */
         public int $roles,
+        /** How many tenants there are. */
         public int $tenants,
+        /** How many users there are, active or not. */
         public int $users,
     ) {}
 

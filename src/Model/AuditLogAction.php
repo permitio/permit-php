@@ -14,10 +14,15 @@ final readonly class AuditLogAction extends Model
 {
     /** @internal */
     public function __construct(
+        /** Date and time when the action was created. */
         public \DateTimeImmutable $createdAt,
+        /** The ID of the action. */
         public string $id,
+        /** The key of the action, such as `read`. */
         public string $key,
+        /** Date and time when the action was last changed. */
         public \DateTimeImmutable $updatedAt,
+        /** The name of the action, for people to read. It can be null. */
         public ?string $name,
     ) {}
 

@@ -12,29 +12,94 @@ namespace Permit\Model;
  */
 enum ApiErrorCode: string
 {
+    /** The request is not valid. The message says why. */
     case InvalidInput = 'INVALID_INPUT';
+
+    /** The API could not read a valid key set for the JWKS config of the environment. */
     case InvalidJwksConfiguration = 'INVALID_JWKS_CONFIGURATION';
+
+    /** The API could not finish the request for a reason that has no code of its own. */
     case UnexpectedError = 'UNEXPECTED_ERROR';
+
+    /** There is no such object, or the API key cannot see it. */
     case NotFound = 'NOT_FOUND';
+
+    /** There is already an object with this key, or with another value that has to be unique. */
     case DuplicateEntity = 'DUPLICATE_ENTITY';
     case EmptyDecisionLogs = 'EMPTY_DECISION_LOGS';
     case MissingRequestAttribute = 'MISSING_REQUEST_ATTRIBUTE';
+
+    /** The API key may not do this, or nobody may, for example because the object is built in. */
     case ForbiddenAccess = 'FORBIDDEN_ACCESS';
+
+    /** A permission is neither an ID nor written as `document:read`. */
     case InvalidPermissionFormat = 'INVALID_PERMISSION_FORMAT';
+
+    /** A permission in the request does not exist. Create the resource and its action first. */
     case MissingPermissions = 'MISSING_PERMISSIONS';
+
+    /** A condition uses an attribute whose type this kind of condition set does not support. */
     case UnsupportedAttributeType = 'UNSUPPORTED_ATTRIBUTE_TYPE';
+
+    /** A condition uses an attribute that the resource does not have. */
     case MissingResourceAttribute = 'MISSING_RESOURCE_ATTRIBUTE';
+
+    /**
+     * Two attributes that a condition compares do not have the same type, or a relationship tuple
+     * connects objects of different tenants.
+     */
     case MismatchAttributesTypes = 'MISMATCH_ATTRIBUTES_TYPES';
+
+    /** The policy repository cannot be activated in the status that it has. */
     case InvalidPolicyRepoStatus = 'INVALID_POLICY_REPO_STATUS';
+
+    /** Permit could not send an email with the settings of your email provider. */
     case InvalidSmtpConfiguration = 'INVALID_SMTP_CONFIGURATION';
+
+    /**
+     * The request names another tenant than that of the resource instance, or names none where a
+     * new resource instance needs one.
+     */
     case MismatchResourceInstancesTenants = 'MISMATCH_RESOURCE_INSTANCES_TENANTS';
+
+    /**
+     * There are more results than the API returns for one query. Use filters, or a shorter time.
+     */
     case PaginationSizeOverreached = 'PAGINATION_SIZE_OVERREACHED';
+
+    /**
+     * The subject or the object of a relationship tuple does not have the resource type that the
+     * relation connects.
+     */
     case MismatchRelationType = 'MISMATCH_RELATION_TYPE';
+
+    /** The same operation is still running. Wait until it has ended, and try again. */
     case ConcurrentOperationDisallowed = 'CONCURRENT_OPERATION_DISALLOWED';
+
+    /** The request has no valid API key. */
     case Unauthorized = 'UNAUTHORIZED';
+
+    /**
+     * With this change, the conditions of a set would be nested too deeply for the PDP. Nothing was
+     * changed.
+     */
     case ConditionSetOverDepth = 'CONDITION_SET_OVER_DEPTH';
+
+    /**
+     * A policy guard protects the environment from this change. An admin of the organization can
+     * take the project out of the scope of the guard.
+     */
     case PolicyGuardProtected = 'POLICY_GUARD_PROTECTED';
+
+    /**
+     * The API key has no access to the environment: it is for another project or organization, or
+     * its access level is too low.
+     */
     case KeyScope = 'KEY_SCOPE';
+
+    /** Nexus PDP is not active for the environment. The support of Permit can activate it. */
     case NotProvisioned = 'NOT_PROVISIONED';
+
+    /** The environment exists, but no build of its policy is recorded yet. */
     case PolicyBuildNotRecorded = 'POLICY_BUILD_NOT_RECORDED';
 }

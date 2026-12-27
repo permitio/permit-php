@@ -14,6 +14,10 @@ final readonly class BulkRoleAssignmentReport extends Model
 {
     /** @internal */
     public function __construct(
+        /**
+         * How many role assignments are new. One that existed already does not count, nor does one
+         * that an earlier attempt of the same call created.
+         */
         public int $assignmentsCreated,
     ) {}
 

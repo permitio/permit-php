@@ -68,6 +68,18 @@ final readonly class UsersService
     /**
      * Reads one page of the users.
      *
+     * ```php
+     * use Permit\Filter\UserFilter;
+     *
+     * $page = $permit->users()->list(new UserFilter(role: 'viewer'), page: 1, perPage: 50);
+     *
+     * echo count($page), ' of ', $page->totalCount, "\n";
+     * foreach ($page as $user) {
+     *     echo $user->key, "\n";
+     * }
+     * ```
+     *
+     * @param UserFilter|null $filter Which users to list. Null lists all.
      * @param int $page The number of the page, from 1
      * @param int|null $perPage How many users a page has, up to 100. Null leaves it to the API,
      *     which then gives 30.
@@ -82,6 +94,13 @@ final readonly class UsersService
     /**
      * Returns all users that match. Only reading them sends requests, one for each page.
      *
+     * ```php
+     * foreach ($permit->users()->all() as $user) {
+     *     echo $user->key, "\n";
+     * }
+     * ```
+     *
+     * @param UserFilter|null $filter Which users to list. Null lists all.
      * @param int $page The page to start at, from 1
      * @param int|null $perPage How many users a request reads. Null and any number above 100 mean
      *     100.
@@ -169,6 +188,14 @@ final readonly class UsersService
      * attributes replace all old ones. The role assignments of the definition are added to those
      * that the user has. This never removes a role, see {@see UsersService::unassignRole()}.
      *
+     * ```php
+     * use Permit\Model\UserCreate;
+     *
+     * $result = $permit->users()->sync(new UserCreate('alice', email: 'alice@example.com'));
+     *
+     * echo $result->created ? 'Created' : 'Updated', "\n";
+     * ```
+     *
      * @param UserCreate $user The user to create or update
      * @return UserSyncResult The user after the change, and whether it is new
      * @throws ConflictException If a role assignment names a resource instance that is in another
@@ -192,6 +219,12 @@ final readonly class UsersService
      * resource instance or both. With both, a resource instance that does not exist is created in
      * the tenant, unless it is given by its ID. This call can wait, see
      * {@see UsersService::waitForSync()}.
+     *
+     * ```php
+     * use Permit\Model\UserRoleCreate;
+     *
+     * $permit->users()->assignRole('alice', new UserRoleCreate('viewer', tenant: 'acme'));
+     * ```
      *
      * @param string $user The key or ID of the user
      * @param UserRoleCreate $role The role, and where the user gets it
@@ -254,7 +287,8 @@ final readonly class UsersService
      * Creates users, as {@see UsersService::create()} does. If the call fails with an error of the
      * API, for example because one user exists already, it creates none of them.
      *
-     * @param list<UserCreate> $users The users, at least one
+     * @param list<UserCreate> $users The users, at least one. The API limits how many one call
+     *     takes, see <https://docs.permit.io/how-to/bulk-operations#bulk-limits>.
      * @throws ConflictException If there is already a user with one of the keys, or a role
      *     assignment names a resource instance that is in another tenant
      * @throws ForbiddenException If there are more users than the API allows in one call, or the
@@ -273,7 +307,8 @@ final readonly class UsersService
      * {@see UsersService::sync()} does. Fields that a definition leaves out stay as they are, and
      * no role is removed. If the call fails with an error of the API, it changes nothing.
      *
-     * @param list<UserCreate> $users The users, at least one, each key once
+     * @param list<UserCreate> $users The users, at least one, each key once. The API limits how
+     *     many one call takes, see <https://docs.permit.io/how-to/bulk-operations#bulk-limits>.
      * @throws ConflictException If a role assignment names a resource instance that is in another
      *     tenant
      * @throws ForbiddenException If there are more users or role assignments than the API allows in
@@ -291,7 +326,8 @@ final readonly class UsersService
      * Deletes users with everything that belongs to them, such as their role assignments. Users
      * that do not exist are skipped, and the API does not say which or how many those were.
      *
-     * @param list<string> $users The keys or IDs of the users, at least one
+     * @param list<string> $users The keys or IDs of the users, at least one. The API limits how
+     *     many one call takes, see <https://docs.permit.io/how-to/bulk-operations#bulk-limits>.
      * @throws ForbiddenException If there are more users than the API allows in one call, or the
      *     API key may not delete users
      * @throws PermitException If the call fails

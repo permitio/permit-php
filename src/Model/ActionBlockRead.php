@@ -15,22 +15,22 @@ final readonly class ActionBlockRead extends Model
 {
     protected const array HIDDEN = ['attributes'];
 
-    /**
-     * @internal
-     *
-     * @param string $id Unique id of the action.
-     * @param array<array-key, mixed>|null $attributes
-     * @param string|null $description Optional description string explaining what this action
-     *     represents in your system.
-     * @param string|null $key Action key.
-     * @param string|null $name A more descriptive name for the action.
-     */
+    /** @internal */
     public function __construct(
+        /** Unique id of the action. */
         public string $id,
+        /**
+         * Metadata of your own about the action, by name. Null if it has none.
+         *
+         * @var array<array-key, mixed>|null
+         */
         #[\SensitiveParameter]
         public ?array $attributes,
+        /** Optional description string explaining what this action represents in your system. */
         public ?string $description,
+        /** Action key. */
         public ?string $key,
+        /** A more descriptive name for the action. */
         public ?string $name,
     ) {}
 

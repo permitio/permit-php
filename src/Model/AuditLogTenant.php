@@ -15,18 +15,24 @@ final readonly class AuditLogTenant extends Model
 {
     protected const array HIDDEN = ['attributes'];
 
-    /**
-     * @internal
-     *
-     * @param array<array-key, mixed>|null $attributes
-     */
+    /** @internal */
     public function __construct(
+        /** Date and time when the tenant was created. */
         public \DateTimeImmutable $createdAt,
+        /** The ID of the tenant. */
         public string $id,
+        /** The key of the tenant. */
         public string $key,
+        /** Date and time when the tenant was last changed. */
         public \DateTimeImmutable $updatedAt,
+        /**
+         * The attributes of the tenant, by name. It can be null.
+         *
+         * @var array<array-key, mixed>|null
+         */
         #[\SensitiveParameter]
         public ?array $attributes,
+        /** The name of the tenant, for people to read. It can be null. */
         public ?string $name,
     ) {}
 

@@ -18,23 +18,29 @@ use Permit\Model;
  */
 final readonly class GroupWithMembers extends Model
 {
-    /**
-     * @internal
-     *
-     * @param string $groupInstanceKey The key of the group without its resource type, such as
-     *     `support`. A call takes the key alone only for a group of the type `group`. For another
-     *     type, put the type in front, such as `team:support`.
-     * @param string $groupTenant The tenant key or id that the group belongs to.
-     * @param list<string>|null $assignedRoles List of roles that are assigned to this group.
-     * @param string|null $groupResourceTypeKey The key of the resource type that the group belongs
-     *     to.
-     * @param list<string>|null $users List of user ids that are assigned to this group.
-     */
+    /** @internal */
     public function __construct(
+        /**
+         * The key of the group without its resource type, such as `support`. A call takes the key
+         * alone only for a group of the type `group`. For another type, put the type in front, such
+         * as `team:support`.
+         */
         public string $groupInstanceKey,
+        /** The tenant key or id that the group belongs to. */
         public string $groupTenant,
+        /**
+         * List of roles that are assigned to this group.
+         *
+         * @var list<string>|null
+         */
         public ?array $assignedRoles,
+        /** The key of the resource type that the group belongs to. */
         public ?string $groupResourceTypeKey,
+        /**
+         * List of user ids that are assigned to this group.
+         *
+         * @var list<string>|null
+         */
         public ?array $users,
     ) {}
 

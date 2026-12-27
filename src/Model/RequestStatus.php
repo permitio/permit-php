@@ -17,8 +17,15 @@ namespace Permit\Model;
  */
 enum RequestStatus: string
 {
+    /** Nobody has approved, denied or canceled the request yet. */
     case Pending = 'pending';
+
+    /** A reviewer approved the request. The user of an access request then has the role. */
     case Approved = 'approved';
+
+    /** A reviewer denied the request. */
     case Denied = 'denied';
+
+    /** The user who made the request took it back. */
     case Canceled = 'canceled';
 }

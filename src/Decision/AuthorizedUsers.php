@@ -10,17 +10,20 @@ use Permit\Model;
 /** The users who may do an action on a resource. */
 final readonly class AuthorizedUsers extends Model
 {
-    /**
-     * @internal
-     *
-     * @param string $resource What the PDP decided about: an object such as `document:budget`, or a
-     *     type such as `document:*`
-     * @param string $tenant The key of the tenant that it decided in
-     * @param list<AuthorizedUser> $users Empty if the PDP finds nobody
-     */
+    /** @internal */
     public function __construct(
+        /**
+         * What the PDP decided about: an object such as `document:budget`, or a type such as
+         * `document:*`.
+         */
         public string $resource,
+        /** The key of the tenant that the PDP decided in. */
         public string $tenant,
+        /**
+         * The users who may do the action. Empty if the PDP finds nobody.
+         *
+         * @var list<AuthorizedUser>
+         */
         public array $users,
     ) {}
 

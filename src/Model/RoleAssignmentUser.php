@@ -15,20 +15,26 @@ final readonly class RoleAssignmentUser extends Model
 {
     protected const array HIDDEN = ['attributes', 'email', 'firstName', 'lastName'];
 
-    /**
-     * @internal
-     *
-     * @param array<array-key, mixed> $attributes
-     */
+    /** @internal */
     public function __construct(
+        /** The ID of the user. */
         public string $id,
+        /** The key of the user, which {@see \Permit\Service\UsersService::get()} takes. */
         public string $key,
+        /**
+         * The attributes of the user, by name.
+         *
+         * @var array<array-key, mixed>
+         */
         #[\SensitiveParameter]
         public array $attributes,
+        /** The email of the user. Null if Permit does not have one. */
         #[\SensitiveParameter]
         public ?string $email,
+        /** The first name of the user. Null if Permit does not have one. */
         #[\SensitiveParameter]
         public ?string $firstName,
+        /** The last name of the user. Null if Permit does not have one. */
         #[\SensitiveParameter]
         public ?string $lastName,
     ) {}

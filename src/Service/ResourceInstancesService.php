@@ -62,6 +62,7 @@ final readonly class ResourceInstancesService
      * count. To count the instances, use {@see ResourceInstancesService::listDetailed()} with one
      * item on the page.
      *
+     * @param ResourceInstanceFilter|null $filter Which resource instances to list. Null lists all.
      * @param int $page The number of the page, from 1
      * @param int|null $perPage How many instances a page has, up to 100. Null leaves it to the API,
      *     which then gives 30.
@@ -82,6 +83,7 @@ final readonly class ResourceInstancesService
      * Returns all resource instances that match, without their relationships. Only reading them
      * sends requests, one for each page.
      *
+     * @param ResourceInstanceFilter|null $filter Which resource instances to list. Null lists all.
      * @param int $page The page to start at, from 1
      * @param int|null $perPage How many instances a request reads. Null and any number above 100
      *     mean 100.
@@ -101,6 +103,7 @@ final readonly class ResourceInstancesService
     /**
      * Reads one page of the resource instances, with their relationships.
      *
+     * @param ResourceInstanceFilter|null $filter Which resource instances to list. Null lists all.
      * @param int $page The number of the page, from 1
      * @param int|null $perPage How many instances a page has, up to 100. Null leaves it to the API,
      *     which then gives 30.
@@ -121,6 +124,7 @@ final readonly class ResourceInstancesService
      * Returns all resource instances that match, with their relationships. Only reading them sends
      * requests, one for each page.
      *
+     * @param ResourceInstanceFilter|null $filter Which resource instances to list. Null lists all.
      * @param int $page The page to start at, from 1
      * @param int|null $perPage How many instances a request reads. Null and any number above 100
      *     mean 100.
@@ -215,9 +219,10 @@ final readonly class ResourceInstancesService
      * out, and stays in its tenant even if the new definition names another. If the call fails with
      * an error of the API, it changes nothing.
      *
-     * @param list<ResourceInstanceCreate> $instances The instances, at least one and at most 1000,
-     *     and each instance only once. Each has the keys of its resource and its tenant, because
-     *     the API does not take IDs here.
+     * @param list<ResourceInstanceCreate> $instances The instances, at least one, and each instance
+     *     only once. Each has the keys of its resource and its tenant, because the API does not
+     *     take IDs here. The API limits how many one call takes, see
+     *     <https://docs.permit.io/how-to/bulk-operations#bulk-limits>.
      * @throws NotFoundException If an instance names a resource or a tenant that does not exist
      * @throws PermitException If the call fails
      */
@@ -235,8 +240,9 @@ final readonly class ResourceInstancesService
      * Deletes resource instances, as {@see ResourceInstancesService::delete()} does. Those that do
      * not exist are skipped.
      *
-     * @param list<string> $instances The instances, at least one and at most 1000, each with its
-     *     resource, such as `document:doc-1`. The API does not take IDs here.
+     * @param list<string> $instances The instances, at least one, each with its resource, such as
+     *     `document:doc-1`. The API does not take IDs here. The API limits how many one call takes,
+     *     see <https://docs.permit.io/how-to/bulk-operations#bulk-limits>.
      * @throws NotFoundException If an instance names a resource that does not exist. The call then
      *     deletes nothing.
      * @throws PermitException If the call fails

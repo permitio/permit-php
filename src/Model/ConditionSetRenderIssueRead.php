@@ -12,21 +12,20 @@ use Permit\Model;
 /** A part of {@see ConditionSetRead}. */
 final readonly class ConditionSetRenderIssueRead extends Model
 {
-    /**
-     * @internal
-     *
-     * @param value-of<RenderIssueCode>|string $code What is wrong: `opa_check`, OPA refuses the
-     *     policy generated from the set; `unreadable`, the stored conditions of the set, or of one
-     *     of its parent sets, cannot be read; `portability`, its conditions cannot be written as a
-     *     policy that every PDP can load; `too_large`, the set with the conditions of its parent
-     *     sets is too large to generate.
-     * @param string $message What is wrong, in plain text, at most 1000 characters.
-     * @param \DateTimeImmutable $since When the issue was first found. A fixed version of the set
-     *     that is applied ends it.
-     */
+    /** @internal */
     public function __construct(
+        /**
+         * What is wrong: `opa_check`, OPA refuses the policy generated from the set; `unreadable`,
+         * the stored conditions of the set, or of one of its parent sets, cannot be read;
+         * `portability`, its conditions cannot be written as a policy that every PDP can load;
+         * `too_large`, the set with the conditions of its parent sets is too large to generate.
+         *
+         * @var value-of<RenderIssueCode>|string
+         */
         public string $code,
+        /** What is wrong, in plain text, at most 1000 characters. */
         public string $message,
+        /** When the issue was first found. A fixed version of the set that is applied ends it. */
         public \DateTimeImmutable $since,
     ) {}
 

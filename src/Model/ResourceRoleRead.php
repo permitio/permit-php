@@ -19,50 +19,62 @@ final readonly class ResourceRoleRead extends Model
 {
     protected const array HIDDEN = ['attributes'];
 
-    /**
-     * @internal
-     *
-     * @param \DateTimeImmutable $createdAt Date and time when the role was created (ISO_8601
-     *     format).
-     * @param string $environmentId Unique id of the environment that the role belongs to.
-     * @param string $id Unique id of the role.
-     * @param string $key A URL-friendly name of the role (i.e: slug). You will be able to query
-     *     later using this key instead of the id (UUID) of the role.
-     * @param string $name The name of the role.
-     * @param string $organizationId Unique id of the organization that the role belongs to.
-     * @param string $projectId Unique id of the project that the role belongs to.
-     * @param string $resource The unique resource key that the role belongs to.
-     * @param string $resourceId Unique id of the resource that the role belongs to.
-     * @param \DateTimeImmutable $updatedAt Date and time when the role was last updated/modified
-     *     (ISO_8601 format).
-     * @param array<array-key, mixed>|null $attributes Optional dictionary of key-value pairs that
-     *     can be used to store arbitrary metadata about this role.
-     * @param string|null $description Optional description string explaining what this role
-     *     represents, or what permissions are granted to it.
-     * @param list<string> $extendedRoles List of role keys that define what roles this role
-     *     extends. In other words: this role will automatically inherit all the permissions of the
-     *     given roles in this list.
-     * @param DerivedRoleBlockRead|null $grantedTo Derived role that inherit will be applied on this
-     *     role.
-     * @param list<string>|null $permissions List of action keys and action group keys that define
-     *     what actions this resource role is permitted to do.
-     */
+    /** @internal */
     public function __construct(
+        /** Date and time when the role was created (ISO_8601 format). */
         public \DateTimeImmutable $createdAt,
+        /** Unique id of the environment that the role belongs to. */
         public string $environmentId,
+        /** Unique id of the role. */
         public string $id,
+        /**
+         * A URL-friendly name of the role (i.e: slug). You will be able to query later using this
+         * key instead of the id (UUID) of the role.
+         */
         public string $key,
+        /** The name of the role. */
         public string $name,
+        /** Unique id of the organization that the role belongs to. */
         public string $organizationId,
+        /** Unique id of the project that the role belongs to. */
         public string $projectId,
+        /** The unique resource key that the role belongs to. */
         public string $resource,
+        /** Unique id of the resource that the role belongs to. */
         public string $resourceId,
+        /** Date and time when the role was last updated/modified (ISO_8601 format). */
         public \DateTimeImmutable $updatedAt,
+        /**
+         * Optional dictionary of key-value pairs that can be used to store arbitrary metadata about
+         * this role.
+         *
+         * @var array<array-key, mixed>|null
+         */
         #[\SensitiveParameter]
         public ?array $attributes,
+        /**
+         * Optional description string explaining what this role represents, or what permissions are
+         * granted to it.
+         */
         public ?string $description,
+        /**
+         * List of role keys that define what roles this role extends. In other words: this role
+         * will automatically inherit all the permissions of the given roles in this list.
+         *
+         * @var list<string>
+         */
         public array $extendedRoles,
+        /**
+         * The rules that give this role to users who have another role on a related resource
+         * instance.
+         */
         public ?DerivedRoleBlockRead $grantedTo,
+        /**
+         * List of action keys and action group keys that define what actions this resource role is
+         * permitted to do.
+         *
+         * @var list<string>|null
+         */
         public ?array $permissions,
     ) {}
 

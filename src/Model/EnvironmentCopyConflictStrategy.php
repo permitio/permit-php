@@ -9,6 +9,13 @@ namespace Permit\Model;
 /** A part of {@see EnvironmentCopy}. */
 enum EnvironmentCopyConflictStrategy: string
 {
+    /**
+     * The copy changes nothing and fails if it finds a conflict. A role that both environments have
+     * is not a conflict by itself: it can get more permissions, see
+     * {@see \Permit\Service\EnvironmentsService::copy()}.
+     */
     case Fail = 'fail';
+
+    /** An object of the source environment replaces the one that the target environment has. */
     case Overwrite = 'overwrite';
 }

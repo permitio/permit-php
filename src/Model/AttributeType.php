@@ -14,12 +14,27 @@ namespace Permit\Model;
  */
 enum AttributeType: string
 {
+    /** `true` or `false`. */
     case Bool = 'bool';
+
+    /** A number, with or without a fraction. */
     case Number = 'number';
+
+    /** A text. */
     case String = 'string';
+
+    /** A point in time. */
     case Time = 'time';
+
+    /** A list of values. */
     case Array = 'array';
+
+    /** Any JSON value. */
     case Json = 'json';
+
+    /** A JSON object. */
     case Object = 'object';
+
+    /** A list of JSON objects. */
     case ObjectArray = 'object_array';
 }

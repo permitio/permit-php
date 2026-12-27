@@ -12,15 +12,19 @@ use Permit\Model;
 /** A part of {@see RoleAssignmentDetailedRead}. */
 final readonly class RoleAssignmentRole extends Model
 {
-    /**
-     * @internal
-     *
-     * @param list<string>|null $permissions
-     */
+    /** @internal */
     public function __construct(
+        /** The ID of the role. */
         public string $id,
+        /** The key of the role, such as `editor`. */
         public string $key,
+        /** The name of the role, for people to read. */
         public string $name,
+        /**
+         * What the role allows, each with its resource, such as `document:read`. It can be null.
+         *
+         * @var list<string>|null
+         */
         public ?array $permissions,
     ) {}
 

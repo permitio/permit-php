@@ -73,6 +73,7 @@ final readonly class CheckResource extends Model
      * Reads a text such as `document`, for the whole type, or `document:budget`, for one object.
      * The key can have more colons.
      *
+     * @param string $text The key of the type. For one object, a colon and its key follow.
      * @throws \InvalidArgumentException If the type or the key is blank or not valid UTF-8
      */
     public static function of(string $text): self

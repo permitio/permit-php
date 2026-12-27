@@ -12,14 +12,11 @@ use Permit\Model;
 /** A part of {@see ResourceRead}. */
 final readonly class RelationBlockRead extends Model
 {
-    /**
-     * @internal
-     *
-     * @param string $resource The resource key.
-     * @param string $resourceId Unique id of the related resource.
-     */
+    /** @internal */
     public function __construct(
+        /** The resource key. */
         public string $resource,
+        /** Unique id of the related resource. */
         public string $resourceId,
     ) {}
 

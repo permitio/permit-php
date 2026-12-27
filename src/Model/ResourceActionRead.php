@@ -19,42 +19,41 @@ final readonly class ResourceActionRead extends Model
 {
     protected const array HIDDEN = ['attributes'];
 
-    /**
-     * @internal
-     *
-     * @param \DateTimeImmutable $createdAt Date and time when the action was created (ISO_8601
-     *     format).
-     * @param string $environmentId Unique id of the environment that the action belongs to.
-     * @param string $id Unique id of the action.
-     * @param string $key A URL-friendly name of the action (i.e: slug). You will be able to query
-     *     later using this key instead of the id (UUID) of the action.
-     * @param string $name The name of the action.
-     * @param string $organizationId Unique id of the organization that the action belongs to.
-     * @param string $permissionName The name of the action, prefixed by the resource the action is
-     *     acting upon.
-     * @param string $projectId Unique id of the project that the action belongs to.
-     * @param string $resourceId Unique id of the resource that the action belongs to.
-     * @param \DateTimeImmutable $updatedAt Date and time when the action was last updated/modified
-     *     (ISO_8601 format).
-     * @param array<array-key, mixed>|null $attributes Optional dictionary of key-value pairs that
-     *     can be used to store arbitrary metadata about this action. To filter a list by them, see
-     *     {@see \Permit\Service\ResourceActionsService::list()}.
-     * @param string|null $description An optional longer description of what this action represents
-     *     in your system.
-     */
+    /** @internal */
     public function __construct(
+        /** Date and time when the action was created (ISO_8601 format). */
         public \DateTimeImmutable $createdAt,
+        /** Unique id of the environment that the action belongs to. */
         public string $environmentId,
+        /** Unique id of the action. */
         public string $id,
+        /**
+         * A URL-friendly name of the action (i.e: slug). You will be able to query later using this
+         * key instead of the id (UUID) of the action.
+         */
         public string $key,
+        /** The name of the action. */
         public string $name,
+        /** Unique id of the organization that the action belongs to. */
         public string $organizationId,
+        /** The name of the action, prefixed by the resource the action is acting upon. */
         public string $permissionName,
+        /** Unique id of the project that the action belongs to. */
         public string $projectId,
+        /** Unique id of the resource that the action belongs to. */
         public string $resourceId,
+        /** Date and time when the action was last updated/modified (ISO_8601 format). */
         public \DateTimeImmutable $updatedAt,
+        /**
+         * Optional dictionary of key-value pairs that can be used to store arbitrary metadata about
+         * this action. To filter a list by them, see
+         * {@see \Permit\Service\ResourceActionsService::list()}.
+         *
+         * @var array<array-key, mixed>|null
+         */
         #[\SensitiveParameter]
         public ?array $attributes,
+        /** An optional longer description of what this action represents in your system. */
         public ?string $description,
     ) {}
 

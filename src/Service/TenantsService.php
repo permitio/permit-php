@@ -61,6 +61,7 @@ final readonly class TenantsService
     /**
      * Reads one page of the tenants.
      *
+     * @param TenantFilter|null $filter Which tenants to list. Null lists all.
      * @param int $page The number of the page, from 1
      * @param int|null $perPage How many tenants a page has, up to 100. Null leaves it to the API,
      *     which then gives 30.
@@ -83,6 +84,7 @@ final readonly class TenantsService
     /**
      * Returns all tenants that match. Only reading them sends requests, one for each page.
      *
+     * @param TenantFilter|null $filter Which tenants to list. Null lists all.
      * @param int $page The page to start at, from 1
      * @param int|null $perPage How many tenants a request reads. Null and any number above 100 mean
      *     100.
@@ -158,6 +160,7 @@ final readonly class TenantsService
      * Reads one page of the users of a tenant.
      *
      * @param string $tenant The key or ID of the tenant
+     * @param TenantUserFilter|null $filter Which users to list. Null lists all.
      * @param int $page The number of the page, from 1
      * @param int|null $perPage How many users a page has, up to 100. Null leaves it to the API,
      *     which then gives 30.
@@ -180,6 +183,7 @@ final readonly class TenantsService
      * page.
      *
      * @param string $tenant The key or ID of the tenant
+     * @param TenantUserFilter|null $filter Which users to list. Null lists all.
      * @param int $page The page to start at, from 1
      * @param int|null $perPage How many users a request reads. Null and any number above 100 mean
      *     100.
@@ -242,7 +246,8 @@ final readonly class TenantsService
      * Creates tenants in one call. If the call fails with an error of the API, for example because
      * one tenant exists already, it creates none of them.
      *
-     * @param list<TenantCreate> $tenants The tenants, at least one
+     * @param list<TenantCreate> $tenants The tenants, at least one. The API limits how many one
+     *     call takes, see <https://docs.permit.io/how-to/bulk-operations#bulk-limits>.
      * @throws ConflictException If there is already a tenant with one of the keys
      * @throws ForbiddenException If there are more tenants than the API allows in one call, or the
      *     API key may not create tenants
@@ -262,7 +267,9 @@ final readonly class TenantsService
      * The client sends the request again after a server error or a lost reply. The call can then
      * throw a {@see NotFoundException} although an earlier request deleted the tenants.
      *
-     * @param list<string> $tenants The keys or IDs of the tenants, at least one, each tenant once
+     * @param list<string> $tenants The keys or IDs of the tenants, at least one, each tenant once.
+     *     The API limits how many one call takes, see
+     *     <https://docs.permit.io/how-to/bulk-operations#bulk-limits>.
      * @throws ForbiddenException If there are more tenants than the API allows in one call, or the
      *     API key may not delete tenants
      * @throws NotFoundException If one of the tenants does not exist

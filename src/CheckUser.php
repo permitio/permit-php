@@ -30,8 +30,8 @@ final readonly class CheckUser extends Model
      * @param string|null $email Only your own policy code can read the email and the names. To
      *     change the email that attribute-based rules read, update the user in Permit. Null is left
      *     out.
-     * @param string|null $firstName Null is left out
-     * @param string|null $lastName Null is left out
+     * @param string|null $firstName The first name. Null is left out.
+     * @param string|null $lastName The last name. Null is left out.
      * @throws \InvalidArgumentException If the key is blank or not valid UTF-8, or the attributes
      *     are a list or have too many levels
      */

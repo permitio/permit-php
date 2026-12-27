@@ -16,23 +16,23 @@ use Permit\Model;
  */
 final readonly class GroupRead extends Model
 {
-    /**
-     * @internal
-     *
-     * @param string $groupInstanceKey The key of the group without its resource type, such as
-     *     `support`. A call takes the key alone only for a group of the type `group`. For another
-     *     type, put the type in front, such as `team:support`.
-     * @param string $groupTenant The tenant key or id that the group belongs to.
-     * @param string $id In the results of {@see \Permit\Service\GroupsService::listChildren()} and
-     *     {@see \Permit\Service\GroupsService::listParents()}, this is the ID of the relationship
-     *     between the two groups, not of the group. Use the key of the group there.
-     * @param string|null $groupResourceTypeKey The key of the resource type that the group belongs
-     *     to.
-     */
+    /** @internal */
     public function __construct(
+        /**
+         * The key of the group without its resource type, such as `support`. A call takes the key
+         * alone only for a group of the type `group`. For another type, put the type in front, such
+         * as `team:support`.
+         */
         public string $groupInstanceKey,
+        /** The tenant key or id that the group belongs to. */
         public string $groupTenant,
+        /**
+         * In the results of {@see \Permit\Service\GroupsService::listChildren()} and
+         * {@see \Permit\Service\GroupsService::listParents()}, this is the ID of the relationship
+         * between the two groups, not of the group. Use the key of the group there.
+         */
         public string $id,
+        /** The key of the resource type that the group belongs to. */
         public ?string $groupResourceTypeKey,
     ) {}
 

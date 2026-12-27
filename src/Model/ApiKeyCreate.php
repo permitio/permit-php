@@ -13,13 +13,21 @@ use Permit\NotSet;
 final readonly class ApiKeyCreate extends Model
 {
     /**
+     * @param string $organizationId The ID of the organization that the key belongs to. A key for a
+     *     project or an environment needs it too.
      * @param MemberAccessLevel|string|NotSet $accessLevel If you leave it out, the key gets `admin`
      *     access. The API uses `admin` if it is left out.
+     * @param string|NotSet $environmentId The ID of the environment. A key for one environment
+     *     needs it. Leave it out for a key for a project or an organization.
+     * @param string|NotSet $name A text by which you recognize the key. If you leave it out, the
+     *     API makes one.
      * @param ApiKeyObjectType|string|NotSet $objectType If you leave it out, the key is for one
      *     environment, and needs the ID of the project and of the environment. The API uses `env`
      *     if it is left out.
      * @param ApiKeyOwnerType|string|NotSet $ownerType If you leave it out, it is `member`. The API
      *     uses `member` if it is left out.
+     * @param string|NotSet $projectId The ID of the project. A key for a project or an environment
+     *     needs it. Leave it out for a key for the whole organization.
      */
     public function __construct(
         public string $organizationId,

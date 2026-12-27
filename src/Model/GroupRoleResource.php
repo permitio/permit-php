@@ -18,7 +18,9 @@ final readonly class GroupRoleResource extends Model
 {
     /** @internal */
     public function __construct(
+        /** The ID of the resource type or of the object. */
         public string $id,
+        /** The key alone: `document` for a resource type, or `budget` for an object. */
         public string $key,
     ) {}
 

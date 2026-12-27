@@ -15,21 +15,24 @@ final readonly class TenantSummary extends Model
 {
     protected const array HIDDEN = ['attributes'];
 
-    /**
-     * @internal
-     *
-     * @param string $key A unique id by which Permit will identify the tenant. The tenant key must
-     *     be url-friendly (slugified).
-     * @param string $name A descriptive name for the tenant.
-     * @param array<array-key, mixed> $attributes Arbitrary tenant attributes that will be used to
-     *     enforce attribute-based access control policies.
-     * @param string|null $description An optional longer description of the tenant.
-     */
+    /** @internal */
     public function __construct(
+        /**
+         * A unique id by which Permit will identify the tenant. The tenant key must be url-friendly
+         * (slugified).
+         */
         public string $key,
+        /** A descriptive name for the tenant. */
         public string $name,
+        /**
+         * Arbitrary tenant attributes that will be used to enforce attribute-based access control
+         * policies.
+         *
+         * @var array<array-key, mixed>
+         */
         #[\SensitiveParameter]
         public array $attributes,
+        /** An optional longer description of the tenant. */
         public ?string $description,
     ) {}
 

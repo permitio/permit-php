@@ -13,15 +13,16 @@ final readonly class AuthZenDecision extends Model
 {
     protected const array HIDDEN = ['context'];
 
-    /**
-     * @internal
-     *
-     * @param bool $allowed True if the PDP allows the action, and false if it denies it
-     * @param array<array-key, mixed> $context What the PDP adds to the decision, such as the
-     *     reason. It can change with the version of the PDP, so do not decide by it.
-     */
+    /** @internal */
     public function __construct(
+        /** True if the PDP allows the action, and false if it denies it. */
         public bool $allowed,
+        /**
+         * What the PDP adds to the decision, such as the reason. It can change with the version of
+         * the PDP, so do not decide by it.
+         *
+         * @var array<array-key, mixed>
+         */
         #[\SensitiveParameter]
         public array $context,
     ) {}

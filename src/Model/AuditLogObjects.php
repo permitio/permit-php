@@ -20,26 +20,43 @@ final readonly class AuditLogObjects extends Model
         'projectObject',
     ];
 
-    /**
-     * @internal
-     *
-     * @param array<array-key, mixed>|null $environmentObject
-     * @param array<array-key, mixed>|null $organizationObject
-     * @param array<array-key, mixed>|null $pdpConfigObject
-     * @param array<array-key, mixed>|null $projectObject
-     */
+    /** @internal */
     public function __construct(
+        /** The action that the PDP decided about. Null in a new audit log. */
         public ?AuditLogAction $actionObject,
+        /**
+         * The environment that the PDP decided for. Null in a new audit log.
+         *
+         * @var array<array-key, mixed>|null
+         */
         #[\SensitiveParameter]
         public ?array $environmentObject,
+        /**
+         * The organization that the environment belongs to. Null in a new audit log.
+         *
+         * @var array<array-key, mixed>|null
+         */
         #[\SensitiveParameter]
         public ?array $organizationObject,
+        /**
+         * The configuration of the PDP that decided. Null in a new audit log.
+         *
+         * @var array<array-key, mixed>|null
+         */
         #[\SensitiveParameter]
         public ?array $pdpConfigObject,
+        /**
+         * The project that the environment belongs to. Null in a new audit log.
+         *
+         * @var array<array-key, mixed>|null
+         */
         #[\SensitiveParameter]
         public ?array $projectObject,
+        /** The resource type that the PDP decided about. Null in a new audit log. */
         public ?AuditLogResource $resourceTypeObject,
+        /** The tenant that the PDP decided in. Null in a new audit log. */
         public ?AuditLogTenant $tenantObject,
+        /** The user that the PDP decided about. Null in a new audit log. */
         public ?AuditLogUser $userObject,
     ) {}
 

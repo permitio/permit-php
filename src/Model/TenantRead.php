@@ -19,39 +19,41 @@ final readonly class TenantRead extends Model
 {
     protected const array HIDDEN = ['attributes'];
 
-    /**
-     * @internal
-     *
-     * @param \DateTimeImmutable $createdAt Date and time when the tenant was created (ISO_8601
-     *     format).
-     * @param string $environmentId Unique id of the environment that the tenant belongs to.
-     * @param string $id Unique id of the tenant.
-     * @param string $key A unique id by which Permit will identify the tenant. The tenant key must
-     *     be url-friendly (slugified).
-     * @param \DateTimeImmutable $lastActionAt Date and time when the tenant was last active
-     *     (ISO_8601 format). In other words, this is the last time a permission check was done on a
-     *     resource belonging to this tenant.
-     * @param string $name A descriptive name for the tenant.
-     * @param string $organizationId Unique id of the organization that the tenant belongs to.
-     * @param string $projectId Unique id of the project that the tenant belongs to.
-     * @param \DateTimeImmutable $updatedAt Date and time when the tenant was last updated/modified
-     *     (ISO_8601 format).
-     * @param array<array-key, mixed> $attributes Arbitrary tenant attributes that will be used to
-     *     enforce attribute-based access control policies.
-     * @param string|null $description An optional longer description of the tenant.
-     */
+    /** @internal */
     public function __construct(
+        /** Date and time when the tenant was created (ISO_8601 format). */
         public \DateTimeImmutable $createdAt,
+        /** Unique id of the environment that the tenant belongs to. */
         public string $environmentId,
+        /** Unique id of the tenant. */
         public string $id,
+        /**
+         * A unique id by which Permit will identify the tenant. The tenant key must be url-friendly
+         * (slugified).
+         */
         public string $key,
+        /**
+         * The time at which the tenant was created. It does not change afterwards, so do not use it
+         * as the last activity.
+         */
         public \DateTimeImmutable $lastActionAt,
+        /** A descriptive name for the tenant. */
         public string $name,
+        /** Unique id of the organization that the tenant belongs to. */
         public string $organizationId,
+        /** Unique id of the project that the tenant belongs to. */
         public string $projectId,
+        /** Date and time when the tenant was last updated/modified (ISO_8601 format). */
         public \DateTimeImmutable $updatedAt,
+        /**
+         * Arbitrary tenant attributes that will be used to enforce attribute-based access control
+         * policies.
+         *
+         * @var array<array-key, mixed>
+         */
         #[\SensitiveParameter]
         public array $attributes,
+        /** An optional longer description of the tenant. */
         public ?string $description,
     ) {}
 

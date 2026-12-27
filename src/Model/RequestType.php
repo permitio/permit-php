@@ -16,6 +16,9 @@ namespace Permit\Model;
  */
 enum RequestType: string
 {
+    /** A user asks for a role. */
     case AccessRequest = 'access_request';
+
+    /** A user asks for the approval of one operation. */
     case OperationApproval = 'operation_approval';
 }

@@ -81,18 +81,19 @@ To withdraw a bad version, release a fixed one first. Then name the problem in t
 one, here and on GitHub, and publish a [security advisory][advisories] if it is a vulnerability.
 `composer audit` then warns every application that has it.
 
-## The API reference
+## The site with the API reference
 
-<https://permitio.github.io/permit-php/> shows the classes of the newest final version. The
-[reference workflow](.github/workflows/reference.yml) builds it from the tag that GitHub marks as
-"Latest". To publish it again:
+<https://permitio.github.io/permit-php/> shows the guides and the classes of the newest final
+version. Its start page is the README. The [reference workflow](.github/workflows/reference.yml)
+builds it from the tag that GitHub marks as "Latest". To publish it again:
 
 ```sh
 gh workflow run reference.yml --repo permitio/permit-php --ref main
 ```
 
 `bash tools/reference.sh` builds the same pages in `build/reference`. It fails if phpDocumentor
-reports an error, a class has no page, or a doc names something that is not there. `CI` runs it too.
+reports an error or a warning, a class has no page, a link leads nowhere, or a doc names something
+that is not there. `CI` runs it too.
 
 ## Maintainer setup
 
@@ -101,7 +102,7 @@ done.
 
 1. **Packagist.** Before the pull request of 1.0.0 is opened, submit
    <https://github.com/permitio/permit-php> on [Packagist][submit], because the guides of 1.0.0 name
-   the package there. Until the first tag it has no stable version. Turn on the update through
+   the package there. Until 1.0.0 is released it has no stable version. Turn on the update through
    GitHub, so that Packagist sees a tag at once. Add a second maintainer, so that the package never
    depends on one account. Both accounts belong to named people and sign in with a security key.
 2. **Environment `release`.** In **Settings**, **Environments**, create `release`:

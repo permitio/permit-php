@@ -140,7 +140,7 @@ class ModelPlan:
         base = self._model_base(rule["name"], schema, use, internal=kind == model_rules.INTERNAL)
         doc = " ".join(filter(None, [self._usage(use), self._rules.note(key)]))
         if "enum" in definition:
-            self.models.append({**base, "kind": "enum", "doc": doc, "values": definition["enum"]})
+            self.models.append({**base, **self._enum(key, doc, definition["enum"])})
             return
         fields = [
             self._field(schema, name, value, use)
@@ -278,10 +278,13 @@ class ModelPlan:
         first = min(enum.paths)
         return {
             **self._model_base(name, first, use),
-            "kind": "enum",
-            "doc": f"A value of `{first.rpartition('.')[2]}`.",
-            "values": enum.values,
+            **self._enum(name, f"A value of `{first.rpartition('.')[2]}`.", enum.values),
         }
+
+    def _enum(self, key: str, doc: str, values: list[str]) -> Json:
+        """Returns what only a model of an enum has. `key` starts the notes of its values."""
+        value_docs = {value: self._rules.note(f"{key}.{value}") for value in values}
+        return {"kind": "enum", "doc": doc, "values": values, "value_docs": value_docs}
 
 
 def _default(definition: Json, value: Json, use: Use) -> Any:

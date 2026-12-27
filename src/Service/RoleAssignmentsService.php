@@ -71,6 +71,7 @@ final readonly class RoleAssignmentsService
     /**
      * Reads one page of the role assignments.
      *
+     * @param RoleAssignmentFilter|null $filter Which role assignments to list. Null lists all.
      * @param int $page The number of the page, from 1
      * @param int|null $perPage How many assignments a page has, up to 1000. Null leaves it to the
      *     API, which then gives 30.
@@ -101,6 +102,7 @@ final readonly class RoleAssignmentsService
     /**
      * Returns all role assignments that match. Only reading them sends requests, one for each page.
      *
+     * @param RoleAssignmentFilter|null $filter Which role assignments to list. Null lists all.
      * @param int $page The page to start at, from 1
      * @param int|null $perPage How many assignments a request reads. Null and any number above 1000
      *     mean 1000.
@@ -124,6 +126,7 @@ final readonly class RoleAssignmentsService
      * Reads one page of the role assignments, with the details of the user, the role, the tenant
      * and the resource instance of each.
      *
+     * @param RoleAssignmentFilter|null $filter Which role assignments to list. Null lists all.
      * @param int $page The number of the page, from 1
      * @param int|null $perPage How many assignments a page has, up to 1000. Null leaves it to the
      *     API, which then gives 30.
@@ -153,6 +156,7 @@ final readonly class RoleAssignmentsService
      * is most likely with small pages, so keep the default of 1000, or use
      * {@see RoleAssignmentsService::all()}, which has these assignments too.
      *
+     * @param RoleAssignmentFilter|null $filter Which role assignments to list. Null lists all.
      * @param int $page The page to start at, from 1
      * @param int|null $perPage How many assignments a request reads. Null and any number above 1000
      *     mean 1000.
@@ -226,7 +230,8 @@ final readonly class RoleAssignmentsService
      *
      * @param list<RoleAssignmentCreate> $assignments The assignments, at least one. One on a
      *     resource instance that does not exist needs the key of a tenant, because the API does not
-     *     take an ID here.
+     *     take an ID here. The API limits how many one call takes, see
+     *     <https://docs.permit.io/how-to/bulk-operations#bulk-limits>.
      * @param MissingUserPolicy|string $missingUsers Whether to fail, to skip the assignment or to
      *     create the user
      * @return BulkRoleAssignmentReport How many assignments are new
@@ -263,7 +268,8 @@ final readonly class RoleAssignmentsService
      * The client sends the request again after a server error or a lost reply. The report then does
      * not count what an earlier request removed.
      *
-     * @param list<RoleAssignmentRemove> $assignments The assignments, at least one
+     * @param list<RoleAssignmentRemove> $assignments The assignments, at least one. The API limits
+     *     how many one call takes, see <https://docs.permit.io/how-to/bulk-operations#bulk-limits>.
      * @return BulkRoleUnassignmentReport How many assignments were removed
      * @throws ForbiddenException If there are more assignments than the API allows in one call, or
      *     the API key may not remove roles

@@ -34,6 +34,7 @@ final readonly class ResourceActionsService
      * Reads one page of the actions of a resource.
      *
      * @param string $resource The key or ID of the resource
+     * @param ResourceActionFilter|null $filter Which actions to list. Null lists all.
      * @param int $page The number of the page, from 1
      * @param int|null $perPage How many actions a page has, up to 100. Null leaves it to the API,
      *     which then gives 30.
@@ -56,6 +57,7 @@ final readonly class ResourceActionsService
      * reading them sends requests, one for each page.
      *
      * @param string $resource The key or ID of the resource
+     * @param ResourceActionFilter|null $filter Which actions to list. Null lists all.
      * @param int $page The page to start at, from 1
      * @param int|null $perPage How many actions a request reads. Null and any number above 100 mean
      *     100.

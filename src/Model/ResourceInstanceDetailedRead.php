@@ -15,48 +15,53 @@ final readonly class ResourceInstanceDetailedRead extends Model
 {
     protected const array HIDDEN = ['attributes'];
 
-    /**
-     * @internal
-     *
-     * @param \DateTimeImmutable $createdAt Date and time when the resource instance was created
-     *     (ISO_8601 format).
-     * @param string $environmentId Unique id of the environment that the resource instance belongs
-     *     to.
-     * @param string $id Unique id of the resource instance.
-     * @param string $key A unique identifier by which Permit will identify the resource instance
-     *     for permission checks. You will later pass this identifier to the `permit.check()` API. A
-     *     key can be anything: for example the resource db id, a url slug, a UUID or anything else
-     *     as long as it's unique on your end. The resource instance key must be url-friendly.
-     * @param string $organizationId Unique id of the organization that the resource instance
-     *     belongs to.
-     * @param string $projectId Unique id of the project that the resource instance belongs to.
-     * @param list<RelationshipTupleSummary> $relationships The relationships of the resource
-     *     instance.
-     * @param string $resource The *key* of the resource (type) of this resource instance. For
-     *     example: if this resource instance is the annual budget document, the key of the resource
-     *     might be `document`.
-     * @param string $resourceId Unique id of the resource.
-     * @param string $tenant The *key* of the tenant that this resource belongs to, used to enforce
-     *     tenant boundaries in multi-tenant apps.
-     * @param string $tenantId Unique id of the tenant.
-     * @param \DateTimeImmutable $updatedAt Date and time when the resource instance was created
-     *     (ISO_8601 format).
-     * @param array<array-key, mixed> $attributes Arbitrary resource attributes that will be used to
-     *     enforce attribute-based access control policies.
-     */
+    /** @internal */
     public function __construct(
+        /** Date and time when the resource instance was created (ISO_8601 format). */
         public \DateTimeImmutable $createdAt,
+        /** Unique id of the environment that the resource instance belongs to. */
         public string $environmentId,
+        /** Unique id of the resource instance. */
         public string $id,
+        /**
+         * A unique identifier by which Permit will identify the resource instance for permission
+         * checks. You will later pass this identifier to the `permit.check()` API. A key can be
+         * anything: for example the resource db id, a url slug, a UUID or anything else as long as
+         * it's unique on your end. The resource instance key must be url-friendly.
+         */
         public string $key,
+        /** Unique id of the organization that the resource instance belongs to. */
         public string $organizationId,
+        /** Unique id of the project that the resource instance belongs to. */
         public string $projectId,
+        /**
+         * The relationships of the resource instance.
+         *
+         * @var list<RelationshipTupleSummary>
+         */
         public array $relationships,
+        /**
+         * The *key* of the resource (type) of this resource instance. For example: if this resource
+         * instance is the annual budget document, the key of the resource might be `document`.
+         */
         public string $resource,
+        /** Unique id of the resource. */
         public string $resourceId,
+        /**
+         * The *key* of the tenant that this resource belongs to, used to enforce tenant boundaries
+         * in multi-tenant apps.
+         */
         public string $tenant,
+        /** Unique id of the tenant. */
         public string $tenantId,
+        /** Date and time when the resource instance was created (ISO_8601 format). */
         public \DateTimeImmutable $updatedAt,
+        /**
+         * Arbitrary resource attributes that will be used to enforce attribute-based access control
+         * policies.
+         *
+         * @var array<array-key, mixed>
+         */
         #[\SensitiveParameter]
         public array $attributes,
     ) {}

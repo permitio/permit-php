@@ -328,11 +328,19 @@ class Emitter:
                 *self._comment_of(model, says if model["direction"] != "request" else ""),
                 f"enum {name}: string",
                 "{",
-                *(f"    case {case} = {_literal(value)};" for case, value in _cases(model)),
+                *self._described_cases(model),
                 "}",
                 "",
             ]
         )
+
+    def _described_cases(self, model: Json) -> list[str]:
+        lines: list[str] = []
+        for case, value in _cases(model):
+            if text := self._text(model["value_docs"][value]):
+                lines += [*([""] if lines else []), *_comment("    ", [text])]
+            lines.append(f"    case {case} = {_literal(value)};")
+        return lines
 
     # Comments
 
@@ -490,16 +498,21 @@ def _hidden(fields: list[_Field]) -> list[str]:
 def _constructor(model: Json, fields: list[_Field]) -> list[str]:
     reply = model["direction"] == "reply"
     decided = [field.name for field in fields if field.decided]
+    # The site leaves out a constructor that is internal, so there each property has its own text.
+    described = [field for field in fields if field.doc or "<" in field.documented]
     tags = [
         f"@param {field.documented} ${field.name} {field.doc}".rstrip()
-        for field in fields
-        if field.doc or "<" in field.documented
+        for field in described
+        if not reply
     ]
     if decided:
         names = f"{', '.join(decided[:-1])} or {decided[-1]}" if decided[1:] else decided[0]
         tags.append(f"@throws \\InvalidArgumentException If {names} is left out")
     parameters = []
     for field in fields:
+        if reply and field in described:
+            typed = [f"@var {field.documented}"] if "<" in field.documented else []
+            parameters += _comment("        ", [field.doc] if field.doc else [], typed)
         if field.hidden:
             parameters.append("        #[\\SensitiveParameter]")
         default = f" = {field.default}" if field.default and not reply else ""

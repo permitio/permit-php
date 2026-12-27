@@ -4214,7 +4214,7 @@
         {
           "name": "instances",
           "to": "body",
-          "doc": "The instances, at least one and at most 1000, each with its resource, such as `document:doc-1`. The API does not take IDs here."
+          "doc": "The instances, at least one, each with its resource, such as `document:doc-1`. The API does not take IDs here. The API limits how many one call takes, see https://docs.permit.io/how-to/bulk-operations#bulk-limits."
         }
       ],
       "errors": [
@@ -4234,7 +4234,7 @@
         {
           "name": "instances",
           "to": "body",
-          "doc": "The instances, at least one and at most 1000, and each instance only once. Each has the keys of its resource and its tenant, because the API does not take IDs here."
+          "doc": "The instances, at least one, and each instance only once. Each has the keys of its resource and its tenant, because the API does not take IDs here. The API limits how many one call takes, see https://docs.permit.io/how-to/bulk-operations#bulk-limits."
         }
       ],
       "errors": [
@@ -4983,7 +4983,7 @@
         {
           "name": "assignments",
           "to": "body",
-          "doc": "The assignments, at least one. One on a resource instance that does not exist needs the key of a tenant, because the API does not take an ID here."
+          "doc": "The assignments, at least one. One on a resource instance that does not exist needs the key of a tenant, because the API does not take an ID here. The API limits how many one call takes, see https://docs.permit.io/how-to/bulk-operations#bulk-limits."
         },
         {
           "name": "missing_users",
@@ -5019,7 +5019,7 @@
         {
           "name": "assignments",
           "to": "body",
-          "doc": "The assignments, at least one."
+          "doc": "The assignments, at least one. The API limits how many one call takes, see https://docs.permit.io/how-to/bulk-operations#bulk-limits."
         }
       ],
       "errors": [
@@ -5158,7 +5158,7 @@
         {
           "name": "roles",
           "to": "body",
-          "doc": "The roles, at least one and at most 1000, and each role only once."
+          "doc": "The roles, at least one, and each role only once. The API limits how many one call takes, see https://docs.permit.io/how-to/bulk-operations#bulk-limits."
         }
       ],
       "errors": [
@@ -5366,7 +5366,7 @@
         {
           "name": "tenants",
           "to": "body",
-          "doc": "The tenants, at least one."
+          "doc": "The tenants, at least one. The API limits how many one call takes, see https://docs.permit.io/how-to/bulk-operations#bulk-limits."
         }
       ],
       "errors": [
@@ -5390,7 +5390,7 @@
         {
           "name": "tenants",
           "to": "body",
-          "doc": "The keys or IDs of the tenants, at least one, each tenant once."
+          "doc": "The keys or IDs of the tenants, at least one, each tenant once. The API limits how many one call takes, see https://docs.permit.io/how-to/bulk-operations#bulk-limits."
         }
       ],
       "errors": [
@@ -5821,7 +5821,7 @@
         {
           "name": "users",
           "to": "body",
-          "doc": "The users, at least one."
+          "doc": "The users, at least one. The API limits how many one call takes, see https://docs.permit.io/how-to/bulk-operations#bulk-limits."
         }
       ],
       "errors": [
@@ -5849,7 +5849,7 @@
         {
           "name": "users",
           "to": "body",
-          "doc": "The keys or IDs of the users, at least one."
+          "doc": "The keys or IDs of the users, at least one. The API limits how many one call takes, see https://docs.permit.io/how-to/bulk-operations#bulk-limits."
         }
       ],
       "errors": [
@@ -5869,7 +5869,7 @@
         {
           "name": "users",
           "to": "body",
-          "doc": "The users, at least one, each key once."
+          "doc": "The users, at least one, each key once. The API limits how many one call takes, see https://docs.permit.io/how-to/bulk-operations#bulk-limits."
         }
       ],
       "errors": [

@@ -18,7 +18,7 @@ class TextTest(unittest.TestCase):
             "[[PetRead.a]]": "{@see PetRead::$a}",
         }.items():
             with self.subTest(link):
-                self.assertIn(f"$a See {target}.", _documented(f"See {link}."))
+                self.assertIn(f"/** See {target}. */", _documented(f"See {link}."))
 
     def test_a_link_to_a_field_has_the_name_of_the_sdk(self) -> None:
         block = model(
@@ -39,7 +39,7 @@ class TextTest(unittest.TestCase):
     def test_paragraphs_become_sentences(self) -> None:
         text = _documented("the first\npart\n\nBearer sends a token,\n\n`x` is next\n\nLast one?")
         self.assertIn(
-            " @param string $a The first part. Bearer sends a token, `x` is next. Last one?\n", text
+            "/** The first part. Bearer sends a token, `x` is next. Last one? */\n", text
         )
 
     def test_a_text_without_letters_says_nothing(self) -> None:
@@ -52,8 +52,8 @@ class TextTest(unittest.TestCase):
     def test_a_text_cannot_end_the_comment_or_start_a_tag(self) -> None:
         text = _documented("Matches a/*/b. " + "@tag " * 60)
         self.assertIn("a/*\\/b", text)
-        self.assertNotRegex(text, r"\n     \*\s+@tag")
-        self.assertRegex(text, r"\n     \*\s+\\@tag")
+        self.assertNotRegex(text, r"\n         \*\s+@tag")
+        self.assertRegex(text, r"\n         \*\s+\\@tag")
 
     def test_no_line_is_longer_than_a_hundred_characters(self) -> None:
         for length in range(60, 89):

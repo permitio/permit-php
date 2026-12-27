@@ -43,6 +43,7 @@ final readonly class ConditionSetsService
      * Reads one page of the condition sets. The API leaves out the sets that it makes itself for
      * roles and resources. {@see ConditionSetsService::get()} can read them.
      *
+     * @param ConditionSetFilter|null $filter Which condition sets to list. Null lists all.
      * @param int $page The number of the page, from 1
      * @param int|null $perPage How many condition sets a page has, up to 100. Null leaves it to the
      *     API, which then gives 30.
@@ -70,6 +71,7 @@ final readonly class ConditionSetsService
      * {@see ConditionSetsService::list()} leaves out. Only reading them sends requests, one for
      * each page.
      *
+     * @param ConditionSetFilter|null $filter Which condition sets to list. Null lists all.
      * @param int $page The page to start at, from 1
      * @param int|null $perPage How many condition sets a request reads. Null and any number above
      *     100 mean 100.

@@ -12,14 +12,11 @@ use Permit\Model;
 /** A part of {@see UserRead}. */
 final readonly class UserRole extends Model
 {
-    /**
-     * @internal
-     *
-     * @param string $role The role that is assigned.
-     * @param string $tenant The tenant the role is associated with.
-     */
+    /** @internal */
     public function __construct(
+        /** The role that is assigned. */
         public string $role,
+        /** The tenant the role is associated with. */
         public string $tenant,
     ) {}
 

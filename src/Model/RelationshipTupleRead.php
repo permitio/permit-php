@@ -15,42 +15,35 @@ use Permit\Model;
  */
 final readonly class RelationshipTupleRead extends Model
 {
-    /**
-     * @internal
-     *
-     * @param \DateTimeImmutable $createdAt Date and time when the relationship tuple was created
-     *     (ISO_8601 format).
-     * @param string $environmentId Unique id of the environment that the relationship tuple belongs
-     *     to.
-     * @param string $id Unique id of the relationship tuple.
-     * @param string $objectKey Resource_key:resource_instance_key of the object.
-     * @param string $organizationId Unique id of the organization that the relationship tuple
-     *     belongs to.
-     * @param string $projectId Unique id of the project that the relationship tuple belongs to.
-     * @param string $relation Key of the assigned relation.
-     * @param string $relationId Unique id of the relation.
-     * @param string $subject Resource_key:resource_instance_key of the subject.
-     * @param string $subjectId Unique id of the subject.
-     * @param string $tenant The tenant the relationship tuple is associated with.
-     * @param string $tenantId Unique id of the tenant.
-     * @param \DateTimeImmutable $updatedAt Date and time when the relationship tuple was created
-     *     (ISO_8601 format).
-     * @param string|null $objectId Unique id of the object (null = all resources of this type).
-     */
+    /** @internal */
     public function __construct(
+        /** Date and time when the relationship tuple was created (ISO_8601 format). */
         public \DateTimeImmutable $createdAt,
+        /** Unique id of the environment that the relationship tuple belongs to. */
         public string $environmentId,
+        /** Unique id of the relationship tuple. */
         public string $id,
+        /** Resource_key:resource_instance_key of the object. */
         public string $objectKey,
+        /** Unique id of the organization that the relationship tuple belongs to. */
         public string $organizationId,
+        /** Unique id of the project that the relationship tuple belongs to. */
         public string $projectId,
+        /** Key of the assigned relation. */
         public string $relation,
+        /** Unique id of the relation. */
         public string $relationId,
+        /** Resource_key:resource_instance_key of the subject. */
         public string $subject,
+        /** Unique id of the subject. */
         public string $subjectId,
+        /** The tenant the relationship tuple is associated with. */
         public string $tenant,
+        /** Unique id of the tenant. */
         public string $tenantId,
+        /** Date and time when the relationship tuple was created (ISO_8601 format). */
         public \DateTimeImmutable $updatedAt,
+        /** Unique id of the object (null = all resources of this type). */
         public ?string $objectId,
     ) {}
 

@@ -13,7 +13,12 @@ namespace Permit\Model;
  */
 enum ApiKeyObjectType: string
 {
+    /** The whole organization, with all its projects and environments. */
     case Org = 'org';
+
+    /** One project, with all its environments. */
     case Project = 'project';
+
+    /** One environment, and none of the others in its project. */
     case Env = 'env';
 }

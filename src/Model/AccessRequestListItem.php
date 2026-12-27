@@ -23,54 +23,52 @@ final readonly class AccessRequestListItem extends Model
         'requestingUserLastName',
     ];
 
-    /**
-     * @internal
-     *
-     * @param AccessRequestDetails $details Details of the access request, including the resource
-     *     and tenant.
-     * @param \DateTimeImmutable $createdAt Date and time when the access request was created
-     *     (ISO_8601 format).
-     * @param string $environmentId Unique id of the environment that the access request belongs to.
-     * @param string $id Unique id of the access request.
-     * @param string $organizationId Unique id of the organization that the access request belongs
-     *     to.
-     * @param string $projectId Unique id of the project that the access request belongs to.
-     * @param value-of<RequestStatus>|string $status Current status of the access request.
-     * @param \DateTimeImmutable $updatedAt Date and time when the access request was last
-     *     updated/modified (ISO_8601 format).
-     * @param string|null $reason Optional business justification provided by the user requesting
-     *     access.
-     * @param string|null $requestingUserEmail Email of the user that is requesting the access.
-     * @param string|null $requestingUserFirstName First name of the user that is requesting the
-     *     access.
-     * @param string|null $requestingUserId Optional id of the user that is requesting the access.
-     * @param string|null $requestingUserLastName Last name of the user that is requesting the
-     *     access.
-     * @param \DateTimeImmutable|null $reviewedAt When the access request was reviewed.
-     * @param string|null $reviewerComment Comment provided by the reviewer_user_id.
-     * @param string|null $reviewerUserId Optional id of the user who review the access request.
-     * @param value-of<RequestType>|string $type
-     */
+    /** @internal */
     public function __construct(
+        /** Details of the access request, including the resource and tenant. */
         public AccessRequestDetails $details,
+        /** Date and time when the access request was created (ISO_8601 format). */
         public \DateTimeImmutable $createdAt,
+        /** Unique id of the environment that the access request belongs to. */
         public string $environmentId,
+        /** Unique id of the access request. */
         public string $id,
+        /** Unique id of the organization that the access request belongs to. */
         public string $organizationId,
+        /** Unique id of the project that the access request belongs to. */
         public string $projectId,
+        /**
+         * Current status of the access request.
+         *
+         * @var value-of<RequestStatus>|string
+         */
         public string $status,
+        /** Date and time when the access request was last updated/modified (ISO_8601 format). */
         public \DateTimeImmutable $updatedAt,
+        /** Optional business justification provided by the user requesting access. */
         public ?string $reason,
+        /** Email of the user that is requesting the access. */
         #[\SensitiveParameter]
         public ?string $requestingUserEmail,
+        /** First name of the user that is requesting the access. */
         #[\SensitiveParameter]
         public ?string $requestingUserFirstName,
+        /** Optional id of the user that is requesting the access. */
         public ?string $requestingUserId,
+        /** Last name of the user that is requesting the access. */
         #[\SensitiveParameter]
         public ?string $requestingUserLastName,
+        /** When the access request was reviewed. */
         public ?\DateTimeImmutable $reviewedAt,
+        /** Comment provided by the reviewer_user_id. */
         public ?string $reviewerComment,
+        /** Optional id of the user who review the access request. */
         public ?string $reviewerUserId,
+        /**
+         * Always `access_request`: a user asks for a role.
+         *
+         * @var value-of<RequestType>|string
+         */
         public string $type,
     ) {}
 

@@ -35,6 +35,8 @@ final readonly class ResourcesService
     /**
      * Reads one page of the resources.
      *
+     * @param ResourceFilter|null $filter Which resources to list. Null lists all but those that
+     *     Permit defines itself.
      * @param int $page The number of the page, from 1
      * @param int|null $perPage How many resources a page has, up to 100. Null leaves it to the
      *     API, which then gives 30.
@@ -57,6 +59,8 @@ final readonly class ResourcesService
     /**
      * Returns all resources that match. Only reading them sends requests, one for each page.
      *
+     * @param ResourceFilter|null $filter Which resources to list. Null lists all but those that
+     *     Permit defines itself.
      * @param int $page The page to start at, from 1
      * @param int|null $perPage How many resources a request reads. Null and any number above 100
      *     mean 100.

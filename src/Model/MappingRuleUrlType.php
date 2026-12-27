@@ -12,5 +12,9 @@ namespace Permit\Model;
  */
 enum MappingRuleUrlType: string
 {
+    /**
+     * The URL of the rule is a regular expression, which has to match from the start of the URL.
+     * End it with `$` to match the whole URL.
+     */
     case Regex = 'regex';
 }

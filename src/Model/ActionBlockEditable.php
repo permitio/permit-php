@@ -16,7 +16,9 @@ final readonly class ActionBlockEditable extends Model
     protected const array HIDDEN = ['attributes'];
 
     /**
-     * @param array<array-key, mixed>|NotSet|null $attributes Null clears it.
+     * @param array<array-key, mixed>|NotSet|null $attributes Metadata of your own about the action,
+     *     by name. If you leave it out, an action that the resource already has keeps its metadata.
+     *     Null clears it.
      * @param string|NotSet|null $description Optional description string explaining what this
      *     action represents in your system. Null clears it.
      * @param string|NotSet $name A more descriptive name for the action.

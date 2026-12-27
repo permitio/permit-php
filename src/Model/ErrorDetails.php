@@ -14,18 +14,27 @@ final readonly class ErrorDetails extends Model
 {
     protected const array HIDDEN = ['additionalInfo'];
 
-    /**
-     * @internal
-     *
-     * @param value-of<ApiErrorCode>|string $errorCode
-     */
+    /** @internal */
     public function __construct(
+        /**
+         * The kind of the error. Use it in your code, and not the text of `message`.
+         *
+         * @var value-of<ApiErrorCode>|string
+         */
         public string $errorCode,
+        /** The ID of this one error. Give it to the support of Permit when you ask about it. */
         public string $id,
+        /** The error in a few words. */
         public string $title,
+        /**
+         * More about the error, such as the fields that exist already. Its form depends on the
+         * error, and it can be null.
+         */
         #[\SensitiveParameter]
         public mixed $additionalInfo,
+        /** What went wrong, for people to read. It can be empty. */
         public string $message,
+        /** The URL of a page where you get help. It can be null. */
         public ?string $supportLink,
     ) {}
 

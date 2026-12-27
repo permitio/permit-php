@@ -55,8 +55,12 @@ an API key, a whole reply or an exception that is not cleaned, and use synthetic
 - A new file in the root of the repository stays out of the package. If applications need it, change
   `.gitattributes` and `tools/package-files.txt` together. `bash tools/rehearse.sh` builds the
   package from your last commit and installs it in an empty project.
-- `bash tools/reference.sh` builds the API reference in `build/reference`. It fails for a doc that
-  names something that is not there.
+- `bash tools/reference.sh` builds the [site](https://permitio.github.io/permit-php/) with the
+  guides and the API reference in `build/reference`. It fails for a warning, for a link that leads
+  nowhere, and for a doc that names something that is not there. A new guide in `docs` needs a line
+  in the menu, `.phpdoc/template/components/sidebar.html.twig`.
+- An example in the comment of a public class or method is a block of PHP. `tests/Docs` runs it, so
+  add what it has to do to `SampleCases`.
 
 `CI` runs the tests on PHP 8.3, 8.4, 8.5 and 8.6, and once more with libcurl 7.88 from Debian 12 and
 with libcurl 8.23 from Alpine 3.23. The tests have to cover 95% of the code that is not generated.

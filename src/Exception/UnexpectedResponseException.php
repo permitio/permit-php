@@ -10,17 +10,13 @@ namespace Permit\Exception;
  */
 final class UnexpectedResponseException extends PermitException
 {
-    /**
-     * @internal
-     *
-     * @param int $status The HTTP status, such as 200
-     * @param string|null $requestId What Permit support can find the request by, or null if the
-     *     reply does not say
-     */
+    /** @internal */
     public function __construct(
         string $operation,
         string $message,
+        /** The HTTP status, such as 200. */
         public readonly int $status,
+        /** What Permit support can find the request by, or null if the reply does not say. */
         public readonly ?string $requestId = null,
     ) {
         parent::__construct($operation, $message, $status);

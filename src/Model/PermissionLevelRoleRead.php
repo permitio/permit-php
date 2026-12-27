@@ -16,18 +16,18 @@ use Permit\Model;
  */
 final readonly class PermissionLevelRoleRead extends Model
 {
-    /**
-     * @internal
-     *
-     * @param string $id Unique id of the elements_config.
-     * @param string $key A URL-friendly name of the elements_config (i.e: slug). You will be able
-     *     to query later using this key instead of the id (UUID) of the elements_config.
-     * @param string $resourceId Unique id of the resource.
-     */
+    /** @internal */
     public function __construct(
+        /** Unique id of the role. */
         public string $id,
+        /**
+         * A URL-friendly name of the role (i.e: slug). You will be able to query later using this
+         * key instead of the id (UUID) of the role.
+         */
         public string $key,
+        /** The name of the role that has the level. */
         public string $name,
+        /** Unique id of the resource. */
         public string $resourceId,
     ) {}
 

@@ -41,6 +41,7 @@ final readonly class RolesService
     /**
      * Reads one page of the roles.
      *
+     * @param RoleFilter|null $filter Which roles to list. Null lists all.
      * @param int $page The number of the page, from 1
      * @param int|null $perPage How many roles a page has, up to 100. Null leaves it to the API,
      *     which then gives 30.
@@ -68,6 +69,7 @@ final readonly class RolesService
      * or give it twice, also when nothing changes. Before you act on a role that is missing, ask
      * for it with {@see RolesService::get()}.
      *
+     * @param RoleFilter|null $filter Which roles to list. Null lists all.
      * @param int $page The page to start at, from 1
      * @param int|null $perPage How many roles a request reads. Null and any number above 100 mean
      *     100.
@@ -223,8 +225,9 @@ final readonly class RolesService
      * The client sends the request again after a server error or a lost reply. The roles that an
      * earlier request created are then in `$updated`, not in `$created`.
      *
-     * @param list<RoleCreateBulk> $roles The roles, at least one and at most 1000, and each role
-     *     only once
+     * @param list<RoleCreateBulk> $roles The roles, at least one, and each role only once. The API
+     *     limits how many one call takes, see
+     *     <https://docs.permit.io/how-to/bulk-operations#bulk-limits>.
      * @return RoleCreateBulkOperationResult The keys of the roles that the call created and of
      *     those that it replaced, in no particular order. The key of a role of a resource has the
      *     form `document#editor`.

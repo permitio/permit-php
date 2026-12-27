@@ -34,6 +34,7 @@ final readonly class ResourceActionGroupsService
      * Reads one page of the action groups of a resource.
      *
      * @param string $resource The key or ID of the resource
+     * @param ResourceActionGroupFilter|null $filter Which action groups to list. Null lists all.
      * @param int $page The number of the page, from 1
      * @param int|null $perPage How many action groups a page has, up to 100. Null leaves it to the
      *     API, which then gives 30.
@@ -56,6 +57,7 @@ final readonly class ResourceActionGroupsService
      * Only reading them sends requests, one for each page.
      *
      * @param string $resource The key or ID of the resource
+     * @param ResourceActionGroupFilter|null $filter Which action groups to list. Null lists all.
      * @param int $page The page to start at, from 1
      * @param int|null $perPage How many action groups a request reads. Null and any number above
      *     100 mean 100.

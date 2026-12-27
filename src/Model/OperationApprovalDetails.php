@@ -16,21 +16,15 @@ use Permit\Model;
  */
 final readonly class OperationApprovalDetails extends Model
 {
-    /**
-     * @internal
-     *
-     * @param string $resource Resource id or key that the user is requesting operation approval
-     *     for.
-     * @param string $resourceInstance Resource instance id or key that the user is requesting
-     *     operation approval for.
-     * @param string $tenant Tenant id or key that the user is requesting operation approval for.
-     * @param string|null $elementsConfigId Element config id or key that the user is requesting
-     *     operation approval from.
-     */
+    /** @internal */
     public function __construct(
+        /** Resource id or key that the user is requesting operation approval for. */
         public string $resource,
+        /** Resource instance id or key that the user is requesting operation approval for. */
         public string $resourceInstance,
+        /** Tenant id or key that the user is requesting operation approval for. */
         public string $tenant,
+        /** Element config id or key that the user is requesting operation approval from. */
         public ?string $elementsConfigId,
     ) {}
 

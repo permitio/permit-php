@@ -176,7 +176,10 @@ for both.
 - `names`: the name of a field in an SDK, where its JSON name is not clear. `env_id` applies to
   every model, and `APIKeyRead.env` to one schema. The check fails for a name that is the JSON name
   of another field of the same model.
-- `notes`: what the text of a schema or a field says before the text of the spec
+- `notes`: what the text of a schema or a field says before the text of the spec. For the PDP it
+  replaces the text of the spec. `ConditionSetType.userset` is the text of one value of an enum,
+  which no spec describes. An enum without a schema has its `name` there: `MappingRuleUrlType.regex`.
+  The check fails for a note whose schema, field or value does not exist.
 - `spelling`: spelling mistakes and internal names in the texts of the spec, with the right text
 - `refuses`: what the SDK refuses as the value of a field
 - `fields`: one row for each field that needs a decision, with `as`, and a `reason` where the
@@ -286,9 +289,10 @@ when it does not apply.
 ### Texts
 
 The keys `doc`, `returns`, `when`, `reason`, `note`, `value_doc`, `container_only`, `refuses` of an
-operation and `rule` of a union hold plain text. A blank line separates paragraphs, and backticks
-mark code. Everything else is ordinary text, so an emitter escapes what its language would read as
-markup, such as `<`, `*` or `@`. The texts use the words of JSON: object, list, true, null.
+operation, `rule` of a union and each entry of `value_docs` hold plain text. A blank line separates
+paragraphs, and backticks mark code. Everything else is ordinary text, so an emitter escapes what its
+language would read as markup, such as `<`, `*` or `@`. The texts use the words of JSON: object, list,
+true, null.
 
 A link stands in double brackets: `[[users.list]]` for a method or an iterator, `[[UserRead]]` for
 a model and `[[UserRead.email]]` for a field, with its name in JSON. The check fails for a link
@@ -523,11 +527,20 @@ there for every call that can go through the container.
 | `part_of` | The models that have it in a field |
 | `doc` | |
 | `values` | Only of an enum: the values that this version knows |
+| `value_docs` | Only of an enum: an object with the text of each value of `values`. The text is empty if the value has no description. |
 | `required_arguments` | Only of an object: the required fields of a request, in the order in which a caller gives them |
 | `fields` | Only of an object: sorted by `name` |
 
 An enum is open. If a reply has another value, keep its text, and send it back unchanged. It is no
 error.
+
+An emitter writes the text of a value where the language documents a constant or a case. Go through
+`values`, which has the order, and leave the comment out if the text is empty:
+
+```python
+for value in model["values"]:
+    text = model["value_docs"][value]
+```
 
 A **field** has:
 

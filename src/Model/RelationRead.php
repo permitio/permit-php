@@ -16,40 +16,36 @@ use Permit\Model;
  */
 final readonly class RelationRead extends Model
 {
-    /**
-     * @internal
-     *
-     * @param \DateTimeImmutable $createdAt Date and time when the relation was created (ISO_8601
-     *     format).
-     * @param string $environmentId Unique id of the environment that the relation belongs to.
-     * @param string $id Unique id of the relation.
-     * @param string $key A URL-friendly name of the relation (i.e: slug). You will be able to query
-     *     later using this key instead of the id (UUID) of the relation.
-     * @param string $name The name of the relation.
-     * @param string $objectResource The object resource key.
-     * @param string $objectResourceId The object resource id.
-     * @param string $organizationId Unique id of the organization that the relation belongs to.
-     * @param string $projectId Unique id of the project that the relation belongs to.
-     * @param string $subjectResource The subject resource ID or key.
-     * @param string $subjectResourceId The subject resource id.
-     * @param \DateTimeImmutable $updatedAt Date and time when the relation was last
-     *     updated/modified (ISO_8601 format).
-     * @param string|null $description An optional longer description of what this relation
-     *     represents in your system.
-     */
+    /** @internal */
     public function __construct(
+        /** Date and time when the relation was created (ISO_8601 format). */
         public \DateTimeImmutable $createdAt,
+        /** Unique id of the environment that the relation belongs to. */
         public string $environmentId,
+        /** Unique id of the relation. */
         public string $id,
+        /**
+         * A URL-friendly name of the relation (i.e: slug). You will be able to query later using
+         * this key instead of the id (UUID) of the relation.
+         */
         public string $key,
+        /** The name of the relation. */
         public string $name,
+        /** The object resource key. */
         public string $objectResource,
+        /** The object resource id. */
         public string $objectResourceId,
+        /** Unique id of the organization that the relation belongs to. */
         public string $organizationId,
+        /** Unique id of the project that the relation belongs to. */
         public string $projectId,
+        /** The subject resource ID or key. */
         public string $subjectResource,
+        /** The subject resource id. */
         public string $subjectResourceId,
+        /** Date and time when the relation was last updated/modified (ISO_8601 format). */
         public \DateTimeImmutable $updatedAt,
+        /** An optional longer description of what this relation represents in your system. */
         public ?string $description,
     ) {}
 

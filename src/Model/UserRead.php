@@ -19,45 +19,53 @@ final readonly class UserRead extends Model
 {
     protected const array HIDDEN = ['attributes', 'email', 'firstName', 'lastName'];
 
-    /**
-     * @internal
-     *
-     * @param \DateTimeImmutable $createdAt Date and time when the user was created (ISO_8601
-     *     format).
-     * @param string $environmentId Unique id of the environment that the user belongs to.
-     * @param string $id Unique id of the user.
-     * @param string $key A unique id by which Permit will identify the user for permission checks.
-     * @param string $organizationId Unique id of the organization that the user belongs to.
-     * @param string $projectId Unique id of the project that the user belongs to.
-     * @param \DateTimeImmutable $updatedAt Date and time when the user was last updated/modified
-     *     (ISO_8601 format).
-     * @param list<UserInTenant> $associatedTenants
-     * @param array<array-key, mixed> $attributes Arbitrary user attributes that will be used to
-     *     enforce attribute-based access control policies.
-     * @param string|null $email The email of the user. If synced, will be unique inside the
-     *     environment.
-     * @param string|null $firstName First name of the user.
-     * @param string|null $lastName Last name of the user.
-     * @param list<UserRole> $roles The roles in tenants. For those on resource instances, use
-     *     {@see \Permit\Service\RoleAssignmentsService::list()} with the user as the filter.
-     */
+    /** @internal */
     public function __construct(
+        /** Date and time when the user was created (ISO_8601 format). */
         public \DateTimeImmutable $createdAt,
+        /** Unique id of the environment that the user belongs to. */
         public string $environmentId,
+        /** Unique id of the user. */
         public string $id,
+        /** A unique id by which Permit will identify the user for permission checks. */
         public string $key,
+        /** Unique id of the organization that the user belongs to. */
         public string $organizationId,
+        /** Unique id of the project that the user belongs to. */
         public string $projectId,
+        /** Date and time when the user was last updated/modified (ISO_8601 format). */
         public \DateTimeImmutable $updatedAt,
+        /**
+         * The tenants of the user, also those where the user has no role, each with the roles in
+         * it. In the results of {@see \Permit\Service\TenantsService::listTenantUsers()}, it is
+         * that tenant alone.
+         *
+         * @var list<UserInTenant>
+         */
         public array $associatedTenants,
+        /**
+         * Arbitrary user attributes that will be used to enforce attribute-based access control
+         * policies.
+         *
+         * @var array<array-key, mixed>
+         */
         #[\SensitiveParameter]
         public array $attributes,
+        /** The email of the user. Permit does not check that it is unique. */
         #[\SensitiveParameter]
         public ?string $email,
+        /** First name of the user. */
         #[\SensitiveParameter]
         public ?string $firstName,
+        /** Last name of the user. */
         #[\SensitiveParameter]
         public ?string $lastName,
+        /**
+         * The roles in tenants. For those on resource instances, use
+         * {@see \Permit\Service\RoleAssignmentsService::list()} with the user as the filter.
+         *
+         * @var list<UserRole>
+         */
         public array $roles,
     ) {}
 

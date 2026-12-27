@@ -16,7 +16,9 @@ final readonly class ResourceActionGroupUpdate extends Model
     protected const array HIDDEN = ['attributes'];
 
     /**
-     * @param list<string>|NotSet $actions
+     * @param list<string>|NotSet $actions The keys of all actions that the group is to have, such
+     *     as `read`. If you leave it out, the actions stay as they are. An empty list removes all
+     *     of them.
      * @param array<array-key, mixed>|NotSet|null $attributes Optional dictionary of key-value pairs
      *     that can be used to store arbitrary metadata about this action group. To filter a list by
      *     them, see {@see \Permit\Service\ResourceActionGroupsService::list()}. Null clears it.

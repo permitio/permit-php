@@ -18,8 +18,8 @@ final readonly class UserUpdate extends Model
     /**
      * @param array<array-key, mixed>|NotSet|null $attributes Arbitrary user attributes that will be
      *     used to enforce attribute-based access control policies. Null clears it.
-     * @param string|NotSet|null $email The email of the user. If synced, will be unique inside the
-     *     environment. Null clears it.
+     * @param string|NotSet|null $email The email of the user. Permit does not check that it is
+     *     unique. Null clears it.
      * @param string|NotSet|null $firstName First name of the user. Null clears it.
      * @param string|NotSet|null $lastName Last name of the user. Null clears it.
      */

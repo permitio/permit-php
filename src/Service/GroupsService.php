@@ -61,6 +61,7 @@ final readonly class GroupsService
     /**
      * Reads one page of the groups.
      *
+     * @param GroupFilter|null $filter Which groups to list. Null lists all.
      * @param int $page The number of the page, from 1
      * @param int|null $perPage How many groups a page has, up to 100. Null leaves it to the API,
      *     which then gives 30.
@@ -75,6 +76,7 @@ final readonly class GroupsService
     /**
      * Returns all groups that match. Only reading them sends requests, one for each page.
      *
+     * @param GroupFilter|null $filter Which groups to list. Null lists all.
      * @param int $page The page to start at, from 1
      * @param int|null $perPage How many groups a request reads. Null and any number above 100 mean
      *     100.

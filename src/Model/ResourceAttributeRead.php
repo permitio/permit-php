@@ -16,40 +16,43 @@ use Permit\Model;
  */
 final readonly class ResourceAttributeRead extends Model
 {
-    /**
-     * @internal
-     *
-     * @param bool $builtIn Whether the attribute is built-in, and managed by the Permit system.
-     * @param \DateTimeImmutable $createdAt Date and time when the attribute was created (ISO_8601
-     *     format).
-     * @param string $environmentId Unique id of the environment that the attribute belongs to.
-     * @param string $id Unique id of the attribute.
-     * @param string $key A URL-friendly name of the attribute (i.e: slug). You will be able to
-     *     query later using this key instead of the id (UUID) of the attribute.
-     * @param string $organizationId Unique id of the organization that the attribute belongs to.
-     * @param string $projectId Unique id of the project that the attribute belongs to.
-     * @param string $resourceId Unique id of the resource that the attribute belongs to.
-     * @param string $resourceKey A URL-friendly name of the resource (i.e: slug). You will be able
-     *     to query later using this key instead of the id (UUID) of the resource.
-     * @param value-of<AttributeType>|string $type The type of the attribute, we currently support:
-     *     `bool`, `number` (ints, floats), `time` (a timestamp), `string`, and `json`.
-     * @param \DateTimeImmutable $updatedAt Date and time when the attribute was last
-     *     updated/modified (ISO_8601 format).
-     * @param string|null $description An optional longer description of what this attribute
-     *     represents in your system.
-     */
+    /** @internal */
     public function __construct(
+        /** Whether the attribute is built-in, and managed by the Permit system. */
         public bool $builtIn,
+        /** Date and time when the attribute was created (ISO_8601 format). */
         public \DateTimeImmutable $createdAt,
+        /** Unique id of the environment that the attribute belongs to. */
         public string $environmentId,
+        /** Unique id of the attribute. */
         public string $id,
+        /**
+         * A URL-friendly name of the attribute (i.e: slug). You will be able to query later using
+         * this key instead of the id (UUID) of the attribute.
+         */
         public string $key,
+        /** Unique id of the organization that the attribute belongs to. */
         public string $organizationId,
+        /** Unique id of the project that the attribute belongs to. */
         public string $projectId,
+        /** Unique id of the resource that the attribute belongs to. */
         public string $resourceId,
+        /**
+         * A URL-friendly name of the resource (i.e: slug). You will be able to query later using
+         * this key instead of the id (UUID) of the resource.
+         */
         public string $resourceKey,
+        /**
+         * The type of the attribute, we currently support: `bool`, `number` (ints, floats), `time`
+         * (a timestamp), `string`, `array`, `json`, `object`, and `object_array` (a list of
+         * objects).
+         *
+         * @var value-of<AttributeType>|string
+         */
         public string $type,
+        /** Date and time when the attribute was last updated/modified (ISO_8601 format). */
         public \DateTimeImmutable $updatedAt,
+        /** An optional longer description of what this attribute represents in your system. */
         public ?string $description,
     ) {}
 

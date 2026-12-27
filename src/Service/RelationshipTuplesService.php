@@ -56,6 +56,8 @@ final readonly class RelationshipTuplesService
      * Reads one page of the relationship tuples. The page has no total count. To count the tuples,
      * use {@see RelationshipTuplesService::listDetailed()} with one item on the page.
      *
+     * @param RelationshipTupleFilter|null $filter Which relationship tuples to list. Null lists
+     *     all.
      * @param int $page The number of the page, from 1
      * @param int|null $perPage How many tuples a page has, up to 100. Null leaves it to the API,
      *     which then gives 30.
@@ -76,6 +78,8 @@ final readonly class RelationshipTuplesService
      * Returns all relationship tuples that match. Only reading them sends requests, one for each
      * page.
      *
+     * @param RelationshipTupleFilter|null $filter Which relationship tuples to list. Null lists
+     *     all.
      * @param int $page The page to start at, from 1
      * @param int|null $perPage How many tuples a request reads. Null and any number above 100 mean
      *     100.
@@ -96,6 +100,8 @@ final readonly class RelationshipTuplesService
      * Reads one page of the relationship tuples, with the details of the subject, the relation, the
      * object and the tenant of each.
      *
+     * @param RelationshipTupleFilter|null $filter Which relationship tuples to list. Null lists
+     *     all.
      * @param int $page The number of the page, from 1
      * @param int|null $perPage How many tuples a page has, up to 100. Null leaves it to the API,
      *     which then gives 30.
@@ -116,6 +122,8 @@ final readonly class RelationshipTuplesService
      * Returns all relationship tuples that match, with the details of the subject, the relation,
      * the object and the tenant of each. Only reading them sends requests, one for each page.
      *
+     * @param RelationshipTupleFilter|null $filter Which relationship tuples to list. Null lists
+     *     all.
      * @param int $page The page to start at, from 1
      * @param int|null $perPage How many tuples a request reads. Null and any number above 100 mean
      *     100.

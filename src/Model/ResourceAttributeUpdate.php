@@ -19,7 +19,8 @@ final readonly class ResourceAttributeUpdate extends Model
      * @param string|NotSet|null $description An optional longer description of what this attribute
      *     represents in your system. Null clears it.
      * @param AttributeType|string|NotSet $type The type of the attribute, we currently support:
-     *     `bool`, `number` (ints, floats), `time` (a timestamp), `string`, and `json`.
+     *     `bool`, `number` (ints, floats), `time` (a timestamp), `string`, `array`, `json`,
+     *     `object`, and `object_array` (a list of objects).
      */
     public function __construct(
         public string|NotSet|null $description = NotSet::Value,

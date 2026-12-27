@@ -81,6 +81,7 @@ def enum(name: str, *values: str, **changes: Any) -> Json:
         "kind": "enum",
         "doc": "An enum.",
         "values": list(values),
+        "value_docs": dict.fromkeys(values, ""),
         **changes,
     }
 

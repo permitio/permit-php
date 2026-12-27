@@ -37,6 +37,7 @@ final readonly class AuditLogsService
      * after them with status 400, also if the page starts before. Use the filter to read others,
      * such as its $from and $to.
      *
+     * @param AuditLogFilter|null $filter Which audit logs to list. Null lists those of all checks.
      * @param int $page The number of the page, from 1
      * @param int|null $perPage How many audit logs a page has, up to 100. Null leaves it to the
      *     API, which then gives 30.
@@ -61,6 +62,7 @@ final readonly class AuditLogsService
      * 10,000, the last audit logs before the limit can be missing. Use $from and $to of the filter
      * to read a shorter time.
      *
+     * @param AuditLogFilter|null $filter Which audit logs to list. Null lists those of all checks.
      * @param int $page The page to start at, from 1
      * @param int|null $perPage How many audit logs a request reads. Null and any number above 100
      *     mean 100.
@@ -78,7 +80,7 @@ final readonly class AuditLogsService
      * no such audit log here although {@see AuditLogsService::list()} has returned it. Then try
      * again.
      *
-     * @param string $auditLogId The ID of the audit log
+     * @param string $auditLogId The ID from {@see AuditLogRead::$id}
      * @throws NotFoundException If there is no such audit log
      * @throws PermitException If the call fails
      */

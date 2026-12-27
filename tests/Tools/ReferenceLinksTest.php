@@ -4,49 +4,35 @@ declare(strict_types=1);
 
 namespace Permit\Tests\Tools;
 
-use FilesystemIterator;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
-use PHPUnit\Framework\TestCase;
-use RecursiveDirectoryIterator;
-use RecursiveIteratorIterator;
-use SplFileInfo;
 
-/** The API reference fails for a wrong doc, and has a link for each {@see ...} in it. */
-final class ReferenceLinksTest extends TestCase
+/** The site fails for a wrong doc and a broken link, and has a link for each {@see ...}. */
+final class ReferenceLinksTest extends ToolTestCase
 {
-    private const string TOOL = __DIR__ . '/../../tools/reference-links.php';
+    /** What each page starts with, in a folder of the site. */
+    private const string PAGE = '<base href="../">';
     private const string CLEAN = '<div>No errors have been found in this project.</div>';
-
-    private string $folder = '';
+    /** The place in the menu that the start page has. */
+    private const string MENU = '<a href="index.html" class="-active">Start</a>';
+    private const string SECURITY = '<a href="guide/security.html" class="-active">Security</a>';
 
     protected function setUp(): void
     {
-        $this->folder = sys_get_temp_dir() . '/reference-' . bin2hex(random_bytes(8));
+        parent::setUp();
         $this->write([
             'src/Permit.php' => '',
             'src/Service/UsersService.php' => '',
             'src/Model/UserRead.php' => '',
             'src/Internal/Version.php' => '',
-            'site/reports/errors.html' => self::CLEAN,
+            'site/reports/errors.html' => self::PAGE . self::CLEAN,
             'site/js/searchIndex.js' => '{}',
-            'site/classes/Permit-Permit.html' => '<h4 id="method_users"></h4>',
-            'site/classes/Permit-Service-UsersService.html' => '<h4 id="method_get"></h4>'
-                . '<h4 id="constant_MOST"></h4>',
-            'site/classes/Permit-Model-UserRead.html' => '<h4 id="property_key"></h4>',
+            'site/guide/index.html' => self::PAGE . self::MENU,
+            'site/classes/Permit-Permit.html' => self::PAGE . '<h4 id="method_users"></h4>',
+            'site/classes/Permit-Service-UsersService.html' => self::PAGE
+                . '<h4 id="method_get"></h4><h4 id="constant_MOST"></h4>',
+            'site/classes/Permit-Model-UserRead.html' => self::PAGE . '<h4 id="property_key"></h4>',
         ]);
-    }
-
-    protected function tearDown(): void
-    {
-        $inside = new RecursiveDirectoryIterator($this->folder, FilesystemIterator::SKIP_DOTS);
-        $files = new RecursiveIteratorIterator($inside, RecursiveIteratorIterator::CHILD_FIRST);
-        foreach ($files as $file) {
-            if ($file instanceof SplFileInfo) {
-                $file->isDir() ? rmdir($file->getPathname()) : unlink($file->getPathname());
-            }
-        }
-        rmdir($this->folder);
     }
 
     /** @return iterable<string, array{string, string, string}> */
@@ -84,15 +70,12 @@ final class ReferenceLinksTest extends TestCase
     #[DataProvider('links')]
     public function linksWhatADocNames(string $tag, string $page, string $text): void
     {
-        $this->write(['site/index.html' => "<p>As {$tag} does.</p>"]);
+        $this->write(['site/namespaces/permit.html' => self::PAGE . "<p>As {$tag} does.</p>"]);
 
-        [$code, $output] = $this->tool();
-
-        self::assertSame("The reference has 3 classes.\n", $output);
-        self::assertSame(0, $code);
+        self::assertSame([0, "The reference has 3 classes.\n"], $this->finish());
         self::assertSame(
-            "<p>As <a href=\"classes/{$page}\">{$text}</a> does.</p>",
-            file_get_contents("{$this->folder}/site/index.html"),
+            self::PAGE . "<p>As <a href=\"classes/{$page}\">{$text}</a> does.</p>",
+            $this->read('site/namespaces/permit.html'),
         );
     }
 
@@ -102,11 +85,93 @@ final class ReferenceLinksTest extends TestCase
         $index = '{"summary": "As\u0020\u007B\u0040see\u0020UserRead\u007D\u0020does."}';
         $this->write(['site/js/searchIndex.js' => $index]);
 
-        self::assertSame(0, $this->tool()[0]);
+        self::assertSame(0, $this->finish()[0]);
         self::assertSame(
             '{"summary": "As\u0020UserRead\u0020does."}',
-            file_get_contents("{$this->folder}/site/js/searchIndex.js"),
+            $this->read('site/js/searchIndex.js'),
         );
+    }
+
+    #[Test]
+    public function showsTheCodeOfAFirstSentence(): void
+    {
+        $page = self::PAGE . '<p class="phpdocumentor-summary">As `a-&gt;b` or `c`.</p>'
+            . "<dd>As\n`d`.</dd><p>`e`</p>";
+        $this->write(['site/namespaces/permit.html' => $page]);
+
+        self::assertSame(0, $this->finish()[0]);
+        self::assertSame(
+            self::PAGE . '<p class="phpdocumentor-summary">As <code>a-&gt;b</code> or '
+                . "<code>c</code>.</p><dd>As\n<code>d</code>.</dd><p>`e`</p>",
+            $this->read('site/namespaces/permit.html'),
+        );
+    }
+
+    #[Test]
+    public function makesTheReadmeTheStartPage(): void
+    {
+        $this->write([
+            'site/index.html' => 'The packages',
+            'site/guide/security.html' => self::PAGE . self::SECURITY,
+        ]);
+
+        self::assertSame(0, $this->finish()[0]);
+        self::assertSame('<base href="./">' . self::MENU, $this->read('site/index.html'));
+        self::assertFileDoesNotExist("{$this->folder}/site/guide/index.html");
+    }
+
+    #[Test]
+    public function givesTheHeadingsOfAGuideTheirNamesOnGitHub(): void
+    {
+        $section = "<section class=\"section \" id=\"%s\">\n<h2>%s</h2></section>";
+        $page = self::PAGE . self::SECURITY . '%s<a href="%s#sync--co"></a>';
+        $headings = [
+            'sync-co' => 'Sync &amp; <code>Co</code>',
+            'list-1' => 'List_all()',
+            'list-2' => 'List_all',
+        ];
+        $names = ['sync--co', 'list_all', 'list_all-1'];
+        $texts = array_values($headings);
+        $write = static fn(string $name, string $text): string => sprintf($section, $name, $text);
+        $before = implode('', array_map($write, array_keys($headings), $texts));
+        $this->write(['site/guide/security.html' => sprintf($page, $before, '')]);
+
+        self::assertSame([0, "The reference has 3 classes.\n"], $this->finish());
+        self::assertSame(
+            sprintf($page, implode('', array_map($write, $names, $texts)), 'guide/security.html'),
+            $this->read('site/guide/security.html'),
+        );
+    }
+
+    #[Test]
+    public function linksTheSiteFromAGuideWithoutItsAddress(): void
+    {
+        $page = self::PAGE . self::SECURITY . "<p><code>a</code>\n, <a href=\"%sindex.html\">b</a></p>";
+        $site = 'https://permitio.github.io/permit-php/';
+        $this->write(['site/guide/security.html' => sprintf($page, $site)]);
+
+        self::assertSame(0, $this->finish()[0]);
+        self::assertSame(
+            str_replace("</code>\n", '</code>', sprintf($page, '')),
+            $this->read('site/guide/security.html'),
+        );
+    }
+
+    #[Test]
+    public function leavesOutTheEmptyDiagram(): void
+    {
+        $this->write(['site/graphs/classes.html' => '<img src="none.svg">']);
+
+        self::assertSame(0, $this->finish()[0]);
+        self::assertFileDoesNotExist("{$this->folder}/site/graphs/classes.html");
+    }
+
+    #[Test]
+    public function failsWithoutAStartPage(): void
+    {
+        unlink("{$this->folder}/site/guide/index.html");
+
+        self::assertSame([1, "The site has no start page.\n"], $this->finish());
     }
 
     /** @return iterable<string, array{array<string, string>, string}> */
@@ -131,28 +196,48 @@ final class ReferenceLinksTest extends TestCase
             'The page Permit-Internal-Version is of no public class.',
         ];
         yield 'an unknown class' => [
-            ['site/index.html' => '{@see Users}'],
-            'index.html links Users, which has no page.',
+            ['site/files/a.html' => '{@see Users}'],
+            'files/a.html links Users, which has no page.',
         ];
         yield 'an unknown method' => [
-            ['site/index.html' => '{@see Permit::key()}'],
-            'index.html links Permit::key(), which has no page.',
+            ['site/files/a.html' => '{@see Permit::key()}'],
+            'files/a.html links Permit::key(), which has no page.',
         ];
         yield 'a method that is named as a property' => [
-            ['site/index.html' => '{@see Permit::$users}'],
-            'index.html links Permit::$users, which has no page.',
+            ['site/files/a.html' => '{@see Permit::$users}'],
+            'files/a.html links Permit::$users, which has no page.',
         ];
         yield 'a name that two classes have' => [
             [
                 'src/Filter/UserRead.php' => '',
                 'site/classes/Permit-Filter-UserRead.html' => '',
-                'site/index.html' => '{@see UserRead}',
+                'site/files/a.html' => '{@see UserRead}',
             ],
-            'index.html links UserRead, which has no page.',
+            'files/a.html links UserRead, which has no page.',
         ];
         yield 'a part of a name' => [
-            ['site/index.html' => '{@see Read}'],
-            'index.html links Read, which has no page.',
+            ['site/files/a.html' => '{@see Read}'],
+            'files/a.html links Read, which has no page.',
+        ];
+        yield 'a guide that the menu leaves out' => [
+            ['site/guide/security.html' => self::PAGE . self::MENU],
+            'The menu has no link to guide/security.html.',
+        ];
+        yield 'a page with another base' => [
+            ['site/files/a.html' => '<base href="./">'],
+            'The base of the links in files/a.html is not ../.',
+        ];
+        yield 'a link to a missing page' => [
+            ['site/files/a.html' => '<a href="classes/None.html">'],
+            'files/a.html links classes/None.html, which is not there.',
+        ];
+        yield 'a link to a missing place in a page' => [
+            ['site/files/a.html' => '<a href="classes/Permit-Permit.html#method_none">'],
+            'files/a.html links classes/Permit-Permit.html#method_none, which is not there.',
+        ];
+        yield 'a missing script' => [
+            ['site/files/a.html' => '<script src="js/none.js">'],
+            'files/a.html links js/none.js, which is not there.',
         ];
     }
 
@@ -163,35 +248,19 @@ final class ReferenceLinksTest extends TestCase
     {
         $this->write($files);
 
-        [$code, $output] = $this->tool();
+        [$code, $output] = $this->finish();
 
         self::assertStringContainsString($says, $output);
         self::assertSame(1, $code);
     }
 
-    /** @param array<string, string> $files The content of each file, by its path */
-    private function write(array $files): void
-    {
-        foreach ($files as $path => $content) {
-            $file = "{$this->folder}/{$path}";
-            if (!is_dir(dirname($file))) {
-                mkdir(dirname($file), recursive: true);
-            }
-            file_put_contents($file, $content);
-        }
-    }
-
     /** @return array{int, string} */
-    private function tool(): array
+    private function finish(): array
     {
-        $process = proc_open(
-            [PHP_BINARY, self::TOOL, "{$this->folder}/src", "{$this->folder}/site"],
-            [1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
-            $pipes,
+        return $this->runTool(
+            'reference-links.php',
+            "{$this->folder}/src",
+            "{$this->folder}/site",
         );
-        self::assertNotFalse($process);
-        $output = stream_get_contents($pipes[1]) . stream_get_contents($pipes[2]);
-
-        return [proc_close($process), $output];
     }
 }

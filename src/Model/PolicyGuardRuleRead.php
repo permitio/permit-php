@@ -16,32 +16,28 @@ use Permit\Model;
  */
 final readonly class PolicyGuardRuleRead extends Model
 {
-    /**
-     * @internal
-     *
-     * @param string $actionKey The key of the action.
-     * @param string $id Unique id of the ScopeConfig.
-     * @param bool $isAllowed If True, the permission will be allowed for the role in the policy
-     *     guard across all projectswithin the policy scope, and the permission will be locked from
-     *     further editing.
-     * @param string $organizationId Unique id of the organization that the ScopeConfig belongs to.
-     * @param string $resourceKey The key of the resource.
-     * @param string $scopeId The unique identifier of the policy guard.
-     * @param PolicyGuardConditionSet|null $resourceSet The resource set that the permission will be
-     *     applied to.
-     * @param string|null $roleKey The key of the role.
-     * @param PolicyGuardConditionSet|null $userSet The user set that the permission will be applied
-     *     to.
-     */
+    /** @internal */
     public function __construct(
+        /** The key of the action. */
         public string $actionKey,
+        /** Unique id of the policy guard rule. */
         public string $id,
+        /**
+         * If True, the permission will be allowed for the role in the policy guard across all
+         * projects within the policy scope, and the permission will be locked from further editing.
+         */
         public bool $isAllowed,
+        /** Unique id of the organization that the policy guard rule belongs to. */
         public string $organizationId,
+        /** The key of the resource. */
         public string $resourceKey,
+        /** The unique identifier of the policy guard. */
         public string $scopeId,
+        /** The resource set that the permission will be applied to. */
         public ?PolicyGuardConditionSet $resourceSet,
+        /** The key of the role. */
         public ?string $roleKey,
+        /** The user set that the permission will be applied to. */
         public ?PolicyGuardConditionSet $userSet,
     ) {}
 

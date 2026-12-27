@@ -18,28 +18,27 @@ final readonly class WebhookRead extends Model
 {
     protected const array HIDDEN = ['url'];
 
-    /**
-     * @internal
-     *
-     * @param \DateTimeImmutable $createdAt Date and time when the webhook was created (ISO_8601
-     *     format).
-     * @param string $environmentId Unique id of the environment that the webhook belongs to.
-     * @param string $id Unique id of the webhook.
-     * @param string $organizationId Unique id of the organization that the webhook belongs to.
-     * @param string $projectId Unique id of the project that the webhook belongs to.
-     * @param value-of<WebhookType>|string $type
-     * @param \DateTimeImmutable $updatedAt Date and time when the webhook was last updated/modified
-     *     (ISO_8601 format).
-     * @param string $url The url to POST the webhook to.
-     */
+    /** @internal */
     public function __construct(
+        /** Date and time when the webhook was created (ISO_8601 format). */
         public \DateTimeImmutable $createdAt,
+        /** Unique id of the environment that the webhook belongs to. */
         public string $environmentId,
+        /** Unique id of the webhook. */
         public string $id,
+        /** Unique id of the organization that the webhook belongs to. */
         public string $organizationId,
+        /** Unique id of the project that the webhook belongs to. */
         public string $projectId,
+        /**
+         * What the webhook is for. It is `elements` for the webhook of an Elements configuration.
+         *
+         * @var value-of<WebhookType>|string
+         */
         public string $type,
+        /** Date and time when the webhook was last updated/modified (ISO_8601 format). */
         public \DateTimeImmutable $updatedAt,
+        /** The url to POST the webhook to. */
         #[\SensitiveParameter]
         public string $url,
     ) {}

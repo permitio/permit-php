@@ -24,8 +24,8 @@ final readonly class RoleUpdate extends Model
      * @param list<string>|NotSet $extendedRoles List of role keys that define what roles this role
      *     extends. In other words: this role will automatically inherit all the permissions of the
      *     given roles in this list.
-     * @param DerivedRoleBlockEdit|NotSet|null $grantedTo Derived role that inherit will be applied
-     *     on this role. Null clears it.
+     * @param DerivedRoleBlockEdit|NotSet|null $grantedTo The rules that give this role to users who
+     *     have another role on a related resource instance. Null clears it.
      * @param string|NotSet $name The name of the role.
      * @param list<string>|NotSet $permissions Write each permission with its resource, such as
      *     `document:read`. The API refuses a key without one, such as `read`. List of action keys

@@ -38,6 +38,7 @@ final readonly class ApiKeysService
      * Reads one page of the API keys, without their secrets. {@see ApiKeysService::get()} returns
      * the secret of a key. This needs an API key of the organization with admin access.
      *
+     * @param ApiKeyFilter|null $filter Which API keys to list. Null lists all.
      * @param int $page The number of the page, from 1
      * @param int|null $perPage How many keys a page has, up to 100. Null leaves it to the API,
      *     which then gives 30.
@@ -53,6 +54,7 @@ final readonly class ApiKeysService
      * Returns all API keys that match, without their secrets. Only reading them sends requests, one
      * for each page. This needs an API key of the organization with admin access.
      *
+     * @param ApiKeyFilter|null $filter Which API keys to list. Null lists all.
      * @param int $page The page to start at, from 1
      * @param int|null $perPage How many keys a request reads. Null and any number above 100 mean
      *     100.
@@ -66,7 +68,7 @@ final readonly class ApiKeysService
     /**
      * Returns an API key with its secret.
      *
-     * @param string $apiKeyId The ID of the key
+     * @param string $apiKeyId The ID from {@see ApiKeyRead::$id}, and not the secret
      * @throws \InvalidArgumentException If the ID is `scope`, which no key has
      * @throws NotFoundException If there is no such key
      * @throws PermitException If the call fails
@@ -120,7 +122,7 @@ final readonly class ApiKeysService
      * Deletes an API key. Every client and PDP that uses the key loses access. The API refuses to
      * delete the key of an environment that {@see ApiKeysService::getEnvironmentKey()} returns.
      *
-     * @param string $apiKeyId The ID of the key
+     * @param string $apiKeyId The ID from {@see ApiKeyRead::$id}, and not the secret
      * @throws ForbiddenException If the API does not allow deleting the key
      * @throws NotFoundException If there is no such key, unless an earlier attempt of this call may
      *     have deleted it
@@ -142,7 +144,7 @@ final readonly class ApiKeysService
      * uses the key itself, its old secret may no longer work, so read the new one with another API
      * key.
      *
-     * @param string $apiKeyId The ID of the key
+     * @param string $apiKeyId The ID from {@see ApiKeyRead::$id}, and not the secret
      * @return ApiKeyRead The key with its new secret
      * @throws NotFoundException If there is no such key
      * @throws PermitException If the call fails

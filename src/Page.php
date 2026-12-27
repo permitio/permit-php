@@ -13,7 +13,7 @@ namespace Permit;
 final readonly class Page implements \IteratorAggregate, \Countable
 {
     /**
-     * @param list<T> $items
+     * @param list<T> $items What this page has, in the order of the reply
      * @param int $page The number of the page, from 1
      * @param int|null $totalCount The items of all pages, or null if the reply has no count
      * @param int|null $pageCount The number of pages, or null if the reply has no count
@@ -25,7 +25,11 @@ final readonly class Page implements \IteratorAggregate, \Countable
         public ?int $pageCount = null,
     ) {}
 
-    /** @return \Iterator<int, T> */
+    /**
+     * Lets a loop go through the items of this page. It does not read the next page.
+     *
+     * @return \Iterator<int, T>
+     */
     public function getIterator(): \Iterator
     {
         return new \ArrayIterator($this->items);

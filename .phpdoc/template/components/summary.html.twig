@@ -1,0 +1,10 @@
+{% if node.summary %}
+    <p class="phpdocumentor-summary">{{ node.summary }}</p>
+{% elseif node is property %}
+    {# A property without a text of its own has the text of its parameter of the constructor. #}
+    {% for method in node.parent.methods|filter(method => method.name == '__construct') %}
+        {% for argument in method.arguments|filter(argument => argument.name == node.name) %}
+            {{ include('components/description.html.twig', {'node': argument}) }}
+        {% endfor %}
+    {% endfor %}
+{% endif %}

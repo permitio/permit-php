@@ -27,8 +27,8 @@ final readonly class RoleCreate extends Model
      * @param list<string>|NotSet $extendedRoles List of role keys that define what roles this role
      *     extends. In other words: this role will automatically inherit all the permissions of the
      *     given roles in this list.
-     * @param DerivedRoleBlockEdit|NotSet $grantedTo Derived role that inherit will be applied on
-     *     this role.
+     * @param DerivedRoleBlockEdit|NotSet $grantedTo The rules that give this role to users who have
+     *     another role on a related resource instance.
      * @param list<string>|NotSet $permissions Write each permission with its resource, such as
      *     `document:read`. The API refuses a key without one, such as `read`. List of action keys
      *     and action group keys that define what actions this role is permitted to do.

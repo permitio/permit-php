@@ -32,6 +32,8 @@ final readonly class ElementsConfigCreate extends Model
      *     IDs of the roles that have the level. Obj with levels as keys and role ids as values.
      * @param bool|NotSet $emailNotifications Whether to send email notifications to users using
      *     your Email Provider you set. The API uses `false` if it is left out.
+     * @param WebhookCreateWithElements|NotSet $webhook What Permit calls with the events of the
+     *     component. If you leave it out, Permit calls nothing.
      */
     public function __construct(
         public string $key,
