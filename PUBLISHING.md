@@ -100,11 +100,14 @@ that is not there. `CI` runs it too.
 An administrator does these steps once, in this order. `validate` stops until steps 2 and 3 are
 done.
 
-1. **Packagist.** Before the pull request of 1.0.0 is opened, submit
-   <https://github.com/permitio/permit-php> on [Packagist][submit], because the guides of 1.0.0 name
-   the package there. Until 1.0.0 is released it has no stable version. Turn on the update through
-   GitHub, so that Packagist sees a tag at once. Add a second maintainer, so that the package never
-   depends on one account. Both accounts belong to named people and sign in with a security key.
+1. **Packagist.** Submit <https://github.com/permitio/permit-php> on [Packagist][submit]. Then add a
+   webhook in the settings of this repository, so that Packagist sees a tag at once:
+   - Payload URL: `https://packagist.org/api/github?username=` and the name of the maintainer.
+   - Content type: `application/json`. Secret: the safe API token of the same maintainer.
+   - Events: only the push event.
+
+   Add a second maintainer, so that the package never depends on one account. Both accounts belong
+   to named people and sign in with a security key.
 2. **Environment `release`.** In **Settings**, **Environments**, create `release`:
    - Required reviewers: the team of the maintainers. Leave **Prevent self-review** off, because the
      team is small.
@@ -121,13 +124,12 @@ done.
    later releases only.
 6. **Pages.** In **Settings**, **Pages**, choose **GitHub Actions** as the source. Allow the
    environment `github-pages` for `main` only.
-7. **The code from before 1.0.0.** Before the pull request of 1.0.0 is merged, create the branch
-   `legacy` from the last commit of `main`. It must not be a tag, because Packagist would publish
-   it. Protect the branch against changes.
-8. **Old secrets.** Delete the repository secrets that no workflow reads. The workflows read
-   `PERMITIO_RND_SLACK_WEBHOOK_URL` and `PERMITIO_SECURITY_ALERTS_SLACK_WEBHOOK_URL`, which the
-   organization shares with this repository.
-9. **Rehearse**, and then release a candidate, such as `1.0.0-rc.1`, to try the second half too.
+7. **The code from before 1.0.0.** It is in the branch `legacy`. Keep the branch protected against
+   changes, and never give it a tag, because Packagist would publish it.
+8. **Slack.** The workflows read `PERMITIO_RND_SLACK_WEBHOOK_URL` and
+   `PERMITIO_SECURITY_ALERTS_SLACK_WEBHOOK_URL`, which the organization shares with this repository.
+   Delete a repository secret that no workflow reads.
+9. **Rehearse**, and then release a candidate, such as `1.1.0-rc.1`, to try the second half too.
 
 The rule for `main` requires the check `CI`, the last job of the [CI
 workflow](.github/workflows/ci.yml), which waits for the others. A new job needs no change of the
