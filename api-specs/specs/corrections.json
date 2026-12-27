@@ -349,6 +349,16 @@
           "value": "List of Detailed Resource Instances"
         },
         {
+          "path": "/components/schemas/PolicyGuardRuleCreate/properties/is_allowed/description",
+          "expect": "If True, the permission will be allowed for the role in the policy guard across all projectswithin the policy scope, and the permission will be locked from further editing.",
+          "value": "If True, the permission will be allowed for the role in the policy guard across all projects within the policy scope, and the permission will be locked from further editing."
+        },
+        {
+          "path": "/components/schemas/PolicyGuardRuleRead/properties/is_allowed/description",
+          "expect": "If True, the permission will be allowed for the role in the policy guard across all projectswithin the policy scope, and the permission will be locked from further editing.",
+          "value": "If True, the permission will be allowed for the role in the policy guard across all projects within the policy scope, and the permission will be locked from further editing."
+        },
+        {
           "path": "/components/schemas/ResourceCreate/properties/actions/description",
           "expect": "\n        A actions definition block, typically contained within a resource type definition block.\n        The actions represents the ways you can interact with a protected resource.\n        ",
           "value": "An actions definition block, typically contained within a resource type definition block. The actions represent the ways you can interact with a protected resource."
@@ -573,6 +583,60 @@
           "path": "/components/schemas/PolicyGuardScopeRead/properties/organization_id/description",
           "expect": "Unique id of the organization that the ScopeConfig belongs to.",
           "value": "Unique id of the organization that the policy guard scope belongs to."
+        }
+      ]
+    },
+    {
+      "id": "role-derivation-settings-text",
+      "spec": "control-plane",
+      "ticket": "PER-16342",
+      "reason": "The text does not say whose direct roles count. Only those of the user do.",
+      "changes": [
+        {
+          "path": "/components/schemas/permit_backend__schemas__schema_derived_role_rule__DerivationSettings/properties/no_direct_roles_on_object/description",
+          "expect": "If true, the derived role or the specific rule will not apply if the resource has any direct role",
+          "value": "If true, a user who has any direct role on the object does not get the derived role there. Direct roles of other users do not count."
+        }
+      ]
+    },
+    {
+      "id": "tenant-last-action-text",
+      "spec": "control-plane",
+      "ticket": "PER-16342",
+      "reason": "The text says that a permission check changes the time. Nothing changes it.",
+      "changes": [
+        {
+          "path": "/components/schemas/TenantRead/properties/last_action_at/description",
+          "expect": "Date and time when the tenant was last active (ISO_8601 format). In other words, this is the last time a permission check was done on a resource belonging to this tenant.",
+          "value": "The time at which the tenant was created. It does not change afterwards, so do not use it as the last activity."
+        }
+      ]
+    },
+    {
+      "id": "user-email-text",
+      "spec": "control-plane",
+      "ticket": "PER-16342",
+      "reason": "The texts say that the email is unique. Permit does not check that.",
+      "changes": [
+        {
+          "path": "/components/schemas/ElementsUserCreate/properties/email/description",
+          "expect": "The email of the user. If synced, will be unique inside the environment.",
+          "value": "The email of the user. Permit does not check that it is unique."
+        },
+        {
+          "path": "/components/schemas/UserCreate/properties/email/description",
+          "expect": "The email of the user. If synced, will be unique inside the environment.",
+          "value": "The email of the user. Permit does not check that it is unique."
+        },
+        {
+          "path": "/components/schemas/UserRead/properties/email/description",
+          "expect": "The email of the user. If synced, will be unique inside the environment.",
+          "value": "The email of the user. Permit does not check that it is unique."
+        },
+        {
+          "path": "/components/schemas/UserUpdate/properties/email/description",
+          "expect": "The email of the user. If synced, will be unique inside the environment.",
+          "value": "The email of the user. Permit does not check that it is unique."
         }
       ]
     },

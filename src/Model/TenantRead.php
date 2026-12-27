@@ -33,8 +33,8 @@ final readonly class TenantRead extends Model
          */
         public string $key,
         /**
-         * Date and time when the tenant was last active (ISO_8601 format). In other words, this is
-         * the last time a permission check was done on a resource belonging to this tenant.
+         * The time at which the tenant was created. It does not change afterwards, so do not use it
+         * as the last activity.
          */
         public \DateTimeImmutable $lastActionAt,
         /** A descriptive name for the tenant. */

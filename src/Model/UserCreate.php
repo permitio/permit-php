@@ -23,8 +23,8 @@ final readonly class UserCreate extends Model
      * @param string $key A unique id by which Permit will identify the user for permission checks.
      * @param array<array-key, mixed>|NotSet $attributes Arbitrary user attributes that will be used
      *     to enforce attribute-based access control policies.
-     * @param string|null $email The email of the user. If synced, will be unique inside the
-     *     environment. Null is left out.
+     * @param string|null $email The email of the user. Permit does not check that it is unique.
+     *     Null is left out.
      * @param string|null $firstName First name of the user. Null is left out.
      * @param string|null $lastName Last name of the user. Null is left out.
      * @param list<UserRoleCreate>|NotSet $roleAssignments An assignment on a resource instance that

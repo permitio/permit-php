@@ -51,7 +51,7 @@ final readonly class UserRead extends Model
          */
         #[\SensitiveParameter]
         public array $attributes,
-        /** The email of the user. If synced, will be unique inside the environment. */
+        /** The email of the user. Permit does not check that it is unique. */
         #[\SensitiveParameter]
         public ?string $email,
         /** First name of the user. */

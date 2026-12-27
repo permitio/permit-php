@@ -24,7 +24,7 @@ final readonly class PolicyGuardRuleRead extends Model
         public string $id,
         /**
          * If True, the permission will be allowed for the role in the policy guard across all
-         * projectswithin the policy scope, and the permission will be locked from further editing.
+         * projects within the policy scope, and the permission will be locked from further editing.
          */
         public bool $isAllowed,
         /** Unique id of the organization that the policy guard rule belongs to. */

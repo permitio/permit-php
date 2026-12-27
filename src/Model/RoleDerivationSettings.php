@@ -16,8 +16,8 @@ use Permit\Model;
 final readonly class RoleDerivationSettings extends Model
 {
     /**
-     * @param bool $noDirectRolesOnObject If true, the derived role or the specific rule will not
-     *     apply if the resource has any direct role.
+     * @param bool $noDirectRolesOnObject If true, a user who has any direct role on the object does
+     *     not get the derived role there. Direct roles of other users do not count.
      */
     public function __construct(
         public bool $noDirectRolesOnObject = false,

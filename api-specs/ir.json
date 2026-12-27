@@ -36343,7 +36343,7 @@
         {
           "name": "is_allowed",
           "sdk_name": "is_allowed",
-          "doc": "If True, the permission will be allowed for the role in the policy guard across all projectswithin the policy scope, and the permission will be locked from further editing.",
+          "doc": "If True, the permission will be allowed for the role in the policy guard across all projects within the policy scope, and the permission will be locked from further editing.",
           "type": {
             "kind": "boolean"
           },
@@ -36590,7 +36590,7 @@
         {
           "name": "is_allowed",
           "sdk_name": "is_allowed",
-          "doc": "If True, the permission will be allowed for the role in the policy guard across all projectswithin the policy scope, and the permission will be locked from further editing.",
+          "doc": "If True, the permission will be allowed for the role in the policy guard across all projects within the policy scope, and the permission will be locked from further editing.",
           "type": {
             "kind": "boolean"
           },
@@ -44380,7 +44380,7 @@
         {
           "name": "no_direct_roles_on_object",
           "sdk_name": "no_direct_roles_on_object",
-          "doc": "If true, the derived role or the specific rule will not apply if the resource has any direct role",
+          "doc": "If true, a user who has any direct role on the object does not get the derived role there. Direct roles of other users do not count.",
           "type": {
             "kind": "boolean"
           },
@@ -45402,7 +45402,7 @@
         {
           "name": "last_action_at",
           "sdk_name": "last_action_at",
-          "doc": "Date and time when the tenant was last active (ISO_8601 format). In other words, this is the last time a permission check was done on a resource belonging to this tenant.",
+          "doc": "The time at which the tenant was created. It does not change afterwards, so do not use it as the last activity.",
           "type": {
             "kind": "date-time"
           },
@@ -45928,7 +45928,7 @@
         {
           "name": "email",
           "sdk_name": "email",
-          "doc": "The email of the user. If synced, will be unique inside the environment.",
+          "doc": "The email of the user. Permit does not check that it is unique.",
           "type": {
             "kind": "string"
           },
@@ -47029,7 +47029,7 @@
         {
           "name": "email",
           "sdk_name": "email",
-          "doc": "The email of the user. If synced, will be unique inside the environment.",
+          "doc": "The email of the user. Permit does not check that it is unique.",
           "type": {
             "kind": "string"
           },
@@ -47598,7 +47598,7 @@
         {
           "name": "email",
           "sdk_name": "email",
-          "doc": "The email of the user. If synced, will be unique inside the environment.",
+          "doc": "The email of the user. Permit does not check that it is unique.",
           "type": {
             "kind": "string"
           },

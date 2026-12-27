@@ -20,7 +20,7 @@ final readonly class PolicyGuardRuleCreate extends Model
      * @param string $resourceKey The key of the resource.
      * @param string $actionKey The key of the action.
      * @param bool $isAllowed If True, the permission will be allowed for the role in the policy
-     *     guard across all projectswithin the policy scope, and the permission will be locked from
+     *     guard across all projects within the policy scope, and the permission will be locked from
      *     further editing.
      * @param PolicyGuardConditionSet|NotSet $resourceSet The resource set that the permission will
      *     be applied to.
