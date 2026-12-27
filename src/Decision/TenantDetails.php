@@ -13,14 +13,15 @@ final readonly class TenantDetails extends Model
 {
     protected const array HIDDEN = ['attributes'];
 
-    /**
-     * @internal
-     *
-     * @param string $key The key of the tenant
-     * @param array<array-key, mixed> $attributes
-     */
+    /** @internal */
     public function __construct(
+        /** The key of the tenant. */
         public string $key,
+        /**
+         * The attributes that the PDP knows, by name.
+         *
+         * @var array<array-key, mixed>
+         */
         #[\SensitiveParameter]
         public array $attributes,
     ) {}

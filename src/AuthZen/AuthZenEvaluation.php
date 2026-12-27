@@ -25,6 +25,7 @@ final readonly class AuthZenEvaluation extends Model
     public array $context;
 
     /**
+     * @param AuthZenSubject $subject Who wants to do the action
      * @param string $action The name of the action, such as `read`
      * @param AuthZenResource $resource One object, or a whole type. Name its tenant.
      * @param array<string, mixed> $context What the policy can read. It is merged with the context

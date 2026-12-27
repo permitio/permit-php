@@ -62,6 +62,7 @@ final readonly class ResourceInstancesService
      * count. To count the instances, use {@see ResourceInstancesService::listDetailed()} with one
      * item on the page.
      *
+     * @param ResourceInstanceFilter|null $filter Which resource instances to list. Null lists all.
      * @param int $page The number of the page, from 1
      * @param int|null $perPage How many instances a page has, up to 100. Null leaves it to the API,
      *     which then gives 30.
@@ -82,6 +83,7 @@ final readonly class ResourceInstancesService
      * Returns all resource instances that match, without their relationships. Only reading them
      * sends requests, one for each page.
      *
+     * @param ResourceInstanceFilter|null $filter Which resource instances to list. Null lists all.
      * @param int $page The page to start at, from 1
      * @param int|null $perPage How many instances a request reads. Null and any number above 100
      *     mean 100.
@@ -101,6 +103,7 @@ final readonly class ResourceInstancesService
     /**
      * Reads one page of the resource instances, with their relationships.
      *
+     * @param ResourceInstanceFilter|null $filter Which resource instances to list. Null lists all.
      * @param int $page The number of the page, from 1
      * @param int|null $perPage How many instances a page has, up to 100. Null leaves it to the API,
      *     which then gives 30.
@@ -121,6 +124,7 @@ final readonly class ResourceInstancesService
      * Returns all resource instances that match, with their relationships. Only reading them sends
      * requests, one for each page.
      *
+     * @param ResourceInstanceFilter|null $filter Which resource instances to list. Null lists all.
      * @param int $page The page to start at, from 1
      * @param int|null $perPage How many instances a request reads. Null and any number above 100
      *     mean 100.

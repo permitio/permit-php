@@ -15,11 +15,26 @@ final readonly class AuthZenMetadata extends Model
 {
     /** @internal */
     public function __construct(
+        /** The base URL of the PDP, with which the other URLs start. */
         public string $policyDecisionPoint,
+        /** The URL for one decision, with the path `/access/v1/evaluation`. */
         public string $accessEvaluationEndpoint,
+        /** The URL for several decisions in one request, with the path `/access/v1/evaluations`. */
         public string $accessEvaluationsEndpoint,
+        /**
+         * The URL that lists the subjects that may do an action on a resource, with the path
+         * `/access/v1/search/subject`.
+         */
         public string $searchSubjectEndpoint,
+        /**
+         * The URL that lists the actions that the roles of a subject on a resource allow, with the
+         * path `/access/v1/search/action`.
+         */
         public string $searchActionEndpoint,
+        /**
+         * The URL that lists the resources on which a subject has a role, with the path
+         * `/access/v1/search/resource`.
+         */
         public string $searchResourceEndpoint,
     ) {}
 

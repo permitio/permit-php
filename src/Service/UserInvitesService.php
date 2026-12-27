@@ -32,6 +32,7 @@ final readonly class UserInvitesService
     /**
      * Reads one page of the user invites.
      *
+     * @param UserInviteFilter|null $filter Which invites to list. Null lists all.
      * @param int $page The number of the page, from 1
      * @param int|null $perPage How many invites a page has, up to 100. Null leaves it to the API,
      *     which then gives 30.
@@ -50,6 +51,7 @@ final readonly class UserInvitesService
     /**
      * Returns all user invites that match. Only reading them sends requests, one for each page.
      *
+     * @param UserInviteFilter|null $filter Which invites to list. Null lists all.
      * @param int $page The page to start at, from 1
      * @param int|null $perPage How many invites a request reads. Null and any number above 100 mean
      *     100.

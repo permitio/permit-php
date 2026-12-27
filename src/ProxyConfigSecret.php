@@ -27,6 +27,7 @@ final readonly class ProxyConfigSecret implements \JsonSerializable, \Stringable
     /**
      * Returns a bearer token.
      *
+     * @param string $token The token alone, without the word `Bearer`
      * @throws \InvalidArgumentException If the token is blank
      */
     public static function bearer(#[\SensitiveParameter] string $token): self
@@ -39,6 +40,8 @@ final readonly class ProxyConfigSecret implements \JsonSerializable, \Stringable
     /**
      * Returns the name of a user and a password. One of the two can be empty.
      *
+     * @param string $user The name, which cannot have a colon
+     * @param string $password The password, which can have colons
      * @throws \InvalidArgumentException If the name has a colon, or both are blank
      */
     public static function basic(string $user, #[\SensitiveParameter] string $password): self
@@ -168,7 +171,11 @@ final readonly class ProxyConfigSecret implements \JsonSerializable, \Stringable
         return $password === false ? [$text] : [$text, substr($password, 1), base64_encode($text)];
     }
 
-    /** Returns whether both hold the same credential. */
+    /**
+     * Returns whether both hold the same credential.
+     *
+     * @param self $other The credential to compare with
+     */
     public function equals(#[\SensitiveParameter] self $other): bool
     {
         return Same::values($this->value, $other->value);
@@ -196,7 +203,11 @@ final readonly class ProxyConfigSecret implements \JsonSerializable, \Stringable
         return ['value' => self::HIDDEN];
     }
 
-    /** @throws \LogicException Always */
+    /**
+     * Refuses to write the credential into serialized data.
+     *
+     * @throws \LogicException Always
+     */
     public function __serialize(): never
     {
         throw new \LogicException(
@@ -205,7 +216,9 @@ final readonly class ProxyConfigSecret implements \JsonSerializable, \Stringable
     }
 
     /**
-     * @param array<array-key, mixed> $data
+     * Refuses to read a credential from serialized data.
+     *
+     * @param array<array-key, mixed> $data Not used
      * @throws \LogicException Always
      */
     public function __unserialize(array $data): never

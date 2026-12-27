@@ -13,16 +13,17 @@ final readonly class ResourceDetails extends Model
 {
     protected const array HIDDEN = ['attributes'];
 
-    /**
-     * @internal
-     *
-     * @param string $type The key of the resource type, such as `document`
-     * @param string $key The key of the object
-     * @param array<array-key, mixed> $attributes
-     */
+    /** @internal */
     public function __construct(
+        /** The key of the resource type, such as `document`. */
         public string $type,
+        /** The key of the object. */
         public string $key,
+        /**
+         * The attributes that the PDP knows, by name.
+         *
+         * @var array<array-key, mixed>
+         */
         #[\SensitiveParameter]
         public array $attributes,
     ) {}

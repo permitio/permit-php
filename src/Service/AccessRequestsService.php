@@ -51,6 +51,8 @@ final readonly class AccessRequestsService
      * @param string $config The key or ID of the Elements configuration
      * @param string $user The key or ID of the user that the call acts as
      * @param string $tenant The key or ID of the tenant
+     * @param AccessRequestFilter|null $filter Which access requests to list. Null lists all that
+     *     the user can see.
      * @param int $page The number of the page, from 1
      * @param int|null $perPage How many requests a page has, up to 100. Null leaves it to the API,
      *     which then gives 30.
@@ -81,6 +83,8 @@ final readonly class AccessRequestsService
      * @param string $config The key or ID of the Elements configuration
      * @param string $user The key or ID of the user that the calls act as
      * @param string $tenant The key or ID of the tenant
+     * @param AccessRequestFilter|null $filter Which access requests to list. Null lists all that
+     *     the user can see.
      * @param int $page The page to start at, from 1
      * @param int|null $perPage How many access requests are read at once. Null and any number above
      *     100 mean 100.

@@ -47,6 +47,15 @@ use Permit\Service\UsersService;
 /**
  * The client for Permit.io. Create one and keep it, because it holds the connections.
  *
+ * ```php
+ * use Permit\Permit;
+ *
+ * // Reads the API key from PERMIT_API_KEY, and the URL of the PDP from PERMIT_PDP_URL.
+ * $permit = new Permit();
+ *
+ * echo $permit->check('alice', 'read', 'document') ? 'Allowed' : 'Denied', "\n";
+ * ```
+ *
  * {@see Permit::withScope()} and {@see Permit::withTimeout()} return clients that share the
  * connections and the API key of this one.
  */
@@ -67,6 +76,8 @@ final class Permit
      *     PERMIT_PDP_URL, and the default is http://localhost:7766.
      * @param string|null $apiUrl The URL of the Permit API. The variable is PERMIT_API_URL, and the
      *     default is https://api.permit.io.
+     * @param ClientOptions $options The other settings, such as the time limits and the default
+     *     tenant
      * @throws \InvalidArgumentException If there is no API key, or a setting is not valid
      */
     public function __construct(
@@ -127,8 +138,15 @@ final class Permit
     /**
      * Returns whether a user may do an action on a resource.
      *
-     *     $report = new CheckResource('document', 'report-7', tenant: 'acme');
-     *     if ($permit->check('ann', 'read', $report)) { ... }
+     * ```php
+     * use Permit\CheckResource;
+     *
+     * $report = new CheckResource('document', 'report-7', tenant: 'acme');
+     *
+     * if ($permit->check('alice', 'read', $report)) {
+     *     echo "Alice may read the report\n";
+     * }
+     * ```
      *
      * False always means that the PDP denied the action. Every failure throws. To deny when the PDP
      * cannot answer, catch {@see PermitException}. The cloud PDP does not evaluate attribute-based
@@ -159,10 +177,19 @@ final class Permit
     /**
      * Makes several checks with one request.
      *
+     * ```php
+     * use Permit\CheckRequest;
+     *
+     * [$mayRead, $mayDelete] = $permit->bulkCheck([
+     *     new CheckRequest('alice', 'read', 'document:report-7'),
+     *     new CheckRequest('alice', 'delete', 'document:report-7'),
+     * ]);
+     * ```
+     *
      * The PDP limits the size of a request and the time for it. If a list is too long, the call
      * throws and returns no decision, so split a long list into several calls.
      *
-     * @param list<CheckRequest> $checks Without any, the call sends nothing
+     * @param list<CheckRequest> $checks Who wants to do what. Without any, the call sends nothing.
      * @return list<bool> One decision for each check, in the same order
      * @throws \InvalidArgumentException If the list is not one of checks, JSON has no form for a
      *     value, or neither the resource of a check nor the client has a tenant. Then no check is
@@ -178,8 +205,18 @@ final class Permit
     /**
      * Returns the objects that a user may do an action on. It makes one bulk check.
      *
-     *     $visible = $permit->filterObjects('ann', 'read', $reports, fn(Report $report) =>
-     *         new CheckResource('document', $report->id, tenant: $report->tenant));
+     * ```php
+     * use Permit\CheckResource;
+     *
+     * $reports = [['id' => 'report-7'], ['id' => 'report-8']];
+     *
+     * $visible = $permit->filterObjects(
+     *     'alice',
+     *     'read',
+     *     $reports,
+     *     fn(array $report) => new CheckResource('document', $report['id'], tenant: 'acme'),
+     * );
+     * ```
      *
      * The PDP limits the size of a request and the time for it. If there are too many objects, the
      * call throws and returns none, so split them into several calls.
@@ -187,8 +224,10 @@ final class Permit
      * @template T
      * @param CheckUser|string $user The user, or its key
      * @param string $action The key of the action, such as `read`
-     * @param array<array-key, T> $objects Without any, the call sends nothing
-     * @param callable(T): (CheckResource|string) $resourceOf Returns the resource of an object
+     * @param array<array-key, T> $objects What to choose from, such as the rows of a query.
+     *     Without any, the call sends nothing.
+     * @param callable(T): (CheckResource|string) $resourceOf Gets one of the objects, and returns
+     *     what to check for it
      * @param array<string, mixed> $context What the policy can read. It is merged with the context
      *     of the client, and wins.
      * @return list<T> The allowed objects, in the same order and without their array keys
@@ -373,6 +412,7 @@ final class Permit
      *
      * Only the PDP container serves this call.
      *
+     * @param LocalRoleAssignmentFilter|null $filter Which role assignments to list. Null lists all.
      * @param int $page The number of the page, from 1
      * @param int|null $perPage How many role assignments a page has, up to 100. Null leaves it to
      *     the container, which then gives 30.
@@ -392,6 +432,7 @@ final class Permit
      * Returns all role assignments that the PDP container holds and that match. Only reading them
      * sends requests, one for each page. Only the PDP container serves this call.
      *
+     * @param LocalRoleAssignmentFilter|null $filter Which role assignments to list. Null lists all.
      * @param int $page The page to start at, from 1
      * @param int|null $perPage How many role assignments a request reads. Null and any number above
      *     100 mean 100.
@@ -611,7 +652,11 @@ final class Permit
         return $this->shared->config->shown();
     }
 
-    /** @throws \LogicException Always */
+    /**
+     * Refuses to write the client and its API key into serialized data.
+     *
+     * @throws \LogicException Always
+     */
     public function __serialize(): never
     {
         throw new \LogicException(
@@ -620,7 +665,9 @@ final class Permit
     }
 
     /**
-     * @param array<array-key, mixed> $data
+     * Refuses to read a client from serialized data.
+     *
+     * @param array<array-key, mixed> $data Not used
      * @throws \LogicException Always
      */
     public function __unserialize(array $data): never

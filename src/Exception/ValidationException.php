@@ -11,8 +11,6 @@ final class ValidationException extends ApiException
      * @internal
      *
      * @param array<array-key, mixed>|null $additionalInfo
-     * @param list<FieldError> $errors The fields that were not accepted, or an empty list if the
-     *     reply does not name them
      */
     public function __construct(
         string $operation,
@@ -23,6 +21,11 @@ final class ValidationException extends ApiException
         #[\SensitiveParameter]
         ?array $additionalInfo = null,
         ?string $hint = null,
+        /**
+         * The fields that were not accepted, or an empty list if the reply does not name them.
+         *
+         * @var list<FieldError>
+         */
         public readonly array $errors = [],
     ) {
         parent::__construct(

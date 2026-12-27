@@ -117,7 +117,7 @@ final readonly class EnvironmentsService
      *
      * @param string $project The key or ID of the project
      * @param string $environment The key or ID of the environment
-     * @param EnvironmentUpdate $changes The changes
+     * @param EnvironmentUpdate $changes The new values of the fields to change
      * @return EnvironmentRead The environment after the changes
      * @throws NotFoundException If there is no such environment
      * @throws ForbiddenException If the API key may not change it, or a policy guard protects it

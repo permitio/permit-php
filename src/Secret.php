@@ -26,7 +26,11 @@ final readonly class Secret implements \JsonSerializable, \Stringable
         return $value;
     }
 
-    /** Returns whether both hold the same credential. With ==, "1e3" can equal "1000". */
+    /**
+     * Returns whether both hold the same credential. With ==, "1e3" can equal "1000".
+     *
+     * @param self $other The credential to compare with
+     */
     public function equals(#[\SensitiveParameter] self $other): bool
     {
         return hash_equals($this->reveal(), $other->reveal());
@@ -54,14 +58,20 @@ final readonly class Secret implements \JsonSerializable, \Stringable
         return ['value' => self::HIDDEN];
     }
 
-    /** @throws \LogicException Always */
+    /**
+     * Refuses to write the credential into serialized data.
+     *
+     * @throws \LogicException Always
+     */
     public function __serialize(): never
     {
         throw new \LogicException('A Secret cannot be serialized. Store the text itself.');
     }
 
     /**
-     * @param array<array-key, mixed> $data
+     * Refuses to read a credential from serialized data.
+     *
+     * @param array<array-key, mixed> $data Not used
      * @throws \LogicException Always
      */
     public function __unserialize(array $data): never

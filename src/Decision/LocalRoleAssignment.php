@@ -10,19 +10,18 @@ use Permit\Model;
 /** A role assignment that the PDP container holds. */
 final readonly class LocalRoleAssignment extends Model
 {
-    /**
-     * @internal
-     *
-     * @param string $user The key of the user
-     * @param string $role The key of the role
-     * @param string $tenant The key of the tenant
-     * @param string|null $resourceInstance The object that the role is assigned on, such as
-     *     `document:budget`, or null for a role in the tenant
-     */
+    /** @internal */
     public function __construct(
+        /** The key of the user. */
         public string $user,
+        /** The key of the role. */
         public string $role,
+        /** The key of the tenant. */
         public string $tenant,
+        /**
+         * The object that the role is assigned on, such as `document:budget`, or null for a role in
+         * the tenant.
+         */
         public ?string $resourceInstance,
     ) {}
 

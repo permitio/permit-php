@@ -13,7 +13,10 @@ use PHPUnit\Framework\Attributes\Before;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 
-/** The code of the README and of the pages in docs/, and what they say about the SDK. */
+/**
+ * The code of the README, of the pages in docs/ and of the comments in src/, and what the pages say
+ * about the SDK.
+ */
 final class ReadmeTest extends ProgramTestCase
 {
     /** Shows how to write a test, so PHPUnit runs it. */
@@ -66,7 +69,7 @@ final class ReadmeTest extends ProgramTestCase
     #[DataProvider('cases')]
     public function aSampleDoesWhatThePageSays(string $code, SampleCase $case): void
     {
-        self::assertNotSame('', $code, 'No page has this sample.');
+        self::assertNotSame('', $code, 'Nothing has this sample.');
         $certificate = null;
         if ($case->https) {
             $this->write('certificates.pem', Certificate::create());
@@ -120,6 +123,19 @@ final class ReadmeTest extends ProgramTestCase
         $languages = (new MarkdownPage(self::ROOT . "/{$page}"))->languages;
 
         self::assertSame([], array_diff($languages, ['php', 'sh', 'yaml']));
+    }
+
+    /** The site shows an indented block as plain text, and only one block of a comment runs. */
+    #[Test]
+    public function everyCodeOfACommentIsOneBlockOfPhp(): void
+    {
+        $wrong = array_filter(DocComments::all(), static function (string $text): bool {
+            $prose = preg_replace('/^```php\n.*?^```$/ms', '', $text, limit: 1);
+
+            return preg_match('/^```|\A(?:(?!^@).)*^ {4}/ms', (string) $prose) === 1;
+        });
+
+        self::assertSame([], $wrong);
     }
 
     #[Test]
@@ -182,7 +198,7 @@ final class ReadmeTest extends ProgramTestCase
         }
     }
 
-    /** @return array<string, string> The code by page and heading */
+    /** @return array<string, string> The code by page and heading, or by class and method */
     private static function samples(): array
     {
         $samples = [];
@@ -190,6 +206,9 @@ final class ReadmeTest extends ProgramTestCase
             foreach ((new MarkdownPage(self::ROOT . "/{$page}"))->samples as $heading => $code) {
                 $samples["{$page}: {$heading}"] = $code;
             }
+        }
+        foreach (DocComments::samples() as $name => $code) {
+            $samples["src: {$name}"] = $code;
         }
 
         return $samples;

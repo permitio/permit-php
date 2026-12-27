@@ -71,6 +71,7 @@ final readonly class RoleAssignmentsService
     /**
      * Reads one page of the role assignments.
      *
+     * @param RoleAssignmentFilter|null $filter Which role assignments to list. Null lists all.
      * @param int $page The number of the page, from 1
      * @param int|null $perPage How many assignments a page has, up to 1000. Null leaves it to the
      *     API, which then gives 30.
@@ -101,6 +102,7 @@ final readonly class RoleAssignmentsService
     /**
      * Returns all role assignments that match. Only reading them sends requests, one for each page.
      *
+     * @param RoleAssignmentFilter|null $filter Which role assignments to list. Null lists all.
      * @param int $page The page to start at, from 1
      * @param int|null $perPage How many assignments a request reads. Null and any number above 1000
      *     mean 1000.
@@ -124,6 +126,7 @@ final readonly class RoleAssignmentsService
      * Reads one page of the role assignments, with the details of the user, the role, the tenant
      * and the resource instance of each.
      *
+     * @param RoleAssignmentFilter|null $filter Which role assignments to list. Null lists all.
      * @param int $page The number of the page, from 1
      * @param int|null $perPage How many assignments a page has, up to 1000. Null leaves it to the
      *     API, which then gives 30.
@@ -153,6 +156,7 @@ final readonly class RoleAssignmentsService
      * is most likely with small pages, so keep the default of 1000, or use
      * {@see RoleAssignmentsService::all()}, which has these assignments too.
      *
+     * @param RoleAssignmentFilter|null $filter Which role assignments to list. Null lists all.
      * @param int $page The page to start at, from 1
      * @param int|null $perPage How many assignments a request reads. Null and any number above 1000
      *     mean 1000.

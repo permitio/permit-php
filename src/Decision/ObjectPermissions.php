@@ -10,21 +10,27 @@ use Permit\Model;
 /** What a user may do in one tenant, or on one object. */
 final readonly class ObjectPermissions extends Model
 {
-    /**
-     * @internal
-     *
-     * @param TenantDetails|null $tenant The tenant, or the tenant of the object. Null if the reply
-     *     does not name it.
-     * @param ResourceDetails|null $resource The object, or null for the permissions in a tenant. It
-     *     can also be null for an object on which only attribute-based rules allow something.
-     * @param list<string> $permissions Each with its resource type, such as `document:read`
-     * @param list<string> $roles The keys of the roles in the tenant or on the object. The cloud
-     *     PDP can write a tenant role as `__tenant#viewer`.
-     */
+    /** @internal */
     public function __construct(
+        /** The tenant, or the tenant of the object. Null if the reply does not name it. */
         public ?TenantDetails $tenant,
+        /**
+         * The object, or null for the permissions in a tenant. It can also be null for an object on
+         * which only attribute-based rules allow something.
+         */
         public ?ResourceDetails $resource,
+        /**
+         * What the user may do, each with its resource type, such as `document:read`.
+         *
+         * @var list<string>
+         */
         public array $permissions,
+        /**
+         * The keys of the roles in the tenant or on the object. The cloud PDP can write a tenant
+         * role as `__tenant#viewer`.
+         *
+         * @var list<string>
+         */
         public array $roles,
     ) {}
 

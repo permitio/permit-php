@@ -50,10 +50,21 @@ final readonly class AuthZenService
     /**
      * Returns whether a subject may do an action on a resource.
      *
-     *     $budget = new AuthZenResource('document', 'budget', tenant: 'acme');
-     *     $question = new AuthZenEvaluation(new AuthZenSubject('user', 'ann'), 'read', $budget);
-     *     if ($permit->authZen()->evaluation($question)->allowed) { ... }
+     * ```php
+     * use Permit\AuthZen\AuthZenEvaluation;
+     * use Permit\AuthZen\AuthZenResource;
+     * use Permit\AuthZen\AuthZenSubject;
      *
+     * $alice = new AuthZenSubject('user', 'alice');
+     * $report = new AuthZenResource('document', 'report-7', tenant: 'acme');
+     * $question = new AuthZenEvaluation($alice, 'read', $report);
+     *
+     * if ($permit->authZen()->evaluation($question)->allowed) {
+     *     echo "Alice may read the report\n";
+     * }
+     * ```
+     *
+     * @param AuthZenEvaluation $evaluation Who wants to do what. Name the tenant of the resource.
      * @return AuthZenDecision The decision. Every failure throws.
      * @throws \InvalidArgumentException If JSON has no form for a value
      * @throws UnexpectedResponseException If the reply is not a decision
@@ -147,6 +158,7 @@ final readonly class AuthZenService
      * properties out of an evaluation too. In the PDP container, they would win over the attributes
      * that the object has by then, and over those that your own policy code sets.
      *
+     * @param AuthZenSubject $subject The user who has a role on the objects
      * @param string $action The name of the action, which AuthZEN requires
      * @param string $resourceType The key of the resource type, such as `document`
      * @param array<string, mixed> $context What the policy can read. It is merged with the context
@@ -188,6 +200,7 @@ final readonly class AuthZenService
      * Pass a resource without a tenant here, because the PDP container can find nothing with one.
      * An evaluation needs it.
      *
+     * @param AuthZenSubject $subject The user who has the roles
      * @param AuthZenResource $resource One object, or a whole type
      * @param array<string, mixed> $context What the policy can read. It is merged with the context
      *     of the client, and wins.

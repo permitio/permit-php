@@ -21,7 +21,11 @@ abstract readonly class Model implements \JsonSerializable, \Stringable
      */
     abstract public function wire(): array;
 
-    /** Returns whether both have the same class and values. With ==, "1e3" would equal "1000". */
+    /**
+     * Returns whether both have the same class and values. With ==, "1e3" would equal "1000".
+     *
+     * @param self $other A model of any class
+     */
     public function equals(self $other): bool
     {
         return $other::class === static::class && Same::values($this->wire(), $other->wire());

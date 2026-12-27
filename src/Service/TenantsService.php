@@ -61,6 +61,7 @@ final readonly class TenantsService
     /**
      * Reads one page of the tenants.
      *
+     * @param TenantFilter|null $filter Which tenants to list. Null lists all.
      * @param int $page The number of the page, from 1
      * @param int|null $perPage How many tenants a page has, up to 100. Null leaves it to the API,
      *     which then gives 30.
@@ -83,6 +84,7 @@ final readonly class TenantsService
     /**
      * Returns all tenants that match. Only reading them sends requests, one for each page.
      *
+     * @param TenantFilter|null $filter Which tenants to list. Null lists all.
      * @param int $page The page to start at, from 1
      * @param int|null $perPage How many tenants a request reads. Null and any number above 100 mean
      *     100.
@@ -158,6 +160,7 @@ final readonly class TenantsService
      * Reads one page of the users of a tenant.
      *
      * @param string $tenant The key or ID of the tenant
+     * @param TenantUserFilter|null $filter Which users to list. Null lists all.
      * @param int $page The number of the page, from 1
      * @param int|null $perPage How many users a page has, up to 100. Null leaves it to the API,
      *     which then gives 30.
@@ -180,6 +183,7 @@ final readonly class TenantsService
      * page.
      *
      * @param string $tenant The key or ID of the tenant
+     * @param TenantUserFilter|null $filter Which users to list. Null lists all.
      * @param int $page The page to start at, from 1
      * @param int|null $perPage How many users a request reads. Null and any number above 100 mean
      *     100.

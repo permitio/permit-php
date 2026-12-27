@@ -10,22 +10,22 @@ use Permit\Model;
 /** A role that allows an action to a user. */
 final readonly class AuthorizedUserAssignment extends Model
 {
-    /**
-     * @internal
-     *
-     * @param string $user The key of the user
-     * @param string $tenant The key of the tenant that the call asked about
-     * @param string $resource What the role is assigned on: an object such as `document:budget`, or
-     *     a tenant such as `__tenant:acme`. For an attribute-based rule, it is the key of the
-     *     resource set.
-     * @param string $role The role on an object, such as `document#editor`, or in a tenant, such as
-     *     `editor`. The cloud PDP writes the second as `__tenant#editor`. For an attribute-based
-     *     rule, it is the key of the user set.
-     */
+    /** @internal */
     public function __construct(
+        /** The key of the user. */
         public string $user,
+        /** The key of the tenant that the call asked about. */
         public string $tenant,
+        /**
+         * What the role is assigned on: an object such as `document:budget`, or a tenant such as
+         * `__tenant:acme`. For an attribute-based rule, it is the key of the resource set.
+         */
         public string $resource,
+        /**
+         * The role on an object, such as `document#editor`, or in a tenant, such as `editor`. The
+         * cloud PDP writes the second as `__tenant#editor`. For an attribute-based rule, it is the
+         * key of the user set.
+         */
         public string $role,
     ) {}
 
