@@ -587,6 +587,9 @@ of audit logs, and the search text for users, invites and groups. **`json_encode
 an array cast show everything**, and so do Monolog and the functions `dump()` and `dd()`, which use
 these forms. Pass them the text form, or single fields.
 
+The message of an `ApiException` quotes what the API says, so it can repeat a value that your
+application sent, such as an email.
+
 If the API refuses to approve an invite with status 400, `$detail` and `$additionalInfo` of the
 `ApiException` can have personal data. Its message, its trace and `var_dump` do not show them, so
 log the message there.

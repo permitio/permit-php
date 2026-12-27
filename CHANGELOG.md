@@ -33,8 +33,9 @@ code that was in this repository before, and from your own HTTP calls.
   client](https://github.com/permitio/permit-php/blob/main/docs/http-client.md).
 - `factsViaPdp` sends users, tenants, role assignments and other facts through the PDP container,
   and `waitForSync` asks it to wait until a change reaches it.
-- `var_dump`, `print_r`, exceptions and log events show no API key and no personal data of a user.
-  `json_encode` of a model has the personal data.
+- `var_dump`, `print_r`, exceptions and log events show no API key. `var_dump` and `print_r` of a
+  model hide the personal data of a user, and `json_encode` shows it. The message of an exception
+  quotes the reply, so it can repeat a value that your application sent.
 - Each release has a tag and a GitHub release that nobody can change. [Verify a
   release](https://github.com/permitio/permit-php/blob/main/SECURITY.md#verify-a-release) says how
   to check it.
