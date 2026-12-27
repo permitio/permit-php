@@ -4,16 +4,19 @@ Use Permit.io to decide whether a user can perform an action in your application
 The SDK checks permissions against a policy decision point (PDP). It also includes
 generated clients for managing users, roles, resources and tenants.
 
+This branch has the old code from before 1.0.0: new projects should use version 1 from `main`
+(see the [migration guide](https://github.com/permitio/permit-php/blob/main/MIGRATION.md)).
+
 [Management API](docs/README.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ## Install
 
 Use PHP 8.3 or later in the PHP 8 series, with cURL, JSON and mbstring. In an existing
-Composer project, add this repository as a VCS source and install the development branch.
+Composer project, add this repository as a VCS source and install the branch `legacy`.
 
 ```sh
 composer config repositories.permitio vcs https://github.com/permitio/permit-php.git
-composer require permitio/permit-php:dev-main
+composer require permitio/permit-php:dev-legacy
 ```
 
 Commit your application's `composer.lock` to keep the resolved revision reproducible.
