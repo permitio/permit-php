@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpdocumentor configVersion="3"
+               xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xmlns="https://www.phpdoc.org"
+               xsi:noNamespaceSchemaLocation="https://docs.phpdoc.org/latest/phpdoc.xsd">
+  <title>Permit PHP SDK</title>
+  <paths>
+    <output>build/reference</output>
+    <cache>.phpdoc/cache</cache>
+  </paths>
+  <version number="latest">
+    <api>
+      <source dsn=".">
+        <path>src</path>
+      </source>
+      <ignore hidden="true" symlinks="true">
+        <path>src/Internal/**/*</path>
+      </ignore>
+      <visibility>public</visibility>
+      <default-package-name>Permit</default-package-name>
+    </api>
+  </version>
+</phpdocumentor>

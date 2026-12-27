@@ -1,0 +1,99 @@
+{
+  "format": 1,
+  "about": "Every method of auditLogs: all options, only what is required, unusual keys, an error, and refused keys.",
+  "secrets": {"api_key": "conformance-key-0123456789", "elements": "elements-token-0123456789"},
+  "reasons": {},
+  "defaults": {"access_level": ["admin"], "action_groups": [{}], "actions": [[], {}], "allow": [[]], "allowed_tenants": [[]], "assigned_roles": [[]], "assignments_created": [0], "assignments_removed": [0], "associated_tenants": [[]], "attributes": [{}, []], "conditions": [{}], "context": [{}], "created": [[]], "debug_audit_logs": [true], "email_notifications": [false], "environment_object": [{}], "evaluations": [[]], "extends": [[]], "headers": [{}], "jwks_unpinned": [[]], "keys": [[]], "mapping_rules": [[]], "message": [""], "no_direct_roles_on_object": [false], "object_type": ["env"], "organization_object": [{}], "pdp_config_object": [{}], "pdp_configs": [[]], "pdp_ids": [[]], "permissions": [[]], "policy_guard_scope_details": [[]], "project_object": [{}], "properties": [{}], "raw_data": [{}], "relations": [{}], "relationships": [[]], "resource_instance_roles": [[]], "results": [[]], "roles": [[], {}], "roles_to_levels": [{}], "settings": [{}], "type": ["access_request", "userset", "operation_approval"], "type_attributes": [{}], "updated": [[]], "users": [{}, []], "users_with_role": [[]]},
+  "cases": [
+    {
+      "id": "auditLogs.get/all",
+      "operation": "get_detailed_audit_log",
+      "do": "auditLogs.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"log_id": "audit-log-id-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/pdps/p/e/audit_logs/audit-log-id-1"},
+      "reply": {"status": 200, "body": {"action": "read", "context": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "decision": true, "env_id": "18ad1504-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "input": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "objects": {"action_object": {"created_at": "2026-01-02T03:04:05Z", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "updated_at": "2026-02-03T04:05:06.123456Z"}, "environment_object": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "organization_object": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "pdp_config_object": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "project_object": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "resource_type_object": {"attributes": [{"key": "item-1", "type": "bool"}], "created_at": "2026-01-02T03:04:05Z", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "updated_at": "2026-02-03T04:05:06.123456Z"}, "tenant_object": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "updated_at": "2026-02-03T04:05:06.123456Z"}, "user_object": {"assigned_roles": ["document:doc-1#editor", "document:doc-2#viewer"], "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "email": "ann@example.com", "first_name": "Ann", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "last_name": "Lee", "updated_at": "2026-02-03T04:05:06.123456Z"}}, "org_id": "f4837c1b-0000-4000-8000-000000000001", "pdp_config_id": "ea3bf06a-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "query": "query-1", "raw_data": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "resource_type": "resource-type-1", "result": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "tenant": "acme", "timestamp": "2026-03-04T05:06:07Z", "user_email": "user-email-1", "user_key": "user-key-1", "user_name": "user-name-1", "a_later_field": {"n": 1}}},
+      "ok": {"action": "read", "context": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "decision": true, "env_id": "18ad1504-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "input": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "objects": {"action_object": {"created_at": "2026-01-02T03:04:05Z", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "updated_at": "2026-02-03T04:05:06.123456Z"}, "environment_object": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "organization_object": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "pdp_config_object": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "project_object": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "resource_type_object": {"attributes": [{"key": "item-1", "type": "bool"}], "created_at": "2026-01-02T03:04:05Z", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "updated_at": "2026-02-03T04:05:06.123456Z"}, "tenant_object": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "updated_at": "2026-02-03T04:05:06.123456Z"}, "user_object": {"assigned_roles": ["document:doc-1#editor", "document:doc-2#viewer"], "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "email": "ann@example.com", "first_name": "Ann", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "last_name": "Lee", "updated_at": "2026-02-03T04:05:06.123456Z"}}, "org_id": "f4837c1b-0000-4000-8000-000000000001", "pdp_config_id": "ea3bf06a-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "query": "query-1", "raw_data": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "resource_type": "resource-type-1", "result": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "tenant": "acme", "timestamp": "2026-03-04T05:06:07Z", "user_email": "user-email-1", "user_key": "user-key-1", "user_name": "user-name-1"}
+    },
+    {
+      "id": "auditLogs.get/required",
+      "operation": "get_detailed_audit_log",
+      "do": "auditLogs.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"log_id": "audit-log-id-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/pdps/p/e/audit_logs/audit-log-id-1"},
+      "reply": {"status": 200, "body": {"env_id": "18ad1504-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "org_id": "f4837c1b-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "raw_data": {}, "timestamp": "2026-03-04T05:06:07Z"}},
+      "ok": {"env_id": "18ad1504-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "org_id": "f4837c1b-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "raw_data": {}, "timestamp": "2026-03-04T05:06:07Z"}
+    },
+    {
+      "id": "auditLogs.get/keys",
+      "operation": "get_detailed_audit_log",
+      "do": "auditLogs.get",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"log_id": "audit_log_id b+c%é"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/pdps/my%20project/%C3%A9t%C3%A9%2B%25/audit_logs/audit_log_id%20b%2Bc%25%C3%A9"},
+      "reply": {"status": 200, "body": {"env_id": "18ad1504-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "org_id": "f4837c1b-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "raw_data": {}, "timestamp": "2026-03-04T05:06:07Z"}},
+      "ok": {"env_id": "18ad1504-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "org_id": "f4837c1b-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "raw_data": {}, "timestamp": "2026-03-04T05:06:07Z"}
+    },
+    {
+      "id": "auditLogs.get/error",
+      "operation": "get_detailed_audit_log",
+      "do": "auditLogs.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"log_id": "audit-log-id-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/pdps/p/e/audit_logs/audit-log-id-1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["get_detailed_audit_log", "What is wrong"]}
+    },
+    {
+      "id": "auditLogs.get/refuses-slash-in-log_id",
+      "operation": "get_detailed_audit_log",
+      "do": "auditLogs.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"log_id": "a/b"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "auditLogs.list/all",
+      "operation": "list_audit_logs",
+      "do": "auditLogs.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"action": "read", "decision": false, "page": 2, "pdp_id": "246dc151-0000-4000-8000-000000000001", "per_page": 5, "query": "check", "resources": ["resources-1", "resources-2"], "tenant": "acme", "timestamp_from": "2026-01-01T00:00:00Z", "timestamp_to": "2026-01-01T00:01:00Z", "users": ["users-1", "users-2"]}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/pdps/p/e/audit_logs?action=read&decision=false&pdp_id=246dc151-0000-4000-8000-000000000001&query=check&resources=resources-1&resources=resources-2&tenant=acme&timestamp_from=1767225600&timestamp_to=1767225660&users=users-1&users=users-2&page=2&per_page=5"},
+      "reply": {"status": 200, "body": {"data": [{"action": "read", "context": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "decision": true, "env_id": "18ad1504-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "input": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "org_id": "f4837c1b-0000-4000-8000-000000000001", "pdp_config_id": "ea3bf06a-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "query": "query-1", "resource_type": "resource-type-1", "result": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "tenant": "acme", "timestamp": "2026-03-04T05:06:07Z", "user_email": "user-email-1", "user_key": "user-key-1", "user_name": "user-name-1", "a_later_field": {"n": 1}}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"action": "read", "context": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "decision": true, "env_id": "18ad1504-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "input": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "org_id": "f4837c1b-0000-4000-8000-000000000001", "pdp_config_id": "ea3bf06a-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "query": "query-1", "resource_type": "resource-type-1", "result": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "tenant": "acme", "timestamp": "2026-03-04T05:06:07Z", "user_email": "user-email-1", "user_key": "user-key-1", "user_name": "user-name-1"}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "auditLogs.list/required",
+      "operation": "list_audit_logs",
+      "do": "auditLogs.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {},
+      "request": {"server": "api", "method": "GET", "target": "/v2/pdps/p/e/audit_logs?page=1"},
+      "reply": {"status": 200, "body": {"data": [{"env_id": "18ad1504-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "org_id": "f4837c1b-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "timestamp": "2026-03-04T05:06:07Z"}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"env_id": "18ad1504-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "org_id": "f4837c1b-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "timestamp": "2026-03-04T05:06:07Z"}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "auditLogs.list/keys",
+      "operation": "list_audit_logs",
+      "do": "auditLogs.list",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"query": {"action": "a/b c+d%é\"\\", "resources": ["a/b c+d%é\"\\", "b"], "tenant": "a/b c+d%é\"\\", "users": ["a/b c+d%é\"\\", "b"]}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/pdps/my%20project/%C3%A9t%C3%A9%2B%25/audit_logs?action=a%2Fb%20c%2Bd%25%C3%A9%22%5C&resources=a%2Fb%20c%2Bd%25%C3%A9%22%5C&resources=b&tenant=a%2Fb%20c%2Bd%25%C3%A9%22%5C&users=a%2Fb%20c%2Bd%25%C3%A9%22%5C&users=b&page=1"},
+      "reply": {"status": 200, "body": {"data": [{"env_id": "18ad1504-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "org_id": "f4837c1b-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "timestamp": "2026-03-04T05:06:07Z"}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"env_id": "18ad1504-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "org_id": "f4837c1b-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "timestamp": "2026-03-04T05:06:07Z"}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "auditLogs.list/error",
+      "operation": "list_audit_logs",
+      "do": "auditLogs.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {},
+      "request": {"server": "api", "method": "GET", "target": "/v2/pdps/p/e/audit_logs?page=1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["list_audit_logs", "What is wrong"]}
+    }
+  ]
+}

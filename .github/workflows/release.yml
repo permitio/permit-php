@@ -1,0 +1,231 @@
+name: Release
+
+# Packagist publishes each new tag, so the approval comes before the tag. See PUBLISHING.md.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The version, such as 1.2.3 or 1.2.3-rc.1
+        type: string
+        required: true
+      publish:
+        description: Publish it after an approval. Without this, the run is a rehearsal.
+        type: boolean
+        default: false
+
+run-name: ${{ inputs.publish && 'Release' || 'Rehearse' }} ${{ inputs.version }}
+
+permissions:
+  contents: read
+
+# One release at a time. A rehearsal shares nothing with a release, so it never waits for one.
+concurrency:
+  group: ${{ inputs.publish && 'release' || github.run_id }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash --noprofile --norc -euo pipefail {0}
+
+env:
+  VERSION: ${{ inputs.version }}
+
+jobs:
+  validate:
+    name: Check the version, the changelog, CI and the settings
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      checks: read
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check that this commit can be released
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/check-release.sh
+      - name: Check that a release needs an approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/check-settings.sh
+
+  package:
+    name: Install the package on PHP ${{ matrix.php }}
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.3', '8.6']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, json
+          coverage: none
+          tools: composer:2.11.4
+      - run: bash .github/scripts/audit.sh "$RUNNER_TEMP/composer.json"
+      - run: bash tools/rehearse.sh "$VERSION"
+
+  publish:
+    name: Create the tag and the release
+    needs: [validate, package]
+    if: inputs.publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # A person approves this job. Nobody can replace or remove a version afterwards.
+    environment: release
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # A rerun of this job alone skips `validate`, and a setting may have changed since.
+      - name: Check that this job needed an approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/check-settings.sh
+      - name: Check again that this commit can be released
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/check-release.sh
+      - name: Get a token that can create the tag
+        id: app
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-administration: read
+          permission-contents: write
+      - name: Create the tag and the release
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: bash .github/scripts/publish-release.sh
+
+  verify:
+    name: Install the released package on PHP ${{ matrix.php }}
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      attestations: read
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.3', '8.6']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, json
+          coverage: none
+          tools: composer:2.11.4
+      - name: Verify the release on GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release verify "$VERSION" --repo "$GITHUB_REPOSITORY"
+      - run: bash .github/scripts/wait-for-packagist.sh
+      - name: Install the package from Packagist and use it
+        env:
+          # GitHub allows few downloads without a token, and many jobs share an address.
+          COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ github.token }}"}}'
+        run: bash tools/consumer.sh "$VERSION"
+
+  announce:
+    name: Add the notes to the release
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/announce-release.sh
+
+  reference:
+    # The site shows the newest final version. Nothing waits for it.
+    needs: announce
+    if: ${{ !contains(inputs.version, '-') }}
+    permissions:
+      attestations: read
+      contents: read
+      id-token: write
+      pages: write
+    # The relative reference always resolves to the caller's commit.
+    uses: ./.github/workflows/reference.yml # zizmor: ignore[self-repository]
+
+  notify:
+    name: Notify Slack
+    needs: [validate, package, publish, verify, announce, reference]
+    if: ${{ always() && inputs.publish }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Post the result of the release to Slack
+        id: post
+        if: ${{ always() }}
+        uses: permitio/actions/slack-notify@6b18f2be28883bd66ee2efdf44cdf98fa789cc4d # v1.0.0
+        with:
+          webhook-url: ${{ secrets.PERMITIO_RND_SLACK_WEBHOOK_URL }}
+          message: release
+          needs: ${{ toJSON(needs) }}
+          config: |
+            {
+              "name": "permitio/permit-php",
+              "registry": "[Packagist](https://packagist.org/packages/permitio/permit-php#{release.version})",
+              "tag": "{github.event.inputs.version}",
+              "tag-pattern": "(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-rc\\.[1-9][0-9]*)?",
+              "publish-job": "publish",
+              "jobs": [
+                { "job": "validate", "title": "Check the version, the changelog, CI and the settings" },
+                { "job": "package", "title": "Install the package" },
+                {
+                  "job": "publish",
+                  "title": "Create the tag and the release",
+                  "when-failed": "Look at the [releases]({run.repository-url}/releases) before you try again."
+                },
+                {
+                  "job": "verify",
+                  "title": "Install the released package",
+                  "when-failed": "Look at [Packagist](https://packagist.org/packages/permitio/permit-php) before anyone uses this version."
+                },
+                { "job": "announce", "title": "Add the notes to the release" },
+                {
+                  "job": "reference",
+                  "title": "API reference (final versions only)",
+                  "advisory": true
+                }
+              ]
+            }
+      # The action did not start, so nothing was posted. See the last step of security.yml.
+      - name: Post that the message was not posted
+        if: ${{ always() && steps.post.outputs.outcome == '' }}
+        env:
+          WEBHOOK: ${{ secrets.PERMITIO_RND_SLACK_WEBHOOK_URL }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TEXT: >-
+            :rotating_light: permitio/permit-php: a release could not post its result. Look at
+            Packagist before you try again.
+        run: |
+          jq -n --arg text "$TEXT <$RUN|View the run>" '{text: $text}' |
+            curl --fail --silent --show-error --proto '=https' --max-time 10 --retry 2 \
+              --header 'Content-Type: application/json' --data-binary @- \
+              --config <(printf 'url = "%s"\n' "$WEBHOOK") >/dev/null

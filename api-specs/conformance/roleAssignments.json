@@ -1,0 +1,249 @@
+{
+  "format": 1,
+  "about": "Every method of roleAssignments: all options, only what is required, unusual keys, an error, and refused keys.",
+  "secrets": {"api_key": "conformance-key-0123456789", "elements": "elements-token-0123456789"},
+  "reasons": {},
+  "defaults": {"access_level": ["admin"], "action_groups": [{}], "actions": [[], {}], "allow": [[]], "allowed_tenants": [[]], "assigned_roles": [[]], "assignments_created": [0], "assignments_removed": [0], "associated_tenants": [[]], "attributes": [{}, []], "conditions": [{}], "context": [{}], "created": [[]], "debug_audit_logs": [true], "email_notifications": [false], "environment_object": [{}], "evaluations": [[]], "extends": [[]], "headers": [{}], "jwks_unpinned": [[]], "keys": [[]], "mapping_rules": [[]], "message": [""], "no_direct_roles_on_object": [false], "object_type": ["env"], "organization_object": [{}], "pdp_config_object": [{}], "pdp_configs": [[]], "pdp_ids": [[]], "permissions": [[]], "policy_guard_scope_details": [[]], "project_object": [{}], "properties": [{}], "raw_data": [{}], "relations": [{}], "relationships": [[]], "resource_instance_roles": [[]], "results": [[]], "roles": [[], {}], "roles_to_levels": [{}], "settings": [{}], "type": ["access_request", "userset", "operation_approval"], "type_attributes": [{}], "updated": [[]], "users": [{}, []], "users_with_role": [[]]},
+  "cases": [
+    {
+      "id": "roleAssignments.assign/all",
+      "operation": "assign_role",
+      "do": "roleAssignments.assign",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"resource_instance": "document:doc-1", "role": "editor", "tenant": "acme", "user": "ann"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/p/e/role_assignments", "body": {"resource_instance": "document:doc-1", "role": "editor", "tenant": "acme", "user": "ann"}},
+      "reply": {"status": 201, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_instance": "document:doc-1", "resource_instance_id": "3eea4c4f-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "tenant": "acme", "tenant_id": "9033212a-0000-4000-8000-000000000001", "user": "ann", "user_id": "a76ed395-0000-4000-8000-000000000001", "a_later_field": {"n": 1}}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_instance": "document:doc-1", "resource_instance_id": "3eea4c4f-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "tenant": "acme", "tenant_id": "9033212a-0000-4000-8000-000000000001", "user": "ann", "user_id": "a76ed395-0000-4000-8000-000000000001"}
+    },
+    {
+      "id": "roleAssignments.assign/required",
+      "operation": "assign_role",
+      "do": "roleAssignments.assign",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"role": "editor", "user": "ann"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/p/e/role_assignments", "body": {"role": "editor", "user": "ann"}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "tenant_id": "9033212a-0000-4000-8000-000000000001", "user": "ann", "user_id": "a76ed395-0000-4000-8000-000000000001"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "tenant_id": "9033212a-0000-4000-8000-000000000001", "user": "ann", "user_id": "a76ed395-0000-4000-8000-000000000001"}
+    },
+    {
+      "id": "roleAssignments.assign/keys",
+      "operation": "assign_role",
+      "do": "roleAssignments.assign",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"body": {"role": "a/b c+d%é\"\\", "user": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/my%20project/%C3%A9t%C3%A9%2B%25/role_assignments", "body": {"role": "a/b c+d%é\"\\", "user": "a/b c+d%é\"\\"}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "tenant_id": "9033212a-0000-4000-8000-000000000001", "user": "ann", "user_id": "a76ed395-0000-4000-8000-000000000001"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "tenant_id": "9033212a-0000-4000-8000-000000000001", "user": "ann", "user_id": "a76ed395-0000-4000-8000-000000000001"}
+    },
+    {
+      "id": "roleAssignments.assign/error",
+      "operation": "assign_role",
+      "do": "roleAssignments.assign",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"role": "editor", "user": "ann"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/p/e/role_assignments", "body": {"role": "editor", "user": "ann"}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["assign_role", "What is wrong"]}
+    },
+    {
+      "id": "roleAssignments.bulkAssign/all",
+      "operation": "bulk_assign_role",
+      "do": "roleAssignments.bulkAssign",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"missing_user_policy": "fail"}, "body": [{"resource_instance": "document:doc-1", "role": "editor", "tenant": "acme", "user": "ann"}]},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/p/e/role_assignments/bulk?missing_user_policy=fail", "body": [{"resource_instance": "document:doc-1", "role": "editor", "tenant": "acme", "user": "ann"}]},
+      "reply": {"status": 200, "body": {"assignments_created": 33, "a_later_field": {"n": 1}}},
+      "ok": {"assignments_created": 33}
+    },
+    {
+      "id": "roleAssignments.bulkAssign/required",
+      "operation": "bulk_assign_role",
+      "do": "roleAssignments.bulkAssign",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": [{"role": "editor", "user": "ann"}]},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/p/e/role_assignments/bulk?missing_user_policy=fail", "body": [{"role": "editor", "user": "ann"}]},
+      "reply": {"status": 200, "body": {}},
+      "ok": {}
+    },
+    {
+      "id": "roleAssignments.bulkAssign/keys",
+      "operation": "bulk_assign_role",
+      "do": "roleAssignments.bulkAssign",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"body": [{"role": "a/b c+d%é\"\\", "user": "a/b c+d%é\"\\"}]},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/my%20project/%C3%A9t%C3%A9%2B%25/role_assignments/bulk?missing_user_policy=fail", "body": [{"role": "a/b c+d%é\"\\", "user": "a/b c+d%é\"\\"}]},
+      "reply": {"status": 200, "body": {}},
+      "ok": {}
+    },
+    {
+      "id": "roleAssignments.bulkAssign/error",
+      "operation": "bulk_assign_role",
+      "do": "roleAssignments.bulkAssign",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": [{"role": "editor", "user": "ann"}]},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/p/e/role_assignments/bulk?missing_user_policy=fail", "body": [{"role": "editor", "user": "ann"}]},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["bulk_assign_role", "What is wrong"]}
+    },
+    {
+      "id": "roleAssignments.bulkUnassign/all",
+      "operation": "bulk_unassign_role",
+      "do": "roleAssignments.bulkUnassign",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": [{"resource_instance": "document:doc-1", "role": "editor", "tenant": "acme", "user": "ann"}]},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/facts/p/e/role_assignments/bulk", "body": [{"resource_instance": "document:doc-1", "role": "editor", "tenant": "acme", "user": "ann"}]},
+      "reply": {"status": 200, "body": {"assignments_removed": 44, "a_later_field": {"n": 1}}},
+      "ok": {"assignments_removed": 44}
+    },
+    {
+      "id": "roleAssignments.bulkUnassign/required",
+      "operation": "bulk_unassign_role",
+      "do": "roleAssignments.bulkUnassign",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": [{"role": "editor", "tenant": "acme", "user": "ann"}]},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/facts/p/e/role_assignments/bulk", "body": [{"role": "editor", "tenant": "acme", "user": "ann"}]},
+      "reply": {"status": 200, "body": {}},
+      "ok": {}
+    },
+    {
+      "id": "roleAssignments.bulkUnassign/keys",
+      "operation": "bulk_unassign_role",
+      "do": "roleAssignments.bulkUnassign",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"body": [{"role": "a/b c+d%é\"\\", "tenant": "a/b c+d%é\"\\", "user": "a/b c+d%é\"\\"}]},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/facts/my%20project/%C3%A9t%C3%A9%2B%25/role_assignments/bulk", "body": [{"role": "a/b c+d%é\"\\", "tenant": "a/b c+d%é\"\\", "user": "a/b c+d%é\"\\"}]},
+      "reply": {"status": 200, "body": {}},
+      "ok": {}
+    },
+    {
+      "id": "roleAssignments.bulkUnassign/error",
+      "operation": "bulk_unassign_role",
+      "do": "roleAssignments.bulkUnassign",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": [{"role": "editor", "tenant": "acme", "user": "ann"}]},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/facts/p/e/role_assignments/bulk", "body": [{"role": "editor", "tenant": "acme", "user": "ann"}]},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["bulk_unassign_role", "What is wrong"]}
+    },
+    {
+      "id": "roleAssignments.list/all",
+      "operation": "list_role_assignments",
+      "do": "roleAssignments.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"include_total_count": true, "page": 2, "per_page": 5, "resource": "document", "resource_instance": "document:doc-1", "role": ["editor", "role-2"], "tenant": ["acme", "tenant-2"], "user": ["ann", "user-2"]}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/role_assignments?include_total_count=true&resource=document&resource_instance=document%3Adoc-1&role=editor&role=role-2&tenant=acme&tenant=tenant-2&user=ann&user=user-2&page=2&per_page=5"},
+      "reply": {"status": 200, "body": {"data": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_instance": "document:doc-1", "resource_instance_id": "3eea4c4f-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "tenant": "acme", "tenant_id": "9033212a-0000-4000-8000-000000000001", "user": "ann", "user_id": "a76ed395-0000-4000-8000-000000000001", "a_later_field": {"n": 1}}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_instance": "document:doc-1", "resource_instance_id": "3eea4c4f-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "tenant": "acme", "tenant_id": "9033212a-0000-4000-8000-000000000001", "user": "ann", "user_id": "a76ed395-0000-4000-8000-000000000001"}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "roleAssignments.list/required",
+      "operation": "list_role_assignments",
+      "do": "roleAssignments.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/role_assignments?page=1"},
+      "reply": {"status": 200, "body": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "tenant_id": "9033212a-0000-4000-8000-000000000001", "user": "ann", "user_id": "a76ed395-0000-4000-8000-000000000001"}]},
+      "ok": {"items": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "tenant_id": "9033212a-0000-4000-8000-000000000001", "user": "ann", "user_id": "a76ed395-0000-4000-8000-000000000001"}]}
+    },
+    {
+      "id": "roleAssignments.list/keys",
+      "operation": "list_role_assignments",
+      "do": "roleAssignments.list",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"query": {"resource": "a/b c+d%é\"\\", "resource_instance": "a/b c+d%é\"\\", "role": ["a/b c+d%é\"\\", "b"], "tenant": ["a/b c+d%é\"\\", "b"], "user": ["a/b c+d%é\"\\", "b"]}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/my%20project/%C3%A9t%C3%A9%2B%25/role_assignments?resource=a%2Fb%20c%2Bd%25%C3%A9%22%5C&resource_instance=a%2Fb%20c%2Bd%25%C3%A9%22%5C&role=a%2Fb%20c%2Bd%25%C3%A9%22%5C&role=b&tenant=a%2Fb%20c%2Bd%25%C3%A9%22%5C&tenant=b&user=a%2Fb%20c%2Bd%25%C3%A9%22%5C&user=b&page=1"},
+      "reply": {"status": 200, "body": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "tenant_id": "9033212a-0000-4000-8000-000000000001", "user": "ann", "user_id": "a76ed395-0000-4000-8000-000000000001"}]},
+      "ok": {"items": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "role": "editor", "role_id": "d60322ac-0000-4000-8000-000000000001", "tenant_id": "9033212a-0000-4000-8000-000000000001", "user": "ann", "user_id": "a76ed395-0000-4000-8000-000000000001"}]}
+    },
+    {
+      "id": "roleAssignments.list/error",
+      "operation": "list_role_assignments",
+      "do": "roleAssignments.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/role_assignments?page=1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["list_role_assignments", "What is wrong"]}
+    },
+    {
+      "id": "roleAssignments.listDetailed/all",
+      "operation": "list_role_assignments_detailed",
+      "do": "roleAssignments.listDetailed",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"page": 2, "per_page": 5, "resource": "document", "resource_instance": "document:doc-1", "role": ["editor", "role-2"], "tenant": ["acme", "tenant-2"], "user": ["ann", "user-2"]}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/role_assignments/detailed?resource=document&resource_instance=document%3Adoc-1&role=editor&role=role-2&tenant=acme&tenant=tenant-2&user=ann&user=user-2&page=2&per_page=5"},
+      "reply": {"status": 200, "body": {"data": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_instance": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "resource": "document"}, "role": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "permissions": ["document:read", "document:write"]}, "tenant": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name"}, "user": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "email": "ann@example.com", "first_name": "Ann", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "last_name": "Lee"}, "a_later_field": {"n": 1}}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_instance": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "resource": "document"}, "role": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "permissions": ["document:read", "document:write"]}, "tenant": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name"}, "user": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "email": "ann@example.com", "first_name": "Ann", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "last_name": "Lee"}}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "roleAssignments.listDetailed/required",
+      "operation": "list_role_assignments_detailed",
+      "do": "roleAssignments.listDetailed",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/role_assignments/detailed?page=1"},
+      "reply": {"status": 200, "body": {"data": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "role": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name"}, "tenant": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name"}, "user": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1"}}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "role": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name"}, "tenant": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name"}, "user": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1"}}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "roleAssignments.listDetailed/keys",
+      "operation": "list_role_assignments_detailed",
+      "do": "roleAssignments.listDetailed",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"query": {"resource": "a/b c+d%é\"\\", "resource_instance": "a/b c+d%é\"\\", "role": ["a/b c+d%é\"\\", "b"], "tenant": ["a/b c+d%é\"\\", "b"], "user": ["a/b c+d%é\"\\", "b"]}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/my%20project/%C3%A9t%C3%A9%2B%25/role_assignments/detailed?resource=a%2Fb%20c%2Bd%25%C3%A9%22%5C&resource_instance=a%2Fb%20c%2Bd%25%C3%A9%22%5C&role=a%2Fb%20c%2Bd%25%C3%A9%22%5C&role=b&tenant=a%2Fb%20c%2Bd%25%C3%A9%22%5C&tenant=b&user=a%2Fb%20c%2Bd%25%C3%A9%22%5C&user=b&page=1"},
+      "reply": {"status": 200, "body": {"data": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "role": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name"}, "tenant": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name"}, "user": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1"}}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "role": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name"}, "tenant": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name"}, "user": {"id": "bf396750-0000-4000-8000-000000000001", "key": "item-1"}}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "roleAssignments.listDetailed/error",
+      "operation": "list_role_assignments_detailed",
+      "do": "roleAssignments.listDetailed",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/role_assignments/detailed?page=1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["list_role_assignments_detailed", "What is wrong"]}
+    },
+    {
+      "id": "roleAssignments.unassign/all",
+      "operation": "unassign_role",
+      "do": "roleAssignments.unassign",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"resource_instance": "document:doc-1", "role": "editor", "tenant": "acme", "user": "ann"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/facts/p/e/role_assignments", "body": {"resource_instance": "document:doc-1", "role": "editor", "tenant": "acme", "user": "ann"}},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "roleAssignments.unassign/required",
+      "operation": "unassign_role",
+      "do": "roleAssignments.unassign",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"role": "editor", "tenant": "acme", "user": "ann"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/facts/p/e/role_assignments", "body": {"role": "editor", "tenant": "acme", "user": "ann"}},
+      "reply": {"status": 200, "body": {"key": "ann"}},
+      "ok": null
+    },
+    {
+      "id": "roleAssignments.unassign/keys",
+      "operation": "unassign_role",
+      "do": "roleAssignments.unassign",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"body": {"role": "a/b c+d%é\"\\", "tenant": "a/b c+d%é\"\\", "user": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/facts/my%20project/%C3%A9t%C3%A9%2B%25/role_assignments", "body": {"role": "a/b c+d%é\"\\", "tenant": "a/b c+d%é\"\\", "user": "a/b c+d%é\"\\"}},
+      "reply": {"status": 200, "body": {"key": "ann"}},
+      "ok": null
+    },
+    {
+      "id": "roleAssignments.unassign/error",
+      "operation": "unassign_role",
+      "do": "roleAssignments.unassign",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"role": "editor", "tenant": "acme", "user": "ann"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/facts/p/e/role_assignments", "body": {"role": "editor", "tenant": "acme", "user": "ann"}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["unassign_role", "What is wrong"]}
+    }
+  ]
+}

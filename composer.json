@@ -18,25 +18,28 @@
     ],
     "require": {
         "php": "^8.3",
+        "php-64bit": "*",
         "ext-curl": "*",
-        "ext-json": "*",
-        "ext-mbstring": "*",
-        "guzzlehttp/guzzle": "^8.8.1",
-        "guzzlehttp/psr7": "^3.7.0"
+        "ext-json": "*"
     },
     "require-dev": {
+        "ext-openssl": "*",
+        "ext-pcntl": "*",
         "friendsofphp/php-cs-fixer": "3.95.33",
         "phpstan/phpstan": "2.4.0",
-        "phpunit/phpunit": "12.5.48"
+        "phpstan/phpstan-phpunit": "2.1.11",
+        "phpstan/phpstan-strict-rules": "2.1.3",
+        "phpunit/phpunit": "12.5.48",
+        "shipmonk/composer-dependency-analyser": "1.8.4"
     },
     "autoload": {
         "psr-4": {
-            "OpenAPI\\Client\\": "lib/"
+            "Permit\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "OpenAPI\\Client\\Test\\": "test/"
+            "Permit\\Tests\\": "tests/"
         }
     },
     "config": {
@@ -46,26 +49,24 @@
         },
         "policy": {
             "cooldown": {
-                "period": "7 days",
-                "ignore": {
-                    "guzzlehttp/guzzle": {
-                        "constraint": "8.8.1",
-                        "reason": "First Guzzle 8 release patched for PKSA-m2sm-vwsc-j9wy."
-                    },
-                    "guzzlehttp/psr7": {
-                        "constraint": "3.7.0",
-                        "reason": "Guzzle 8.8.1 requires PSR-7 >=3.6.2, newer than the cooldown."
-                    }
-                }
+                "period": "7 days"
             }
         },
         "sort-packages": true
     },
     "scripts": {
-        "lint": "@php tools/lint.php",
         "format": "php-cs-fixer fix --no-interaction --using-cache=no",
         "format:check": "@format --dry-run --diff",
-        "typecheck": "phpstan analyse --no-progress --memory-limit=512M",
-        "test": "phpunit"
+        "typecheck": [
+            "Composer\\Config::disableProcessTimeout",
+            "phpstan analyse --no-progress --memory-limit=1G"
+        ],
+        "test": [
+            "Composer\\Config::disableProcessTimeout",
+            "phpunit"
+        ],
+        "conformance": "@test tests/Conformance",
+        "models": "python3 api-specs/kit.py models",
+        "api": "@php tools/api-snapshot.php --write"
     }
 }

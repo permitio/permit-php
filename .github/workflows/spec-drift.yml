@@ -1,0 +1,83 @@
+name: API spec drift
+
+# Compares the published API specs with the pinned ones each week, and tells Slack. It changes
+# nothing. See api-specs/README.md.
+on:
+  schedule:
+    - cron: '42 8 * * 1'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash --noprofile --norc -euo pipefail {0}
+
+concurrency:
+  group: spec-drift
+
+jobs:
+  compare:
+    name: Compare the published specs
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      report: ${{ steps.compare.outputs.report }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Compare the published specs with the pinned ones
+        id: compare
+        run: bash .github/scripts/spec-drift.sh
+
+  notify:
+    name: Notify Slack
+    needs: compare
+    if: ${{ always() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      # It posts after every comparison, so that silence means that the job did not run.
+      - name: Post the comparison to Slack
+        id: post
+        if: ${{ always() }}
+        uses: permitio/actions/slack-notify@6b18f2be28883bd66ee2efdf44cdf98fa789cc4d # v1.0.0
+        with:
+          webhook-url: ${{ secrets.PERMITIO_RND_SLACK_WEBHOOK_URL }}
+          message: checks
+          needs: ${{ toJSON(needs) }}
+          config: |
+            {
+              "title": "The comparison of the API specs",
+              "post": "always",
+              "parts": [
+                {
+                  "type": "check",
+                  "title": "Comparison",
+                  "report": "{needs.compare.outputs.report}",
+                  "passed": "The published specs are the same as the pinned ones",
+                  "found": "The published specs changed",
+                  "level": "notice"
+                }
+              ],
+              "when-found": "The job summary names each change. [How to refresh a spec](https://github.com/permitio/permit-php/blob/main/api-specs/README.md#refresh-a-spec)",
+              "when-failed": "Until the comparison passes, a change of the published specs can go unseen."
+            }
+      # The action did not start, so nothing was posted. See the last step of security.yml.
+      - name: Post that the message was not posted
+        if: ${{ always() && steps.post.outputs.outcome == '' }}
+        env:
+          WEBHOOK: ${{ secrets.PERMITIO_RND_SLACK_WEBHOOK_URL }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TEXT: >-
+            :rotating_light: permitio/permit-php: the comparison of the API specs could not post its
+            result.
+        run: |
+          jq -n --arg text "$TEXT <$RUN|View the run>" '{text: $text}' |
+            curl --fail --silent --show-error --proto '=https' --max-time 10 --retry 2 \
+              --header 'Content-Type: application/json' --data-binary @- \
+              --config <(printf 'url = "%s"\n' "$WEBHOOK") >/dev/null

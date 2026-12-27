@@ -1,7 +1,7 @@
 [files]
-extend-exclude = ["composer.lock", "pnpm-lock.yaml"]
+# The specs are kept as published, and the package managers write the lockfiles.
+extend-exclude = ["api-specs/specs/*.json", "composer.lock", "pnpm-lock.yaml"]
 
-# The PDP wire schema and the generated PHP methods both use this spelling.
-[type.kong-service]
-extend-glob = ["KongAuthorizationInputService.php"]
-extend-words = { procotol = "procotol", Procotol = "Procotol" }
+[default.extend-identifiers]
+# A misspelled JSON literal that the wire cases expect to be refused.
+truE = "truE"

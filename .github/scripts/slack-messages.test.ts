@@ -13,11 +13,13 @@ const SECURITY = 'PERMITIO_SECURITY_ALERTS_SLACK_WEBHOOK_URL';
 /** The workflows that post to Slack: the job, the secret of the channel and the other inputs. */
 const POSTS = {
   'ci.yml': { name: 'alert', secret: RND, inputs: { message: 'checks' } },
+  'release.yml': { name: 'notify', secret: RND, inputs: { message: 'release' } },
   'security.yml': {
     name: 'notify',
     secret: SECURITY,
     inputs: { message: 'security-scan', steps: '${{ toJSON(steps) }}' },
   },
+  'spec-drift.yml': { name: 'notify', secret: RND, inputs: { message: 'checks' } },
 };
 
 interface Step {

@@ -1,0 +1,549 @@
+{
+  "format": 1,
+  "about": "Every method of accessRequests: all options, only what is required, unusual keys, an error, and refused keys.",
+  "secrets": {"api_key": "conformance-key-0123456789", "elements": "elements-token-0123456789"},
+  "reasons": {},
+  "defaults": {"access_level": ["admin"], "action_groups": [{}], "actions": [[], {}], "allow": [[]], "allowed_tenants": [[]], "assigned_roles": [[]], "assignments_created": [0], "assignments_removed": [0], "associated_tenants": [[]], "attributes": [{}, []], "conditions": [{}], "context": [{}], "created": [[]], "debug_audit_logs": [true], "email_notifications": [false], "environment_object": [{}], "evaluations": [[]], "extends": [[]], "headers": [{}], "jwks_unpinned": [[]], "keys": [[]], "mapping_rules": [[]], "message": [""], "no_direct_roles_on_object": [false], "object_type": ["env"], "organization_object": [{}], "pdp_config_object": [{}], "pdp_configs": [[]], "pdp_ids": [[]], "permissions": [[]], "policy_guard_scope_details": [[]], "project_object": [{}], "properties": [{}], "raw_data": [{}], "relations": [{}], "relationships": [[]], "resource_instance_roles": [[]], "results": [[]], "roles": [[], {}], "roles_to_levels": [{}], "settings": [{}], "type": ["access_request", "userset", "operation_approval"], "type_attributes": [{}], "updated": [[]], "users": [{}, []], "users_with_role": [[]]},
+  "cases": [
+    {
+      "id": "accessRequests.approve/all",
+      "operation": "approve_access_request",
+      "do": "accessRequests.approve",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "acme", "access_request_id": "request-1"}, "body": {"reviewer_comment": "reviewer-comment-1"}},
+      "request": {"server": "api", "method": "PUT", "target": "/v2/facts/p/e/access_requests/config-1/user/ann/tenant/acme/request-1/approve", "body": {"reviewer_comment": "reviewer-comment-1"}},
+      "reply": {"status": 200, "body": {"access_request_details": {"element_config_id": "element-config-id-1", "resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "reason": "reason-1", "requesting_user_id": "2a841bbc-0000-4000-8000-000000000001", "reviewed_at": "2026-03-04T05:06:07Z", "reviewer_comment": "reviewer-comment-1", "reviewer_user_id": "66789b8c-0000-4000-8000-000000000001", "status": "pending", "type": "access_request", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}},
+      "ok": {"access_request_details": {"element_config_id": "element-config-id-1", "resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "reason": "reason-1", "requesting_user_id": "2a841bbc-0000-4000-8000-000000000001", "reviewed_at": "2026-03-04T05:06:07Z", "reviewer_comment": "reviewer-comment-1", "reviewer_user_id": "66789b8c-0000-4000-8000-000000000001", "status": "pending", "type": "access_request", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "accessRequests.approve/required",
+      "operation": "approve_access_request",
+      "do": "accessRequests.approve",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "acme", "access_request_id": "request-1"}, "body": {}},
+      "request": {"server": "api", "method": "PUT", "target": "/v2/facts/p/e/access_requests/config-1/user/ann/tenant/acme/request-1/approve", "body": {}},
+      "reply": {"status": 200, "body": {"access_request_details": {"resource": "document", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "status": "pending", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"access_request_details": {"resource": "document", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "status": "pending", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "accessRequests.approve/keys",
+      "operation": "approve_access_request",
+      "do": "accessRequests.approve",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"elements_config_id": "config b+c%é", "user_id": "user b+c%é", "tenant_id": "tenant b+c%é", "access_request_id": "request b+c%é"}, "body": {"reviewer_comment": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "PUT", "target": "/v2/facts/my%20project/%C3%A9t%C3%A9%2B%25/access_requests/config%20b%2Bc%25%C3%A9/user/user%20b%2Bc%25%C3%A9/tenant/tenant%20b%2Bc%25%C3%A9/request%20b%2Bc%25%C3%A9/approve", "body": {"reviewer_comment": "a/b c+d%é\"\\"}},
+      "reply": {"status": 200, "body": {"access_request_details": {"resource": "document", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "status": "pending", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"access_request_details": {"resource": "document", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "status": "pending", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "accessRequests.approve/error",
+      "operation": "approve_access_request",
+      "do": "accessRequests.approve",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "acme", "access_request_id": "request-1"}, "body": {}},
+      "request": {"server": "api", "method": "PUT", "target": "/v2/facts/p/e/access_requests/config-1/user/ann/tenant/acme/request-1/approve", "body": {}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["approve_access_request", "What is wrong"]}
+    },
+    {
+      "id": "accessRequests.approve/refuses-slash-in-elements_config_id",
+      "operation": "approve_access_request",
+      "do": "accessRequests.approve",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "a/b", "user_id": "ann", "tenant_id": "acme", "access_request_id": "request-1"}, "body": {}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "accessRequests.approve/refuses-slash-in-user_id",
+      "operation": "approve_access_request",
+      "do": "accessRequests.approve",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "a/b", "tenant_id": "acme", "access_request_id": "request-1"}, "body": {}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "accessRequests.approve/refuses-slash-in-tenant_id",
+      "operation": "approve_access_request",
+      "do": "accessRequests.approve",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "a/b", "access_request_id": "request-1"}, "body": {}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "accessRequests.approve/refuses-slash-in-access_request_id",
+      "operation": "approve_access_request",
+      "do": "accessRequests.approve",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "acme", "access_request_id": "a/b"}, "body": {}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "accessRequests.cancel/all",
+      "operation": "cancel_access_request",
+      "do": "accessRequests.cancel",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "acme", "access_request_id": "request-1"}},
+      "request": {"server": "api", "method": "PUT", "target": "/v2/facts/p/e/access_requests/config-1/user/ann/tenant/acme/request-1/cancel"},
+      "reply": {"status": 200, "body": {"access_request_details": {"element_config_id": "element-config-id-1", "resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "reason": "reason-1", "requesting_user_id": "2a841bbc-0000-4000-8000-000000000001", "reviewed_at": "2026-03-04T05:06:07Z", "reviewer_comment": "reviewer-comment-1", "reviewer_user_id": "66789b8c-0000-4000-8000-000000000001", "status": "pending", "type": "access_request", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}},
+      "ok": {"access_request_details": {"element_config_id": "element-config-id-1", "resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "reason": "reason-1", "requesting_user_id": "2a841bbc-0000-4000-8000-000000000001", "reviewed_at": "2026-03-04T05:06:07Z", "reviewer_comment": "reviewer-comment-1", "reviewer_user_id": "66789b8c-0000-4000-8000-000000000001", "status": "pending", "type": "access_request", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "accessRequests.cancel/required",
+      "operation": "cancel_access_request",
+      "do": "accessRequests.cancel",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "acme", "access_request_id": "request-1"}},
+      "request": {"server": "api", "method": "PUT", "target": "/v2/facts/p/e/access_requests/config-1/user/ann/tenant/acme/request-1/cancel"},
+      "reply": {"status": 200, "body": {"access_request_details": {"resource": "document", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "status": "pending", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"access_request_details": {"resource": "document", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "status": "pending", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "accessRequests.cancel/keys",
+      "operation": "cancel_access_request",
+      "do": "accessRequests.cancel",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"elements_config_id": "config b+c%é", "user_id": "user b+c%é", "tenant_id": "tenant b+c%é", "access_request_id": "request b+c%é"}},
+      "request": {"server": "api", "method": "PUT", "target": "/v2/facts/my%20project/%C3%A9t%C3%A9%2B%25/access_requests/config%20b%2Bc%25%C3%A9/user/user%20b%2Bc%25%C3%A9/tenant/tenant%20b%2Bc%25%C3%A9/request%20b%2Bc%25%C3%A9/cancel"},
+      "reply": {"status": 200, "body": {"access_request_details": {"resource": "document", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "status": "pending", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"access_request_details": {"resource": "document", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "status": "pending", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "accessRequests.cancel/error",
+      "operation": "cancel_access_request",
+      "do": "accessRequests.cancel",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "acme", "access_request_id": "request-1"}},
+      "request": {"server": "api", "method": "PUT", "target": "/v2/facts/p/e/access_requests/config-1/user/ann/tenant/acme/request-1/cancel"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["cancel_access_request", "What is wrong"]}
+    },
+    {
+      "id": "accessRequests.cancel/refuses-slash-in-elements_config_id",
+      "operation": "cancel_access_request",
+      "do": "accessRequests.cancel",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "a/b", "user_id": "ann", "tenant_id": "acme", "access_request_id": "request-1"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "accessRequests.cancel/refuses-slash-in-user_id",
+      "operation": "cancel_access_request",
+      "do": "accessRequests.cancel",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "a/b", "tenant_id": "acme", "access_request_id": "request-1"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "accessRequests.cancel/refuses-slash-in-tenant_id",
+      "operation": "cancel_access_request",
+      "do": "accessRequests.cancel",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "a/b", "access_request_id": "request-1"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "accessRequests.cancel/refuses-slash-in-access_request_id",
+      "operation": "cancel_access_request",
+      "do": "accessRequests.cancel",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "acme", "access_request_id": "a/b"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "accessRequests.create/all",
+      "operation": "create_access_request",
+      "do": "accessRequests.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "acme"}, "body": {"access_request_details": {"resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": "acme"}, "reason": "reason-1"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/p/e/access_requests/config-1/user/ann/tenant/acme", "body": {"access_request_details": {"resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": "acme"}, "reason": "reason-1"}},
+      "reply": {"status": 200, "body": {"access_request_details": {"element_config_id": "element-config-id-1", "resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "reason": "reason-1", "requesting_user_id": "2a841bbc-0000-4000-8000-000000000001", "reviewed_at": "2026-03-04T05:06:07Z", "reviewer_comment": "reviewer-comment-1", "reviewer_user_id": "66789b8c-0000-4000-8000-000000000001", "status": "pending", "type": "access_request", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}},
+      "ok": {"access_request_details": {"element_config_id": "element-config-id-1", "resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "reason": "reason-1", "requesting_user_id": "2a841bbc-0000-4000-8000-000000000001", "reviewed_at": "2026-03-04T05:06:07Z", "reviewer_comment": "reviewer-comment-1", "reviewer_user_id": "66789b8c-0000-4000-8000-000000000001", "status": "pending", "type": "access_request", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "accessRequests.create/required",
+      "operation": "create_access_request",
+      "do": "accessRequests.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "acme"}, "body": {"access_request_details": {"role": "editor", "tenant": "acme"}}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/p/e/access_requests/config-1/user/ann/tenant/acme", "body": {"access_request_details": {"role": "editor", "tenant": "acme"}}},
+      "reply": {"status": 200, "body": {"access_request_details": {"resource": "document", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "status": "pending", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"access_request_details": {"resource": "document", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "status": "pending", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "accessRequests.create/keys",
+      "operation": "create_access_request",
+      "do": "accessRequests.create",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"elements_config_id": "config b+c%é", "user_id": "user b+c%é", "tenant_id": "tenant b+c%é"}, "body": {"access_request_details": {"role": "a/b c+d%é\"\\", "tenant": "a/b c+d%é\"\\"}}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/my%20project/%C3%A9t%C3%A9%2B%25/access_requests/config%20b%2Bc%25%C3%A9/user/user%20b%2Bc%25%C3%A9/tenant/tenant%20b%2Bc%25%C3%A9", "body": {"access_request_details": {"role": "a/b c+d%é\"\\", "tenant": "a/b c+d%é\"\\"}}},
+      "reply": {"status": 200, "body": {"access_request_details": {"resource": "document", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "status": "pending", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"access_request_details": {"resource": "document", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "status": "pending", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "accessRequests.create/error",
+      "operation": "create_access_request",
+      "do": "accessRequests.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "acme"}, "body": {"access_request_details": {"role": "editor", "tenant": "acme"}}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/p/e/access_requests/config-1/user/ann/tenant/acme", "body": {"access_request_details": {"role": "editor", "tenant": "acme"}}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["create_access_request", "What is wrong"]}
+    },
+    {
+      "id": "accessRequests.create/refuses-slash-in-elements_config_id",
+      "operation": "create_access_request",
+      "do": "accessRequests.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "a/b", "user_id": "ann", "tenant_id": "acme"}, "body": {"access_request_details": {"role": "editor", "tenant": "acme"}}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "accessRequests.create/refuses-slash-in-user_id",
+      "operation": "create_access_request",
+      "do": "accessRequests.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "a/b", "tenant_id": "acme"}, "body": {"access_request_details": {"role": "editor", "tenant": "acme"}}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "accessRequests.create/refuses-slash-in-tenant_id",
+      "operation": "create_access_request",
+      "do": "accessRequests.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "a/b"}, "body": {"access_request_details": {"role": "editor", "tenant": "acme"}}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "accessRequests.deny/all",
+      "operation": "deny_access_request",
+      "do": "accessRequests.deny",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "acme", "access_request_id": "request-1"}, "body": {"reviewer_comment": "reviewer-comment-1"}},
+      "request": {"server": "api", "method": "PUT", "target": "/v2/facts/p/e/access_requests/config-1/user/ann/tenant/acme/request-1/deny", "body": {"reviewer_comment": "reviewer-comment-1"}},
+      "reply": {"status": 200, "body": {"access_request_details": {"element_config_id": "element-config-id-1", "resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "reason": "reason-1", "requesting_user_id": "2a841bbc-0000-4000-8000-000000000001", "reviewed_at": "2026-03-04T05:06:07Z", "reviewer_comment": "reviewer-comment-1", "reviewer_user_id": "66789b8c-0000-4000-8000-000000000001", "status": "pending", "type": "access_request", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}},
+      "ok": {"access_request_details": {"element_config_id": "element-config-id-1", "resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "reason": "reason-1", "requesting_user_id": "2a841bbc-0000-4000-8000-000000000001", "reviewed_at": "2026-03-04T05:06:07Z", "reviewer_comment": "reviewer-comment-1", "reviewer_user_id": "66789b8c-0000-4000-8000-000000000001", "status": "pending", "type": "access_request", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "accessRequests.deny/required",
+      "operation": "deny_access_request",
+      "do": "accessRequests.deny",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "acme", "access_request_id": "request-1"}, "body": {}},
+      "request": {"server": "api", "method": "PUT", "target": "/v2/facts/p/e/access_requests/config-1/user/ann/tenant/acme/request-1/deny", "body": {}},
+      "reply": {"status": 200, "body": {"access_request_details": {"resource": "document", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "status": "pending", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"access_request_details": {"resource": "document", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "status": "pending", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "accessRequests.deny/keys",
+      "operation": "deny_access_request",
+      "do": "accessRequests.deny",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"elements_config_id": "config b+c%é", "user_id": "user b+c%é", "tenant_id": "tenant b+c%é", "access_request_id": "request b+c%é"}, "body": {"reviewer_comment": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "PUT", "target": "/v2/facts/my%20project/%C3%A9t%C3%A9%2B%25/access_requests/config%20b%2Bc%25%C3%A9/user/user%20b%2Bc%25%C3%A9/tenant/tenant%20b%2Bc%25%C3%A9/request%20b%2Bc%25%C3%A9/deny", "body": {"reviewer_comment": "a/b c+d%é\"\\"}},
+      "reply": {"status": 200, "body": {"access_request_details": {"resource": "document", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "status": "pending", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"access_request_details": {"resource": "document", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "status": "pending", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "accessRequests.deny/error",
+      "operation": "deny_access_request",
+      "do": "accessRequests.deny",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "acme", "access_request_id": "request-1"}, "body": {}},
+      "request": {"server": "api", "method": "PUT", "target": "/v2/facts/p/e/access_requests/config-1/user/ann/tenant/acme/request-1/deny", "body": {}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["deny_access_request", "What is wrong"]}
+    },
+    {
+      "id": "accessRequests.deny/refuses-slash-in-elements_config_id",
+      "operation": "deny_access_request",
+      "do": "accessRequests.deny",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "a/b", "user_id": "ann", "tenant_id": "acme", "access_request_id": "request-1"}, "body": {}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "accessRequests.deny/refuses-slash-in-user_id",
+      "operation": "deny_access_request",
+      "do": "accessRequests.deny",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "a/b", "tenant_id": "acme", "access_request_id": "request-1"}, "body": {}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "accessRequests.deny/refuses-slash-in-tenant_id",
+      "operation": "deny_access_request",
+      "do": "accessRequests.deny",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "a/b", "access_request_id": "request-1"}, "body": {}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "accessRequests.deny/refuses-slash-in-access_request_id",
+      "operation": "deny_access_request",
+      "do": "accessRequests.deny",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "acme", "access_request_id": "a/b"}, "body": {}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "accessRequests.get/all",
+      "operation": "get_access_request",
+      "do": "accessRequests.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "acme", "access_request_id": "request-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/access_requests/config-1/user/ann/tenant/acme/request-1"},
+      "reply": {"status": 200, "body": {"access_request_details": {"element_config_id": "element-config-id-1", "resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "reason": "reason-1", "requesting_user_id": "2a841bbc-0000-4000-8000-000000000001", "reviewed_at": "2026-03-04T05:06:07Z", "reviewer_comment": "reviewer-comment-1", "reviewer_user_id": "66789b8c-0000-4000-8000-000000000001", "status": "pending", "type": "access_request", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}},
+      "ok": {"access_request_details": {"element_config_id": "element-config-id-1", "resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "reason": "reason-1", "requesting_user_id": "2a841bbc-0000-4000-8000-000000000001", "reviewed_at": "2026-03-04T05:06:07Z", "reviewer_comment": "reviewer-comment-1", "reviewer_user_id": "66789b8c-0000-4000-8000-000000000001", "status": "pending", "type": "access_request", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "accessRequests.get/required",
+      "operation": "get_access_request",
+      "do": "accessRequests.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "acme", "access_request_id": "request-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/access_requests/config-1/user/ann/tenant/acme/request-1"},
+      "reply": {"status": 200, "body": {"access_request_details": {"resource": "document", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "status": "pending", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"access_request_details": {"resource": "document", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "status": "pending", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "accessRequests.get/keys",
+      "operation": "get_access_request",
+      "do": "accessRequests.get",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"elements_config_id": "config b+c%é", "user_id": "user b+c%é", "tenant_id": "tenant b+c%é", "access_request_id": "request b+c%é"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/my%20project/%C3%A9t%C3%A9%2B%25/access_requests/config%20b%2Bc%25%C3%A9/user/user%20b%2Bc%25%C3%A9/tenant/tenant%20b%2Bc%25%C3%A9/request%20b%2Bc%25%C3%A9"},
+      "reply": {"status": 200, "body": {"access_request_details": {"resource": "document", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "status": "pending", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"access_request_details": {"resource": "document", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "status": "pending", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "accessRequests.get/error",
+      "operation": "get_access_request",
+      "do": "accessRequests.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "acme", "access_request_id": "request-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/access_requests/config-1/user/ann/tenant/acme/request-1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["get_access_request", "What is wrong"]}
+    },
+    {
+      "id": "accessRequests.get/refuses-slash-in-elements_config_id",
+      "operation": "get_access_request",
+      "do": "accessRequests.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "a/b", "user_id": "ann", "tenant_id": "acme", "access_request_id": "request-1"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "accessRequests.get/refuses-slash-in-user_id",
+      "operation": "get_access_request",
+      "do": "accessRequests.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "a/b", "tenant_id": "acme", "access_request_id": "request-1"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "accessRequests.get/refuses-slash-in-tenant_id",
+      "operation": "get_access_request",
+      "do": "accessRequests.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "a/b", "access_request_id": "request-1"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "accessRequests.get/refuses-slash-in-access_request_id",
+      "operation": "get_access_request",
+      "do": "accessRequests.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "acme", "access_request_id": "a/b"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "accessRequests.list/all",
+      "operation": "list_access_requests",
+      "do": "accessRequests.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "acme"}, "query": {"page": 2, "per_page": 5, "resource": "document", "resource_instance_id": "resource-instance-id-1", "role": "editor", "status": "pending"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/access_requests/config-1/user/ann/tenant/acme?resource=document&resource_instance_id=resource-instance-id-1&role=editor&status=pending&page=2&per_page=5"},
+      "reply": {"status": 200, "body": {"data": [{"access_request_details": {"element_config_id": "element-config-id-1", "resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "reason": "reason-1", "requesting_user_email": "bob@example.com", "requesting_user_first_name": "requesting-user-first-name-1", "requesting_user_id": "2a841bbc-0000-4000-8000-000000000001", "requesting_user_last_name": "requesting-user-last-name-1", "reviewed_at": "2026-03-04T05:06:07Z", "reviewer_comment": "reviewer-comment-1", "reviewer_user_id": "66789b8c-0000-4000-8000-000000000001", "status": "pending", "type": "access_request", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"access_request_details": {"element_config_id": "element-config-id-1", "resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "reason": "reason-1", "requesting_user_email": "bob@example.com", "requesting_user_first_name": "requesting-user-first-name-1", "requesting_user_id": "2a841bbc-0000-4000-8000-000000000001", "requesting_user_last_name": "requesting-user-last-name-1", "reviewed_at": "2026-03-04T05:06:07Z", "reviewer_comment": "reviewer-comment-1", "reviewer_user_id": "66789b8c-0000-4000-8000-000000000001", "status": "pending", "type": "access_request", "updated_at": "2026-02-03T04:05:06.123456Z"}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "accessRequests.list/required",
+      "operation": "list_access_requests",
+      "do": "accessRequests.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "acme"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/access_requests/config-1/user/ann/tenant/acme?page=1"},
+      "reply": {"status": 200, "body": {"data": [{"access_request_details": {"resource": "document", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "status": "pending", "updated_at": "2026-02-03T04:05:06.123456Z"}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"access_request_details": {"resource": "document", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "status": "pending", "updated_at": "2026-02-03T04:05:06.123456Z"}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "accessRequests.list/keys",
+      "operation": "list_access_requests",
+      "do": "accessRequests.list",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"elements_config_id": "config b+c%é", "user_id": "user b+c%é", "tenant_id": "tenant b+c%é"}, "query": {"resource": "a/b c+d%é\"\\", "resource_instance_id": "a/b c+d%é\"\\", "role": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/my%20project/%C3%A9t%C3%A9%2B%25/access_requests/config%20b%2Bc%25%C3%A9/user/user%20b%2Bc%25%C3%A9/tenant/tenant%20b%2Bc%25%C3%A9?resource=a%2Fb%20c%2Bd%25%C3%A9%22%5C&resource_instance_id=a%2Fb%20c%2Bd%25%C3%A9%22%5C&role=a%2Fb%20c%2Bd%25%C3%A9%22%5C&page=1"},
+      "reply": {"status": 200, "body": {"data": [{"access_request_details": {"resource": "document", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "status": "pending", "updated_at": "2026-02-03T04:05:06.123456Z"}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"access_request_details": {"resource": "document", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "status": "pending", "updated_at": "2026-02-03T04:05:06.123456Z"}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "accessRequests.list/error",
+      "operation": "list_access_requests",
+      "do": "accessRequests.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "acme"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/access_requests/config-1/user/ann/tenant/acme?page=1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["list_access_requests", "What is wrong"]}
+    },
+    {
+      "id": "accessRequests.list/refuses-slash-in-elements_config_id",
+      "operation": "list_access_requests",
+      "do": "accessRequests.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "a/b", "user_id": "ann", "tenant_id": "acme"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "accessRequests.list/refuses-slash-in-user_id",
+      "operation": "list_access_requests",
+      "do": "accessRequests.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "a/b", "tenant_id": "acme"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "accessRequests.list/refuses-slash-in-tenant_id",
+      "operation": "list_access_requests",
+      "do": "accessRequests.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "a/b"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "accessRequests.updateReviewer/all",
+      "operation": "update_access_request_reviewer",
+      "do": "accessRequests.updateReviewer",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "acme", "access_request_id": "request-1"}, "body": {"reviewer_comment": "reviewer-comment-1", "role": "editor"}},
+      "request": {"server": "api", "method": "PATCH", "target": "/v2/facts/p/e/access_requests/config-1/user/ann/tenant/acme/request-1/reviewer", "body": {"reviewer_comment": "reviewer-comment-1", "role": "editor"}},
+      "reply": {"status": 200, "body": {"access_request_details": {"element_config_id": "element-config-id-1", "resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "reason": "reason-1", "requesting_user_id": "2a841bbc-0000-4000-8000-000000000001", "reviewed_at": "2026-03-04T05:06:07Z", "reviewer_comment": "reviewer-comment-1", "reviewer_user_id": "66789b8c-0000-4000-8000-000000000001", "status": "pending", "type": "access_request", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}},
+      "ok": {"access_request_details": {"element_config_id": "element-config-id-1", "resource": "document", "resource_instance": "document:doc-1", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "reason": "reason-1", "requesting_user_id": "2a841bbc-0000-4000-8000-000000000001", "reviewed_at": "2026-03-04T05:06:07Z", "reviewer_comment": "reviewer-comment-1", "reviewer_user_id": "66789b8c-0000-4000-8000-000000000001", "status": "pending", "type": "access_request", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "accessRequests.updateReviewer/required",
+      "operation": "update_access_request_reviewer",
+      "do": "accessRequests.updateReviewer",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "acme", "access_request_id": "request-1"}, "body": {}},
+      "request": {"server": "api", "method": "PATCH", "target": "/v2/facts/p/e/access_requests/config-1/user/ann/tenant/acme/request-1/reviewer", "body": {}},
+      "reply": {"status": 200, "body": {"access_request_details": {"resource": "document", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "status": "pending", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"access_request_details": {"resource": "document", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "status": "pending", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "accessRequests.updateReviewer/keys",
+      "operation": "update_access_request_reviewer",
+      "do": "accessRequests.updateReviewer",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"elements_config_id": "config b+c%é", "user_id": "user b+c%é", "tenant_id": "tenant b+c%é", "access_request_id": "request b+c%é"}, "body": {"reviewer_comment": "a/b c+d%é\"\\", "role": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "PATCH", "target": "/v2/facts/my%20project/%C3%A9t%C3%A9%2B%25/access_requests/config%20b%2Bc%25%C3%A9/user/user%20b%2Bc%25%C3%A9/tenant/tenant%20b%2Bc%25%C3%A9/request%20b%2Bc%25%C3%A9/reviewer", "body": {"reviewer_comment": "a/b c+d%é\"\\", "role": "a/b c+d%é\"\\"}},
+      "reply": {"status": 200, "body": {"access_request_details": {"resource": "document", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "status": "pending", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"access_request_details": {"resource": "document", "role": "editor", "tenant": "acme"}, "created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "status": "pending", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "accessRequests.updateReviewer/error",
+      "operation": "update_access_request_reviewer",
+      "do": "accessRequests.updateReviewer",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "acme", "access_request_id": "request-1"}, "body": {}},
+      "request": {"server": "api", "method": "PATCH", "target": "/v2/facts/p/e/access_requests/config-1/user/ann/tenant/acme/request-1/reviewer", "body": {}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["update_access_request_reviewer", "What is wrong"]}
+    },
+    {
+      "id": "accessRequests.updateReviewer/refuses-slash-in-elements_config_id",
+      "operation": "update_access_request_reviewer",
+      "do": "accessRequests.updateReviewer",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "a/b", "user_id": "ann", "tenant_id": "acme", "access_request_id": "request-1"}, "body": {}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "accessRequests.updateReviewer/refuses-slash-in-user_id",
+      "operation": "update_access_request_reviewer",
+      "do": "accessRequests.updateReviewer",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "a/b", "tenant_id": "acme", "access_request_id": "request-1"}, "body": {}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "accessRequests.updateReviewer/refuses-slash-in-tenant_id",
+      "operation": "update_access_request_reviewer",
+      "do": "accessRequests.updateReviewer",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "a/b", "access_request_id": "request-1"}, "body": {}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "accessRequests.updateReviewer/refuses-slash-in-access_request_id",
+      "operation": "update_access_request_reviewer",
+      "do": "accessRequests.updateReviewer",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"elements_config_id": "config-1", "user_id": "ann", "tenant_id": "acme", "access_request_id": "a/b"}, "body": {}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    }
+  ]
+}

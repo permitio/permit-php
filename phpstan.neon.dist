@@ -1,9 +1,17 @@
+includes:
+    - vendor/phpstan/phpstan-phpunit/extension.neon
+    - vendor/phpstan/phpstan-phpunit/rules.neon
+    - vendor/phpstan/phpstan-strict-rules/rules.neon
+
 parameters:
     level: max
     paths:
+        - .
         - .php-cs-fixer.dist.php
-        - .github/scripts/check-coverage.php
-        - lib/Permit.php
-        - quickstart
-        - test
-        - tools
+    excludePaths:
+        analyse:
+            - node_modules (?)
+            - vendor
+    reportIgnoresWithoutComments: true
+    # The SDK checks at run time what its callers can only read in PHPDoc, such as `list<T>`.
+    treatPhpDocTypesAsCertain: false

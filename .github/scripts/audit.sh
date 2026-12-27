@@ -8,11 +8,10 @@ if [[ $# != 1 || -z $1 ]]; then
 fi
 report=$1
 if ! jq -e '
-  any(.packages[]; .name == "guzzlehttp/guzzle") and
   any(."packages-dev"[]; .name == "phpunit/phpunit") and
   all(.packages[], ."packages-dev"[]; (.name | length) > 0 and (.version | length) > 0)
 ' composer.lock >/dev/null; then
-  echo 'Expected locked runtime packages and development tools.' >&2
+  echo 'Expected locked development tools.' >&2
   exit 2
 fi
 status=0
@@ -36,4 +35,4 @@ if [[ $status != 0 ]]; then
   echo '::error::Composer found vulnerable or abandoned dependencies. Run composer audit --locked.'
   exit 1
 fi
-echo 'Composer checked runtime and development packages.'
+echo 'Composer checked every locked package.'

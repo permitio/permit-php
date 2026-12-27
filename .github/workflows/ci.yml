@@ -28,10 +28,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: '8.3'
-          extensions: curl, mbstring, xml, dom, tokenizer
+          extensions: curl, dom, json, mbstring, openssl, pcntl, tokenizer, xml, xmlwriter
           coverage: none
           tools: composer:2.11.4
       - name: Inspect workflow security
@@ -54,7 +54,7 @@ jobs:
         with:
           version: v0.77.0
           cache: false
-      - name: Scan the lockfiles and consumer dependency ranges
+      - name: Scan the lockfiles
         run: bash .github/scripts/trivy.sh "$RUNNER_TEMP/trivy.json"
       - name: Check the workflow tools against npm advisories
         run: |
@@ -67,64 +67,149 @@ jobs:
       - run: composer install --no-interaction --prefer-dist --no-progress --no-plugins --no-scripts
       - run: pnpm exec prek run --all-files --show-diff-on-failure
       - run: pnpm run test
+      # On a later PHP it takes a function that PHP 8.3 does not have for one of PHP itself.
+      - name: Compare the used packages and extensions with composer.json
+        run: vendor/bin/composer-dependency-analyser
+      - name: Test the spec kit and the emitter of the models
+        run: |
+          python3 -B api-specs/kit.py cases --check
+          python3 -B -m unittest discover --failfast -s api-specs/tests -t api-specs
+          python3 -B -m unittest discover --failfast -s api-specs/emitter_tests -t api-specs
 
   test:
-    name: PHP ${{ matrix.php }} (${{ matrix.resolution }})
+    name: PHP ${{ matrix.php }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     strategy:
-      fail-fast: false
       matrix:
-        php: ['8.3', '8.4', '8.5']
-        resolution: [locked]
-        include:
-          - php: '8.3'
-            resolution: lowest
-          - php: '8.5'
-            resolution: highest
+        php: ['8.3', '8.4', '8.5', '8.6']
     env:
       COMPOSER_ROOT_VERSION: dev-main
-      RESOLUTION: ${{ matrix.resolution }}
-      PHP_VERSION: ${{ matrix.php }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 2
-      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: ${{ matrix.php }}
-          extensions: curl, mbstring, xml, dom, tokenizer
-          coverage: ${{ matrix.php == '8.3' && matrix.resolution == 'locked' && 'pcov' || 'none' }}
+          extensions: curl, dom, json, mbstring, openssl, pcntl, tokenizer, xml, xmlwriter
+          coverage: ${{ matrix.php == '8.3' && 'pcov' || 'none' }}
+          # Some builds of PHP have no JIT for regular expressions, which changes their limits.
+          ini-values: pcre.jit=${{ matrix.php == '8.4' && '0' || '1' }}
           tools: composer:2.11.4
-      - name: Install locked dependencies
-        if: matrix.resolution == 'locked'
-        run: composer install --no-interaction --prefer-dist --no-progress --no-plugins --no-scripts
-      - name: Resolve the declared runtime ranges
-        if: matrix.resolution != 'locked'
+      - run: composer install --no-interaction --prefer-dist --no-progress --no-plugins --no-scripts
+      - run: composer check-platform-reqs --no-plugins
+      - if: matrix.php != '8.3'
+        run: vendor/bin/phpunit --stop-on-defect
+      - name: Test and measure the coverage
+        if: matrix.php == '8.3'
         run: |
-          jq --arg resolution "$RESOLUTION" -f .github/scripts/runtime.jq composer.json \
-            >"$RUNNER_TEMP/composer.json"
-          cp "$RUNNER_TEMP/composer.json" composer.json
-          composer update --no-plugins --no-scripts --no-interaction --no-progress --prefer-dist
-      - name: Test every case
+          vendor/bin/phpunit --stop-on-defect --coverage-clover "$RUNNER_TEMP/coverage.xml"
+          php tools/check-coverage.php "$RUNNER_TEMP/coverage.xml"
+
+  # The client depends on libcurl more than on PHP. Many images have the old one of Debian 12. The
+  # one of Alpine 3.23 does not look at a connection that was used less than a second ago.
+  libcurl:
+    name: PHP ${{ matrix.php }} with libcurl ${{ matrix.libcurl }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      matrix:
+        # Dependabot does not update an image that a workflow names. See CONTRIBUTING.md.
+        include:
+          - php: '8.3'
+            libcurl: '7.88'
+            image: php:8.3.37-cli-bookworm@sha256:ab657f49471efd8ec265ce14ee20a855e19aee3f3ed3c55910528dab9fa3ffd8
+          - php: '8.5'
+            libcurl: '8.23'
+            image: php:8.5.13-cli-alpine3.23@sha256:a352b3a9bb1f630732a89721e99cbe4520d2d8ce75c24da8ff6f11ad9ebc0010
+    container: ${{ matrix.image }}
+    env:
+      COMPOSER_ALLOW_SUPERUSER: '1'
+      COMPOSER_ROOT_VERSION: dev-main
+      COMPOSER_SHA256: 564e8ef1c09f08d3e3244b652e61379ee5153a8ea014debce0490ac9f81ec8de
+      COMPOSER_VERSION: 2.11.4
+    steps:
+      - name: Install what the tests need
+        # Alpine has no Bash before this step.
+        shell: sh -eu {0}
         run: |
-          composer check-platform-reqs --no-plugins
-          args=(--fail-on-empty-test-suite --fail-on-skipped --fail-on-incomplete)
-          if [[ $RESOLUTION == locked && $PHP_VERSION == 8.3 ]]; then
-            args+=(--coverage-clover "$RUNNER_TEMP/coverage.xml")
+          if command -v apk; then
+            apk add --no-cache bash git python3 unzip
+          else
+            apt-get update
+            apt-get install --yes --no-install-recommends git python3 unzip
           fi
-          composer test -- "${args[@]}"
-      - name: Check changed SDK lines and public methods
-        if: matrix.php == '8.3' && matrix.resolution == 'locked'
-        run: php .github/scripts/check-coverage.php "$RUNNER_TEMP/coverage.xml"
+          docker-php-ext-install pcntl
+      - name: Check the version of libcurl
+        env:
+          LIBCURL: ${{ matrix.libcurl }}
+        run: |
+          php -r 'exit(str_starts_with(curl_version()["version"], getenv("LIBCURL") . ".") ? 0 : 1);'
+      # TlsTest has to run once with a libcurl that trusts a folder of the system from the start,
+      # because the option `caFile` of the client replaces that folder.
+      - name: Check that libcurl trusts a folder of the system
+        if: matrix.libcurl == '7.88'
+        run: |
+          php -r 'exit(is_dir((string) curl_getinfo(curl_init(), CURLINFO_CAPATH)) ? 0 : 1);'
+      - name: Install Composer
+        run: |
+          curl --fail --silent --show-error --proto '=https' --retry 3 --max-time 60 \
+            --output /usr/local/bin/composer \
+            "https://getcomposer.org/download/$COMPOSER_VERSION/composer.phar"
+          sha256sum -c <<<"$COMPOSER_SHA256  /usr/local/bin/composer"
+          chmod +x /usr/local/bin/composer
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The files belong to another user than the one of the container.
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - run: composer install --no-interaction --prefer-dist --no-progress --no-plugins --no-scripts
+        env:
+          COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ github.token }}"}}'
+      - run: composer check-platform-reqs --no-plugins
+      - run: vendor/bin/phpunit --stop-on-defect
+
+  package:
+    name: Install the package on PHP ${{ matrix.php }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        php: ['8.3', '8.6']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, json
+          coverage: none
+          tools: composer:2.11.4
+      - run: bash tools/rehearse.sh
+
+  reference:
+    name: Build the API reference
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: '8.5'
+          extensions: curl, dom, mbstring, xml
+          coverage: none
+          tools: none
+      - run: bash tools/reference.sh
 
   codeql:
     name: CodeQL (${{ matrix.language }})
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
-      fail-fast: false
       matrix:
         language: [actions, javascript-typescript]
     permissions:
@@ -171,9 +256,75 @@ jobs:
           SCAN_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: bash .github/scripts/scan-commits.sh
 
+  # The first failure of a long job stops the run, and CI fails at once. A job can wait only for
+  # whole jobs, so each long one has its own. The token of a fork cannot stop a run.
+  stop-after-check:
+    name: Stop after a failure
+    needs: check
+    if: failure() && github.event.pull_request.head.repo.fork != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Cancel the other jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run cancel "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY"
+
+  stop-after-test:
+    name: Stop after a failure
+    needs: test
+    if: failure() && github.event.pull_request.head.repo.fork != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Cancel the other jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run cancel "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY"
+
+  stop-after-libcurl:
+    name: Stop after a failure
+    needs: libcurl
+    if: failure() && github.event.pull_request.head.repo.fork != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Cancel the other jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run cancel "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY"
+
+  stop-after-package:
+    name: Stop after a failure
+    needs: package
+    if: failure() && github.event.pull_request.head.repo.fork != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Cancel the other jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run cancel "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY"
+
   gate:
     name: CI
-    needs: [check, test, codeql, dependency-review, secret-scan]
+    needs:
+      - check
+      - test
+      - libcurl
+      - package
+      - reference
+      - codeql
+      - dependency-review
+      - secret-scan
     if: always()
     permissions: {}
     runs-on: ubuntu-24.04

@@ -1,0 +1,279 @@
+{
+  "format": 1,
+  "about": "Every method of resourceActionGroups: all options, only what is required, unusual keys, an error, and refused keys.",
+  "secrets": {"api_key": "conformance-key-0123456789", "elements": "elements-token-0123456789"},
+  "reasons": {},
+  "defaults": {"access_level": ["admin"], "action_groups": [{}], "actions": [[], {}], "allow": [[]], "allowed_tenants": [[]], "assigned_roles": [[]], "assignments_created": [0], "assignments_removed": [0], "associated_tenants": [[]], "attributes": [{}, []], "conditions": [{}], "context": [{}], "created": [[]], "debug_audit_logs": [true], "email_notifications": [false], "environment_object": [{}], "evaluations": [[]], "extends": [[]], "headers": [{}], "jwks_unpinned": [[]], "keys": [[]], "mapping_rules": [[]], "message": [""], "no_direct_roles_on_object": [false], "object_type": ["env"], "organization_object": [{}], "pdp_config_object": [{}], "pdp_configs": [[]], "pdp_ids": [[]], "permissions": [[]], "policy_guard_scope_details": [[]], "project_object": [{}], "properties": [{}], "raw_data": [{}], "relations": [{}], "relationships": [[]], "resource_instance_roles": [[]], "results": [[]], "roles": [[], {}], "roles_to_levels": [{}], "settings": [{}], "type": ["access_request", "userset", "operation_approval"], "type_attributes": [{}], "updated": [[]], "users": [{}, []], "users_with_role": [[]]},
+  "cases": [
+    {
+      "id": "resourceActionGroups.create/all",
+      "operation": "create_resource_action_group",
+      "do": "resourceActionGroups.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document"}, "body": {"actions": ["read", "write"], "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "What it is for", "key": "item-1", "name": "The name"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/p/e/resources/document/action_groups", "body": {"actions": ["read", "write"], "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "What it is for", "key": "item-1", "name": "The name"}},
+      "reply": {"status": 200, "body": {"actions": ["read", "write"], "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}},
+      "ok": {"actions": ["read", "write"], "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "resourceActionGroups.create/required",
+      "operation": "create_resource_action_group",
+      "do": "resourceActionGroups.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document"}, "body": {"key": "item-1", "name": "The name"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/p/e/resources/document/action_groups", "body": {"key": "item-1", "name": "The name"}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "resourceActionGroups.create/keys",
+      "operation": "create_resource_action_group",
+      "do": "resourceActionGroups.create",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"resource_id": "resource b+c%é"}, "body": {"key": "a/b c+d%é\"\\", "name": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/resources/resource%20b%2Bc%25%C3%A9/action_groups", "body": {"key": "a/b c+d%é\"\\", "name": "a/b c+d%é\"\\"}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "resourceActionGroups.create/error",
+      "operation": "create_resource_action_group",
+      "do": "resourceActionGroups.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document"}, "body": {"key": "item-1", "name": "The name"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/schema/p/e/resources/document/action_groups", "body": {"key": "item-1", "name": "The name"}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["create_resource_action_group", "What is wrong"]}
+    },
+    {
+      "id": "resourceActionGroups.create/refuses-slash-in-resource_id",
+      "operation": "create_resource_action_group",
+      "do": "resourceActionGroups.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "a/b"}, "body": {"key": "item-1", "name": "The name"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resourceActionGroups.delete/all",
+      "operation": "delete_resource_action_group",
+      "do": "resourceActionGroups.delete",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "action_group_id": "action-group-1"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/schema/p/e/resources/document/action_groups/action-group-1"},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "resourceActionGroups.delete/keys",
+      "operation": "delete_resource_action_group",
+      "do": "resourceActionGroups.delete",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"resource_id": "resource b+c%é", "action_group_id": "action_group b+c%é"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/resources/resource%20b%2Bc%25%C3%A9/action_groups/action_group%20b%2Bc%25%C3%A9"},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "resourceActionGroups.delete/error",
+      "operation": "delete_resource_action_group",
+      "do": "resourceActionGroups.delete",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "action_group_id": "action-group-1"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/schema/p/e/resources/document/action_groups/action-group-1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["delete_resource_action_group", "What is wrong"]}
+    },
+    {
+      "id": "resourceActionGroups.delete/refuses-slash-in-resource_id",
+      "operation": "delete_resource_action_group",
+      "do": "resourceActionGroups.delete",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "a/b", "action_group_id": "action-group-1"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resourceActionGroups.delete/refuses-slash-in-action_group_id",
+      "operation": "delete_resource_action_group",
+      "do": "resourceActionGroups.delete",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "action_group_id": "a/b"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resourceActionGroups.get/all",
+      "operation": "get_resource_action_group",
+      "do": "resourceActionGroups.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "action_group_id": "action-group-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/resources/document/action_groups/action-group-1"},
+      "reply": {"status": 200, "body": {"actions": ["read", "write"], "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}},
+      "ok": {"actions": ["read", "write"], "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "resourceActionGroups.get/required",
+      "operation": "get_resource_action_group",
+      "do": "resourceActionGroups.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "action_group_id": "action-group-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/resources/document/action_groups/action-group-1"},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "resourceActionGroups.get/keys",
+      "operation": "get_resource_action_group",
+      "do": "resourceActionGroups.get",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"resource_id": "resource b+c%é", "action_group_id": "action_group b+c%é"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/resources/resource%20b%2Bc%25%C3%A9/action_groups/action_group%20b%2Bc%25%C3%A9"},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "resourceActionGroups.get/error",
+      "operation": "get_resource_action_group",
+      "do": "resourceActionGroups.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "action_group_id": "action-group-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/resources/document/action_groups/action-group-1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["get_resource_action_group", "What is wrong"]}
+    },
+    {
+      "id": "resourceActionGroups.get/refuses-slash-in-resource_id",
+      "operation": "get_resource_action_group",
+      "do": "resourceActionGroups.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "a/b", "action_group_id": "action-group-1"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resourceActionGroups.get/refuses-slash-in-action_group_id",
+      "operation": "get_resource_action_group",
+      "do": "resourceActionGroups.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "action_group_id": "a/b"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resourceActionGroups.list/all",
+      "operation": "list_resource_action_groups",
+      "do": "resourceActionGroups.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document"}, "query": {"attr_tier": "gold", "attr_seats": 10, "page": 2, "per_page": 5}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/resources/document/action_groups?attr_tier=gold&attr_seats=10&page=2&per_page=5"},
+      "reply": {"status": 200, "body": [{"actions": ["read", "write"], "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}]},
+      "ok": {"items": [{"actions": ["read", "write"], "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]}
+    },
+    {
+      "id": "resourceActionGroups.list/required",
+      "operation": "list_resource_action_groups",
+      "do": "resourceActionGroups.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/resources/document/action_groups?page=1"},
+      "reply": {"status": 200, "body": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]},
+      "ok": {"items": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]}
+    },
+    {
+      "id": "resourceActionGroups.list/keys",
+      "operation": "list_resource_action_groups",
+      "do": "resourceActionGroups.list",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"resource_id": "resource b+c%é"}, "query": {"attr_a b/é": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/resources/resource%20b%2Bc%25%C3%A9/action_groups?attr_a%20b%2F%C3%A9=a%2Fb%20c%2Bd%25%C3%A9%22%5C&page=1"},
+      "reply": {"status": 200, "body": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]},
+      "ok": {"items": [{"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}]}
+    },
+    {
+      "id": "resourceActionGroups.list/error",
+      "operation": "list_resource_action_groups",
+      "do": "resourceActionGroups.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/schema/p/e/resources/document/action_groups?page=1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["list_resource_action_groups", "What is wrong"]}
+    },
+    {
+      "id": "resourceActionGroups.list/refuses-slash-in-resource_id",
+      "operation": "list_resource_action_groups",
+      "do": "resourceActionGroups.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "a/b"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resourceActionGroups.update/all",
+      "operation": "update_resource_action_group",
+      "do": "resourceActionGroups.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "action_group_id": "action-group-1"}, "body": {"actions": ["read", "write"], "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "What it is for", "name": "The name"}},
+      "request": {"server": "api", "method": "PATCH", "target": "/v2/schema/p/e/resources/document/action_groups/action-group-1", "body": {"actions": ["read", "write"], "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "What it is for", "name": "The name"}},
+      "reply": {"status": 200, "body": {"actions": ["read", "write"], "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}},
+      "ok": {"actions": ["read", "write"], "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "description": "What it is for", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "resourceActionGroups.update/required",
+      "operation": "update_resource_action_group",
+      "do": "resourceActionGroups.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "action_group_id": "action-group-1"}, "body": {}},
+      "request": {"server": "api", "method": "PATCH", "target": "/v2/schema/p/e/resources/document/action_groups/action-group-1", "body": {}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "resourceActionGroups.update/keys",
+      "operation": "update_resource_action_group",
+      "do": "resourceActionGroups.update",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"resource_id": "resource b+c%é", "action_group_id": "action_group b+c%é"}, "body": {"actions": ["a/b c+d%é\"\\"], "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "a/b c+d%é\"\\", "name": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "PATCH", "target": "/v2/schema/my%20project/%C3%A9t%C3%A9%2B%25/resources/resource%20b%2Bc%25%C3%A9/action_groups/action_group%20b%2Bc%25%C3%A9", "body": {"actions": ["a/b c+d%é\"\\"], "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "description": "a/b c+d%é\"\\", "name": "a/b c+d%é\"\\"}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "name": "The name", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_id": "89329d25-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "resourceActionGroups.update/error",
+      "operation": "update_resource_action_group",
+      "do": "resourceActionGroups.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "action_group_id": "action-group-1"}, "body": {}},
+      "request": {"server": "api", "method": "PATCH", "target": "/v2/schema/p/e/resources/document/action_groups/action-group-1", "body": {}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["update_resource_action_group", "What is wrong"]}
+    },
+    {
+      "id": "resourceActionGroups.update/refuses-slash-in-resource_id",
+      "operation": "update_resource_action_group",
+      "do": "resourceActionGroups.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "a/b", "action_group_id": "action-group-1"}, "body": {}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "resourceActionGroups.update/refuses-slash-in-action_group_id",
+      "operation": "update_resource_action_group",
+      "do": "resourceActionGroups.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"resource_id": "document", "action_group_id": "a/b"}, "body": {}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    }
+  ]
+}

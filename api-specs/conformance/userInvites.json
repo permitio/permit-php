@@ -1,0 +1,279 @@
+{
+  "format": 1,
+  "about": "Every method of userInvites: all options, only what is required, unusual keys, an error, and refused keys.",
+  "secrets": {"api_key": "conformance-key-0123456789", "elements": "elements-token-0123456789"},
+  "reasons": {},
+  "defaults": {"access_level": ["admin"], "action_groups": [{}], "actions": [[], {}], "allow": [[]], "allowed_tenants": [[]], "assigned_roles": [[]], "assignments_created": [0], "assignments_removed": [0], "associated_tenants": [[]], "attributes": [{}, []], "conditions": [{}], "context": [{}], "created": [[]], "debug_audit_logs": [true], "email_notifications": [false], "environment_object": [{}], "evaluations": [[]], "extends": [[]], "headers": [{}], "jwks_unpinned": [[]], "keys": [[]], "mapping_rules": [[]], "message": [""], "no_direct_roles_on_object": [false], "object_type": ["env"], "organization_object": [{}], "pdp_config_object": [{}], "pdp_configs": [[]], "pdp_ids": [[]], "permissions": [[]], "policy_guard_scope_details": [[]], "project_object": [{}], "properties": [{}], "raw_data": [{}], "relations": [{}], "relationships": [[]], "resource_instance_roles": [[]], "results": [[]], "roles": [[], {}], "roles_to_levels": [{}], "settings": [{}], "type": ["access_request", "userset", "operation_approval"], "type_attributes": [{}], "updated": [[]], "users": [{}, []], "users_with_role": [[]]},
+  "cases": [
+    {
+      "id": "userInvites.approve/all",
+      "operation": "approve_user_invite",
+      "do": "userInvites.approve",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_invite_id": "invite-1"}, "body": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "email": "ann@example.com", "key": "item-1"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/p/e/user_invites/invite-1/approve", "body": {"attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "email": "ann@example.com", "key": "item-1"}},
+      "reply": {"status": 200, "body": {"associated_tenants": [{"resource_instance_roles": [{"resource": "document", "resource_instance": "document:doc-1", "role": "editor"}], "roles": ["editor", "viewer"], "status": "active", "tenant": "acme"}], "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "email": "ann@example.com", "environment_id": "903e3a94-0000-4000-8000-000000000001", "first_name": "Ann", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "last_name": "Lee", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "roles": [{"role": "editor", "tenant": "acme"}], "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}},
+      "ok": {"associated_tenants": [{"resource_instance_roles": [{"resource": "document", "resource_instance": "document:doc-1", "role": "editor"}], "roles": ["editor", "viewer"], "status": "active", "tenant": "acme"}], "attributes": {"tier": "gold", "seats": 10, "ratio": 0.5, "active": true, "tags": ["a", null], "owner": {"team": "core"}, "large": {"$int": "9007199254740993"}}, "created_at": "2026-01-02T03:04:05Z", "email": "ann@example.com", "environment_id": "903e3a94-0000-4000-8000-000000000001", "first_name": "Ann", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "last_name": "Lee", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "roles": [{"role": "editor", "tenant": "acme"}], "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "userInvites.approve/required",
+      "operation": "approve_user_invite",
+      "do": "userInvites.approve",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_invite_id": "invite-1"}, "body": {"email": "ann@example.com", "key": "item-1"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/p/e/user_invites/invite-1/approve", "body": {"attributes": null, "email": "ann@example.com", "key": "item-1"}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "userInvites.approve/keys",
+      "operation": "approve_user_invite",
+      "do": "userInvites.approve",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"user_invite_id": "invite b+c%é"}, "body": {"email": "a/b c+d%é\"\\", "key": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/my%20project/%C3%A9t%C3%A9%2B%25/user_invites/invite%20b%2Bc%25%C3%A9/approve", "body": {"attributes": null, "email": "a/b c+d%é\"\\", "key": "a/b c+d%é\"\\"}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "environment_id": "903e3a94-0000-4000-8000-000000000001", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "userInvites.approve/error",
+      "operation": "approve_user_invite",
+      "do": "userInvites.approve",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_invite_id": "invite-1"}, "body": {"email": "ann@example.com", "key": "item-1"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/p/e/user_invites/invite-1/approve", "body": {"attributes": null, "email": "ann@example.com", "key": "item-1"}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["approve_user_invite", "What is wrong"]}
+    },
+    {
+      "id": "userInvites.approve/refuses-slash-in-user_invite_id",
+      "operation": "approve_user_invite",
+      "do": "userInvites.approve",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_invite_id": "a/b"}, "body": {"email": "ann@example.com", "key": "item-1"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "userInvites.create/all",
+      "operation": "create_user_invite",
+      "do": "userInvites.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"email": "ann@example.com", "first_name": "Ann", "key": "item-1", "last_name": "Lee", "resource_instance_id": "3eea4c4f-0000-4000-8000-000000000001", "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/p/e/user_invites", "body": {"email": "ann@example.com", "first_name": "Ann", "key": "item-1", "last_name": "Lee", "resource_instance_id": "3eea4c4f-0000-4000-8000-000000000001", "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001"}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "email": "ann@example.com", "environment_id": "903e3a94-0000-4000-8000-000000000001", "first_name": "Ann", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "last_name": "Lee", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_instance_id": "3eea4c4f-0000-4000-8000-000000000001", "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "email": "ann@example.com", "environment_id": "903e3a94-0000-4000-8000-000000000001", "first_name": "Ann", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "last_name": "Lee", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_instance_id": "3eea4c4f-0000-4000-8000-000000000001", "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "userInvites.create/required",
+      "operation": "create_user_invite",
+      "do": "userInvites.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"email": "ann@example.com", "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/p/e/user_invites", "body": {"email": "ann@example.com", "first_name": null, "key": null, "last_name": null, "resource_instance_id": null, "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001"}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "email": "ann@example.com", "environment_id": "903e3a94-0000-4000-8000-000000000001", "first_name": null, "id": "bf396750-0000-4000-8000-000000000001", "key": null, "last_name": null, "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_instance_id": null, "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "email": "ann@example.com", "environment_id": "903e3a94-0000-4000-8000-000000000001", "first_name": null, "id": "bf396750-0000-4000-8000-000000000001", "key": null, "last_name": null, "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_instance_id": null, "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "userInvites.create/keys",
+      "operation": "create_user_invite",
+      "do": "userInvites.create",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"body": {"email": "a/b c+d%é\"\\", "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/my%20project/%C3%A9t%C3%A9%2B%25/user_invites", "body": {"email": "a/b c+d%é\"\\", "first_name": null, "key": null, "last_name": null, "resource_instance_id": null, "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001"}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "email": "ann@example.com", "environment_id": "903e3a94-0000-4000-8000-000000000001", "first_name": null, "id": "bf396750-0000-4000-8000-000000000001", "key": null, "last_name": null, "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_instance_id": null, "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "email": "ann@example.com", "environment_id": "903e3a94-0000-4000-8000-000000000001", "first_name": null, "id": "bf396750-0000-4000-8000-000000000001", "key": null, "last_name": null, "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_instance_id": null, "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "userInvites.create/error",
+      "operation": "create_user_invite",
+      "do": "userInvites.create",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"body": {"email": "ann@example.com", "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001"}},
+      "request": {"server": "api", "method": "POST", "target": "/v2/facts/p/e/user_invites", "body": {"email": "ann@example.com", "first_name": null, "key": null, "last_name": null, "resource_instance_id": null, "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001"}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["create_user_invite", "What is wrong"]}
+    },
+    {
+      "id": "userInvites.delete/all",
+      "operation": "delete_user_invite",
+      "do": "userInvites.delete",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_invite_id": "invite-1"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/facts/p/e/user_invites/invite-1"},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "userInvites.delete/keys",
+      "operation": "delete_user_invite",
+      "do": "userInvites.delete",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"user_invite_id": "invite b+c%é"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/facts/my%20project/%C3%A9t%C3%A9%2B%25/user_invites/invite%20b%2Bc%25%C3%A9"},
+      "reply": {"status": 204},
+      "ok": null
+    },
+    {
+      "id": "userInvites.delete/error",
+      "operation": "delete_user_invite",
+      "do": "userInvites.delete",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_invite_id": "invite-1"}},
+      "request": {"server": "api", "method": "DELETE", "target": "/v2/facts/p/e/user_invites/invite-1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["delete_user_invite", "What is wrong"]}
+    },
+    {
+      "id": "userInvites.delete/refuses-slash-in-user_invite_id",
+      "operation": "delete_user_invite",
+      "do": "userInvites.delete",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_invite_id": "a/b"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "userInvites.get/all",
+      "operation": "get_user_invite",
+      "do": "userInvites.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_invite_id": "invite-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/user_invites/invite-1"},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "email": "ann@example.com", "environment_id": "903e3a94-0000-4000-8000-000000000001", "first_name": "Ann", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "last_name": "Lee", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_instance_id": "3eea4c4f-0000-4000-8000-000000000001", "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "email": "ann@example.com", "environment_id": "903e3a94-0000-4000-8000-000000000001", "first_name": "Ann", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "last_name": "Lee", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_instance_id": "3eea4c4f-0000-4000-8000-000000000001", "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "userInvites.get/required",
+      "operation": "get_user_invite",
+      "do": "userInvites.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_invite_id": "invite-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/user_invites/invite-1"},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "email": "ann@example.com", "environment_id": "903e3a94-0000-4000-8000-000000000001", "first_name": null, "id": "bf396750-0000-4000-8000-000000000001", "key": null, "last_name": null, "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_instance_id": null, "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "email": "ann@example.com", "environment_id": "903e3a94-0000-4000-8000-000000000001", "first_name": null, "id": "bf396750-0000-4000-8000-000000000001", "key": null, "last_name": null, "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_instance_id": null, "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "userInvites.get/keys",
+      "operation": "get_user_invite",
+      "do": "userInvites.get",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"user_invite_id": "invite b+c%é"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/my%20project/%C3%A9t%C3%A9%2B%25/user_invites/invite%20b%2Bc%25%C3%A9"},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "email": "ann@example.com", "environment_id": "903e3a94-0000-4000-8000-000000000001", "first_name": null, "id": "bf396750-0000-4000-8000-000000000001", "key": null, "last_name": null, "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_instance_id": null, "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "email": "ann@example.com", "environment_id": "903e3a94-0000-4000-8000-000000000001", "first_name": null, "id": "bf396750-0000-4000-8000-000000000001", "key": null, "last_name": null, "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_instance_id": null, "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "userInvites.get/error",
+      "operation": "get_user_invite",
+      "do": "userInvites.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_invite_id": "invite-1"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/user_invites/invite-1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["get_user_invite", "What is wrong"]}
+    },
+    {
+      "id": "userInvites.get/refuses-slash-in-user_invite_id",
+      "operation": "get_user_invite",
+      "do": "userInvites.get",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_invite_id": "a/b"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    },
+    {
+      "id": "userInvites.list/all",
+      "operation": "list_user_invites",
+      "do": "userInvites.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"query": {"page": 2, "per_page": 5, "role": "editor", "search": "search-1", "tenant": "acme"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/user_invites?role=editor&search=search-1&tenant=acme&page=2&per_page=5"},
+      "reply": {"status": 200, "body": {"data": [{"created_at": "2026-01-02T03:04:05Z", "email": "ann@example.com", "environment_id": "903e3a94-0000-4000-8000-000000000001", "first_name": "Ann", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "last_name": "Lee", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_instance_id": "3eea4c4f-0000-4000-8000-000000000001", "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"created_at": "2026-01-02T03:04:05Z", "email": "ann@example.com", "environment_id": "903e3a94-0000-4000-8000-000000000001", "first_name": "Ann", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "last_name": "Lee", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_instance_id": "3eea4c4f-0000-4000-8000-000000000001", "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "userInvites.list/required",
+      "operation": "list_user_invites",
+      "do": "userInvites.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/user_invites?page=1"},
+      "reply": {"status": 200, "body": {"data": [{"created_at": "2026-01-02T03:04:05Z", "email": "ann@example.com", "environment_id": "903e3a94-0000-4000-8000-000000000001", "first_name": null, "id": "bf396750-0000-4000-8000-000000000001", "key": null, "last_name": null, "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_instance_id": null, "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"created_at": "2026-01-02T03:04:05Z", "email": "ann@example.com", "environment_id": "903e3a94-0000-4000-8000-000000000001", "first_name": null, "id": "bf396750-0000-4000-8000-000000000001", "key": null, "last_name": null, "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_instance_id": null, "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "userInvites.list/keys",
+      "operation": "list_user_invites",
+      "do": "userInvites.list",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"query": {"role": "a/b c+d%é\"\\", "search": "a/b c+d%é\"\\", "tenant": "a/b c+d%é\"\\"}},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/my%20project/%C3%A9t%C3%A9%2B%25/user_invites?role=a%2Fb%20c%2Bd%25%C3%A9%22%5C&search=a%2Fb%20c%2Bd%25%C3%A9%22%5C&tenant=a%2Fb%20c%2Bd%25%C3%A9%22%5C&page=1"},
+      "reply": {"status": 200, "body": {"data": [{"created_at": "2026-01-02T03:04:05Z", "email": "ann@example.com", "environment_id": "903e3a94-0000-4000-8000-000000000001", "first_name": null, "id": "bf396750-0000-4000-8000-000000000001", "key": null, "last_name": null, "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_instance_id": null, "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}], "total_count": 7, "page_count": 4}},
+      "ok": {"items": [{"created_at": "2026-01-02T03:04:05Z", "email": "ann@example.com", "environment_id": "903e3a94-0000-4000-8000-000000000001", "first_name": null, "id": "bf396750-0000-4000-8000-000000000001", "key": null, "last_name": null, "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_instance_id": null, "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}], "total_count": 7, "page_count": 4}
+    },
+    {
+      "id": "userInvites.list/error",
+      "operation": "list_user_invites",
+      "do": "userInvites.list",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {},
+      "request": {"server": "api", "method": "GET", "target": "/v2/facts/p/e/user_invites?page=1"},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["list_user_invites", "What is wrong"]}
+    },
+    {
+      "id": "userInvites.update/all",
+      "operation": "update_user_invite",
+      "do": "userInvites.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_invite_id": "invite-1"}, "body": {"email": "ann@example.com", "first_name": "Ann", "key": "item-1", "last_name": "Lee", "resource_instance_id": "3eea4c4f-0000-4000-8000-000000000001", "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001"}},
+      "request": {"server": "api", "method": "PATCH", "target": "/v2/facts/p/e/user_invites/invite-1", "body": {"email": "ann@example.com", "first_name": "Ann", "key": "item-1", "last_name": "Lee", "resource_instance_id": "3eea4c4f-0000-4000-8000-000000000001", "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001"}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "email": "ann@example.com", "environment_id": "903e3a94-0000-4000-8000-000000000001", "first_name": "Ann", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "last_name": "Lee", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_instance_id": "3eea4c4f-0000-4000-8000-000000000001", "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z", "a_later_field": {"n": 1}}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "email": "ann@example.com", "environment_id": "903e3a94-0000-4000-8000-000000000001", "first_name": "Ann", "id": "bf396750-0000-4000-8000-000000000001", "key": "item-1", "last_name": "Lee", "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_instance_id": "3eea4c4f-0000-4000-8000-000000000001", "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "userInvites.update/required",
+      "operation": "update_user_invite",
+      "do": "userInvites.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_invite_id": "invite-1"}, "body": {"email": "ann@example.com", "first_name": null, "key": null, "last_name": null, "resource_instance_id": null, "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001"}},
+      "request": {"server": "api", "method": "PATCH", "target": "/v2/facts/p/e/user_invites/invite-1", "body": {"email": "ann@example.com", "first_name": null, "key": null, "last_name": null, "resource_instance_id": null, "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001"}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "email": "ann@example.com", "environment_id": "903e3a94-0000-4000-8000-000000000001", "first_name": null, "id": "bf396750-0000-4000-8000-000000000001", "key": null, "last_name": null, "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_instance_id": null, "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "email": "ann@example.com", "environment_id": "903e3a94-0000-4000-8000-000000000001", "first_name": null, "id": "bf396750-0000-4000-8000-000000000001", "key": null, "last_name": null, "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_instance_id": null, "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "userInvites.update/keys",
+      "operation": "update_user_invite",
+      "do": "userInvites.update",
+      "client": {"scope": {"project": "my project", "environment": "été+%"}},
+      "args": {"path": {"user_invite_id": "invite b+c%é"}, "body": {"email": "a/b c+d%é\"\\", "first_name": null, "key": null, "last_name": null, "resource_instance_id": null, "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001"}},
+      "request": {"server": "api", "method": "PATCH", "target": "/v2/facts/my%20project/%C3%A9t%C3%A9%2B%25/user_invites/invite%20b%2Bc%25%C3%A9", "body": {"email": "a/b c+d%é\"\\", "first_name": null, "key": null, "last_name": null, "resource_instance_id": null, "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001"}},
+      "reply": {"status": 200, "body": {"created_at": "2026-01-02T03:04:05Z", "email": "ann@example.com", "environment_id": "903e3a94-0000-4000-8000-000000000001", "first_name": null, "id": "bf396750-0000-4000-8000-000000000001", "key": null, "last_name": null, "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_instance_id": null, "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}},
+      "ok": {"created_at": "2026-01-02T03:04:05Z", "email": "ann@example.com", "environment_id": "903e3a94-0000-4000-8000-000000000001", "first_name": null, "id": "bf396750-0000-4000-8000-000000000001", "key": null, "last_name": null, "organization_id": "32c8a3de-0000-4000-8000-000000000001", "project_id": "166d1f9c-0000-4000-8000-000000000001", "resource_instance_id": null, "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001", "updated_at": "2026-02-03T04:05:06.123456Z"}
+    },
+    {
+      "id": "userInvites.update/error",
+      "operation": "update_user_invite",
+      "do": "userInvites.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_invite_id": "invite-1"}, "body": {"email": "ann@example.com", "first_name": null, "key": null, "last_name": null, "resource_instance_id": null, "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001"}},
+      "request": {"server": "api", "method": "PATCH", "target": "/v2/facts/p/e/user_invites/invite-1", "body": {"email": "ann@example.com", "first_name": null, "key": null, "last_name": null, "resource_instance_id": null, "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001"}},
+      "reply": {"status": 404, "body": {"id": "request-1", "title": "The title", "error_code": "NOT_FOUND", "message": "What is wrong"}},
+      "fail": {"kind": "not_found", "status": 404, "code": "NOT_FOUND", "request_id": "request-1", "says": ["update_user_invite", "What is wrong"]}
+    },
+    {
+      "id": "userInvites.update/refuses-slash-in-user_invite_id",
+      "operation": "update_user_invite",
+      "do": "userInvites.update",
+      "client": {"scope": {"project": "p", "environment": "e"}},
+      "args": {"path": {"user_invite_id": "a/b"}, "body": {"email": "ann@example.com", "first_name": null, "key": null, "last_name": null, "resource_instance_id": null, "role_id": "d60322ac-0000-4000-8000-000000000001", "status": "pending", "tenant_id": "9033212a-0000-4000-8000-000000000001"}},
+      "request": [],
+      "reply": [],
+      "fail": {"kind": "invalid_argument"}
+    }
+  ]
+}

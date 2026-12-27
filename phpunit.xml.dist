@@ -2,21 +2,27 @@
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
          bootstrap="vendor/autoload.php"
-         colors="true"
          cacheDirectory=".phpunit.cache"
-         failOnDeprecation="true"
-         failOnNotice="true"
-         failOnWarning="true"
-         failOnRisky="true"
-         failOnEmptyTestSuite="true">
+         colors="true"
+         beStrictAboutOutputDuringTests="true"
+         displayDetailsOnAllIssues="true"
+         displayDetailsOnIncompleteTests="true"
+         displayDetailsOnSkippedTests="true"
+         failOnAllIssues="true">
+  <php>
+    <!-- Tests look for secrets in a trace. The php.ini for production leaves arguments out. -->
+    <ini name="zend.exception_ignore_args" value="0"/>
+    <!-- Some tests read 64 MiB, and PHP can need twice as much while it collects them. -->
+    <ini name="memory_limit" value="-1"/>
+  </php>
   <testsuites>
     <testsuite name="SDK">
-      <directory>test</directory>
+      <directory>tests</directory>
     </testsuite>
   </testsuites>
   <source>
     <include>
-      <file>lib/Permit.php</file>
+      <directory>src</directory>
     </include>
   </source>
 </phpunit>

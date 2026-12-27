@@ -1,0 +1,78 @@
+name: Deploy the API reference
+
+# Builds the reference of the newest final version from its tag and publishes it at
+# https://permitio.github.io/permit-php/, so the site never shows code that is not released.
+on:
+  # release.yml calls this after it has checked a release.
+  workflow_call:
+  # Repeats the deployment, for example after a failure.
+  workflow_dispatch:
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash --noprofile --norc -euo pipefail {0}
+
+jobs:
+  build:
+    name: Build the reference of the newest release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      attestations: read
+      contents: read
+      pages: read
+    outputs:
+      artifact: reference-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Fails if an administrator has not turned GitHub Pages on.
+      - name: Check the Pages settings
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Find and verify the newest release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/latest-release.sh
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ steps.release.outputs.version }}
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: '8.5'
+          extensions: curl, dom, mbstring, xml
+          coverage: none
+          tools: none
+      - run: bash tools/reference.sh
+      - name: Save the site
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          name: reference-${{ github.run_attempt }}
+          path: build/reference
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # Never cancel a deployment, which could leave the site half updated.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    # The only job that can write to Pages. It runs no code of this repository.
+    permissions:
+      id-token: write
+      pages: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Deploy the saved site
+        id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: ${{ needs.build.outputs.artifact }}
