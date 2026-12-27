@@ -102,7 +102,7 @@ done.
 
 1. **Packagist.** Before the pull request of 1.0.0 is opened, submit
    <https://github.com/permitio/permit-php> on [Packagist][submit], because the guides of 1.0.0 name
-   the package there. Until the first tag it has no stable version. Turn on the update through
+   the package there. Until 1.0.0 is released it has no stable version. Turn on the update through
    GitHub, so that Packagist sees a tag at once. Add a second maintainer, so that the package never
    depends on one account. Both accounts belong to named people and sign in with a security key.
 2. **Environment `release`.** In **Settings**, **Environments**, create `release`:
